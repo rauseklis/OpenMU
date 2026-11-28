@@ -895,4 +895,9 @@ public enum UpdateVersion
     /// The version of the <see cref="RemoveFallenGuardsPlugIn"/>.
     /// </summary>
     RemoveFallenGuards = 189,
+
+    /// <summary>
+    /// The version of the <see cref="AddFallenAngelsPlugIn"/>.
+    /// </summary>
+    AddFallenAngels = 190,
 }
