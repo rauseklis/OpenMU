@@ -900,4 +900,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddFallenAngelsPlugIn"/>.
     /// </summary>
     AddFallenAngels = 190,
+
+    /// <summary>
+    /// The version of the <see cref="AddBloodCastleAngelsPlugIn"/>.
+    /// </summary>
+    AddBloodCastleAngels = 191,
 }
