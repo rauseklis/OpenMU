@@ -870,6 +870,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Moved the Fallen Guardian and Fallen Sentinel test spawns to the Arena map.");
         }
 
+        if (await RemoveFallenGuardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed the Fallen Guardian and Fallen Sentinel test monsters.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
