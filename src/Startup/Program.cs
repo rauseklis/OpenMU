@@ -875,6 +875,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Removed the Fallen Guardian and Fallen Sentinel test monsters.");
         }
 
+        if (await AddFallenAngelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the five fallen angel monsters (1114-1118) and their test spawns.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
