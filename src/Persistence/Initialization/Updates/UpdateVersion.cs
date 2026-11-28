@@ -880,4 +880,9 @@ public enum UpdateVersion
     /// The Dark Reaper (1112) hits once every 5 seconds instead of every 2 seconds.
     /// </summary>
     ChangeDarkReaperAttackDelay = 186,
+
+    /// <summary>
+    /// The version of the <see cref="AddFallenGuardsPlugIn"/>.
+    /// </summary>
+    AddFallenGuards = 187,
 }
