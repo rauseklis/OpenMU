@@ -860,6 +860,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("The Dark Skeleton invasion now also runs on server 2 (internal id 1) with monsters at half strength.");
         }
 
+        if (await FallenGuardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Fallen Guardian and Fallen Sentinel monsters and their Duel Arena test spawns.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
