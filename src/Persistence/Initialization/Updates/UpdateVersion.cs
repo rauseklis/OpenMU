@@ -885,4 +885,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddFallenGuardsPlugIn"/>.
     /// </summary>
     AddFallenGuards = 187,
+
+    /// <summary>
+    /// The version of the <see cref="FixFallenGuardsSpawnMapPlugIn"/>.
+    /// </summary>
+    FixFallenGuardsSpawnMap = 188,
 }

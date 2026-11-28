@@ -865,6 +865,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Fallen Guardian and Fallen Sentinel monsters and their Duel Arena test spawns.");
         }
 
+        if (await FixFallenGuardsSpawnMapInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the Fallen Guardian and Fallen Sentinel test spawns to the Arena map.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
