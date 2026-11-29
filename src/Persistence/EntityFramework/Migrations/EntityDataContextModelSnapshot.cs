@@ -1428,6 +1428,21 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int>("UsedNegFruitPoints")
                         .HasColumnType("integer");
 
+                    b.Property<int>("FruitPointsStrength")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsAgility")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsVitality")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsEnergy")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsLeadership")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AccountId");
@@ -2300,6 +2315,22 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<double?>("SmallBonusDropChance")
                         .HasColumnType("double precision");
+
+                    b.Property<string>("SmallBonusLevelChances")
+                        .HasColumnType("text");
+
+                    b.Property<float?>("ZenDropExperienceRate")
+                        .HasColumnType("real");
+
+                    b.Property<bool>("RequestFilterDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("FruitNpcSaleDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.HasKey("Id");
 

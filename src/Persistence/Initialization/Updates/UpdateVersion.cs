@@ -790,7 +790,145 @@ public enum UpdateVersion
     ElfSoldierBuffDuration = 168,
 
     /// <summary>
+    /// Sets the approved opening chances of the small monster bonuses and Box of Heaven.
+    /// </summary>
+    BonusOpeningRedistribution = 169,
+
+    /// <summary>
+    /// Makes the small bonuses drop by monster level on every map.
+    /// </summary>
+    BonusLevelSources = 170,
+
+    /// <summary>
+    /// Sets the dropped item duration to 30 seconds and scales the monsters of server 1 (+50% attack rate, +20% health).
+    /// </summary>
+    InfernoMonsterScalingAndDropTime = 171,
+
+    /// <summary>
+    /// Lets potions stack to 50 and limits shop potions to level +0 in amounts of 1, 10 and 25.
+    /// </summary>
+    ShopPotionStacks = 172,
+
+    /// <summary>
+    /// Raises the monster attack rate increase of server 1 (internal id 0) to 150%.
+    /// </summary>
+    InfernoAttackRate150 = 173,
+
+    /// <summary>
+    /// Makes the items of the class quests much rarer.
+    /// </summary>
+    QuestItemDropRates = 174,
+
+    /// <summary>
+    /// The x5 server gets its own monster scaling, common drop chances halved, no excellent rings or pendants from drops.
+    /// </summary>
+    MonsterBalance = 175,
+
+    /// <summary>
+    /// Lays the potions of all shops out in aligned rows (one column per potion type; 1, 10 and 25 pieces).
+    /// </summary>
+    ShopPotionLayout = 176,
+
+    /// <summary>
+    /// The Imp (Satan), the Demon and the wings of the 1st, 2nd and 3rd class take health from the wearer with every hit.
+    /// </summary>
+    HealthLossPerHit = 177,
+
+    /// <summary>
+    /// Lumen the Barmaid (Lorencia bar) sells the Invisible set and the Mace of King.
+    /// </summary>
+        LorenciaBarCustomItems = 178,
+
+    /// <summary>
+    /// The fruit costs of the resets (Jewel Bank) become fixed amounts per reset range: 25, 50, 75, 100 and 150.
+    /// </summary>
+    ResetFruitTiers = 179,
+
+    /// <summary>
+    /// Boosts the Golden monsters on server 1 (internal id 0): defense, attack rate, defense rate and health x10, damage x2.
+    /// </summary>
+    InfernoGoldenMonsters = 180,
+
+    /// <summary>
+    /// Adds the dark skeletons (Dark Skeleton 1111, Dark Reaper 1112) and one of each in Devias (221/81 and 222/85).
+    /// </summary>
+    AddDarkSkeletonMonsters = 181,
+
+    /// <summary>
+    /// The dark skeletons drop one box per kill: Box of Heaven 90%, Pink (Dark Skeleton) or Blue (Dark Reaper) Chocolate Box 10%.
+    /// </summary>
+    AddDarkSkeletonDrops = 182,
+
+    /// <summary>
+    /// The dark skeletons get new values (Dark Skeleton 25 000 health; Dark Reaper 50 000 health, 300 damage/defense,
+    /// 1000 rates) and new drops: Box of Heaven 45%, Firecracker (Dark Skeleton) or Star of the Sacred Birth
+    /// (Dark Reaper) 45%, Pink or Blue Chocolate Box 10%.
+    /// </summary>
+    ChangeDarkSkeletonValues = 183,
+
+    /// <summary>
+    /// Adds the Dark Mage (1113, Skull Staff, Flame) with its drops and one in Devias (223/83).
+    /// </summary>
+    AddDarkMage = 184,
+
+    /// <summary>
+    /// The Dark Skeleton invasion also runs on game server 1 (Ember 5x), with monsters at half strength there.
+    /// </summary>
+    DarkInvasionBothServers = 185,
+
+    /// <summary>
+    /// The Dark Reaper (1112) hits once every 5 seconds instead of every 2 seconds.
+    /// </summary>
+    ChangeDarkReaperAttackDelay = 186,
+
+    /// <summary>
+    /// The version of the <see cref="AddFallenGuardsPlugIn"/>.
+    /// </summary>
+    AddFallenGuards = 187,
+
+    /// <summary>
+    /// The version of the <see cref="FixFallenGuardsSpawnMapPlugIn"/>.
+    /// </summary>
+    FixFallenGuardsSpawnMap = 188,
+
+    /// <summary>
+    /// The version of the <see cref="RemoveFallenGuardsPlugIn"/>.
+    /// </summary>
+    RemoveFallenGuards = 189,
+
+    /// <summary>
+    /// The version of the <see cref="AddFallenAngelsPlugIn"/>.
+    /// </summary>
+    AddFallenAngels = 190,
+
+    /// <summary>
+    /// Retired: the plug-in which added the Blood Castle angel test monsters was deleted, see <see cref="RemoveBloodCastleAngelsPlugIn"/>.
+    /// The number stays reserved because databases have it recorded as installed.
+    /// </summary>
+    AddBloodCastleAngels = 191,
+
+    /// <summary>
+    /// The version of the <see cref="SlowFallenAngelAttacksPlugIn"/>.
+    /// </summary>
+    SlowFallenAngelAttacks = 192,
+
+    /// <summary>
+    /// The version of the <see cref="FallenWizardPowerWavePlugIn"/>.
+    /// </summary>
+    FallenWizardPowerWave = 193,
+
+    /// <summary>
+    /// The version of the <see cref="FallenWizardEnergyBallPlugIn"/>.
+    /// </summary>
+    FallenWizardEnergyBall = 194,
+
+    /// <summary>
+    /// The version of the <see cref="RemoveBloodCastleAngelsPlugIn"/>.
+    /// </summary>
+    RemoveBloodCastleAngels = 195,
+
+    /// <summary>
     /// Moves the Brass armor set from the Silver Medal to the Gold Medal rewards and adds the Bronze set to the Silver Medal.
     /// </summary>
-    MoveBrassToGoldMedal = 169,
+    MoveBrassToGoldMedal = 196,
 }

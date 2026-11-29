@@ -13,6 +13,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Combat;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.Network.Packets.ClientToServer;
 
 /// <summary>
 /// Tests the session events: who entered the world, who disconnected, and when the server took over a character.
@@ -95,6 +96,59 @@ public class SessionEventTests
         Assert.That(SessionEventPublisher.ShouldPublish(SessionEventKind.Disconnected, true), Is.True);
         Assert.That(SessionEventPublisher.ShouldPublish(SessionEventKind.LoggedIn, true), Is.True);
         Assert.That(SessionEventPublisher.ShouldPublish(SessionEventKind.EnteredWorld, true), Is.True);
+    }
+
+    /// <summary>The report of a client is recorded for a logged-in player, and only a few times per session.</summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task IntegrityReportIsRecordedAFewTimesAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync(this._gameContext).ConfigureAwait(false);
+
+        var results = Enumerable.Range(0, Player.MaximumIntegrityReports + 2).Select(_ => player.RecordClientIntegrity("build-abc", "00ff")).ToList();
+
+        Assert.That(results.Count(r => r), Is.EqualTo(Player.MaximumIntegrityReports));
+        var recorded = this._recorder.Events.Where(e => e.Kind == SessionEventKind.IntegrityReported).ToList();
+        Assert.That(recorded, Has.Count.EqualTo(Player.MaximumIntegrityReports));
+        Assert.That(recorded[0].Details, Is.EqualTo("build=build-abc;hash=00ff"));
+    }
+
+    /// <summary>A connection which is not logged in cannot make the server record a report.</summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task IntegrityReportOfAnUnauthenticatedPlayerIsIgnoredAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync(this._gameContext).ConfigureAwait(false);
+        player.Account = null;
+
+        Assert.That(player.RecordClientIntegrity("build-abc", "00ff"), Is.False);
+        Assert.That(this._recorder.Events.Any(e => e.Kind == SessionEventKind.IntegrityReported), Is.False);
+    }
+
+    /// <summary>The handler reads the build and the fingerprint from the packet.</summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task IntegrityReportHandlerReadsThePacketAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync(this._gameContext).ConfigureAwait(false);
+        var packet = new byte[ClientIntegrityReportRef.Length];
+        var writer = new ClientIntegrityReportRef(packet);
+        System.Text.Encoding.ASCII.GetBytes("d7f3dc756664f8f6").CopyTo(writer.Build);
+        for (var i = 0; i < 32; i++)
+        {
+            writer.ProgramHash[i] = (byte)i;
+        }
+
+        // The message must carry its own code and a matching length, or the server would not recognise it.
+        Assert.That(packet[0], Is.EqualTo(0xC1));
+        Assert.That(packet[1], Is.EqualTo(packet.Length));
+        Assert.That(packet[2], Is.EqualTo(new MUnique.OpenMU.GameServer.MessageHandler.ClientIntegrityReportHandlerPlugIn().Key));
+
+        await new MUnique.OpenMU.GameServer.MessageHandler.ClientIntegrityReportHandlerPlugIn().HandlePacketAsync(player, packet).ConfigureAwait(false);
+
+        var recorded = this._recorder.Events.Single(e => e.Kind == SessionEventKind.IntegrityReported);
+        Assert.That(recorded.Details, Does.StartWith("build=d7f3dc756664f8f6;hash=000102030405"));
+        Assert.That(recorded.Details, Does.EndWith("1c1d1e1f"));
     }
 
     /// <summary>The journal keeps session events in the same chain.</summary>

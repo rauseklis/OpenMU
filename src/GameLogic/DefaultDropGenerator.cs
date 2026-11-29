@@ -21,6 +21,9 @@ public class DefaultDropGenerator : IDropGenerator
     private const int DropLevelMaxGap = 12;
     private const int SkillDropChancePercent = 50;
 
+    // Own drop chances adding up to 100% (a tiny tolerance for the rounding of 0.9 + 0.1).
+    private const double CompleteDropTableChance = 1.0 - 1e-9;
+
     private const byte DefaultMaxItemOptionLevelDrop = 3;
     private const byte MinItemOptionLevelDrop = 1;
     private const byte MaxItemOptionLevelDrop = 4;
@@ -42,6 +45,8 @@ public class DefaultDropGenerator : IDropGenerator
     private readonly IRandomizer _randomizer;
     private readonly bool _smallBonusDropsEnabled;
     private readonly double? _smallBonusDropChance;
+    private readonly IReadOnlyDictionary<byte, double> _smallBonusLevelChances;
+    private readonly double _zenExperienceScale;
     private readonly IList<ItemDefinition> _ancientItems;
     private readonly IList<ItemDefinition> _droppableItems;
     private readonly IList<ItemDefinition>?[] _droppableItemsPerMonsterLevel = new IList<ItemDefinition>?[byte.MaxValue + 1];
@@ -57,12 +62,22 @@ public class DefaultDropGenerator : IDropGenerator
     /// <param name="randomizer">The randomizer.</param>
     /// <param name="smallBonusDropsEnabled">Whether this server enables configured small-bonus drops.</param>
     /// <param name="smallBonusDropChance">An optional combined bonus chance, shared equally by eligible groups.</param>
-    public DefaultDropGenerator(GameConfiguration config, IRandomizer randomizer, bool smallBonusDropsEnabled = false, double? smallBonusDropChance = null)
+    /// <param name="smallBonusLevelChances">Optional per-bonus chances of this server, see <see cref="ParseSmallBonusLevelChances"/>. Ignored when <paramref name="smallBonusDropChance"/> is set.</param>
+    /// <param name="zenExperienceScale">Scales the experience part of dropped zen (1 = unchanged).</param>
+    public DefaultDropGenerator(GameConfiguration config, IRandomizer randomizer, bool smallBonusDropsEnabled = false, double? smallBonusDropChance = null, string? smallBonusLevelChances = null, double zenExperienceScale = 1)
     {
+        if (!double.IsFinite(zenExperienceScale) || zenExperienceScale < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(zenExperienceScale));
+        }
+
+        this._zenExperienceScale = zenExperienceScale;
         if (smallBonusDropChance is { } chance && (!double.IsFinite(chance) || chance is < 0 or > 1))
         {
             throw new ArgumentOutOfRangeException(nameof(smallBonusDropChance));
         }
+
+        this._smallBonusLevelChances = ParseSmallBonusLevelChances(smallBonusLevelChances);
 
         this._excellentItemDropLevelDelta = config.ExcellentItemDropLevelDelta;
         this._randomizer = randomizer;
@@ -201,7 +216,10 @@ public class DefaultDropGenerator : IDropGenerator
             return null;
         }
 
-        var possible = possibleItems ?? this.GetPossibleList(monsterLevel - this._excellentItemDropLevelDelta);
+        // Monsters never drop excellent rings or pendants. Boxes with a hand-picked item list (possibleItems) are left as configured.
+        var possible = possibleItems ?? this.GetPossibleList(monsterLevel - this._excellentItemDropLevelDelta)
+            ?.Where(definition => !ExcellentJewellery.IsExcellentRingOrPendant(definition))
+            .ToList();
         var item = this.GenerateRandomItem(possible);
         if (item is null)
         {
@@ -302,6 +320,35 @@ public class DefaultDropGenerator : IDropGenerator
         return true;
     }
 
+    /// <summary>
+    /// Determines whether the monster has a complete drop table of its own: drop groups with a chance below 100% each
+    /// whose chances add up to at least 100%. Such a monster drops only from its own table (one of its groups is always
+    /// chosen by its chance), without the drops of the map, the character, quests, money or the small bonuses.
+    /// Example: the dark skeletons (Box of Heaven 90%, a chocolate box 10%).
+    /// </summary>
+    /// <param name="monster">The monster definition.</param>
+    /// <returns><c>true</c> if the monster drops only from its own groups.</returns>
+    public static bool HasCompleteOwnDropTable(MonsterDefinition monster)
+    {
+        if (monster.DropItemGroups is not { Count: > 0 } groups)
+        {
+            return false;
+        }
+
+        double total = 0;
+        foreach (var group in groups)
+        {
+            if (group.Chance >= 1.0 || group.ItemType == SpecialItemType.SmallBonus)
+            {
+                return false;
+            }
+
+            total += group.Chance;
+        }
+
+        return total >= CompleteDropTableChance;
+    }
+
     private static bool IsValidOptionLevelDrop(byte value)
         => value is >= MinItemOptionLevelDrop and <= MaxItemOptionLevelDrop;
 
@@ -380,7 +427,7 @@ public class DefaultDropGenerator : IDropGenerator
 
     private async ValueTask CollectDropGroupsAsync(Player player, MonsterDefinition monster, GameMapDefinition map, IEnumerable<DropItemGroup> characterGroups)
     {
-        if (monster.ObjectKind == NpcObjectKind.Destructible)
+        if (monster.ObjectKind == NpcObjectKind.Destructible || HasCompleteOwnDropTable(monster))
         {
             this.PartitionDropGroups(monster.DropItemGroups ?? []);
         }
@@ -416,15 +463,76 @@ public class DefaultDropGenerator : IDropGenerator
 
         foreach (var group in this._smallBonusDropGroups)
         {
-            if (threshold < group.Chance)
+            var groupChance = this.GetSmallBonusGroupChance(group);
+            if (threshold < groupChance)
             {
                 return this.GenerateItemFromGroup(monster, group);
             }
 
-            threshold -= group.Chance;
+            threshold -= groupChance;
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Parses per-bonus chances, written as comma separated "bonus level=chance" pairs, for example "1=0.0033,5=0.03".
+    /// </summary>
+    /// <param name="value">The configured text. Null or white space means no per-bonus chances.</param>
+    /// <returns>The chance per bonus level.</returns>
+    /// <exception cref="FormatException">The text is malformed, repeats a level or has a chance outside 0 to 1.</exception>
+    public static IReadOnlyDictionary<byte, double> ParseSmallBonusLevelChances(string? value)
+    {
+        var result = new Dictionary<byte, double>();
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return result;
+        }
+
+        foreach (var pair in value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = pair.Split('=', StringSplitOptions.TrimEntries);
+            if (parts.Length != 2
+                || !byte.TryParse(parts[0], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var level)
+                || !double.TryParse(parts[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var chance)
+                || !double.IsFinite(chance)
+                || chance is < 0 or > 1
+                || !result.TryAdd(level, chance))
+            {
+                throw new FormatException($"Invalid small bonus level chance '{pair}'. Expected unique 'level=chance' pairs with a chance from 0 to 1.");
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Calculates by which factor the experience part of dropped zen is scaled on a server.
+    /// </summary>
+    /// <param name="zenDropExperienceRate">The configured zen experience rate, or null for the normal calculation.</param>
+    /// <param name="serverExperienceRate">The experience rate of the server.</param>
+    /// <returns>1 when not configured (or the server rate is not positive), otherwise the zen rate divided by the server rate.</returns>
+    public static double CalculateZenExperienceScale(float? zenDropExperienceRate, float serverExperienceRate)
+    {
+        if (zenDropExperienceRate is not { } zenRate || !float.IsFinite(zenRate) || zenRate < 0
+            || !float.IsFinite(serverExperienceRate) || serverExperienceRate <= 0)
+        {
+            return 1;
+        }
+
+        return (double)zenRate / serverExperienceRate;
+    }
+
+    /// <summary>
+    /// Gets the chance of a small-bonus group on this server. Groups with a fixed chance of 1 are never overridden.
+    /// </summary>
+    private double GetSmallBonusGroupChance(DropItemGroup group)
+    {
+        return group.Chance is > 0 and < 1
+            && group.ItemLevel is { } level
+            && this._smallBonusLevelChances.TryGetValue(level, out var chance)
+                ? chance
+                : group.Chance;
     }
 
     private void PartitionDropGroups(IEnumerable<DropItemGroup> groups, MonsterDefinition? monster = null)
@@ -631,7 +739,7 @@ public class DefaultDropGenerator : IDropGenerator
         var item = this.GenerateSpecialItem(monster, selectedGroup);
         if (item is null && selectedGroup.ItemType == SpecialItemType.Money)
         {
-            droppedMoney = (uint)(gainedExperience + BaseMoneyDrop);
+            droppedMoney = (uint)(Math.Max(0, gainedExperience) * this._zenExperienceScale + BaseMoneyDrop);
         }
 
         return item;

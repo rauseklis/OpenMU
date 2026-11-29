@@ -770,9 +770,134 @@ internal sealed class Program : IDisposable
             this._logger.Information("Set the Elf Soldier buff duration to 2 hours 30 minutes.");
         }
 
-        if (await MoveBrassToGoldMedalInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        if (await BonusOpeningRedistributionInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
-            this._logger.Information("Moved the Brass armor set to the Gold Medal rewards and added Bronze to the Silver Medal.");
+            this._logger.Information("Installed the new opening chances of Silver, Gold, Heart of Love, Firecracker and Box of Heaven.");
+        }
+
+        if (await BonusLevelSourcesInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the level-based sources of the small bonuses.");
+        }
+
+        if (await InfernoMonsterScalingAndDropTimeInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Set the item drop time to 30 seconds and installed the monster scaling of server 1.");
+        }
+
+        if (await ShopPotionStacksInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Potions now stack to 50 and the shops sell them in amounts of 1, 10 and 25.");
+        }
+
+        if (await InfernoAttackRate150Installer.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Raised the monster attack rate increase of server 1 to 150%.");
+        }
+
+        if (await QuestItemDropRatesInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Made the class quest items rarer.");
+        }
+
+        if (await ResetFruitTiersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Set the fruit costs of the resets (25, 50, 75, 100 and 150 fruits per reset range).");
+        }
+
+        if (await MonsterBalanceInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the monster balance (the x5 server gets its own monster scaling, common drops halved, no excellent rings or pendants).");
+        }
+
+        if (await ShopPotionLayoutInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Laid the shop potions out in aligned rows.");
+        }
+
+        if (await HealthLossPerHitInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the health loss per hit of the Imp, the Demon and the wings.");
+        }
+
+        if (await LorenciaBarCustomItemsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Invisible set and the Mace of King to the shop of Lumen the Barmaid.");
+        }
+
+        if (await InfernoGoldenMonstersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Boosted the Golden monsters of server 1.");
+        }
+
+        if (await DarkSkeletonMonstersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Dark Skeleton and Dark Reaper monsters and their Devias test spawns.");
+        }
+
+        if (await DarkSkeletonDropsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Gave the Dark Skeleton and Dark Reaper their box drops.");
+        }
+
+        if (await DarkSkeletonValuesChangeInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Changed the values and drops of the Dark Skeleton and Dark Reaper.");
+        }
+
+        if (await DarkMageInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Dark Mage, its drops and its Devias test spawn.");
+        }
+
+        if (await DarkReaperAttackDelayInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Dark Reaper now hits once every 5 seconds.");
+        }
+
+        if (await DarkInvasionBothServersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Dark Skeleton invasion now also runs on server 2 (internal id 1) with monsters at half strength.");
+        }
+
+        if (await FallenGuardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Fallen Guardian and Fallen Sentinel monsters and their Duel Arena test spawns.");
+        }
+
+        if (await FixFallenGuardsSpawnMapInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the Fallen Guardian and Fallen Sentinel test spawns to the Arena map.");
+        }
+
+        if (await RemoveFallenGuardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed the Fallen Guardian and Fallen Sentinel test monsters.");
+        }
+
+        if (await AddFallenAngelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the five fallen angel monsters (1114-1118) and their test spawns.");
+        }
+
+        if (await SlowFallenAngelAttacksInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Slowed down the fallen angel attacks (1114-1118) to one every 5 to 7 seconds.");
+        }
+
+        if (await FallenWizardPowerWaveInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Fallen Wizard (1117) now attacks with Power Wave.");
+        }
+
+        if (await FallenWizardEnergyBallInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Fallen Wizard (1117) attacks with Energy Ball again.");
+        }
+
+        if (await RemoveBloodCastleAngelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed the Blood Castle angel test monsters (1119, 1120) and their Devias spawns.");
         }
 
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
@@ -834,6 +959,11 @@ internal sealed class Program : IDisposable
         if (await ArgoSpiritTierTwoUpdateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Replaced Gaia with Argo Spirit in the approved Tier 2 Ancient rewards.");
+        }
+
+        if (await MoveBrassToGoldMedalInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the Brass armor set to the Gold Medal rewards and added Bronze to the Silver Medal.");
         }
     }
 

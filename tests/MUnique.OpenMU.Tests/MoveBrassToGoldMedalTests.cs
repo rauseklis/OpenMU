@@ -66,7 +66,7 @@ public class MoveBrassToGoldMedalTests
         var gold = Armor(wrapper, 6).ToArray();
         foreach (var group in gold)
         {
-            group.Chance = .525 / gold.Length;
+            group.Chance = .51 / gold.Length;
         }
 
         foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false))
@@ -95,16 +95,16 @@ public class MoveBrassToGoldMedalTests
         var gold = Armor(wrapper, 6).ToArray();
 
         Assert.That(silver.Length, Is.EqualTo(6));
-        Assert.That(silver.Sum(group => group.Chance), Is.EqualTo(.4125).Within(1e-12));
+        Assert.That(silver.Sum(group => group.Chance), Is.EqualTo(.42).Within(1e-12));
         Assert.That(silver.SelectMany(group => group.PossibleItems).Select(item => item.Number), Does.Contain(Bronze));
         Assert.That(silver.SelectMany(group => group.PossibleItems).Select(item => item.Number), Does.Not.Contain(Brass));
 
         Assert.That(gold.Length, Is.EqualTo(7));
-        Assert.That(gold.Sum(group => group.Chance), Is.EqualTo(.525).Within(1e-12));
+        Assert.That(gold.Sum(group => group.Chance), Is.EqualTo(.51).Within(1e-12));
         Assert.That(gold.SelectMany(group => group.PossibleItems).Select(item => item.Number), Does.Contain(Brass));
         foreach (var group in gold)
         {
-            Assert.That(group.Chance, Is.EqualTo(.525 / 7).Within(1e-12));
+            Assert.That(group.Chance, Is.EqualTo(.51 / 7).Within(1e-12));
             Assert.That(group.PossibleItems.Select(item => item.Number).Distinct().Count(), Is.EqualTo(1));
         }
 

@@ -57,6 +57,13 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
     }
 
     /// <summary>
+    /// Gets the random coordinate on which an invasion monster without a fixed coordinate is placed.
+    /// </summary>
+    /// <param name="gameMap">The game map.</param>
+    /// <returns>The coordinate, or <c>null</c> if the map has no suitable tile.</returns>
+    protected virtual Point? GetRandomSpawnCoordinate(GameMap gameMap) => gameMap.Terrain.RandomWalkableCoordinate;
+
+    /// <summary>
     /// Spawns <paramref name="quantity"/> instances of <paramref name="monsterDefinition"/> on
     /// <paramref name="gameMap"/>, each placed at a random walkable coordinate (or a fixed
     /// coordinate when <paramref name="x"/> and <paramref name="y"/> are provided).
@@ -75,7 +82,7 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
         {
             Point? spawnPoint = (x.HasValue && y.HasValue)
                 ? new Point(x.Value, y.Value)
-                : gameMap.Terrain.RandomWalkableCoordinate;
+                : this.GetRandomSpawnCoordinate(gameMap);
 
             if (spawnPoint is null)
             {
@@ -105,6 +112,7 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
                 gameContext.PlugInManager,
                 gameContext.PathFinderPool);
 
+            this.OnMonsterInitializing(monster, gameMap);
             monster.Initialize();
             await gameMap.AddAsync(monster).ConfigureAwait(false);
             monster.OnSpawn();
@@ -116,7 +124,27 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
             {
                 this.AttachDeathBroadcast(monster, state);
             }
+
+            this.OnMonsterCreated(monster, state);
         }
+    }
+
+    /// <summary>
+    /// Called before a monster of this invasion is initialized (and gets its health), e.g. to change its attributes.
+    /// </summary>
+    /// <param name="monster">The monster.</param>
+    /// <param name="gameMap">The map on which it spawns.</param>
+    protected virtual void OnMonsterInitializing(Monster monster, GameMap gameMap)
+    {
+    }
+
+    /// <summary>
+    /// Called after a monster of this invasion was spawned and is tracked by the state.
+    /// </summary>
+    /// <param name="monster">The spawned monster.</param>
+    /// <param name="state">The invasion state.</param>
+    protected virtual void OnMonsterCreated(Monster monster, InvasionGameServerState state)
+    {
     }
 
     /// <summary>
@@ -201,6 +229,14 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
     }
 
     /// <summary>
+    /// Gets the message which is shown to all players when the invasion ends.
+    /// </summary>
+    /// <param name="state">The state of the ending invasion.</param>
+    /// <param name="configuration">The configuration.</param>
+    /// <returns>The end message.</returns>
+    protected virtual LocalizedString GetEndMessage(InvasionGameServerState state, TConfiguration configuration) => configuration.EndMessage;
+
+    /// <summary>
     /// Sends the invasion end message to a single player.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -208,14 +244,20 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
     protected async Task TrySendEndMessageAsync(Player player, InvasionGameServerState state)
     {
         var configuration = this.Configuration;
-        if (configuration is null || state.MapIds.Count == 0 || string.IsNullOrWhiteSpace(configuration.EndMessage))
+        if (configuration is null || state.MapIds.Count == 0)
+        {
+            return;
+        }
+
+        var endMessage = this.GetEndMessage(state, configuration);
+        if (string.IsNullOrWhiteSpace(endMessage))
         {
             return;
         }
 
         var mapName = BuildAnnouncedMapNames(state, player);
 
-        var message = (configuration.EndMessage.GetTranslation(player.Culture) ?? string.Empty)
+        var message = (endMessage.GetTranslation(player.Culture) ?? string.Empty)
             .Replace("{mapName}", mapName, StringComparison.InvariantCulture);
 
         if (string.IsNullOrWhiteSpace(message))
