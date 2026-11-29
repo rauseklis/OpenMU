@@ -965,6 +965,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Replaced Gaia with Argo Spirit in the approved Tier 2 Ancient rewards.");
         }
+
+        if (await MoveBrassToGoldMedalInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the Brass armor set to the Gold Medal rewards and added Bronze to the Silver Medal.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
