@@ -224,6 +224,35 @@ public class IcarusPhoenixInvasionTest
     }
 
     /// <summary>
+    /// Normal monsters inside the army area are taken off the map during the event and are back, alive, afterwards.
+    /// Monsters outside of the area are not touched.
+    /// </summary>
+    [Test]
+    public async ValueTask NormalMonstersInArea_AreRemovedAndRestoredAsync()
+    {
+        var (gameContext, plugIn) = CreateContextAndPlugIn();
+        try
+        {
+            var map = (await gameContext.GetMapAsync(TestMap).ConfigureAwait(false))!;
+            var inside = await AddNormalMonsterAsync(gameContext, map, 104, 104).ConfigureAwait(false);
+            var outside = await AddNormalMonsterAsync(gameContext, map, 50, 50).ConfigureAwait(false);
+
+            await StartBattleAsync(gameContext, plugIn).ConfigureAwait(false);
+            Assert.That(map.GetAttackablesInRange(new Pathfinding.Point(128, 128), 255), Does.Not.Contain(inside));
+            Assert.That(map.GetAttackablesInRange(new Pathfinding.Point(128, 128), 255), Does.Contain(outside));
+
+            plugIn.StopByGameMaster(gameContext);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(map.GetAttackablesInRange(new Pathfinding.Point(128, 128), 255), Does.Contain(inside));
+            Assert.That(inside.IsAlive, Is.True);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
     /// The event Phoenix drops no items of its own.
     /// </summary>
     [Test]
@@ -279,6 +308,28 @@ public class IcarusPhoenixInvasionTest
         {
             await gameContext.DisposeAsync().ConfigureAwait(false);
         }
+    }
+
+    private static async ValueTask<Monster> AddNormalMonsterAsync(GameContext gameContext, GameMap map, byte x, byte y)
+    {
+        var definition = gameContext.Configuration.Monsters.First(m => m.Number == 1114);
+        var area = new MUnique.OpenMU.Persistence.BasicModel.MonsterSpawnArea
+        {
+            Id = Guid.NewGuid(),
+            GameMap = map.Definition,
+            MonsterDefinition = definition,
+            SpawnTrigger = SpawnTrigger.Automatic,
+            Quantity = 1,
+            X1 = x,
+            X2 = x,
+            Y1 = y,
+            Y2 = y,
+        };
+        var monster = new Monster(area, definition, map, gameContext.DropGenerator, new BasicMonsterIntelligence(), gameContext.PlugInManager, gameContext.PathFinderPool);
+        monster.Initialize();
+        await map.AddAsync(monster).ConfigureAwait(false);
+        monster.OnSpawn();
+        return monster;
     }
 
     private static async ValueTask StartBattleAsync(GameContext gameContext, IcarusPhoenixInvasionPlugIn plugIn)

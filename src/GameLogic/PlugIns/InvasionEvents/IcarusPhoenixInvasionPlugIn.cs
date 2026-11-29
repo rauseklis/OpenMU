@@ -226,6 +226,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         }
 
         await this.BroadcastAsync(state, config.BattleMessage).ConfigureAwait(false);
+        await ClearNormalMonstersAsync((IcarusPhoenixState)state, map, config).ConfigureAwait(false);
         await this.SpawnArmyAsync(state, map, config).ConfigureAwait(false);
     }
 
@@ -247,6 +248,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         }
 
         await base.OnFinishedAsync(state).ConfigureAwait(false);
+        await RestoreNormalMonstersAsync(phoenixState).ConfigureAwait(false);
         phoenixState.ResetRun();
     }
 
@@ -278,6 +280,52 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
             SetStat(monster, Stats.MaximumPhysBaseDmg, config.AngelMaximumDamage);
             SetStat(monster, Stats.DefenseBase, config.AngelDefense);
         }
+    }
+
+    /// <summary>
+    /// Takes the normal monsters (the normal Dark Phoenix and the ordinary Icarus monsters) out of the army area,
+    /// so that they don't stand in between the angels. They are put back when the event ends.
+    /// </summary>
+    private static async ValueTask ClearNormalMonstersAsync(IcarusPhoenixState state, GameMap map, IcarusPhoenixInvasionConfiguration config)
+    {
+        var candidates = map.GetAttackablesInRange(new Point(128, 128), 255).OfType<Monster>().ToList();
+        foreach (var monster in candidates)
+        {
+            var position = monster.Position;
+            if (monster.SpawnArea.SpawnTrigger != SpawnTrigger.Automatic
+                || !monster.IsAlive
+                || position.X < config.AreaX1 || position.X > config.AreaX2
+                || position.Y < config.AreaY1 || position.Y > config.AreaY2)
+            {
+                continue;
+            }
+
+            await map.RemoveAsync(monster).ConfigureAwait(false);
+            state.RemovedNormalMonsters.Add(monster);
+        }
+    }
+
+    private static async ValueTask RestoreNormalMonstersAsync(IcarusPhoenixState state)
+    {
+        var logger = state.Context.LoggerFactory.CreateLogger<IcarusPhoenixInvasionPlugIn>();
+        foreach (var monster in state.RemovedNormalMonsters.ToList())
+        {
+            try
+            {
+                if (!monster.IsDisposed)
+                {
+                    monster.Initialize();
+                    await monster.CurrentMap.AddAsync(monster).ConfigureAwait(false);
+                    monster.OnSpawn();
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Icarus Phoenix invasion: putting back {Monster} failed.", monster);
+            }
+        }
+
+        state.RemovedNormalMonsters.Clear();
     }
 
     private static TimeZoneInfo ResolveTimeZone(string? timeZoneId, TimeZoneInfo fallback)
@@ -584,6 +632,8 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         public volatile bool IsPhoenixKilled;
 
         public Monster? Phoenix { get; set; }
+
+        public List<Monster> RemovedNormalMonsters { get; } = [];
 
         public int LivingAngels => Volatile.Read(ref this._livingAngels);
 
