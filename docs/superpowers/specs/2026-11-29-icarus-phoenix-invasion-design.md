@@ -26,7 +26,11 @@ kill a Phoenix. Fewer, more contested feathers keep level 2 wings valuable.
 - Loch's Feather becomes obtainable **only** from this event. Remove the other level 0 sources:
   - the Icarus drop group "Loch's Feather" (restricted to Dark Phoenix, chance 0.001);
   - the Doppelganger chest drop group "Loch's Feather" (8 %).
-- Angels give a lot of experience (their normal level 100 experience) and drop only Zen.
+- Angels give a lot of experience (their normal level 100 experience). They drop Zen plus, at low chances, the
+  ingredients that are otherwise rare: Spirit of the Dark Horse (13/31, level 0), Spirit of the Dark Raven
+  (13/31, level 1) and Crest of Monarch (13/14, level 1). First chance: about 0.1 % per angel kill for each of the three
+  (configurable; with 200+ angels that is a handful per event, to be tuned after testing). The Phoenix drops only the
+  3 feathers, never these.
 - Announcements: golden messages 10 minutes before, 1 minute before, at the start, when the Phoenix appears, and at the
   end (naming the winners, or saying the Phoenix was not killed).
 - A gamemaster chat command to start and stop the event on demand, for testing.
@@ -36,7 +40,7 @@ kill a Phoenix. Fewer, more contested feathers keep level 2 wings valuable.
 - No client change in the first PR; both monsters and their models already exist in the client.
 - No change to existing fallen angel behaviour for their current spawns (the Devias and Arena test spawns stay as they are).
 - No new monster definitions.
-- Crest of Monarch (Loch's Feather +1, used for the Cape of Lord) drops are not touched.
+- The existing Crest of Monarch and Spirit drops (Icarus monsters, Doppelganger chests, level-gated monsters everywhere) are not touched; the angels are an extra source. The level 0 Loch's Feather is never an angel drop.
 - Loch's Feathers already in players' inventories stay valid and tradable. The item stays tradable.
 
 ## Anti-goals (would be a failure even if it works)
