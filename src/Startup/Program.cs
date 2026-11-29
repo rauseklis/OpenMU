@@ -880,11 +880,6 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the five fallen angel monsters (1114-1118) and their test spawns.");
         }
 
-        if (await AddBloodCastleAngelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
-        {
-            this._logger.Information("Added the fightable Blood Castle angel monsters (1119, 1120) and their Devias test spawns.");
-        }
-
         if (await SlowFallenAngelAttacksInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Slowed down the fallen angel attacks (1114-1118) to one every 5 to 7 seconds.");
@@ -898,6 +893,11 @@ internal sealed class Program : IDisposable
         if (await FallenWizardEnergyBallInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("The Fallen Wizard (1117) attacks with Energy Ball again.");
+        }
+
+        if (await RemoveBloodCastleAngelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed the Blood Castle angel test monsters (1119, 1120) and their Devias spawns.");
         }
 
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
