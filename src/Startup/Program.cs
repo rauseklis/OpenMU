@@ -895,6 +895,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("The Fallen Wizard (1117) now attacks with Power Wave.");
         }
 
+        if (await FallenWizardEnergyBallInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Fallen Wizard (1117) attacks with Energy Ball again.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

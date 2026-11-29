@@ -915,4 +915,9 @@ public enum UpdateVersion
     /// The version of the <see cref="FallenWizardPowerWavePlugIn"/>.
     /// </summary>
     FallenWizardPowerWave = 193,
+
+    /// <summary>
+    /// The version of the <see cref="FallenWizardEnergyBallPlugIn"/>.
+    /// </summary>
+    FallenWizardEnergyBall = 194,
 }
