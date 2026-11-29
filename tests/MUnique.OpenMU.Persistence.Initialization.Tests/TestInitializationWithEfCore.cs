@@ -168,18 +168,11 @@ internal class TestInitializationWithEfCore
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
         var map = gameConfiguration.Maps.First(m => m.Number == IcarusMapNumber && m.Discriminator == 0);
 
-        var featherGroup = gameConfiguration.DropItemGroups.Single(group => group.GetId() == FeatherDropGroupId);
         var crestGroup = gameConfiguration.DropItemGroups.Single(group => group.GetId() == CrestDropGroupId);
 
-        Assert.That(map.DropItemGroups.Count(group => group.GetId() == FeatherDropGroupId), Is.EqualTo(1));
+        Assert.That(map.DropItemGroups.Count(group => group.GetId() == FeatherDropGroupId), Is.Zero, "Loch's Feather only comes from the Icarus Phoenix invasion.");
+        Assert.That(gameConfiguration.DropItemGroups.Any(group => group.GetId() == FeatherDropGroupId), Is.False);
         Assert.That(map.DropItemGroups.Count(group => group.GetId() == CrestDropGroupId), Is.EqualTo(1));
-
-        Assert.That(featherGroup.Chance, Is.EqualTo(0.001));
-        Assert.That(featherGroup.MinimumMonsterLevel, Is.EqualTo((byte)82));
-        Assert.That(featherGroup.ItemLevel, Is.Null);
-        Assert.That(featherGroup.PossibleItems, Has.Count.EqualTo(1));
-        Assert.That(featherGroup.PossibleItems.Single().Group, Is.EqualTo((byte)13));
-        Assert.That(featherGroup.PossibleItems.Single().Number, Is.EqualTo((short)14));
 
         Assert.That(crestGroup.Chance, Is.EqualTo(0.001));
         Assert.That(crestGroup.MinimumMonsterLevel, Is.EqualTo((byte)82));

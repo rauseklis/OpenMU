@@ -900,6 +900,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Removed the Blood Castle angel test monsters (1119, 1120) and their Devias spawns.");
         }
 
+        if (await IcarusPhoenixFeatherOnlyInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed Loch's Feather (level 0) from all drop groups: it now only comes from the Icarus Phoenix invasion.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
