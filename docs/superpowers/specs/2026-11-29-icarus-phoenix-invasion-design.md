@@ -57,7 +57,7 @@ kill a Phoenix. Fewer, more contested feathers keep level 2 wings valuable.
 - Server only, C#, Windows build. Merging to server master auto-deploys to the live VPS; a plug-in or update runs against
   live data at first start, so **nothing is merged without the owner's explicit yes**.
 - Registered like the other updates: an `UpdatePlugInBase` plus its installer in `src/Startup/Program.cs`, using the next
-  free `UpdateVersion` number (highest used is 195, so 196 or higher; builder to check master again before choosing).
+  free `UpdateVersion` number (the next free number: 197 at the time of writing, since 196 went to another change; builder to check master again before choosing).
 - Config values live in the plug-in configuration so they can be changed without a code update.
 - The event Phoenix must use the same monster number (77) so the client draws it, but with event-only stats.
 

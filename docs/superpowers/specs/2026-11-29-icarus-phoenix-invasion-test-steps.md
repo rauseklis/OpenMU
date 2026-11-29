@@ -11,7 +11,7 @@ angels (1114-1118) and the Dark Phoenix (77) are already drawn by the client you
 
 1. Copy the database: `CREATE DATABASE phoenixtest TEMPLATE openmu;` and shift the ports in it (the three port settings from the handover above).
 2. Run this branch (`feature/icarus-phoenix-invasion`) against `phoenixtest` on another web port. At the first start the server installs
-   update 196, which removes Loch's Feather from the old drop groups (Icarus Dark Phoenix drop, Doppelganger chests). In the console you
+   update 197, which removes Loch's Feather from the old drop groups (Icarus Dark Phoenix drop, Doppelganger chests). In the console you
    should see: `Removed Loch's Feather (level 0) from all drop groups: it now only comes from the Icarus Phoenix invasion.`
 3. Point the client's `config.ini` (`ServerPort`) at the test server's connect port and log in with a GameMaster character (status 32).
 

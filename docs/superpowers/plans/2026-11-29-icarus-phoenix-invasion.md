@@ -18,7 +18,7 @@
 - Monster 77 (Dark Phoenix) is reused with event-only stats; angels are 1114-1118; no new monster definitions; existing Devias/Arena angel spawns and their definitions are untouched.
 - Angels: normal level-100 experience, drop Zen plus ~0.1 % each of Spirit level 0 (13/31), Spirit level 1 (13/31), Crest of Monarch (13/14 level 1). Phoenix drops only the 3 feathers.
 - Army area: Icarus (map 10), x 24-54, y 200-240, one angel every 2nd walkable tile; Phoenix at (34, 238).
-- Update plug-in uses the next free `UpdateVersion` (195 is the highest now, so 196) and an installer registered in `src/Startup/Program.cs`.
+- Update plug-in uses the next free `UpdateVersion` (196 is the highest now, so 197) and an installer registered in `src/Startup/Program.cs`.
 
 ## Review Focus
 
@@ -96,7 +96,7 @@
 
 ### Task 7: Remove the other feather sources (data update)
 
-**Files:** Create `src/Persistence/Initialization/Updates/IcarusPhoenixFeatherOnlyPlugIn.cs` and `IcarusPhoenixFeatherOnlyInstaller.cs`; Modify `UpdateVersion.cs` (add `IcarusPhoenixFeatherOnly = 196`), `src/Startup/Program.cs` (call the installer next to `RemoveBloodCastleAngelsInstaller.ApplyIfNeededAsync`, line ~898), `Maps/Icarus.cs` (drop the "Loch's Feather" group, keep the crest) and `Events/DoppelgangerMonsters.cs` (drop the 8 % feather group, keep jewels and crest); Test in `tests/MUnique.OpenMU.Persistence.Initialization.Tests/`.
+**Files:** Create `src/Persistence/Initialization/Updates/IcarusPhoenixFeatherOnlyPlugIn.cs` and `IcarusPhoenixFeatherOnlyInstaller.cs`; Modify `UpdateVersion.cs` (add `IcarusPhoenixFeatherOnly = 197`), `src/Startup/Program.cs` (call the installer next to `RemoveBloodCastleAngelsInstaller.ApplyIfNeededAsync`, line ~898), `Maps/Icarus.cs` (drop the "Loch's Feather" group, keep the crest) and `Events/DoppelgangerMonsters.cs` (drop the 8 % feather group, keep jewels and crest); Test in `tests/MUnique.OpenMU.Persistence.Initialization.Tests/`.
 
 **Interfaces:** Produces `IcarusPhoenixFeatherOnlyPlugIn : UpdatePlugInBase` (`Version`, `DataInitializationKey`, `Name`, `Description`, `CreatedAt`, `IsMandatory = true`) whose `ApplyAsync` deletes drop groups whose only item is Loch's Feather level 0: map groups with description "Loch's Feather" (Icarus) and monster groups named "...: Loch's Feather" (Doppelganger chests), removing them from `GameConfiguration.DropItemGroups`, every map's `DropItemGroups`, and the monsters' `DropItemGroups`; it leaves any "Crest of Monarch" group. Model on `FixChaosMixesPlugInSeason6` (delete pattern) and `AddFallenAngelsInstaller`.
 
