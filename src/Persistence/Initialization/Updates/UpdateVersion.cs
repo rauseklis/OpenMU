@@ -902,7 +902,8 @@ public enum UpdateVersion
     AddFallenAngels = 190,
 
     /// <summary>
-    /// The version of the <see cref="AddBloodCastleAngelsPlugIn"/>.
+    /// Retired: the plug-in which added the Blood Castle angel test monsters was deleted, see <see cref="RemoveBloodCastleAngelsPlugIn"/>.
+    /// The number stays reserved because databases have it recorded as installed.
     /// </summary>
     AddBloodCastleAngels = 191,
 
@@ -920,4 +921,9 @@ public enum UpdateVersion
     /// The version of the <see cref="FallenWizardEnergyBallPlugIn"/>.
     /// </summary>
     FallenWizardEnergyBall = 194,
+
+    /// <summary>
+    /// The version of the <see cref="RemoveBloodCastleAngelsPlugIn"/>.
+    /// </summary>
+    RemoveBloodCastleAngels = 195,
 }
