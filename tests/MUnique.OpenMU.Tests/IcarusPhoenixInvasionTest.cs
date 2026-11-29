@@ -46,6 +46,7 @@ public class IcarusPhoenixInvasionTest
         Assert.That((config.PhoenixX, config.PhoenixY), Is.EqualTo(((byte)34, (byte)238)));
         Assert.That(config.Spacing, Is.EqualTo(2));
         Assert.That(config.AngelsFrontToBack, Is.EqualTo(new short[] { 1116, 1117, 1118, 1115, 1114 }));
+        Assert.That(config.FacingDirection, Is.EqualTo(Direction.SouthWest), "Towards the corridor entrance.");
         Assert.That(config.FeatherCount, Is.EqualTo(3));
         Assert.That(config.MinimumDamageShare, Is.EqualTo(0.25));
         Assert.That(config.DarkHorseSpiritChance, Is.EqualTo(0.001));
@@ -112,6 +113,7 @@ public class IcarusPhoenixInvasionTest
             Assert.That(angels, Is.Not.Empty);
             Assert.That(GetLiving(map, 77), Is.Empty, "The Phoenix appears only after the army.");
             Assert.That(angels.All(a => a.Attributes[Stats.IsFrozen] > 0), Is.True, "Angels never walk.");
+            Assert.That(angels.Select(a => a.Rotation).Distinct().ToList(), Is.EqualTo(new[] { Direction.SouthWest }), "All angels face the same direction.");
             Assert.That(angels.All(a => a.Attributes[Stats.MaximumHealth] == 5000), Is.True, "Angels have the event health.");
 
             var killer = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
@@ -126,6 +128,7 @@ public class IcarusPhoenixInvasionTest
             await KillAsync(angels.Last(), killer).ConfigureAwait(false);
             var phoenix = await WaitForPhoenixAsync(map).ConfigureAwait(false);
             Assert.That(phoenix.Position, Is.EqualTo(new Pathfinding.Point(PhoenixX, PhoenixY)));
+            Assert.That(phoenix.Rotation, Is.EqualTo(Direction.SouthWest), "The Phoenix faces the same way.");
             Assert.That(phoenix.Attributes[Stats.MaximumHealth], Is.EqualTo(1000), "The Phoenix has the event health.");
             Assert.That(phoenix.Definition.Attributes.First(a => a.AttributeDefinition == Stats.MaximumHealth).Value, Is.EqualTo(777), "The definition (the normal Phoenix) is untouched.");
         }

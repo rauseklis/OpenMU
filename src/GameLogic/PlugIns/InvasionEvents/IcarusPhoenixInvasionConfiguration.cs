@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
 using System.ComponentModel.DataAnnotations;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.Interfaces;
 
@@ -96,6 +97,15 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// </summary>
     [Display(Name = "Angels Front To Back", Description = "Fallen angel monster numbers (1114-1118), front rows first.", Order = 18)]
     public IList<short> AngelsFrontToBack { get; set; } = [1116, 1117, 1118, 1115, 1114];
+
+    /// <summary>
+    /// Gets or sets the direction which all angels and the Phoenix face when they appear.
+    /// </summary>
+    /// <remarks>
+    /// SouthWest looks towards smaller y coordinates, which is where players come from (the corridor entrance).
+    /// </remarks>
+    [Display(Name = "Facing Direction", Description = "The direction all angels and the Phoenix face. SouthWest = towards the corridor entrance.", Order = 38)]
+    public Direction FacingDirection { get; set; } = Direction.SouthWest;
 
     /// <summary>
     /// Gets or sets the number of Loch's Feathers which the event hands out.

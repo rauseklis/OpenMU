@@ -380,7 +380,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
                 continue;
             }
 
-            await this.CreateMonstersAsync(state.Context, logger, map, definition, 1, false, position.X, position.Y).ConfigureAwait(false);
+            await this.CreateMonstersAsync(state.Context, logger, map, definition, 1, false, position.X, position.Y, config.FacingDirection).ConfigureAwait(false);
         }
 
         logger.LogInformation("Icarus Phoenix invasion: {Count} fallen angels are standing on map {Map}.", phoenixState.LivingAngels, config.MapId);
@@ -508,7 +508,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
             return;
         }
 
-        await this.CreateMonstersAsync(context, context.LoggerFactory.CreateLogger<IcarusPhoenixInvasionPlugIn>(), map, definition, 1, false, config.PhoenixX, config.PhoenixY).ConfigureAwait(false);
+        await this.CreateMonstersAsync(context, context.LoggerFactory.CreateLogger<IcarusPhoenixInvasionPlugIn>(), map, definition, 1, false, config.PhoenixX, config.PhoenixY, config.FacingDirection).ConfigureAwait(false);
         await this.BroadcastAsync(state, config.PhoenixAppearedMessage).ConfigureAwait(false);
     }
 
