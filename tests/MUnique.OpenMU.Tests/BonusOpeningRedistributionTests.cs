@@ -107,7 +107,7 @@ public class BonusOpeningRedistributionTests
     /// <param name="weapon">The chance of one weapon.</param>
     /// <param name="shield">The chance of one shield (0 if the box has no shield).</param>
     [TestCase(Silver, .07, .20 / 11, .025)]
-    [TestCase(Gold, .085, .20 / 12, .025)]
+    [TestCase(Gold, .51 / 7, .20 / 12, .025)]
     [TestCase(Heart, 0, .774 / 15, .086)]
     [TestCase(Firecracker, .08, .14 / 8, 0)]
     public void ItemsInsideACategoryStayEquallyLikely(byte level, double armorSet, double weapon, double shield)

@@ -55,7 +55,7 @@ Examples of the single bonus roll:
 
 Every listed jewel is **1%** per opening (Silver 3 jewels, Gold 4, Heart of Love 4, Firecracker 5). Rings and Zen keep their previous chances. Silver and Gold give weapons 20% and shields 10% of the whole opening; armor receives the remainder. Heart of Love splits what remains after jewels and Zen 90% weapons / 10% shields, Firecracker 80% armor / 20% weapons. Boxes without an armor or shield category do not gain one. Box of Heaven keeps its jewels, Zen and category contents; each higher pet is 1% and the ordinary pets share the rest of the old pet chance.
 
-Silver, Gold and Firecracker select one unique armor set equally, then one of its included pieces equally. Silver's six sets are 7.00% each per opening; Gold's six sets are 8.50% each; Firecracker's seven sets are 8.00% each. Each Silver weapon is approximately 1.82%, each Gold weapon 1.67%, each Heart of Love weapon 5.16% and each Firecracker weapon 1.75%; each Silver and Gold shield is 2.5%. Shared equip eligibility does not add probability. All item pools and non-equipment probabilities stay unchanged.
+Silver, Gold and Firecracker select one unique armor set equally, then one of its included pieces equally. Silver's six sets are 7.00% each per opening; Gold's seven sets are approximately 7.29% each; Firecracker's seven sets are 8.00% each. Each Silver weapon is approximately 1.82%, each Gold weapon 1.67%, each Heart of Love weapon 5.16% and each Firecracker weapon 1.75%; each Silver and Gold shield is 2.5%. Shared equip eligibility does not add probability. All item pools and non-equipment probabilities stay unchanged.
 
 ## Equipment levels and options
 
@@ -98,7 +98,7 @@ Thunder Hawk and Valiant have four armor pieces and no helm; Piercing Groove has
 
 ### Silver Medal
 
-- **Armor:** Bone (5 pieces), Scale (5 pieces), Brass (5 pieces), Silk (5 pieces), Wind (5 pieces), Violent Wind (5 pieces).
+- **Armor:** Bone (5 pieces), Scale (5 pieces), Bronze (5 pieces), Silk (5 pieces), Wind (5 pieces), Violent Wind (5 pieces).
 - **Weapons:** Serpent Sword, Light Saber, Battle Axe, Great Hammer, Battle Scepter, Battle Bow, Light Crossbow, Serpent Staff, Thunder Staff, Violent Wind Stick, Book of Samut.
 - **Shields:** Elven Shield, Skull Shield, Plate Shield, Large Round Shield.
 - **Jewels:** Jewel of Bless, Jewel of Soul, Jewel of Chaos.
@@ -107,7 +107,7 @@ Thunder Hawk and Valiant have four armor pieces and no helm; Piercing Groove has
 
 ### Gold Medal
 
-- **Armor:** Sphinx (5 pieces), Plate (5 pieces), Spirit (5 pieces), Light Plate (5 pieces), Red Wing (5 pieces), Sacred Fire (4 pieces).
+- **Armor:** Sphinx (5 pieces), Brass (5 pieces), Plate (5 pieces), Spirit (5 pieces), Light Plate (5 pieces), Red Wing (5 pieces), Sacred Fire (4 pieces).
 - **Weapons:** Heliacal Sword, Double Blade, Lighting Sword, Sacred Glove, Master Scepter, Tiger Bow, Silver Bow, Serpent Crossbow, Gorgon Staff, Legendary Staff, Red Wing Stick, Book of Neil.
 - **Shields:** Dragon Slayer Shield, Spiked Shield, Tower Shield, Legendary Shield.
 - **Jewels:** Jewel of Bless, Jewel of Soul, Jewel of Chaos, Jewel of Life.

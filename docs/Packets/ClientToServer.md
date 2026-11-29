@@ -212,3 +212,4 @@
   * [C1 F8 03 - GensLeaveRequest (by client)](C1-F8-03-GensLeaveRequest_by-client.md)
   * [C1 F8 09 - GensRewardRequest (by client)](C1-F8-09-GensRewardRequest_by-client.md)
   * [C1 F8 0B - GensRankingRequest (by client)](C1-F8-0B-GensRankingRequest_by-client.md)
+  * [C1 F9 - ClientIntegrityReport (by client)](C1-F9-ClientIntegrityReport_by-client.md)
