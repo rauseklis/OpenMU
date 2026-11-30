@@ -28,13 +28,11 @@ public class IcarusPhoenixFeatherOnlyPlugIn : UpdatePlugInBase
     /// <summary>
     /// The plug-in description.
     /// </summary>
-    internal const string PlugInDescription = "Removes Loch's Feather (level 0) from all drop groups and the normal Dark Phoenix spawn, so that the Icarus Phoenix invasion is the only source and the only time the Phoenix appears. Crest of Monarch drops stay.";
+    internal const string PlugInDescription = "Removes Loch's Feather (level 0) from all drop groups, so that the Icarus Phoenix invasion is its only source. Crest of Monarch drops stay.";
 
     private const byte FeatherGroup = 13;
 
     private const byte FeatherNumber = 14;
-
-    private const short DarkPhoenixNumber = 77;
 
     /// <inheritdoc />
     public override string Name => PlugInName;
@@ -57,8 +55,6 @@ public class IcarusPhoenixFeatherOnlyPlugIn : UpdatePlugInBase
     /// <inheritdoc />
     protected override async ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
-        await RemoveNormalPhoenixSpawnsAsync(context, gameConfiguration).ConfigureAwait(false);
-
         var feathers = gameConfiguration.Items.Where(i => i.Group == FeatherGroup && i.Number == FeatherNumber).ToList();
         if (feathers.Count == 0)
         {
@@ -94,24 +90,6 @@ public class IcarusPhoenixFeatherOnlyPlugIn : UpdatePlugInBase
 
             gameConfiguration.DropItemGroups.Remove(group);
             await context.DeleteAsync(group).ConfigureAwait(false);
-        }
-    }
-
-    /// <summary>
-    /// The Dark Phoenix must not be born normally, only during the invasion (which spawns it itself).
-    /// </summary>
-    private static async ValueTask RemoveNormalPhoenixSpawnsAsync(IContext context, GameConfiguration gameConfiguration)
-    {
-        foreach (var map in gameConfiguration.Maps)
-        {
-            var spawns = map.MonsterSpawns
-                .Where(s => s.MonsterDefinition?.Number == DarkPhoenixNumber && s.SpawnTrigger == SpawnTrigger.Automatic)
-                .ToList();
-            foreach (var spawn in spawns)
-            {
-                map.MonsterSpawns.Remove(spawn);
-                await context.DeleteAsync(spawn).ConfigureAwait(false);
-            }
         }
     }
 }

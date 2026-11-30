@@ -936,4 +936,9 @@ public enum UpdateVersion
     /// The version of the <see cref="IcarusPhoenixFeatherOnlyPlugIn"/>.
     /// </summary>
     IcarusPhoenixFeatherOnly = 197,
+
+    /// <summary>
+    /// The version of the <see cref="RestoreIcarusDarkPhoenixPlugIn"/>.
+    /// </summary>
+    RestoreIcarusDarkPhoenix = 198,
 }

@@ -70,34 +70,31 @@ internal class IcarusPhoenixFeatherOnlyTest
     }
 
     /// <summary>
-    /// The Dark Phoenix is not born normally: a new database has no automatic spawn of it, and the update removes the old one.
+    /// The Dark Phoenix is a normal monster again: a new database has its spawn, and the update puts a missing one back, once.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task NormalPhoenixSpawn_IsGone_AndUpdateRemovesTheOldOneAsync()
+    public async Task NormalPhoenixSpawn_Exists_AndUpdateRestoresAMissingOneAsync()
     {
         var (context, gameConfiguration) = await CreateConfigurationAsync().ConfigureAwait(false);
         var icarus = gameConfiguration.Maps.First(m => m.Number == 10);
-        Assert.That(icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn), Is.Empty, "new database");
+        Assert.That(icarus.MonsterSpawns.Count(IsNormalPhoenixSpawn), Is.EqualTo(1), "new database");
 
-        var phoenix = gameConfiguration.Monsters.First(m => m.Number == 77);
-        var spawn = context.CreateNew<MonsterSpawnArea>();
-        spawn.GameMap = icarus;
-        spawn.MonsterDefinition = phoenix;
-        spawn.Quantity = 1;
-        spawn.SpawnTrigger = SpawnTrigger.Automatic;
-        spawn.X1 = spawn.X2 = 34;
-        spawn.Y1 = spawn.Y2 = 238;
-        icarus.MonsterSpawns.Add(spawn);
-        var otherSpawns = icarus.MonsterSpawns.Count - 1;
+        var plugIn = new RestoreIcarusDarkPhoenixPlugIn();
+        await plugIn.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        Assert.That(icarus.MonsterSpawns.Count(IsNormalPhoenixSpawn), Is.EqualTo(1), "not duplicated when it exists");
 
-        var plugIn = new IcarusPhoenixFeatherOnlyPlugIn();
+        foreach (var spawn in icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn).ToList())
+        {
+            icarus.MonsterSpawns.Remove(spawn);
+        }
+
         await plugIn.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
         await plugIn.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
 
-        Assert.That(icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn), Is.Empty);
-        Assert.That(icarus.MonsterSpawns, Has.Count.EqualTo(otherSpawns), "other spawns stay");
-        Assert.That(gameConfiguration.Monsters, Does.Contain(phoenix), "the Phoenix itself stays: the invasion spawns it");
+        var restored = icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn).ToList();
+        Assert.That(restored, Has.Count.EqualTo(1));
+        Assert.That((restored[0].X1, restored[0].Y1), Is.EqualTo(((byte)34, (byte)238)));
     }
 
     private static bool IsNormalPhoenixSpawn(MonsterSpawnArea spawn)
