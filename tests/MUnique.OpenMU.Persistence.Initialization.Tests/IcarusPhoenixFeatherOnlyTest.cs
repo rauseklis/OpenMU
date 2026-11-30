@@ -69,6 +69,40 @@ internal class IcarusPhoenixFeatherOnlyTest
         Assert.That(gameConfiguration.DropItemGroups.Count(g => g.ItemLevel == 1 && g.PossibleItems.Any(IsFeather)), Is.EqualTo(crestGroupsBefore), "The crest groups stay.");
     }
 
+    /// <summary>
+    /// The Dark Phoenix is not born normally: a new database has no automatic spawn of it, and the update removes the old one.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task NormalPhoenixSpawn_IsGone_AndUpdateRemovesTheOldOneAsync()
+    {
+        var (context, gameConfiguration) = await CreateConfigurationAsync().ConfigureAwait(false);
+        var icarus = gameConfiguration.Maps.First(m => m.Number == 10);
+        Assert.That(icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn), Is.Empty, "new database");
+
+        var phoenix = gameConfiguration.Monsters.First(m => m.Number == 77);
+        var spawn = context.CreateNew<MonsterSpawnArea>();
+        spawn.GameMap = icarus;
+        spawn.MonsterDefinition = phoenix;
+        spawn.Quantity = 1;
+        spawn.SpawnTrigger = SpawnTrigger.Automatic;
+        spawn.X1 = spawn.X2 = 34;
+        spawn.Y1 = spawn.Y2 = 238;
+        icarus.MonsterSpawns.Add(spawn);
+        var otherSpawns = icarus.MonsterSpawns.Count - 1;
+
+        var plugIn = new IcarusPhoenixFeatherOnlyPlugIn();
+        await plugIn.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        await plugIn.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+
+        Assert.That(icarus.MonsterSpawns.Where(IsNormalPhoenixSpawn), Is.Empty);
+        Assert.That(icarus.MonsterSpawns, Has.Count.EqualTo(otherSpawns), "other spawns stay");
+        Assert.That(gameConfiguration.Monsters, Does.Contain(phoenix), "the Phoenix itself stays: the invasion spawns it");
+    }
+
+    private static bool IsNormalPhoenixSpawn(MonsterSpawnArea spawn)
+        => spawn.MonsterDefinition?.Number == 77 && spawn.SpawnTrigger == SpawnTrigger.Automatic;
+
     private static bool IsFeather(ItemDefinition item) => item is { Group: 13, Number: 14 };
 
     private static List<DropItemGroup> FeatherGroups(GameConfiguration gameConfiguration)

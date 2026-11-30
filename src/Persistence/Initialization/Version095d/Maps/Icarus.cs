@@ -115,7 +115,8 @@ internal class Icarus : BaseMapInitializer
         yield return this.CreateMonsterSpawn(160, this.NpcDictionary[71], 71, 33);
         yield return this.CreateMonsterSpawn(161, this.NpcDictionary[72], 36, 226);
         yield return this.CreateMonsterSpawn(162, this.NpcDictionary[75], 48, 228);
-        yield return this.CreateMonsterSpawn(163, this.NpcDictionary[77], 34, 238);
+
+        // The Dark Phoenix (77) is not spawned normally: it only appears during the Icarus Phoenix invasion.
     }
 
     /// <inheritdoc/>
