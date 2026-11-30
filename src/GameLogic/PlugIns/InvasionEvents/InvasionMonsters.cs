@@ -93,4 +93,14 @@ internal static class InvasionMonsters
     /// The Sea Worm monster of the Atlans Sea Worm invasion.
     /// </summary>
     public const ushort SeaWorm = 50;
+
+    /// <summary>
+    /// The Fire Flame Ghost monster of the ghost invasion.
+    /// </summary>
+    public const ushort FireFlameGhost = 463;
+
+    /// <summary>
+    /// The Fortune Pouch (Pouch of Blessing) of the Fortune Pouch event.
+    /// </summary>
+    public const ushort FortunePouch = 365;
 }

@@ -131,6 +131,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         // Last: the bonus steps above remove Box of Luck levels from ordinary drop groups, the Box of Heaven of the dark skeletons included.
         DarkSkeletonMonsters.AddMissingDrops(this.Context, this.GameConfiguration);
         SeaWormMonster.AddMissingDrops(this.Context, this.GameConfiguration);
+        GhostAndPouchMonsters.AddMissingDrops(this.Context, this.GameConfiguration);
     }
 
     /// <summary>

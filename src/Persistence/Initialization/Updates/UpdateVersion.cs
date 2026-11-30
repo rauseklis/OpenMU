@@ -956,4 +956,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddSeaWormUpdatePlugIn"/>.
     /// </summary>
     AddSeaWorm = 201,
+
+    /// <summary>
+    /// The version of the <see cref="AddGhostAndPouchUpdatePlugIn"/>.
+    /// </summary>
+    AddGhostAndPouch = 202,
 }
