@@ -162,7 +162,7 @@ internal class DoppelgangerDataTest
         {
             var chest = gameConfiguration.Monsters.Single(monster => monster.Number == chestNumber);
             Assert.That(chest.ObjectKind, Is.EqualTo(NpcObjectKind.Destructible));
-            Assert.That(chest.DropItemGroups, Has.Count.EqualTo(3));
+            Assert.That(chest.DropItemGroups, Has.Count.EqualTo(2), "Jewels and the crest; Loch's Feather only comes from the Icarus Phoenix invasion.");
             Assert.That(chest.NumberOfMaximumItemDrops, Is.GreaterThan(0));
         }
 

@@ -931,4 +931,9 @@ public enum UpdateVersion
     /// Moves the Brass armor set from the Silver Medal to the Gold Medal rewards and adds the Bronze set to the Silver Medal.
     /// </summary>
     MoveBrassToGoldMedal = 196,
+
+    /// <summary>
+    /// The version of the <see cref="IcarusPhoenixFeatherOnlyPlugIn"/>.
+    /// </summary>
+    IcarusPhoenixFeatherOnly = 197,
 }

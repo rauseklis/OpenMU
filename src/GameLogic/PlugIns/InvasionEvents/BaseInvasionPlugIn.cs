@@ -76,7 +76,8 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
     /// <param name="announceDeath">If set, a death-broadcast handler is attached to each spawned monster.</param>
     /// <param name="x">The optional fixed X coordinate.</param>
     /// <param name="y">The optional fixed Y coordinate.</param>
-    protected async ValueTask CreateMonstersAsync(IGameContext gameContext, ILogger logger, GameMap gameMap, MonsterDefinition monsterDefinition, ushort quantity, bool announceDeath = false, byte? x = null, byte? y = null)
+    /// <param name="direction">The optional direction which the spawned monsters face; random when not set.</param>
+    protected async ValueTask CreateMonstersAsync(IGameContext gameContext, ILogger logger, GameMap gameMap, MonsterDefinition monsterDefinition, ushort quantity, bool announceDeath = false, byte? x = null, byte? y = null, Direction? direction = null)
     {
         for (var i = 0; i < quantity; i++)
         {
@@ -95,6 +96,7 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
                 GameMap = gameMap.Definition,
                 MonsterDefinition = monsterDefinition,
                 SpawnTrigger = SpawnTrigger.OnceAtEventStart,
+                Direction = direction ?? Direction.Undefined,
                 Quantity = 1,
                 X1 = spawnPoint.Value.X,
                 X2 = spawnPoint.Value.X,

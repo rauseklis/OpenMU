@@ -68,11 +68,11 @@ public class ReportedFixesTests
     }
 
     /// <summary>
-    /// A new Season 6 database only drops Loch's Feather from Dark Phoenix, while the Crest of Monarch group stays map-wide
+    /// A new Season 6 database has no Loch's Feather drop at all (it only comes from the Icarus Phoenix invasion), while the Crest of Monarch group stays map-wide
     /// and the quest feather of the third quest is still dropped by Dark Phoenix.
     /// </summary>
     [Test]
-    public async Task NewDatabaseLimitsLochsFeatherToDarkPhoenix()
+    public async Task NewDatabaseHasNoLochsFeatherDrop()
     {
         var contextProvider = new InMemoryPersistenceContextProvider();
         await new SeasonSixDataInitialization(contextProvider, NullLoggerFactory.Instance)
@@ -82,10 +82,9 @@ public class ReportedFixesTests
         using var context = contextProvider.CreateNewConfigurationContext();
         var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
         var icarus = configuration.Maps.First(map => map.Number == IcarusNumber && map.Discriminator == 0);
-        var feather = icarus.DropItemGroups.Single(group => group.Description == "Loch's Feather");
         var crest = icarus.DropItemGroups.Single(group => group.Description == "Crest of Monarch");
 
-        Assert.That(feather.Monster?.Number, Is.EqualTo(DarkPhoenixNumber));
+        Assert.That(icarus.DropItemGroups.Any(group => group.Description == "Loch's Feather"), Is.False);
         Assert.That(crest.Monster, Is.Null);
         Assert.That(
             configuration.Monsters.SelectMany(monster => monster.Quests).SelectMany(quest => quest.RequiredItems).Any(requirement => requirement.Item?.Number == 67 && requirement.DropItemGroup?.Monster?.Number == DarkPhoenixNumber),

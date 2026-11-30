@@ -11,8 +11,6 @@ using MUnique.OpenMU.DataModel.Configuration;
 /// </summary>
 internal class Icarus : Version095d.Maps.Icarus
 {
-    private const short DarkPhoenixNumber = 77;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="Icarus"/> class.
     /// </summary>
@@ -29,16 +27,7 @@ internal class Icarus : Version095d.Maps.Icarus
         base.InitializeDropItemGroups();
         var lochsFeather = this.GameConfiguration.Items.First(item => item.Group == 13 && item.Number == 14);
 
-        var feather = this.Context.CreateNew<DropItemGroup>();
-        feather.SetGuid(this.MapNumber, 1);
-        feather.Chance = 0.001;
-        feather.Description = "Loch's Feather";
-        feather.MinimumMonsterLevel = 82;
-        feather.Monster = this.GameConfiguration.Monsters.FirstOrDefault(monster => monster.Number == DarkPhoenixNumber);
-        feather.PossibleItems.Add(lochsFeather);
-        this.MapDefinition!.DropItemGroups.Add(feather);
-        this.GameConfiguration.DropItemGroups.Add(feather);
-
+        // Loch's Feather (level 0) has no drop group on purpose: it only comes from the Icarus Phoenix invasion.
         var crest = this.Context.CreateNew<DropItemGroup>();
         crest.SetGuid(this.MapNumber, 2);
         crest.Chance = 0.001;
@@ -46,7 +35,7 @@ internal class Icarus : Version095d.Maps.Icarus
         crest.MinimumMonsterLevel = 82;
         crest.ItemLevel = 1;
         crest.PossibleItems.Add(lochsFeather);
-        this.MapDefinition.DropItemGroups.Add(crest);
+        this.MapDefinition!.DropItemGroups.Add(crest);
         this.GameConfiguration.DropItemGroups.Add(crest);
     }
 }

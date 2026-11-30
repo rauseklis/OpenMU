@@ -62,8 +62,8 @@ internal class DoppelgangerMonsters : InitializerBase
 
     /// <summary>
     /// Configures the reward chests, which were created as passive NPCs before, so that they can
-    /// be opened by attacking them. They drop jewels and with a small chance a Loch's Feather
-    /// or Crest of Monarch.
+    /// be opened by attacking them. They drop jewels and with a small chance a Crest of Monarch
+    /// (Loch's Feather itself only comes from the Icarus Phoenix invasion).
     /// </summary>
     internal void ConfigureRewardChests()
     {
@@ -93,7 +93,6 @@ internal class DoppelgangerMonsters : InitializerBase
 
         var jewels = new[] { (12, 15), (14, 13), (14, 14), (14, 16), (14, 22) };
         this.AddDropGroup(chest, 1, "Jewel", isJewelGuaranteed ? 1.0 : 0.9, 0, jewels);
-        this.AddDropGroup(chest, 2, "Loch's Feather", 0.08, 0, (13, 14));
         this.AddDropGroup(chest, 3, "Crest of Monarch", 0.02, 1, (13, 14));
     }
 
