@@ -920,6 +920,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("The Icarus Phoenix invasion messages name the Azure Phoenix.");
         }
 
+        if (await AddSeaWormInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Gave the Sea Worm (monster 50) its drops for the Atlans Sea Worm invasion.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

@@ -88,4 +88,9 @@ internal static class InvasionMonsters
     /// The Dark Mage monster (custom monster of this project).
     /// </summary>
     public const ushort DarkMage = 1113;
+
+    /// <summary>
+    /// The Sea Worm monster of the Atlans Sea Worm invasion.
+    /// </summary>
+    public const ushort SeaWorm = 50;
 }

@@ -18,10 +18,11 @@ public static class GameContextTestHelper
     /// Creates a game context.
     /// </summary>
     /// <param name="additionalPlugInConfigurations">Additional plugin configurations which should be applied, e.g. to deactivate specific plugins.</param>
+    /// <param name="contextProvider">An optional persistence context provider; a new in-memory one when not set.</param>
     /// <returns>The game context with MuHelperFeaturePlugIn configured.</returns>
-    public static IGameContext CreateGameContext(IEnumerable<PlugInConfiguration>? additionalPlugInConfigurations = null)
+    public static IGameContext CreateGameContext(IEnumerable<PlugInConfiguration>? additionalPlugInConfigurations = null, InMemoryPersistenceContextProvider? contextProvider = null)
     {
-        var contextProvider = new InMemoryPersistenceContextProvider();
+        contextProvider ??= new InMemoryPersistenceContextProvider();
         var context = contextProvider.CreateNewContext();
         var gameConfig = context.CreateNew<MUnique.OpenMU.Persistence.BasicModel.GameConfiguration>();
         var mapDef = context.CreateNew<MUnique.OpenMU.Persistence.BasicModel.GameMapDefinition>();

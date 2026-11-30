@@ -59,6 +59,13 @@ public sealed class FruitDropReductionPlugIn : IMonsterItemDropPlugIn, ISupportC
             return;
         }
 
+        if (DefaultDropGenerator.HasCompleteOwnDropTable(monster.Definition))
+        {
+            // A monster with its own complete drop table (e.g. the Sea Worm) always drops exactly one item;
+            // its fruit is already a deliberate reward and isn't reduced.
+            return;
+        }
+
         if (ThreadRandom.Value!.NextDouble() < configuration.CancelProbability)
         {
             eventArgs.Cancel = true;
