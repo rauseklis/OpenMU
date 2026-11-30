@@ -45,6 +45,7 @@ public class IcarusPhoenixInvasionTest
         Assert.That((config.AreaX1, config.AreaY1, config.AreaX2, config.AreaY2), Is.EqualTo(((byte)24, (byte)200, (byte)54, (byte)240)));
         Assert.That((config.PhoenixX, config.PhoenixY), Is.EqualTo(((byte)34, (byte)238)));
         Assert.That(config.Spacing, Is.EqualTo(2));
+        Assert.That(config.MaximumAngels, Is.EqualTo(150));
         Assert.That(config.AngelsFrontToBack, Is.EqualTo(new short[] { 1116, 1117, 1118, 1115, 1114 }));
         Assert.That(config.FacingDirection, Is.EqualTo(Direction.SouthWest), "Towards the corridor entrance.");
         Assert.That(config.FeatherCount, Is.EqualTo(3));

@@ -93,6 +93,12 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     public byte Spacing { get; set; } = 2;
 
     /// <summary>
+    /// Gets or sets the maximum number of angels; a bigger army is thinned out evenly. 0 = no limit.
+    /// </summary>
+    [Display(Name = "Maximum Angels", Description = "The army is thinned out to at most this many angels. 0 = no limit.", Order = 39)]
+    public int MaximumAngels { get; set; } = 150;
+
+    /// <summary>
     /// Gets or sets the monster numbers of the angels from the front rows to the back rows.
     /// </summary>
     [Display(Name = "Angels Front To Back", Description = "Fallen angel monster numbers (1114-1118), front rows first.", Order = 18)]

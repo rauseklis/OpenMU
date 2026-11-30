@@ -59,4 +59,23 @@ public class IcarusArmyLayoutTest
     {
         Assert.Throws<ArgumentException>(() => IcarusArmyLayout.Build((_, _) => true, 0, 0, 5, 5, 2, []));
     }
+
+    /// <summary>
+    /// A big army is thinned out evenly to the maximum; a small one is untouched.
+    /// </summary>
+    [Test]
+    public void Limit_ThinsOutEvenly()
+    {
+        var army = IcarusArmyLayout.Build((_, _) => true, 0, 0, 39, 39, 2, Types);
+        Assert.That(army, Has.Count.EqualTo(400));
+
+        var limited = IcarusArmyLayout.Limit(army, 150);
+
+        Assert.That(limited, Has.Count.EqualTo(150));
+        Assert.That(limited.Select(a => (a.X, a.Y)).Distinct().Count(), Is.EqualTo(150));
+        Assert.That(limited.Min(a => a.Y), Is.EqualTo(0));
+        Assert.That(limited.Max(a => a.Y), Is.GreaterThanOrEqualTo(36), "reaches the back ranks");
+        Assert.That(IcarusArmyLayout.Limit(army, 0), Is.SameAs(army));
+        Assert.That(IcarusArmyLayout.Limit(army, 1000), Is.SameAs(army));
+    }
 }

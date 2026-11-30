@@ -53,4 +53,26 @@ public static class IcarusArmyLayout
 
         return result;
     }
+
+    /// <summary>
+    /// Reduces the army to at most the given number of angels, spread evenly over all ranks.
+    /// </summary>
+    /// <param name="army">The full army.</param>
+    /// <param name="maximum">The maximum number of angels.</param>
+    /// <returns>The reduced army (the same list if it is small enough).</returns>
+    public static IReadOnlyList<ArmyPosition> Limit(IReadOnlyList<ArmyPosition> army, int maximum)
+    {
+        if (maximum <= 0 || army.Count <= maximum)
+        {
+            return army;
+        }
+
+        var result = new List<ArmyPosition>(maximum);
+        for (var i = 0; i < maximum; i++)
+        {
+            result.Add(army[(int)((long)i * army.Count / maximum)]);
+        }
+
+        return result;
+    }
 }

@@ -357,14 +357,15 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         var phoenixState = (IcarusPhoenixState)state;
         var logger = state.Context.LoggerFactory.CreateLogger<IcarusPhoenixInvasionPlugIn>();
         var terrain = map.Terrain;
-        var positions = IcarusArmyLayout.Build(
+        var positions = IcarusArmyLayout.Limit(IcarusArmyLayout.Build(
             (x, y) => terrain.WalkMap[x, y] && !terrain.SafezoneMap[x, y],
             config.AreaX1,
             config.AreaY1,
             config.AreaX2,
             config.AreaY2,
             config.Spacing,
-            config.AngelsFrontToBack.ToList());
+            config.AngelsFrontToBack.ToList()),
+            config.MaximumAngels);
 
         foreach (var position in positions)
         {
