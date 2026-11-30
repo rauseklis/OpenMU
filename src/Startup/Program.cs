@@ -910,6 +910,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Restored the normal Dark Phoenix spawn on Icarus.");
         }
 
+        if (await AddAzurePhoenixInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Azure Phoenix (1121) event monster.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
