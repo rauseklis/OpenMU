@@ -16,7 +16,9 @@ public class DarkSkeletonInvasionConfiguration : PeriodicInvasionConfiguration
     /// Gets the default configuration: every day at 20:00 (server time zone) for 15 minutes,
     /// 10 Dark Mages, 10 Dark Skeletons and 2 Dark Reapers spread over Devias (the main map), plus
     /// the extra monsters in Kalima 2 to 7, on game servers 0 and 1.
-    /// On game server 1 the monsters have half of their strength.
+    /// On game server 1 the Dark Mages have half of their strength; the Dark Skeletons and Dark Reapers
+    /// instead use the <see cref="StrengthOverrides"/> (stronger on server 0, with the health unchanged).
+    /// On Devias the monsters don't spawn inside the <see cref="ForbiddenSpawnZones"/>.
     /// The event ends early when both Dark Reapers of the main map are killed.
     /// </summary>
     public static DarkSkeletonInvasionConfiguration Default => new()
@@ -37,6 +39,8 @@ public class DarkSkeletonInvasionConfiguration : PeriodicInvasionConfiguration
             new(InvasionMonsters.DarkReaper, 2, [InvasionMaps.Devias], SpawnMapStrategy.AllMaps, announceDeath: true),
         ],
         ExtraMobs = CreateDefaultExtraMobs(),
+        StrengthOverrides = CreateDefaultStrengthOverrides(),
+        ForbiddenSpawnZones = CreateDefaultForbiddenZones(),
     };
 
     /// <summary>
@@ -104,10 +108,51 @@ public class DarkSkeletonInvasionConfiguration : PeriodicInvasionConfiguration
     [Display(Name = "Weaker Strength (%)", Description = "Health, damage, defense, attack rate and defense rate in percent of the normal values (50 = half).", Order = 11)]
     public float WeakerStrengthPercentage { get; set; } = 50;
 
+    /// <summary>
+    /// Gets or sets the per-monster, per-game-server combat strength overrides.
+    /// A matching entry replaces the <see cref="WeakerStrengthPercentage"/> for that monster on that server:
+    /// only damage, defense, attack rate and defense rate are scaled; the health stays unchanged.
+    /// </summary>
+    [Display(Name = "Strength Overrides", Description = "Per monster + game server: combat strength in percent (health is not changed). Replaces the weaker setting for these monsters.", Order = 17)]
+    public IList<MonsterStrengthOverride> StrengthOverrides { get; set; } = CreateDefaultStrengthOverrides();
+
+    /// <summary>
+    /// Gets or sets the rectangles (per map) in which the event monsters must not spawn.
+    /// </summary>
+    [Display(Name = "Forbidden Spawn Zones", Description = "Rectangles (per map id) where the event monsters must not spawn.", Order = 18)]
+    public IList<SpawnForbiddenZone> ForbiddenSpawnZones { get; set; } = CreateDefaultForbiddenZones();
+
     private static IList<InvasionSpawnConfiguration> CreateDefaultExtraMobs() =>
     [
         new(InvasionMonsters.DarkMage, 5, [InvasionMaps.Kalima2, InvasionMaps.Kalima3], SpawnMapStrategy.AllMaps),
         new(InvasionMonsters.DarkSkeleton, 4, [InvasionMaps.Kalima4, InvasionMaps.Kalima5], SpawnMapStrategy.AllMaps),
         new(InvasionMonsters.DarkReaper, 3, [InvasionMaps.Kalima6, InvasionMaps.Kalima7], SpawnMapStrategy.AllMaps),
+    ];
+
+    /// <summary>
+    /// The default strength overrides: Dark Skeleton and Dark Reaper get +50% combat on server 0 (x500);
+    /// on server 1 (x5) the skeleton stays weaker (75%) and the reaper is at full strength (100%).
+    /// The health is never changed by an override.
+    /// </summary>
+    private static IList<MonsterStrengthOverride> CreateDefaultStrengthOverrides() =>
+    [
+        new(InvasionMonsters.DarkSkeleton, 0, 150),
+        new(InvasionMonsters.DarkSkeleton, 1, 75),
+        new(InvasionMonsters.DarkReaper, 0, 150),
+        new(InvasionMonsters.DarkReaper, 1, 100),
+    ];
+
+    /// <summary>
+    /// The default forbidden spawn zones: on Devias (map 2) the top-left corner
+    /// (four rectangles following the diagonal) and the bottom-right corner.
+    /// </summary>
+    private static IList<SpawnForbiddenZone> CreateDefaultForbiddenZones() =>
+    [
+        new(InvasionMaps.Devias, 0, 0, 85, 95),
+        new(InvasionMaps.Devias, 0, 0, 57, 105),
+        new(InvasionMaps.Devias, 0, 0, 47, 144),
+        new(InvasionMaps.Devias, 0, 0, 22, 173),
+        new(InvasionMaps.Devias, 174, 133, 203, 177),
+        new(InvasionMaps.Devias, 184, 139, 255, 255),
     ];
 }

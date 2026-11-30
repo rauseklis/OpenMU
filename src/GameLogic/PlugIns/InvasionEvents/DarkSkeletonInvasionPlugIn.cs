@@ -132,6 +132,12 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
                 return null;
             }
         }
+        else if (config is not null && config.ForbiddenSpawnZones.Any(z => z.MapId == mapId))
+        {
+            // A main map (e.g. Devias) which has no town distance but forbidden zones:
+            // the reachable tiles from the town, minus the forbidden zones.
+            points = this.GetSpawnPoints(gameMap, false, 0);
+        }
         else
         {
             return gameMap.Terrain.RandomCoordinateReachableFromSafezone;
@@ -267,17 +273,42 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
     protected override void OnMonsterInitializing(Monster monster, GameMap gameMap)
     {
         if (this.Configuration is not { } config
-            || gameMap.ServerId is not { } serverId
-            || !config.WeakerGameServerIds.Contains(serverId)
-            || config.WeakerStrengthPercentage <= 0
-            || Math.Abs(config.WeakerStrengthPercentage - 100) < 0.01f)
+            || gameMap.ServerId is not { } serverId)
+        {
+            return;
+        }
+
+        var monsterId = (ushort)monster.Definition.Number;
+        var strengthOverride = config.StrengthOverrides
+            .FirstOrDefault(o => o.MonsterId == monsterId && o.ServerId == serverId);
+        if (strengthOverride is not null)
+        {
+            // A matching override replaces the weaker setting for this monster: it scales only the
+            // combat values, never the health.
+            ApplyFactor(monster, strengthOverride.CombatPercentage, includeHealth: false);
+            return;
+        }
+
+        if (config.WeakerGameServerIds.Contains(serverId))
+        {
+            ApplyFactor(monster, config.WeakerStrengthPercentage, includeHealth: true);
+        }
+    }
+
+    private static void ApplyFactor(Monster monster, float percentage, bool includeHealth)
+    {
+        if (percentage <= 0 || Math.Abs(percentage - 100) < 0.01f)
         {
             return;
         }
 
         // One element per monster; it lives as long as this event monster.
-        var factor = new ConstantElement(config.WeakerStrengthPercentage / 100f, AggregateType.Multiplicate);
-        monster.Attributes.AddElement(factor, Stats.MaximumHealth);
+        var factor = new ConstantElement(percentage / 100f, AggregateType.Multiplicate);
+        if (includeHealth)
+        {
+            monster.Attributes.AddElement(factor, Stats.MaximumHealth);
+        }
+
         monster.Attributes.AddElement(factor, Stats.MinimumPhysBaseDmg);
         monster.Attributes.AddElement(factor, Stats.MaximumPhysBaseDmg);
         monster.Attributes.AddElement(factor, Stats.DefenseBase);
@@ -356,9 +387,43 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
         var startTiles = fromEntrance
             ? DarkInvasionSpawnPoints.GetEntranceTiles(gameMap.Definition)
             : DarkInvasionSpawnPoints.GetSafezoneTiles(gameMap.Terrain);
-        var points = DarkInvasionSpawnPoints.Find(gameMap.Terrain, startTiles, minimumDistance);
+        var forbidden = this.BuildForbiddenMask(gameMap.MapId);
+        var points = DarkInvasionSpawnPoints.Find(gameMap.Terrain, startTiles, minimumDistance, forbidden);
         this._spawnPoints.AddOrUpdate(gameMap, new SpawnPointCache(fromEntrance, minimumDistance, points));
         return points;
+    }
+
+    private bool[,]? BuildForbiddenMask(ushort mapId)
+    {
+        var zones = this.Configuration?.ForbiddenSpawnZones;
+        if (zones is null || zones.Count == 0 || zones.All(z => z.MapId != mapId))
+        {
+            return null;
+        }
+
+        const int mapSize = 256;
+        var mask = new bool[mapSize, mapSize];
+        foreach (var zone in zones)
+        {
+            if (zone.MapId != mapId)
+            {
+                continue;
+            }
+
+            var minX = Math.Min(zone.X1, zone.X2);
+            var maxX = Math.Max(zone.X1, zone.X2);
+            var minY = Math.Min(zone.Y1, zone.Y2);
+            var maxY = Math.Max(zone.Y1, zone.Y2);
+            for (var x = minX; x <= maxX; x++)
+            {
+                for (var y = minY; y <= maxY; y++)
+                {
+                    mask[x, y] = true;
+                }
+            }
+        }
+
+        return mask;
     }
 
     /// <summary>
