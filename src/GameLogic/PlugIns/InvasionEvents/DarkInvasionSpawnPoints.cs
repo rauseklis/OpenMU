@@ -68,8 +68,9 @@ internal static class DarkInvasionSpawnPoints
     /// <param name="terrain">The terrain.</param>
     /// <param name="startTiles">The start tiles.</param>
     /// <param name="minimumDistance">The minimum distance in tiles.</param>
+    /// <param name="forbidden">An optional mask of tiles which must not be returned (but are still walked through).</param>
     /// <returns>The suitable tiles; empty if there is none.</returns>
-    public static Point[] Find(GameMapTerrain terrain, IReadOnlyCollection<Point> startTiles, byte minimumDistance)
+    public static Point[] Find(GameMapTerrain terrain, IReadOnlyCollection<Point> startTiles, byte minimumDistance, bool[,]? forbidden = null)
     {
         if (startTiles.Count == 0)
         {
@@ -93,7 +94,8 @@ internal static class DarkInvasionSpawnPoints
         {
             var point = queue.Dequeue();
             if (!terrain.SafezoneMap[point.X, point.Y]
-                && (distance is null || distance[point.X, point.Y] >= minimumDistance))
+                && (distance is null || distance[point.X, point.Y] >= minimumDistance)
+                && (forbidden is null || !forbidden[point.X, point.Y]))
             {
                 result.Add(point);
             }

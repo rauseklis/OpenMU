@@ -30,7 +30,7 @@ internal class DarkInvasionKalimaConfigurationTest
         plugInConfiguration.SetConfiguration(stored, DarkInvasionBothServersUpdatePlugIn.ServerLikeReferenceHandler.Instance);
 
         var json = JsonNode.Parse(plugInConfiguration.CustomConfiguration!)!.AsObject();
-        foreach (var newSetting in new[] { "ExtraMobs", "TownDistanceMapIds", "MinimumTownDistance", "MinimumEntranceDistance", "AllBossesKilledMessage" })
+        foreach (var newSetting in new[] { "ExtraMobs", "TownDistanceMapIds", "MinimumTownDistance", "MinimumEntranceDistance", "AllBossesKilledMessage", "StrengthOverrides", "ForbiddenSpawnZones" })
         {
             Assert.That(json.Remove(newSetting), Is.True, $"The setting {newSetting} should be stored.");
         }
@@ -50,5 +50,14 @@ internal class DarkInvasionKalimaConfigurationTest
         Assert.That(loaded.MinimumTownDistance, Is.EqualTo(20));
         Assert.That(loaded.MinimumEntranceDistance, Is.EqualTo(10));
         Assert.That((string)loaded.AllBossesKilledMessage, Does.Contain("All Dark Reapers have been defeated!"));
+        Assert.That(loaded.StrengthOverrides.Select(o => (o.MonsterId, o.ServerId, o.CombatPercentage)), Is.EqualTo(new[]
+        {
+            ((ushort)1111, (byte)0, 150f),
+            ((ushort)1111, (byte)1, 75f),
+            ((ushort)1112, (byte)0, 150f),
+            ((ushort)1112, (byte)1, 100f),
+        }));
+        Assert.That(loaded.ForbiddenSpawnZones, Has.Count.EqualTo(6));
+        Assert.That(loaded.ForbiddenSpawnZones.All(z => z.MapId == 2), Is.True);
     }
 }

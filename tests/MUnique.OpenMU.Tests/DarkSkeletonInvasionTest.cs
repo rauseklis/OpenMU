@@ -46,6 +46,8 @@ public class DarkSkeletonInvasionTest
 
     private const int WallY = 200;
 
+    private const ushort ForbiddenTestMap = 5;
+
     /// <summary>
     /// The default configuration matches the owner's request: 20:00, 15 minutes, Devias,
     /// 10 Dark Mages, 10 Dark Skeletons and 2 Dark Reapers, ends when the reapers die, on servers 0 and 1
@@ -87,6 +89,21 @@ public class DarkSkeletonInvasionTest
         Assert.That(config.MinimumTownDistance, Is.EqualTo(20));
         Assert.That(config.MinimumEntranceDistance, Is.EqualTo(10));
         Assert.That((string)config.AllBossesKilledMessage, Does.Contain("All Dark Reapers have been defeated! The light returns."));
+
+        AssertOverride(config, InvasionMonsters.DarkSkeleton, 0, 150);
+        AssertOverride(config, InvasionMonsters.DarkSkeleton, 1, 75);
+        AssertOverride(config, InvasionMonsters.DarkReaper, 0, 150);
+        AssertOverride(config, InvasionMonsters.DarkReaper, 1, 100);
+        Assert.That(config.StrengthOverrides, Has.Count.EqualTo(4));
+
+        Assert.That(config.ForbiddenSpawnZones, Has.Count.EqualTo(6));
+        Assert.That(config.ForbiddenSpawnZones.All(z => z.MapId == InvasionMaps.Devias), Is.True);
+
+        static void AssertOverride(DarkSkeletonInvasionConfiguration config, ushort monsterId, byte serverId, float percentage)
+        {
+            var o = config.StrengthOverrides.Single(x => x.MonsterId == monsterId && x.ServerId == serverId);
+            Assert.That(o.CombatPercentage, Is.EqualTo(percentage));
+        }
 
         static void AssertExtraMob(DarkSkeletonInvasionConfiguration config, ushort monsterId, int count, params ushort[] mapIds)
         {
@@ -439,6 +456,98 @@ public class DarkSkeletonInvasionTest
         }
     }
 
+    /// <summary>
+    /// A strength override replaces the weaker setting for its monster on its server: it scales only the
+    /// combat values and never the health. Dark Skeleton and Dark Reaper use the overrides, Dark Mage the
+    /// weaker setting. On server 0 (x500) the overridden monsters are stronger; on server 1 (x5) the skeleton
+    /// stays weaker and the reaper is at full strength, but both keep their full health.
+    /// </summary>
+    /// <param name="serverId">The server id of the map.</param>
+    [TestCase((byte)0)]
+    [TestCase((byte)1)]
+    public async ValueTask StrengthOverridesReplaceWeakeningPerServerAsync(byte serverId)
+    {
+        var (gameContext, plugIn) = CreateContextAndPlugIn();
+        try
+        {
+            plugIn.Configuration!.StrengthOverrides =
+            [
+                new(1111, 0, 150),
+                new(1111, 1, 75),
+                new(1112, 0, 150),
+                new(1112, 1, 100),
+            ];
+
+            var map = (await gameContext.GetMapAsync(TestMap).ConfigureAwait(false))!;
+            map.ServerId = serverId;
+
+            plugIn.StartByGameMaster(gameContext, TestMap);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            // Skeleton (1111): x500 combat *1.5, x5 combat *0.75; health always unchanged.
+            var skeletonCombat = serverId == 0 ? 1.5f : 0.75f;
+            AssertMonster(map, 1111, health: 1f, combat: skeletonCombat);
+
+            // Reaper (1112): x500 combat *1.5, x5 combat *1.0; health always unchanged.
+            var reaperCombat = serverId == 0 ? 1.5f : 1f;
+            AssertMonster(map, 1112, health: 1f, combat: reaperCombat);
+
+            // Mage (1113): no override, so it uses the weaker setting (x5 = half, including the health).
+            var mageFactor = serverId == 0 ? 1f : 0.5f;
+            AssertMonster(map, 1113, health: mageFactor, combat: mageFactor);
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+
+        void AssertMonster(GameMap map, short number, float health, float combat)
+        {
+            var monster = GetLiving(map, number).First();
+            Assert.That(monster.Attributes[GameLogic.Attributes.Stats.MaximumHealth], Is.EqualTo(1000 * health).Within(0.01f), $"{number} health");
+            Assert.That(monster.Health, Is.EqualTo((int)(1000 * health)), $"{number} starts with full (changed) health");
+            Assert.That(monster.Attributes[GameLogic.Attributes.Stats.MaximumPhysBaseDmg], Is.EqualTo(200 * combat).Within(0.01f), $"{number} damage");
+            Assert.That(monster.Attributes[GameLogic.Attributes.Stats.DefenseBase], Is.EqualTo(100 * combat).Within(0.01f), $"{number} defense");
+            Assert.That(monster.Attributes[GameLogic.Attributes.Stats.AttackRatePvm], Is.EqualTo(400 * combat).Within(0.01f), $"{number} attack rate");
+        }
+    }
+
+    /// <summary>
+    /// The event monsters don't spawn inside a forbidden zone of the main map, but still spawn elsewhere.
+    /// </summary>
+    [Test]
+    public async ValueTask MonstersDoNotSpawnInForbiddenZonesAsync()
+    {
+        var (gameContext, plugIn) = CreateContextAndPlugIn();
+        try
+        {
+            AddMap(gameContext, ForbiddenTestMap, withTown: true);
+            plugIn.Configuration!.ForbiddenSpawnZones = [new(ForbiddenTestMap, 0, 0, 80, 80)];
+            foreach (var mob in plugIn.Configuration.Mobs)
+            {
+                mob.MapIds = [ForbiddenTestMap];
+            }
+
+            plugIn.StartByGameMaster(gameContext, ForbiddenTestMap);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            var map = (await gameContext.GetMapAsync(ForbiddenTestMap).ConfigureAwait(false))!;
+            var monsters = GetLiving(map, 1111, 1112, 1113).ToList();
+            Assert.That(monsters, Has.Count.EqualTo(22), "All monsters spawn, just not in the forbidden zone.");
+            foreach (var monster in monsters)
+            {
+                var inZone = monster.Position.X <= 80 && monster.Position.Y <= 80;
+                Assert.That(inZone, Is.False, $"{monster.Position} is inside the forbidden zone.");
+            }
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
     private static int CountLivingEventMonsters(GameMap map)
         => map.GetAttackablesInRange(new Pathfinding.Point(128, 128), 255).OfType<Monster>()
             .Count(m => m.Definition.Number is 1111 or 1112 or 1113 && m.IsAlive);
@@ -546,6 +655,8 @@ public class DarkSkeletonInvasionTest
 
         config.ExtraMobs = [];
         config.TownDistanceMapIds = [];
+        config.StrengthOverrides = [];
+        config.ForbiddenSpawnZones = [];
 
         var plugIn = new DarkSkeletonInvasionPlugIn { Configuration = config };
         return (gameContext, plugIn);
