@@ -12,9 +12,9 @@ using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
-/// Tests the box drops of the dark skeletons: one box per kill, Box of Heaven (Box of Luck +7) 45%, Firecracker
-/// (Box of Luck +2, Dark Skeleton) or Star of the Sacred Birth (Box of Luck +1, Dark Reaper) 45%,
-/// Pink (Dark Skeleton) or Blue (Dark Reaper) Chocolate Box 10%, nothing else.
+/// Tests the box drops of the dark skeletons: one box per kill, Box of Heaven (Box of Luck +7) 40%, Firecracker
+/// (Box of Luck +2, Dark Skeleton) or Star of the Sacred Birth (Box of Luck +1, Dark Reaper) 40%,
+/// Pink (Dark Skeleton) or Blue (Dark Reaper) Chocolate Box 10%, Cherry Blossom Play-Box 10%, nothing else.
 /// </summary>
 [TestFixture]
 internal class DarkSkeletonDropsTest
@@ -242,21 +242,24 @@ internal class DarkSkeletonDropsTest
     private static void AssertDropsOf(MonsterDefinition monster, byte secondBoxLevel, short chocolateBox, GameConfiguration configuration)
     {
         Assert.That(monster.NumberOfMaximumItemDrops, Is.EqualTo(1));
-        Assert.That(monster.DropItemGroups, Has.Count.EqualTo(3));
+        Assert.That(monster.DropItemGroups, Has.Count.EqualTo(4));
         Assert.That(DefaultDropGenerator.HasCompleteOwnDropTable(monster), Is.True);
 
         var heaven = monster.DropItemGroups.Single(g => g.PossibleItems.Single().Number == BoxOfLuck && g.ItemLevel == BoxOfHeavenLevel);
-        Assert.That(heaven.Chance, Is.EqualTo(0.45));
+        Assert.That(heaven.Chance, Is.EqualTo(0.4));
         Assert.That(heaven.PossibleItems.Single().Group, Is.EqualTo(BoxGroup));
 
         var second = monster.DropItemGroups.Single(g => g.PossibleItems.Single().Number == BoxOfLuck && g.ItemLevel == secondBoxLevel);
-        Assert.That(second.Chance, Is.EqualTo(0.45));
+        Assert.That(second.Chance, Is.EqualTo(0.4));
         Assert.That(second.PossibleItems.Single().Group, Is.EqualTo(BoxGroup));
 
         var chocolate = monster.DropItemGroups.Single(g => g.PossibleItems.Single().Number == chocolateBox);
         Assert.That(chocolate.Chance, Is.EqualTo(0.1));
         Assert.That(chocolate.ItemLevel, Is.EqualTo(0));
         Assert.That(chocolate.PossibleItems.Single().Group, Is.EqualTo(BoxGroup));
+
+        var playBox = monster.DropItemGroups.Single(g => g.PossibleItems.Single() is { Group: BoxGroup, Number: 84 });
+        Assert.That((playBox.Chance, playBox.ItemLevel), Is.EqualTo((0.1, (byte?)0)), "Cherry Blossom Play-Box 10%");
 
         Assert.That(monster.DropItemGroups.All(g => g.Monster == monster && configuration.DropItemGroups.Contains(g)), Is.True);
     }

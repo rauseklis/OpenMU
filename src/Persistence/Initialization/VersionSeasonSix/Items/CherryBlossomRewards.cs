@@ -41,7 +41,9 @@ public sealed class CherryBlossomRewards(IContext context, GameConfiguration con
 
         this.AddExchange(spirit, 42, 88, 10, [(14, 13, 0, 1), (12, 15, 0, 1), (14, 16, 0, 1), (14, 14, 0, 1), (13, 48, 0, 1), (13, 65, 0, 1)]);
         this.AddExchange(spirit, 43, 89, 30, [(14, 11, KundunOneWrapperLevel, 150), (14, 11, 2, 150), (12, 33, 0, 150), (13, 46, 0, 150), (13, 47, 0, 150), (13, 106, 0, 74), (13, 123, 0, 47), (13, 80, 0, 29)]);
-        this.AddExchange(spirit, 41, 90, 255, [(13, 47, 0, 2), (13, 46, 0, 2), (12, 30, 0, 2), (12, 31, 0, 2), (14, 11, KundunThreeWrapperLevel, 2), (14, 124, 0, 1), (14, 11, 0, 1)]);
+        // Golden x255 (weights of 600): BC and DS ticket (10 uses), Bless and Soul pack and Box of Kundun +3 16.67% each,
+        // Box of Luck 8.33%, Silver Box 6.33%, Loch's Feather 1%, Crest of Monarch 1%.
+        this.AddExchange(spirit, 41, 90, 255, [(13, 47, 0, 100), (13, 46, 0, 100), (12, 30, 0, 100), (12, 31, 0, 100), (14, 11, KundunThreeWrapperLevel, 100), (14, 124, 0, 38), (14, 11, 0, 50), (13, 14, 0, 6), (13, 14, 1, 6)]);
     }
 
     private void EnsureBranch(short number, string name, byte capacity)
