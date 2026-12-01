@@ -62,16 +62,15 @@ internal class DoppelgangerMonsters : InitializerBase
 
     /// <summary>
     /// Configures the reward chests, which were created as passive NPCs before, so that they can
-    /// be opened by attacking them. They drop jewels and with a small chance a Crest of Monarch
-    /// (Loch's Feather itself only comes from the Icarus Phoenix invasion).
+    /// be opened by attacking them. Their rewards are added by <see cref="DoppelgangerChestRewards.AddMissing"/>.
     /// </summary>
     internal void ConfigureRewardChests()
     {
-        this.ConfigureRewardChest(InterimRewardChestNumber, 2, true);
-        this.ConfigureRewardChest(FinalRewardChestNumber, 5, false);
+        this.ConfigureRewardChest(InterimRewardChestNumber);
+        this.ConfigureRewardChest(FinalRewardChestNumber);
     }
 
-    private void ConfigureRewardChest(short number, int numberOfDrops, bool isJewelGuaranteed)
+    private void ConfigureRewardChest(short number)
     {
         if (this.GameConfiguration.Monsters.FirstOrDefault(monster => monster.Number == number) is not { } chest
             || chest.ObjectKind == NpcObjectKind.Destructible)
@@ -80,7 +79,6 @@ internal class DoppelgangerMonsters : InitializerBase
         }
 
         chest.ObjectKind = NpcObjectKind.Destructible;
-        chest.NumberOfMaximumItemDrops = numberOfDrops;
         chest.RespawnDelay = TimeSpan.Zero;
         var attributes = new Dictionary<AttributeDefinition, float>
         {
@@ -90,27 +88,6 @@ internal class DoppelgangerMonsters : InitializerBase
             { Stats.DefenseRatePvm, 10 },
         };
         chest.AddAttributes(attributes, this.Context, this.GameConfiguration);
-
-        var jewels = new[] { (12, 15), (14, 13), (14, 14), (14, 16), (14, 22) };
-        this.AddDropGroup(chest, 1, "Jewel", isJewelGuaranteed ? 1.0 : 0.9, 0, jewels);
-        this.AddDropGroup(chest, 3, "Crest of Monarch", 0.02, 1, (13, 14));
-    }
-
-    private void AddDropGroup(MonsterDefinition chest, short index, string name, double chance, byte itemLevel, params (int Group, int Number)[] items)
-    {
-        var group = this.Context.CreateNew<DropItemGroup>();
-        group.SetGuid(chest.Number, index);
-        group.Description = $"{chest.Designation}: {name}";
-        group.Chance = chance;
-        group.ItemLevel = itemLevel;
-        group.Monster = chest;
-        foreach (var (itemGroup, itemNumber) in items)
-        {
-            group.PossibleItems.Add(this.GameConfiguration.Items.First(item => item.Group == itemGroup && item.Number == itemNumber));
-        }
-
-        chest.DropItemGroups.Add(group);
-        this.GameConfiguration.DropItemGroups.Add(group);
     }
 
     private void CreateMonster(
