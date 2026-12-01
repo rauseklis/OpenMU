@@ -19,6 +19,19 @@ public class DoppelgangerEventDefinitionTest
     private readonly DoppelgangerEventDefinition _definition = DoppelgangerEventDefinition.CreateDefault(CreateGameConfiguration());
 
     /// <summary>
+    /// Tests that the players get 10 Goblin Points for a defended magic circle, also when the stored
+    /// configuration of the live server was saved before this setting existed.
+    /// </summary>
+    [Test]
+    public void SuccessGoblinPointsDefaultToTen()
+    {
+        var storedBeforeTheSetting = System.Text.Json.JsonSerializer.Deserialize<DoppelgangerEventDefinition>("{\"LarvaChance\":0.6}")!;
+
+        Assert.That(this._definition.SuccessGoblinPoints, Is.EqualTo(10));
+        Assert.That(storedBeforeTheSetting.SuccessGoblinPoints, Is.EqualTo(10));
+    }
+
+    /// <summary>
     /// Tests that the default definition contains a complete path for each of the four event maps.
     /// </summary>
     [Test]

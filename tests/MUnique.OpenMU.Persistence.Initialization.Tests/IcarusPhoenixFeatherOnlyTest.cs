@@ -26,7 +26,7 @@ internal class IcarusPhoenixFeatherOnlyTest
         var (_, gameConfiguration) = await CreateConfigurationAsync().ConfigureAwait(false);
 
         Assert.That(FeatherGroups(gameConfiguration), Is.Empty);
-        Assert.That(gameConfiguration.DropItemGroups.Count(g => g.ItemLevel == 1 && g.PossibleItems.Any(IsFeather)), Is.AtLeast(2), "Icarus and the Doppelganger chests drop the crest.");
+        Assert.That(gameConfiguration.DropItemGroups.Count(g => g.ItemLevel == 1 && g.PossibleItems.Any(IsFeather)), Is.AtLeast(1), "Icarus drops the crest (the Doppelganger chests don't since update 204).");
     }
 
     /// <summary>
@@ -40,7 +40,7 @@ internal class IcarusPhoenixFeatherOnlyTest
         var (context, gameConfiguration) = await CreateConfigurationAsync().ConfigureAwait(false);
         var feather = gameConfiguration.Items.First(IsFeather);
         var icarus = gameConfiguration.Maps.First(m => m.Number == 10);
-        var chest = gameConfiguration.Monsters.First(m => m.DropItemGroups.Any(g => g.ItemLevel == 1 && g.PossibleItems.Any(IsFeather)));
+        var chest = gameConfiguration.Monsters.First(m => m.Number == 542); // The final Doppelganger chest.
 
         // The groups as the old seed created them.
         var mapGroup = context.CreateNew<DropItemGroup>();

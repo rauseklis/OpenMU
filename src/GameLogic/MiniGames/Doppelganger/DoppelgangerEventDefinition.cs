@@ -136,6 +136,12 @@ public class DoppelgangerEventDefinition
     public MonsterDefinition? FinalRewardChest { get; set; }
 
     /// <summary>
+    /// Gets or sets the Goblin Points which every player gets, who is still in the event when the
+    /// magic circle was successfully defended. 0 gives none.
+    /// </summary>
+    public int SuccessGoblinPoints { get; set; } = 10;
+
+    /// <summary>
     /// Gets or sets the paths of the monsters, one for each event map.
     /// </summary>
     public IList<DoppelgangerPath> Paths { get; set; } = new List<DoppelgangerPath>();

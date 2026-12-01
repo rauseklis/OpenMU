@@ -132,6 +132,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         DarkSkeletonMonsters.AddMissingDrops(this.Context, this.GameConfiguration);
         SeaWormMonster.AddMissingDrops(this.Context, this.GameConfiguration);
         GhostAndPouchMonsters.AddMissingDrops(this.Context, this.GameConfiguration);
+        DoppelgangerChestRewards.AddMissing(this.Context, this.GameConfiguration);
     }
 
     /// <summary>

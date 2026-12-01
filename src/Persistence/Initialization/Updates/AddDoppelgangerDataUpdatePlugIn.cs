@@ -92,6 +92,8 @@ public class AddDoppelgangerDataUpdatePlugIn : UpdatePlugInBase
             new DoppelgangerMonsters(context, gameConfiguration).ConfigureRewardChests();
         }
 
+        DoppelgangerChestRewards.AddMissing(context, gameConfiguration);
+
         if (!gameConfiguration.MiniGameDefinitions.Any(definition => definition.Type == MiniGameType.Doppelganger))
         {
             new DoppelgangerInitializer(context, gameConfiguration).Initialize();

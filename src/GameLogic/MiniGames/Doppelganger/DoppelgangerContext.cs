@@ -323,6 +323,11 @@ public sealed class DoppelgangerContext : MiniGameContext
                 await p.ShowResultAsync(result).ConfigureAwait(false);
                 await p.ShowStateAsync(DoppelgangerState.Ended).ConfigureAwait(false);
             }).ConfigureAwait(false);
+
+            if (result == DoppelgangerResult.Success)
+            {
+                await GoblinPointsReward.GiveAsync(player, this._definition.SuccessGoblinPoints, "Doppelganger magic circle defended", this.Logger).ConfigureAwait(false);
+            }
         }
 
         if (result == DoppelgangerResult.Success && finishers.FirstOrDefault(player => player.IsAlive) is { } firstFinisher)

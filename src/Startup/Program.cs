@@ -930,6 +930,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Fire Flame Ghost (463) and the Fortune Pouch (365) with their drops for their events.");
         }
 
+        if (await DoppelgangerChestRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Doppelganger reward chests got their new rewards.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
