@@ -13,7 +13,7 @@ using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
 /// Tests the Sea Worm (monster 50) of the Atlans Sea Worm invasion: its values and its drop table of exactly one item per kill
-/// (Pink, Blue Chocolate Box and Box of Luck 3.33% each, Silver Box 1%, the rest shared by Star, fruits and jewels).
+/// (Pink, Blue Chocolate Box and Box of Luck 3.33% each, Silver Box 1%, Star 20%, fruits 25%, jewels 29.67%, Play-Box 14.34%).
 /// </summary>
 [TestFixture]
 internal class SeaWormDataTest
@@ -127,15 +127,15 @@ internal class SeaWormDataTest
         AssertGroup(worm, "Box of Luck", 0.0333, 0, "Box of Luck");
         AssertGroup(worm, "Silver Box", 0.01, 0, "Silver Box");
 
-        const double share = (1.0 - 0.0333 - 0.0333 - 0.0333 - 0.01) / 3;
-        AssertGroup(worm, "Star of the Sacred Birth", share, 1, "Box of Luck");
-        AssertGroup(worm, "Jewel", share, 0, "Jewel of Bless", "Jewel of Soul", "Jewel of Life", "Jewel of Chaos", "Jewel of Creation", "Gemstone");
+        AssertGroup(worm, "Star of the Sacred Birth", 0.20, 1, "Box of Luck");
+        AssertGroup(worm, "Jewel", 0.2967, 0, "Jewel of Bless", "Jewel of Soul", "Jewel of Life", "Jewel of Chaos", "Jewel of Creation", "Gemstone");
+        AssertGroup(worm, "Cherry Blossom Play-Box", 0.1434, 0, "Cherry Blossom Play-Box");
 
         var fruits = worm.DropItemGroups.Where(g => ((string)g.Description).Contains("Fruit", StringComparison.Ordinal)).ToList();
         Assert.That(fruits, Has.Count.EqualTo(5));
         Assert.That(fruits.Select(g => g.ItemLevel).OrderBy(l => l), Is.EqualTo(new byte?[] { 0, 1, 2, 3, 4 }));
         Assert.That(fruits.All(g => g.PossibleItems.Single().Name == "Fruits"), Is.True);
-        Assert.That(fruits.Sum(g => g.Chance), Is.EqualTo(share).Within(1e-9));
+        Assert.That(fruits.Sum(g => g.Chance), Is.EqualTo(0.25).Within(1e-9));
     }
 
     private static void AssertGroup(MonsterDefinition worm, string name, double chance, byte level, params string[] itemNames)

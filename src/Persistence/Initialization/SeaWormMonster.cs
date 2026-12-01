@@ -28,11 +28,15 @@ internal static class SeaWormMonster
     private const byte FruitGroup = 13;
     private const short FruitNumber = 15;
 
-    // The owner's choice: Pink and Blue Chocolate Box and Box of Luck 3.33% each, Silver Box 1%;
-    // the rest is shared equally by Star, a fruit (any of the five kinds) and a jewel.
+    // The owner's choice: Pink and Blue Chocolate Box and Box of Luck 3.33% each, Silver Box 1%, Star 20%,
+    // a fruit (any of the five kinds) 25%, a jewel 29.67% and a Cherry Blossom Play-Box 14.34%.
+    private const short CherryBlossomPlayBoxNumber = 84;
     private const double SmallBoxChance = 0.0333;
     private const double SilverBoxChance = 0.01;
-    private const double ShareChance = (1.0 - (3 * SmallBoxChance) - SilverBoxChance) / 3;
+    private const double StarChance = 0.20;
+    private const double FruitChance = 0.25;
+    private const double JewelChance = 0.2967;
+    private const double PlayBoxChance = 0.1434;
     private const int FruitKinds = 5;
 
     // Jewel of Bless, Soul, Life, Chaos, Creation and Gemstone (not Guardian, not Harmony), equally likely.
@@ -162,14 +166,15 @@ internal static class SeaWormMonster
             new("Blue Chocolate Box", SmallBoxChance, [(BoxGroup, BlueChocolateBoxNumber)], 0),
             new("Box of Luck", SmallBoxChance, [(BoxGroup, BoxOfLuckNumber)], 0),
             new("Silver Box", SilverBoxChance, [(BoxGroup, SilverBoxNumber)], 0),
-            new("Star of the Sacred Birth", ShareChance, [(BoxGroup, BoxOfLuckNumber)], StarOfTheSacredBirthLevel),
-            new("Jewel", ShareChance, Jewels, 0),
+            new("Star of the Sacred Birth", StarChance, [(BoxGroup, BoxOfLuckNumber)], StarOfTheSacredBirthLevel),
+            new("Jewel", JewelChance, Jewels, 0),
+            new("Cherry Blossom Play-Box", PlayBoxChance, [(BoxGroup, CherryBlossomPlayBoxNumber)], 0),
         };
 
         // The fruit kind is its item level (0 = Strength ... 4 = Command); one group per kind, equally likely.
         for (byte kind = 0; kind < FruitKinds; kind++)
         {
-            drops.Add(new($"Fruit (kind {kind})", ShareChance / FruitKinds, [(FruitGroup, FruitNumber)], kind));
+            drops.Add(new($"Fruit (kind {kind})", FruitChance / FruitKinds, [(FruitGroup, FruitNumber)], kind));
         }
 
         return drops;
