@@ -28,8 +28,8 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
         TaskDuration = TimeSpan.FromMinutes(30),
         PreStartMessageDelay = TimeSpan.FromMinutes(10),
         Timetable = [new TimeOnly(20, 0)],
-        StartMessage = "[{mapName}] The fallen angels gather around the Phoenix! The battle for Loch's Feather begins in 10 minutes.",
-        EndMessage = "[{mapName}] The Phoenix was not defeated. The fallen angels withdraw.",
+        StartMessage = "[{mapName}] The fallen angels gather around the Azure Phoenix! The battle for Loch's Feather begins in 10 minutes.",
+        EndMessage = "[{mapName}] The Azure Phoenix was not defeated. The fallen angels withdraw.",
     };
 
     /// <summary>
@@ -213,23 +213,23 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// Gets or sets the message shown when the battle begins.
     /// </summary>
     [Display(Name = "Battle Message", Order = 34)]
-    public LocalizedString BattleMessage { get; set; } = "[{mapName}] The battle has begun! Defeat every fallen angel to make the Phoenix appear.";
+    public LocalizedString BattleMessage { get; set; } = "[{mapName}] The battle has begun! Defeat every fallen angel to make the Azure Phoenix appear.";
 
     /// <summary>
     /// Gets or sets the message shown when the last angel has fallen and the Phoenix appears.
     /// </summary>
     [Display(Name = "Phoenix Appeared Message", Order = 35)]
-    public LocalizedString PhoenixAppearedMessage { get; set; } = "[{mapName}] The army has fallen! The Phoenix appears!";
+    public LocalizedString PhoenixAppearedMessage { get; set; } = "[{mapName}] The army has fallen! The Azure Phoenix appears!";
 
     /// <summary>
     /// Gets or sets the message shown when the Phoenix was killed. The placeholder {winners} is replaced by the names.
     /// </summary>
     [Display(Name = "Phoenix Killed Message", Order = 36)]
-    public LocalizedString PhoenixKilledMessage { get; set; } = "[{mapName}] The Phoenix has been defeated! Loch's Feather goes to: {winners}";
+    public LocalizedString PhoenixKilledMessage { get; set; } = "[{mapName}] The Azure Phoenix has been defeated! Loch's Feather goes to: {winners}";
 
     /// <summary>
     /// Gets or sets the message shown when the Phoenix was killed, but nobody dealt enough damage.
     /// </summary>
     [Display(Name = "Phoenix Killed Without Winner Message", Order = 37)]
-    public LocalizedString PhoenixKilledNoWinnerMessage { get; set; } = "[{mapName}] The Phoenix has been defeated, but nobody dealt enough damage to earn Loch's Feather.";
+    public LocalizedString PhoenixKilledNoWinnerMessage { get; set; } = "[{mapName}] The Azure Phoenix has been defeated, but nobody dealt enough damage to earn Loch's Feather.";
 }
