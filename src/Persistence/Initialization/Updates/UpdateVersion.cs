@@ -957,4 +957,10 @@ public enum UpdateVersion
     /// Numbers 201 to 203 are taken by the open pull requests of the Sea Worm, Ghost/Pouch and Cherry Play-Box events.
     /// </summary>
     DoppelgangerChestRewards = 204,
+
+    /// <summary>
+    /// The version of the <see cref="AddImperialGuardianDataUpdatePlugIn"/>.
+    /// In the original OpenMU it's version 121, which is taken here. Numbers 201 to 204 are taken by other updates and open pull requests.
+    /// </summary>
+    AddImperialGuardianData = 205,
 }
