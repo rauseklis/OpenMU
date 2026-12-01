@@ -46,6 +46,7 @@ public class IcarusPhoenixInvasionTest
         Assert.That((config.PhoenixX, config.PhoenixY), Is.EqualTo(((byte)34, (byte)238)));
         Assert.That(config.Spacing, Is.EqualTo(2));
         Assert.That(config.MaximumAngels, Is.EqualTo(150));
+        Assert.That(config.BossMonsterNumber, Is.EqualTo(1121));
         Assert.That(config.AngelsFrontToBack, Is.EqualTo(new short[] { 1116, 1117, 1118, 1115, 1114 }));
         Assert.That(config.FacingDirection, Is.EqualTo(Direction.SouthWest), "Towards the corridor entrance.");
         Assert.That(config.FeatherCount, Is.EqualTo(3));
@@ -112,7 +113,7 @@ public class IcarusPhoenixInvasionTest
 
             var angels = GetLiving(map, 1114, 1115, 1116, 1117, 1118);
             Assert.That(angels, Is.Not.Empty);
-            Assert.That(GetLiving(map, 77), Is.Empty, "The Phoenix appears only after the army.");
+            Assert.That(GetLiving(map, 1121), Is.Empty, "The Phoenix appears only after the army.");
             Assert.That(angels.All(a => a.Attributes[Stats.IsFrozen] > 0), Is.True, "Angels never walk.");
             Assert.That(angels.Select(a => a.Rotation).Distinct().ToList(), Is.EqualTo(new[] { Direction.SouthWest }), "All angels face the same direction.");
             Assert.That(angels.All(a => a.Attributes[Stats.MaximumHealth] == 5000), Is.True, "Angels have the event health.");
@@ -124,14 +125,14 @@ public class IcarusPhoenixInvasionTest
             }
 
             await Task.Delay(100).ConfigureAwait(false);
-            Assert.That(GetLiving(map, 77), Is.Empty, "One angel is still alive.");
+            Assert.That(GetLiving(map, 1121), Is.Empty, "One angel is still alive.");
 
             await KillAsync(angels.Last(), killer).ConfigureAwait(false);
             var phoenix = await WaitForPhoenixAsync(map).ConfigureAwait(false);
             Assert.That(phoenix.Position, Is.EqualTo(new Pathfinding.Point(PhoenixX, PhoenixY)));
             Assert.That(phoenix.Rotation, Is.EqualTo(Direction.SouthWest), "The Phoenix faces the same way.");
             Assert.That(phoenix.Attributes[Stats.MaximumHealth], Is.EqualTo(1000), "The Phoenix has the event health.");
-            Assert.That(phoenix.Definition.Attributes.First(a => a.AttributeDefinition == Stats.MaximumHealth).Value, Is.EqualTo(777), "The definition (the normal Phoenix) is untouched.");
+            Assert.That(phoenix.Definition.Attributes.First(a => a.AttributeDefinition == Stats.MaximumHealth).Value, Is.EqualTo(777), "The definition (the Azure Phoenix) is untouched.");
         }
         finally
         {
@@ -168,7 +169,7 @@ public class IcarusPhoenixInvasionTest
             Assert.That(CountFeathers(top), Is.EqualTo(1));
             Assert.That(CountFeathers(second), Is.EqualTo(1));
             Assert.That(CountFeathers(low), Is.Zero, "Below 25 % of the Phoenix's health.");
-            Assert.That(GetLiving(map, 77, 1114, 1115, 1116, 1117, 1118), Is.Empty, "Everything is cleaned up.");
+            Assert.That(GetLiving(map, 1121, 1114, 1115, 1116, 1117, 1118), Is.Empty, "Everything is cleaned up.");
         }
         finally
         {
@@ -360,7 +361,7 @@ public class IcarusPhoenixInvasionTest
     {
         for (var i = 0; i < 50; i++)
         {
-            if (GetLiving(map, 77).FirstOrDefault() is { } phoenix)
+            if (GetLiving(map, 1121).FirstOrDefault() is { } phoenix)
             {
                 return phoenix;
             }
@@ -407,7 +408,7 @@ public class IcarusPhoenixInvasionTest
             },
         ]);
 
-        foreach (short number in new short[] { 1114, 1115, 1116, 1117, 1118, 77 })
+        foreach (short number in new short[] { 1114, 1115, 1116, 1117, 1118, 1121 })
         {
             gameContext.Configuration.Monsters.Add(CreateMonster(number, "Test " + number));
         }

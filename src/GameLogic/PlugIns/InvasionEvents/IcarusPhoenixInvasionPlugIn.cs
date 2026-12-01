@@ -32,7 +32,7 @@ using MUnique.OpenMU.PlugIns;
 [Guid("7D3F9A12-5C48-4E6B-A1D7-92B4C0E83F56")]
 public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoenixInvasionConfiguration>, ISupportDefaultCustomConfiguration, IAttackableGotHitPlugIn, IMonsterItemDropPlugIn
 {
-    private const short DarkPhoenixNumber = 77;
+    private const short DefaultBossNumber = 1121;
 
     private const short FirstAngelNumber = 1114;
 
@@ -114,10 +114,12 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         await base.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
     }
 
+    private short BossNumber => this.Configuration?.BossMonsterNumber ?? DefaultBossNumber;
+
     /// <inheritdoc />
     public void AttackableGotHit(IAttackable attackable, IAttacker attacker, HitInfo hitInfo)
     {
-        if (attackable is not Monster monster || monster.Definition.Number != DarkPhoenixNumber)
+        if (attackable is not Monster monster || monster.Definition.Number != this.BossNumber)
         {
             return;
         }
@@ -135,7 +137,8 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
     /// <remarks>The event Phoenix drops nothing by itself: the feathers are handed out by the event.</remarks>
     public void ItemDropping(AttackableNpcBase monster, Player killer, Item item, CancelEventArgs eventArgs)
     {
-        if (monster is Monster { Definition.Number: DarkPhoenixNumber } phoenix
+        if (monster is Monster phoenix
+            && phoenix.Definition.Number == this.BossNumber
             && this.GetStateByGameContext(killer.GameContext) is IcarusPhoenixState state
             && state.Phoenix == phoenix)
         {
@@ -266,7 +269,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
 
         // The monsters never walk (frozen monsters still attack what is in range), and they have the event stats.
         monster.Attributes.AddElement(new ConstantElement(1, AggregateType.AddRaw), Stats.IsFrozen);
-        if (monster.Definition.Number == DarkPhoenixNumber)
+        if (monster.Definition.Number == config.BossMonsterNumber)
         {
             SetStat(monster, Stats.MaximumHealth, config.PhoenixHealth);
             SetStat(monster, Stats.MinimumPhysBaseDmg, config.PhoenixMinimumDamage);
@@ -396,7 +399,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
     protected override void OnMonsterCreated(Monster monster, InvasionGameServerState state)
     {
         var phoenixState = (IcarusPhoenixState)state;
-        if (monster.Definition.Number == DarkPhoenixNumber)
+        if (monster.Definition.Number == this.BossNumber)
         {
             phoenixState.Phoenix = monster;
             monster.Died += (_, _) => this.OnPhoenixDied(phoenixState);
@@ -503,7 +506,7 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
 
         var context = state.Context;
         var map = await context.GetMapAsync(config.MapId).ConfigureAwait(false);
-        var definition = context.Configuration.Monsters.FirstOrDefault(m => m.Number == DarkPhoenixNumber);
+        var definition = context.Configuration.Monsters.FirstOrDefault(m => m.Number == config.BossMonsterNumber);
         if (map is null || definition is null)
         {
             return;

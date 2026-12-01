@@ -114,6 +114,12 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     public Direction FacingDirection { get; set; } = Direction.SouthWest;
 
     /// <summary>
+    /// Gets or sets the number of the monster which is the boss of the event (the Azure Phoenix, 1121).
+    /// </summary>
+    [Display(Name = "Boss Monster Number", Description = "The monster number of the boss which appears after the army. 1121 = Azure Phoenix, 77 = Dark Phoenix.", Order = 40)]
+    public short BossMonsterNumber { get; set; } = 1121;
+
+    /// <summary>
     /// Gets or sets the number of Loch's Feathers which the event hands out.
     /// </summary>
     [Display(Name = "Feather Count", Description = "The top damage dealer gets the first one, the others are drawn by lot.", Order = 19)]
