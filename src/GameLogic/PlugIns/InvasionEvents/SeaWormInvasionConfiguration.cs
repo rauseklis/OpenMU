@@ -14,12 +14,12 @@ public class SeaWormInvasionConfiguration : PeriodicInvasionConfiguration
 {
     /// <summary>
     /// Gets the default configuration: 10 Sea Worms spread over Atlans, outside the <see cref="ForbiddenSpawnZones"/>,
-    /// on game servers 0 and 1, for 15 minutes or until all of them are killed. There is no daily time yet;
+    /// on game servers 0 and 1, for 14 minutes or until all of them are killed. There is no daily time yet;
     /// a game master starts it with /startseaworm.
     /// </summary>
     public static SeaWormInvasionConfiguration Default => new()
     {
-        TaskDuration = TimeSpan.FromMinutes(15),
+        TaskDuration = TimeSpan.FromMinutes(14),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
         StartMessage = "[{mapName}] Sea Worm invasion! The deep waters stir...",
         EndMessage = "[{mapName}] Sea Worm invasion has ended.",

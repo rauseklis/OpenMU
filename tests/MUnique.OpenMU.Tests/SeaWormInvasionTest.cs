@@ -32,7 +32,7 @@ public class SeaWormInvasionTest
 
     /// <summary>
     /// The default configuration matches the owner's request: 10 Sea Worms on Atlans, on servers 0 and 1,
-    /// 15 minutes or until all are killed, no daily time (GM command only), 10 Goblin Points per kill,
+    /// 14 minutes or until all are killed, no daily time (GM command only), 10 Goblin Points per kill,
     /// and the forbidden zones on Atlans.
     /// </summary>
     [Test]
@@ -40,7 +40,7 @@ public class SeaWormInvasionTest
     {
         var config = SeaWormInvasionConfiguration.Default;
 
-        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(15)));
+        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(14)));
         Assert.That(config.Timetable, Is.Empty);
         Assert.That(config.GameServerIds, Is.EqualTo(new byte[] { 0, 1 }));
         Assert.That(config.WeakerGameServerIds, Is.Empty, "The strength per world isn't decided yet: same on both.");
