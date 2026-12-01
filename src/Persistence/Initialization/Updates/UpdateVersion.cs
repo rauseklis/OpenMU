@@ -946,4 +946,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddAzurePhoenixPlugIn"/>.
     /// </summary>
     AddAzurePhoenix = 199,
+
+    /// <summary>
+    /// The version of the <see cref="AzurePhoenixMessagesUpdatePlugIn"/>.
+    /// </summary>
+    AzurePhoenixMessages = 200,
 }

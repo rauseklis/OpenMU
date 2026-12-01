@@ -915,6 +915,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Azure Phoenix (1121) event monster.");
         }
 
+        if (await AzurePhoenixMessagesInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Icarus Phoenix invasion messages name the Azure Phoenix.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
