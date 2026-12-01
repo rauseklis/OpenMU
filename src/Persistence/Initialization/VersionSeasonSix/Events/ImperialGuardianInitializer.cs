@@ -4,7 +4,9 @@
 
 namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Events;
 
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.MiniGames.ImperialGuardian;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 
 /// <summary>
@@ -51,6 +53,20 @@ internal class ImperialGuardianInitializer : InitializerBase
     {
         this.CreateMiniGameDefinitions();
         this.ConfigureJerint();
+        this.AddDailyEntryAttribute();
+    }
+
+    /// <summary>
+    /// Adds the character attribute, which remembers the day of the last entry, so that a character can
+    /// enter the event only once per day (see <see cref="ImperialGuardianDailyEntry"/>).
+    /// </summary>
+    internal void AddDailyEntryAttribute()
+    {
+        var definition = ImperialGuardianDailyEntry.LastEntryDay;
+        if (this.GameConfiguration.Attributes.All(attribute => attribute.Id != definition.Id))
+        {
+            this.GameConfiguration.Attributes.Add(this.Context.CreateNew<AttributeDefinition>(definition.Id, definition.Designation!, definition.Description!));
+        }
     }
 
     /// <summary>

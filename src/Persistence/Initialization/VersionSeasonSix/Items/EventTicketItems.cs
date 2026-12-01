@@ -13,6 +13,11 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 internal class EventTicketItems : InitializerBase
 {
     /// <summary>
+    /// The minimum monster level, from which on the suspicious scrap of paper drops: the level of the weakest monster of Tarkan (Mutant).
+    /// </summary>
+    internal const byte SuspiciousScrapOfPaperMinimumMonsterLevel = 72;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="EventTicketItems"/> class.
     /// </summary>
     /// <param name="context">The context.</param>
@@ -71,6 +76,9 @@ internal class EventTicketItems : InitializerBase
     /// Creates the drop item group of the suspicious scrap of paper, of which five transform into a
     /// Gaion's Order, the ticket of the imperial guardian event.
     /// </summary>
+    /// <remarks>
+    /// It drops from the monster level of Tarkan on (the Mutant, level 72), instead of level 32 like in the original game.
+    /// </remarks>
     /// <returns>The drop item group, if it was created.</returns>
     internal DropItemGroup? CreateSuspiciousScrapOfPaperDropGroup()
     {
@@ -85,7 +93,7 @@ internal class EventTicketItems : InitializerBase
         dropItemGroup.SetGuid(14, 101);
         dropItemGroup.Chance = 0.001;
         dropItemGroup.Description = "Suspicious Scrap of Paper";
-        dropItemGroup.MinimumMonsterLevel = 32;
+        dropItemGroup.MinimumMonsterLevel = SuspiciousScrapOfPaperMinimumMonsterLevel;
         dropItemGroup.PossibleItems.Add(scrapOfPaper);
         this.GameConfiguration.DropItemGroups.Add(dropItemGroup);
         return dropItemGroup;

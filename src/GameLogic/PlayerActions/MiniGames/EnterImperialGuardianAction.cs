@@ -65,6 +65,15 @@ public class EnterImperialGuardianAction
             return;
         }
 
+        if (eventDefinition.IsLimitedToOneEntryPerDay && ImperialGuardianDailyEntry.HasEnteredToday(player))
+        {
+            // The client has no result for it. Like for a too low level, the message explains it
+            // and the result closes the request without a message of the client.
+            await player.ShowBlueMessageAsync("You have already entered the Imperial Guardian today. Come back tomorrow.").ConfigureAwait(false);
+            await ShowResultAsync(player, ImperialGuardianEnterResult.CharacterLevelTooLow, day).ConfigureAwait(false);
+            return;
+        }
+
         if (FindTicket(player, day) is not { } ticket)
         {
             await ShowResultAsync(player, ImperialGuardianEnterResult.MissingTicket, day).ConfigureAwait(false);
@@ -83,7 +92,24 @@ public class EnterImperialGuardianAction
         if (player.CurrentMiniGame is ImperialGuardianContext)
         {
             await ConsumeTicketAsync(player, ticket).ConfigureAwait(false);
+            if (eventDefinition.IsLimitedToOneEntryPerDay)
+            {
+                ImperialGuardianDailyEntry.MarkEnteredToday(player);
+            }
         }
+    }
+
+    /// <summary>
+    /// Lets the player enter the event without a ticket and without the daily limit, e.g. by a game master command.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player entered the event.</returns>
+    public async ValueTask<bool> EnterWithoutTicketAsync(Player player)
+    {
+        var eventDefinition = ImperialGuardianFeaturePlugIn.GetEventDefinition(player.GameContext);
+        var day = GetDay(player.GameContext, eventDefinition);
+        await this._enterAction.TryEnterMiniGameAsync(player, MiniGameType.ImperialGuardian, day, UndefinedTicketSlot).ConfigureAwait(false);
+        return player.CurrentMiniGame is ImperialGuardianContext;
     }
 
     /// <summary>

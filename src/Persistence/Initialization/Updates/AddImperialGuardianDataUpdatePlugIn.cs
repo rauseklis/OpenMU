@@ -91,6 +91,7 @@ public class AddImperialGuardianDataUpdatePlugIn : UpdatePlugInBase
         var initializer = new ImperialGuardianInitializer(context, gameConfiguration);
         initializer.CreateMiniGameDefinitions();
         initializer.ConfigureJerint();
+        initializer.AddDailyEntryAttribute();
         return ValueTask.CompletedTask;
     }
 }

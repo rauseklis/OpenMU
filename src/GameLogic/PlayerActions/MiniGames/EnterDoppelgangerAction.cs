@@ -57,6 +57,28 @@ public class EnterDoppelgangerAction
     }
 
     /// <summary>
+    /// Lets the player enter the event without a ticket, e.g. by a game master command.
+    /// When a party member is already in a running game, the player joins that one.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player entered the event.</returns>
+    public async ValueTask<bool> EnterWithoutTicketAsync(Player player)
+    {
+        var definitions = player.GameContext.Configuration.MiniGameDefinitions
+            .Where(definition => definition.Type == MiniGameType.Doppelganger)
+            .ToList();
+        if (definitions.Count == 0)
+        {
+            return false;
+        }
+
+        var definition = definitions.FirstOrDefault(d => player.GameContext.MiniGames.TryGetRunningMiniGame(d, player) is not null)
+                         ?? definitions[Rand.NextInt(0, definitions.Count)];
+        await this._enterAction.TryEnterMiniGameAsync(player, MiniGameType.Doppelganger, definition.GameLevel, UndefinedTicketSlot).ConfigureAwait(false);
+        return player.CurrentMiniGame is DoppelgangerContext;
+    }
+
+    /// <summary>
     /// Finds the ticket which should be used to enter the event.
     /// </summary>
     /// <param name="player">The player.</param>

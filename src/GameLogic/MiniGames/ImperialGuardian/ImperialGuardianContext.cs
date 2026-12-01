@@ -9,6 +9,7 @@ using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
 /// The context of an imperial guardian event game.
@@ -47,9 +48,12 @@ public sealed class ImperialGuardianContext : MiniGameContext
 
     private readonly ConcurrentDictionary<ImperialGuardianGate, byte> _gates = new();
 
+    private readonly object _lastKillLock = new();
+
     private int _zone;
     private TimerState _timer;
     private ImperialGuardianMonsterScaling? _monsterScaling;
+    private Point? _lastKillPosition;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ImperialGuardianContext"/> class.
@@ -119,6 +123,15 @@ public sealed class ImperialGuardianContext : MiniGameContext
     protected override void OnMonsterDied(object? sender, DeathInformation e)
     {
         base.OnMonsterDied(sender, e);
+        if (sender is Monster zoneMonster && this._zoneMonsters.ContainsKey(zoneMonster))
+        {
+            // The rewards of a completed event drop where the last monster of the last zone died.
+            lock (this._lastKillLock)
+            {
+                this._lastKillPosition = zoneMonster.Position;
+            }
+        }
+
         if (sender is Monster monster && this.Day != ImperialGuardianEventDefinition.Sunday)
         {
             _ = this.DropFragmentsAsync(monster, e);
@@ -275,8 +288,10 @@ public sealed class ImperialGuardianContext : MiniGameContext
     {
         this.Logger.LogInformation("{context}: The event has been completed.", this);
         this.SetTimer(ImperialGuardianTimerType.LootTime, this.Definition.ExitDuration);
+        var finishers = new ConcurrentBag<Player>();
         await this.ForEachPlayerAsync(async player =>
         {
+            finishers.Add(player);
             var playerLevel = (int)((player.Attributes?[Stats.Level] ?? 0) + (player.Attributes?[Stats.MasterLevel] ?? 0));
             var experience = this._definition.GetExperienceReward(playerLevel, this.Day);
             if (experience > 0)
@@ -285,9 +300,51 @@ public sealed class ImperialGuardianContext : MiniGameContext
             }
 
             await player.InvokeViewPlugInAsync<IImperialGuardianViewPlugIn>(p => p.ShowResultAsync(ImperialGuardianResult.Success, experience)).ConfigureAwait(false);
+            await GoblinPointsReward.GiveAsync(player, this._definition.GetGoblinPoints(this.Day), "Imperial Guardian completed", this.Logger).ConfigureAwait(false);
         }).ConfigureAwait(false);
 
+        try
+        {
+            await this.DropRewardsAsync(finishers.ToList()).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "{context}: Couldn't drop the rewards.", this);
+        }
+
         this.FinishEvent();
+    }
+
+    private async ValueTask DropRewardsAsync(IReadOnlyCollection<Player> owners)
+    {
+        Point position;
+        lock (this._lastKillLock)
+        {
+            position = this._lastKillPosition
+                       ?? owners.Select(player => player.Position).FirstOrDefault();
+        }
+
+        var count = this._definition.GetRewardDropCount(this.Day);
+        for (var i = 0; i < count; i++)
+        {
+            if (this._definition.SelectRewardDrop(this.Day, Rand.NextDouble()) is not { } reward
+                || reward.Items.Count == 0)
+            {
+                continue;
+            }
+
+            var key = reward.Items[Rand.NextInt(0, reward.Items.Count)];
+            if (this._gameContext.Configuration.Items.FirstOrDefault(item => item.Group == key.Group && item.Number == key.Number) is not { } definition)
+            {
+                this.Logger.LogWarning("{context}: The reward item {group}/{number} of {reward} doesn't exist.", this, key.Group, key.Number, reward.Name);
+                continue;
+            }
+
+            var item = new TemporaryItem { Definition = definition, Level = reward.ItemLevel, Durability = 1 };
+            var dropPosition = i == 0 ? position : this.Map.Terrain.GetRandomCoordinate(position, 2);
+            await this.Map.AddAsync(new DroppedItem(item, dropPosition, this.Map, null, owners)).ConfigureAwait(false);
+            this.Logger.LogInformation("{context}: Reward drop {index}: {reward} ({item}).", this, i + 1, reward.Name, definition.Name);
+        }
     }
 
     private async ValueTask FailAsync()

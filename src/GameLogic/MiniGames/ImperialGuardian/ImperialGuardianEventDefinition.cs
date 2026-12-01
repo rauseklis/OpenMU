@@ -92,13 +92,49 @@ public class ImperialGuardianEventDefinition
     /// </summary>
     public IList<ImperialGuardianExperienceReward> ExperienceRewards { get; set; } = new List<ImperialGuardianExperienceReward>
     {
-        new() { MaximumPlayerLevel = int.MaxValue, Experience = 100_000 },
+        new() { MaximumPlayerLevel = int.MaxValue, Experience = 1_000_000 },
     };
 
     /// <summary>
     /// Gets or sets the multiplier of the experience reward on sunday.
     /// </summary>
     public int SundayExperienceMultiplier { get; set; } = 2;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a character can enter the event only once per day
+    /// (in the time zone of the server). A game master can allow another entry with /igreset.
+    /// </summary>
+    public bool IsLimitedToOneEntryPerDay { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the goblin points which every player gets when the event has been completed from monday to saturday.
+    /// </summary>
+    public int SuccessGoblinPoints { get; set; } = 20;
+
+    /// <summary>
+    /// Gets or sets the goblin points which every player gets when the event has been completed on sunday.
+    /// </summary>
+    public int SundaySuccessGoblinPoints { get; set; } = 50;
+
+    /// <summary>
+    /// Gets or sets the number of reward drops of a completed event from monday to saturday.
+    /// </summary>
+    public int RewardDropCount { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets the number of reward drops of a completed event on sunday.
+    /// </summary>
+    public int SundayRewardDropCount { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets the possible rewards of each reward drop from monday to saturday. Their chances add up to 100%.
+    /// </summary>
+    public IList<ImperialGuardianRewardDrop> RewardDrops { get; set; } = CreateWeekdayRewardDrops();
+
+    /// <summary>
+    /// Gets or sets the possible rewards of each reward drop on sunday. Their chances add up to 100%.
+    /// </summary>
+    public IList<ImperialGuardianRewardDrop> SundayRewardDrops { get; set; } = CreateSundayRewardDrops();
 
     /// <summary>
     /// Gets or sets the scaling of the monsters, depending on the highest level (including the master level)
@@ -218,6 +254,86 @@ public class ImperialGuardianEventDefinition
             .FirstOrDefault(reward => playerLevel <= reward.MaximumPlayerLevel)?.Experience ?? 0;
         return day == Sunday ? experience * this.SundayExperienceMultiplier : experience;
     }
+
+    /// <summary>
+    /// Gets the goblin points which every player gets when the event has been completed.
+    /// </summary>
+    /// <param name="day">The day of the week.</param>
+    /// <returns>The goblin points.</returns>
+    public int GetGoblinPoints(byte day) => day == Sunday ? this.SundaySuccessGoblinPoints : this.SuccessGoblinPoints;
+
+    /// <summary>
+    /// Gets the number of reward drops of a completed event.
+    /// </summary>
+    /// <param name="day">The day of the week.</param>
+    /// <returns>The number of reward drops.</returns>
+    public int GetRewardDropCount(byte day) => day == Sunday ? this.SundayRewardDropCount : this.RewardDropCount;
+
+    /// <summary>
+    /// Selects the reward of one reward drop.
+    /// </summary>
+    /// <param name="day">The day of the week.</param>
+    /// <param name="random">A random number, at least 0 and less than 1.</param>
+    /// <returns>The selected reward, or <c>null</c> if there are no rewards.</returns>
+    public ImperialGuardianRewardDrop? SelectRewardDrop(byte day, double random)
+    {
+        var rewards = (day == Sunday ? this.SundayRewardDrops : this.RewardDrops).Where(reward => reward.Chance > 0).ToList();
+        var threshold = random * rewards.Sum(reward => reward.Chance);
+        foreach (var reward in rewards)
+        {
+            if (threshold < reward.Chance)
+            {
+                return reward;
+            }
+
+            threshold -= reward.Chance;
+        }
+
+        return rewards.LastOrDefault();
+    }
+
+    private static List<ImperialGuardianRewardDrop> CreateWeekdayRewardDrops() =>
+    [
+        Jewels(0.36),
+        BoxOfKundun(3, 0.15),
+        BoxOfKundun(4, 0.15),
+        Reward("Silver Box", 0.20, 0, (14, 124)),
+        Reward("Golden Box", 0.07, 0, (14, 123)),
+        Reward("Cherry Blossom Play-Box", 0.05, 0, (14, 84)),
+        Reward("Feather of Condor", 0.01, 0, (13, 53)),
+        Reward("Flame of Condor", 0.01, 0, (13, 52)),
+    ];
+
+    private static List<ImperialGuardianRewardDrop> CreateSundayRewardDrops() =>
+    [
+        Jewels(0.31),
+        BoxOfKundun(4, 0.175),
+        BoxOfKundun(5, 0.175),
+        Reward("Silver Box", 0.20, 0, (14, 124)),
+        Reward("Golden Box", 0.10, 0, (14, 123)),
+        Reward("Feather of Condor", 0.02, 0, (13, 53)),
+        Reward("Flame of Condor", 0.02, 0, (13, 52)),
+    ];
+
+    /// <summary>
+    /// Jewel of Chaos, Bless, Soul, Life and Creation, with an equal chance.
+    /// </summary>
+    private static ImperialGuardianRewardDrop Jewels(double chance) =>
+        Reward("Jewel", chance, 0, (12, 15), (14, 13), (14, 14), (14, 16), (14, 22));
+
+    /// <summary>
+    /// A Box of Kundun is a Box of Luck (14, 11) of level 7 + its plus, e.g. level 11 for a Box of Kundun +4.
+    /// </summary>
+    private static ImperialGuardianRewardDrop BoxOfKundun(byte plus, double chance) =>
+        Reward($"Box of Kundun +{plus}", chance, (byte)(7 + plus), (14, 11));
+
+    private static ImperialGuardianRewardDrop Reward(string name, double chance, byte itemLevel, params (byte Group, short Number)[] items) => new()
+    {
+        Name = name,
+        Chance = chance,
+        ItemLevel = itemLevel,
+        Items = items.Select(item => new ImperialGuardianRewardItem { Group = item.Group, Number = item.Number }).ToList(),
+    };
 
     /// <summary>
     /// Gets the scaling of the monsters for the highest level of the players.
