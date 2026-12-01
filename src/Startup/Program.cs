@@ -935,6 +935,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Installed the Cherry Blossom Play-Box drops and the new Golden branch exchange.");
         }
 
+        if (await DoppelgangerChestRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Doppelganger reward chests got their new rewards.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

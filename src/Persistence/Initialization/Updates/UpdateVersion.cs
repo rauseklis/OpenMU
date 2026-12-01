@@ -966,4 +966,9 @@ public enum UpdateVersion
     /// The version of the <see cref="CherryPlayBoxUpdatePlugIn"/>.
     /// </summary>
     CherryPlayBox = 203,
+
+    /// <summary>
+    /// The version of the <see cref="DoppelgangerChestRewardsUpdatePlugIn"/>.
+    /// </summary>
+    DoppelgangerChestRewards = 204,
 }
