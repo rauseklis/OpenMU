@@ -30,7 +30,7 @@ public class GhostAndPouchEventsTest
     private const ushort SecondMap = 5;
 
     /// <summary>
-    /// The ghost invasion defaults: 10 ghosts on Kanturu Ruins and 10 on Aida, both servers, 15 minutes,
+    /// The ghost invasion defaults: 10 ghosts on Kanturu Ruins and 10 on Aida, both servers, 10 minutes,
     /// no daily time (GM command only), 10 Goblin Points per kill.
     /// </summary>
     [Test]
@@ -38,7 +38,7 @@ public class GhostAndPouchEventsTest
     {
         var config = FireFlameGhostInvasionConfiguration.Default;
 
-        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(15)));
+        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(10)));
         Assert.That(config.Timetable, Is.Empty);
         Assert.That(config.GameServerIds, Is.EqualTo(new byte[] { 0, 1 }));
         Assert.That(config.WeakerGameServerIds, Is.Empty);
@@ -50,7 +50,7 @@ public class GhostAndPouchEventsTest
     }
 
     /// <summary>
-    /// The pouch event defaults: 10 pouches on Lost Tower and 10 on Dungeon, both servers, 15 minutes,
+    /// The pouch event defaults: 10 pouches on Lost Tower and 10 on Dungeon, both servers, 10 minutes,
     /// no daily time (GM command only), no Goblin Points.
     /// </summary>
     [Test]
@@ -58,13 +58,20 @@ public class GhostAndPouchEventsTest
     {
         var config = FortunePouchEventConfiguration.Default;
 
-        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(15)));
+        Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(10)));
         Assert.That(config.Timetable, Is.Empty);
         Assert.That(config.GameServerIds, Is.EqualTo(new byte[] { 0, 1 }));
         Assert.That(config.GoblinPointsPerKill, Is.Zero);
-        var pouches = config.Mobs.Single();
-        Assert.That((pouches.MonsterId, pouches.Count, pouches.IsSpawnOnAllMaps), Is.EqualTo(((ushort)365, (ushort)10, true)));
-        Assert.That(pouches.MapIds, Is.EqualTo(new ushort[] { InvasionMaps.LostTower, InvasionMaps.Dungeon }));
+        Assert.That(config.Mobs, Has.Count.EqualTo(2));
+        var dungeons = config.Mobs[0];
+        Assert.That((dungeons.MonsterId, dungeons.Count, dungeons.IsSpawnOnAllMaps), Is.EqualTo(((ushort)365, (ushort)10, true)));
+        Assert.That(dungeons.MapIds, Is.EqualTo(new ushort[] { InvasionMaps.LostTower, InvasionMaps.Dungeon }));
+        var others = config.Mobs[1];
+        Assert.That((others.MonsterId, others.Count, others.IsSpawnOnAllMaps), Is.EqualTo(((ushort)365, (ushort)5, true)));
+        Assert.That(others.MapIds, Is.EquivalentTo(new ushort[] { 0, 3, 2, 51, 7, 8, 10, 33, 37, 56, 57, 63, 80, 81, 30 }));
+        Assert.That((string)config.StartMessage, Is.EqualTo("Fortune Pouch invasion!"));
+        Assert.That((string)config.EndMessage, Is.EqualTo("Fortune Pouch invasion has ended."));
+        Assert.That(config.Mobs.Sum(m => m.Count * m.MapIds.Count), Is.EqualTo(95));
     }
 
     /// <summary>
@@ -148,6 +155,53 @@ public class GhostAndPouchEventsTest
             Assert.That(plugIn.IsRunning(gameContext), Is.False);
             await Task.Delay(100).ConfigureAwait(false);
             Assert.That(repository.Invocations, Is.Empty, "Pouches give no Goblin Points.");
+        }
+        finally
+        {
+            await gameContext.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Two spawn entries of the same pouch (10 on one map, 5 on another) both spawn, and the event ends only
+    /// when the pouches of both entries are broken.
+    /// </summary>
+    [Test]
+    public async ValueTask PouchesSpawnPerEntryWithTheirOwnCountAsync()
+    {
+        var plugIn = new FortunePouchEventPlugIn { Configuration = FortunePouchEventConfiguration.Default };
+        var gameContext = CreateContext(typeof(FortunePouchEventPlugIn), plugIn.Configuration, 365);
+        try
+        {
+            plugIn.Configuration.Mobs =
+            [
+                new(365, 10, [FirstMap], SpawnMapStrategy.AllMaps),
+                new(365, 5, [SecondMap], SpawnMapStrategy.AllMaps),
+            ];
+            plugIn.StartByGameMaster(gameContext);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+            var first = GetLiving(await gameContext.GetMapAsync(FirstMap).ConfigureAwait(false), 365);
+            var second = GetLiving(await gameContext.GetMapAsync(SecondMap).ConfigureAwait(false), 365);
+            Assert.That((first.Count, second.Count), Is.EqualTo((10, 5)));
+
+            var killer = await CreateKillerAsync(gameContext, Guid.NewGuid(), FirstMap).ConfigureAwait(false);
+            foreach (var pouch in first)
+            {
+                await KillAsync(pouch, killer).ConfigureAwait(false);
+            }
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(plugIn.IsRunning(gameContext), Is.True, "The pouches of the second map are still there.");
+
+            foreach (var pouch in second)
+            {
+                await KillAsync(pouch, killer).ConfigureAwait(false);
+            }
+
+            await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+            Assert.That(plugIn.IsRunning(gameContext), Is.False);
         }
         finally
         {
@@ -279,7 +333,7 @@ public class GhostAndPouchEventsTest
         gameContext.Configuration.Monsters.Add(definition);
 
         config.PreStartMessageDelay = TimeSpan.Zero;
-        config.Mobs.Single().MapIds = [FirstMap, SecondMap];
+        config.Mobs = [new(config.Mobs[0].MonsterId, 10, [FirstMap, SecondMap], SpawnMapStrategy.AllMaps)];
         return gameContext;
     }
 

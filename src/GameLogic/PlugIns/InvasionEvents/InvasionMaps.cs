@@ -88,4 +88,39 @@ internal static class InvasionMaps
     /// The Kanturu Ruins map (the first Kanturu map, not the Relics).
     /// </summary>
     public const ushort KanturuRuins = 37;
+
+    /// <summary>
+    /// The Icarus map.
+    /// </summary>
+    public const ushort Icarus = 10;
+
+    /// <summary>
+    /// The Valley of Loren map.
+    /// </summary>
+    public const ushort ValleyOfLoren = 30;
+
+    /// <summary>
+    /// The Swamp of Calmness map.
+    /// </summary>
+    public const ushort SwampOfCalmness = 56;
+
+    /// <summary>
+    /// The Raklion map.
+    /// </summary>
+    public const ushort Raklion = 57;
+
+    /// <summary>
+    /// The Vulcanus map.
+    /// </summary>
+    public const ushort Vulcanus = 63;
+
+    /// <summary>
+    /// The Karutan 1 map.
+    /// </summary>
+    public const ushort Karutan1 = 80;
+
+    /// <summary>
+    /// The Karutan 2 map.
+    /// </summary>
+    public const ushort Karutan2 = 81;
 }

@@ -10,23 +10,36 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 public class FortunePouchEventConfiguration : KillAllInvasionConfiguration
 {
     /// <summary>
-    /// Gets the default configuration: 10 Fortune Pouches on Lost Tower and 10 on Dungeon at the same time,
-    /// on game servers 0 and 1, for 15 minutes or until all of them are broken. They walk around but never attack.
-    /// There is no daily time yet; a game master starts it with /startpouch.
+    /// The other ordinary maps with 5 pouches each: Lorencia, Noria, Devias, Elbeland (outside the towns), Atlans, Tarkan,
+    /// Icarus, Aida, Kanturu Ruins, Swamp of Calmness, Raklion, Vulcanus, Karutan 1 and 2 and Valley of Loren.
+    /// </summary>
+    private static readonly ushort[] OtherMaps =
+    [
+        InvasionMaps.Lorencia, InvasionMaps.Noria, InvasionMaps.Devias, InvasionMaps.Elbeland, InvasionMaps.Atlans,
+        InvasionMaps.Tarkan, InvasionMaps.Icarus, InvasionMaps.Aida, InvasionMaps.KanturuRuins, InvasionMaps.SwampOfCalmness,
+        InvasionMaps.Raklion, InvasionMaps.Vulcanus, InvasionMaps.Karutan1, InvasionMaps.Karutan2, InvasionMaps.ValleyOfLoren,
+    ];
+
+    /// <summary>
+    /// Gets the default configuration: at the same time 10 Fortune Pouches on Lost Tower and on Dungeon (spread over all
+    /// floors) and 5 on every other ordinary map, on game servers 0 and 1, for 10 minutes or until all of them are broken.
+    /// They walk around but never attack. The messages don't name the maps. There is no daily time yet; a game master
+    /// starts it with /startpouch.
     /// </summary>
     public static FortunePouchEventConfiguration Default => new()
     {
-        TaskDuration = TimeSpan.FromMinutes(15),
+        TaskDuration = TimeSpan.FromMinutes(10),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
-        StartMessage = "[{mapName}] Fortune Pouches have appeared! Catch them before they get away...",
-        EndMessage = "[{mapName}] The Fortune Pouches have disappeared.",
-        AllKilledMessage = "[{mapName}] All Fortune Pouches have been opened!",
+        StartMessage = "Fortune Pouch invasion!",
+        EndMessage = "Fortune Pouch invasion has ended.",
+        AllKilledMessage = "Fortune Pouch invasion has ended.",
         GoblinPointsPerKill = 0,
         Timetable = [],
         GameServerIds = [0, 1],
         Mobs =
         [
             new(InvasionMonsters.FortunePouch, 10, [InvasionMaps.LostTower, InvasionMaps.Dungeon], SpawnMapStrategy.AllMaps),
+            new(InvasionMonsters.FortunePouch, 5, [.. OtherMaps], SpawnMapStrategy.AllMaps),
         ],
     };
 }
