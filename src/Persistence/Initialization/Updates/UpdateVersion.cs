@@ -956,4 +956,10 @@ public enum UpdateVersion
     /// The version of the <see cref="AddSeaWormUpdatePlugIn"/>.
     /// </summary>
     AddSeaWorm = 201,
+
+    /// <summary>
+    /// The version of the <see cref="DoppelgangerChestRewardsUpdatePlugIn"/>.
+    /// Numbers 202 and 203 are taken by the open pull requests of the Ghost/Pouch and Cherry Play-Box events.
+    /// </summary>
+    DoppelgangerChestRewards = 204,
 }
