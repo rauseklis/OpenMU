@@ -920,6 +920,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("The Icarus Phoenix invasion messages name the Azure Phoenix.");
         }
 
+        if (await DoppelgangerChestRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Doppelganger reward chests got their new rewards.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
