@@ -84,7 +84,8 @@ internal class GhostAndPouchDataTest
         Assert.That((string)ghost.Designation, Is.EqualTo("Fire Flame Ghost"));
         Assert.That((ghost[Stats.Level], ghost[Stats.MaximumHealth], ghost[Stats.MinimumPhysBaseDmg], ghost[Stats.MaximumPhysBaseDmg], ghost[Stats.DefenseBase], ghost[Stats.AttackRatePvm], ghost[Stats.DefenseRatePvm]), Is.EqualTo((110f, 80000f, 400f, 450f, 400f, 1500f, 1200f)));
         AssertCompleteTable(ghost, configuration);
-        AssertGroup(ghost, "Jewel", 0.25, 0, "Jewel of Bless", "Jewel of Soul", "Jewel of Life", "Jewel of Chaos", "Jewel of Creation", "Gemstone");
+        AssertGroup(ghost, "Cherry Blossom Play-Box", 0.10, 0, "Cherry Blossom Play-Box");
+        AssertGroup(ghost, "Jewel", 0.20, 0, "Jewel of Bless", "Jewel of Soul", "Jewel of Life", "Jewel of Chaos", "Jewel of Creation", "Gemstone");
         AssertGroup(ghost, "Pink Chocolate Box", 0.12, 0, "Pink Chocolate Box");
         AssertGroup(ghost, "Blood Castle, Devil Square or Kalima Ticket (1 use)", 0.10, 0, "Blood Castle Ticket", "Devil Square Ticket", "Kalima Ticket");
         AssertGroup(ghost, "Jewel of Harmony", 0.08, 0, "Jewel of Harmony");
@@ -95,17 +96,18 @@ internal class GhostAndPouchDataTest
         AssertGroup(ghost, "Packed Gemstone (x10)", 0.01, 0, "Packed Gemstone");
         var fruits = ghost.DropItemGroups.Where(g => ((string)g.Description).Contains("Fruit", StringComparison.Ordinal)).ToList();
         Assert.That(fruits.Select(g => g.ItemLevel).OrderBy(l => l), Is.EqualTo(new byte?[] { 0, 1, 2, 3, 4 }));
-        Assert.That(fruits.All(g => g.Chance is 0.06 && g.PossibleItems.Single().Name == "Fruits"), Is.True);
+        Assert.That(fruits.All(g => g.Chance is 0.05 && g.PossibleItems.Single().Name == "Fruits"), Is.True);
 
         var pouch = configuration.Monsters.Single(m => m.Number == Pouch);
         Assert.That((string)pouch.Designation, Is.EqualTo("Fortune Pouch"));
         Assert.That((pouch[Stats.MaximumHealth], pouch[Stats.MaximumPhysBaseDmg]), Is.EqualTo((25000f, 0f)));
         AssertCompleteTable(pouch, configuration);
-        Assert.That(pouch.DropItemGroups, Has.Count.EqualTo(4));
-        AssertGroup(pouch, "Jewel of Bless", 0.25, 0, "Jewel of Bless");
-        AssertGroup(pouch, "Jewel of Soul", 0.25, 0, "Jewel of Soul");
-        AssertGroup(pouch, "Jewel of Life", 0.25, 0, "Jewel of Life");
-        AssertGroup(pouch, "Jewel of Chaos", 0.25, 0, "Jewel of Chaos");
+        Assert.That(pouch.DropItemGroups, Has.Count.EqualTo(5));
+        AssertGroup(pouch, "Jewel of Bless", 0.20, 0, "Jewel of Bless");
+        AssertGroup(pouch, "Jewel of Soul", 0.20, 0, "Jewel of Soul");
+        AssertGroup(pouch, "Jewel of Life", 0.20, 0, "Jewel of Life");
+        AssertGroup(pouch, "Jewel of Chaos", 0.20, 0, "Jewel of Chaos");
+        AssertGroup(pouch, "Cherry Blossom Play-Box", 0.20, 0, "Cherry Blossom Play-Box");
     }
 
     private static void AssertCompleteTable(MonsterDefinition monster, GameConfiguration configuration)

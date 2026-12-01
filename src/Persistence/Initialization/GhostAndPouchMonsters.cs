@@ -31,6 +31,7 @@ internal static class GhostAndPouchMonsters
     private static readonly (byte Group, short Number) JewelOfCreation = (14, 22);
     private static readonly (byte Group, short Number) Gemstone = (14, 41);
     private static readonly (byte Group, short Number) JewelOfHarmony = (14, 42);
+    private static readonly (byte Group, short Number) CherryBlossomPlayBox = (14, 84);
 
     /// <summary>
     /// Gets the monsters with their values and drop tables (the owner's choice).
@@ -47,10 +48,11 @@ internal static class GhostAndPouchMonsters
             "Fortune Pouch",
             new(100, 25000, 0, 0, 300, 0, 100, AttackRange: 1, AttackDelayMilliseconds: 2000, MoveRange: 3, ViewRange: 5),
             [
-                new("Jewel of Bless", 0.25, [JewelOfBless], 0),
-                new("Jewel of Soul", 0.25, [JewelOfSoul], 0),
-                new("Jewel of Life", 0.25, [JewelOfLife], 0),
-                new("Jewel of Chaos", 0.25, [JewelOfChaos], 0),
+                new("Jewel of Bless", 0.20, [JewelOfBless], 0),
+                new("Jewel of Soul", 0.20, [JewelOfSoul], 0),
+                new("Jewel of Life", 0.20, [JewelOfLife], 0),
+                new("Jewel of Chaos", 0.20, [JewelOfChaos], 0),
+                new("Cherry Blossom Play-Box", 0.20, [CherryBlossomPlayBox], 0),
             ]),
     ];
 
@@ -175,7 +177,8 @@ internal static class GhostAndPouchMonsters
     {
         var drops = new List<EventMonsterDrop>
         {
-            new("Jewel", 0.25, [JewelOfBless, JewelOfSoul, JewelOfLife, JewelOfChaos, JewelOfCreation, Gemstone], 0),
+            new("Jewel", 0.20, [JewelOfBless, JewelOfSoul, JewelOfLife, JewelOfChaos, JewelOfCreation, Gemstone], 0),
+            new("Cherry Blossom Play-Box", 0.10, [CherryBlossomPlayBox], 0),
             new("Pink Chocolate Box", 0.12, [(14, 32)], 0),
             new("Blood Castle, Devil Square or Kalima Ticket (1 use)", 0.10, [(13, 46), (13, 47), (13, 48)], 0),
             new("Jewel of Harmony", 0.08, [JewelOfHarmony], 0),
@@ -186,10 +189,10 @@ internal static class GhostAndPouchMonsters
             new("Packed Gemstone (x10)", 0.01, [(12, 139)], 0),
         };
 
-        // The fruit kind is its item level (0 = Strength ... 4 = Command); 30% in total, equally likely.
+        // The fruit kind is its item level (0 = Strength ... 4 = Command); 25% in total, equally likely.
         for (byte kind = 0; kind < 5; kind++)
         {
-            drops.Add(new($"Fruit (kind {kind})", 0.06, [(13, 15)], kind));
+            drops.Add(new($"Fruit (kind {kind})", 0.05, [(13, 15)], kind));
         }
 
         return drops;
