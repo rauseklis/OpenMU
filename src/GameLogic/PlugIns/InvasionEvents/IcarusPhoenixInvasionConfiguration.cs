@@ -122,7 +122,7 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// <summary>
     /// Gets or sets the number of Loch's Feathers which the event hands out.
     /// </summary>
-    [Display(Name = "Feather Count", Description = "The top damage dealer gets the first one, the others are drawn by lot.", Order = 19)]
+    [Display(Name = "Feather Count", Description = "The top damage dealer gets the first one into the inventory; the others fall on the ground, one for each other participant.", Order = 19)]
     public int FeatherCount { get; set; } = 3;
 
     /// <summary>
@@ -130,6 +130,12 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// </summary>
     [Display(Name = "Minimum Damage Share", Description = "0.25 = 25 % of the maximum health of the Phoenix.", Order = 20)]
     public double MinimumDamageShare { get; set; } = 0.25;
+
+    /// <summary>
+    /// Gets or sets the share of the boss's health which another player has to deal to count as a participant, who adds a feather on the ground.
+    /// </summary>
+    [Display(Name = "Participation Share", Description = "0.05 = 5 % of the maximum health of the boss. Each other player with at least this much damage adds one feather on the ground.", Order = 41)]
+    public double ParticipationShare { get; set; } = 0.05;
 
     /// <summary>
     /// Gets or sets the maximum health of an angel.
@@ -232,4 +238,10 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// </summary>
     [Display(Name = "Phoenix Killed Without Winner Message", Order = 37)]
     public LocalizedString PhoenixKilledNoWinnerMessage { get; set; } = "[{mapName}] The Azure Phoenix has been defeated, but nobody dealt enough damage to earn Loch's Feather.";
+
+    /// <summary>
+    /// Gets or sets the message shown when feathers fell on the ground; <c>{count}</c> is the number of feathers.
+    /// </summary>
+    [Display(Name = "Feathers On The Ground Message", Order = 42)]
+    public LocalizedString FeathersOnGroundMessage { get; set; } = "[{mapName}] {count} more Loch's Feather(s) fell on the ground - fight for them!";
 }

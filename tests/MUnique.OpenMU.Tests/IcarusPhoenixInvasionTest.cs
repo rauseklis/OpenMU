@@ -51,6 +51,7 @@ public class IcarusPhoenixInvasionTest
         Assert.That(config.FacingDirection, Is.EqualTo(Direction.SouthWest), "Towards the corridor entrance.");
         Assert.That(config.FeatherCount, Is.EqualTo(3));
         Assert.That(config.MinimumDamageShare, Is.EqualTo(0.25));
+        Assert.That(config.ParticipationShare, Is.EqualTo(0.05));
         Assert.That(config.DarkHorseSpiritChance, Is.EqualTo(0.001));
         Assert.That(config.DarkRavenSpiritChance, Is.EqualTo(0.001));
         Assert.That(config.CrestOfMonarchChance, Is.EqualTo(0.001));
@@ -157,11 +158,11 @@ public class IcarusPhoenixInvasionTest
     }
 
     /// <summary>
-    /// The feathers go to the top damage dealer and, by lot, to the other qualified players; nobody below the threshold
-    /// gets one, and the event ends.
+    /// The top damage dealer gets a feather into the inventory, each other participant adds one on the ground;
+    /// players below the thresholds add nothing, and the event ends.
     /// </summary>
     [Test]
-    public async ValueTask PhoenixKill_PaysFeathers_ToQualifiedPlayersOnlyAsync()
+    public async ValueTask PhoenixKill_TopPlayerGetsFeather_OthersFightForGroundFeathersAsync()
     {
         var (gameContext, plugIn) = CreateContextAndPlugIn();
         try
@@ -176,15 +177,17 @@ public class IcarusPhoenixInvasionTest
             var hit = (uint damage) => new HitInfo(damage, 0, DamageAttributes.Undefined);
             plugIn.AttackableGotHit(phoenix, top, hit(400));
             plugIn.AttackableGotHit(phoenix, second, hit(300));
-            plugIn.AttackableGotHit(phoenix, low, hit(50));
+            plugIn.AttackableGotHit(phoenix, low, hit(40));
 
             await KillAsync(phoenix, top).ConfigureAwait(false);
             await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
 
             Assert.That(plugIn.IsRunning(gameContext), Is.False, "Killing the Phoenix ends the event.");
-            Assert.That(CountFeathers(top), Is.EqualTo(1));
-            Assert.That(CountFeathers(second), Is.EqualTo(1));
-            Assert.That(CountFeathers(low), Is.Zero, "Below 25 % of the Phoenix's health.");
+            Assert.That(CountFeathers(top), Is.EqualTo(1), "The top damage dealer gets it directly.");
+            Assert.That(CountFeathers(second), Is.Zero, "The others have to fight for the ground feathers.");
+            Assert.That(CountFeathers(low), Is.Zero);
+            var ground = map.GetDropsInRange(phoenix.Position, 5).OfType<DroppedItem>().Where(d => d.Item.Definition!.Group == 13 && d.Item.Definition.Number == 14).ToList();
+            Assert.That(ground, Has.Count.EqualTo(1), "One more participant (second) adds one feather on the ground; low dealt less than 5 %.");
             Assert.That(GetLiving(map, 1121, 1114, 1115, 1116, 1117, 1118), Is.Empty, "Everything is cleaned up.");
         }
         finally
