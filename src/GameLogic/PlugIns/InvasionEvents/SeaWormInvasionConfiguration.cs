@@ -4,18 +4,15 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
-using System.ComponentModel.DataAnnotations;
-using MUnique.OpenMU.Interfaces;
-
 /// <summary>
 /// Configuration of the <see cref="SeaWormInvasionPlugIn"/>.
 /// </summary>
-public class SeaWormInvasionConfiguration : PeriodicInvasionConfiguration
+public class SeaWormInvasionConfiguration : KillAllInvasionConfiguration
 {
     /// <summary>
-    /// Gets the default configuration: 10 Sea Worms spread over Atlans, outside the <see cref="ForbiddenSpawnZones"/>,
-    /// on game servers 0 and 1, for 14 minutes or until all of them are killed. There is no daily time yet;
-    /// a game master starts it with /startseaworm.
+    /// Gets the default configuration: 10 Sea Worms spread over Atlans, outside the forbidden spawn zones,
+    /// on game servers 0 and 1, for 14 minutes or until all of them are killed; each kill gives the killer
+    /// 10 Goblin Points. There is no daily time yet; a game master starts it with /startseaworm.
     /// </summary>
     public static SeaWormInvasionConfiguration Default => new()
     {
@@ -23,6 +20,8 @@ public class SeaWormInvasionConfiguration : PeriodicInvasionConfiguration
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
         StartMessage = "[{mapName}] Sea Worm invasion! The deep waters stir...",
         EndMessage = "[{mapName}] Sea Worm invasion has ended.",
+        AllKilledMessage = "[{mapName}] All Sea Worms have been defeated! The waters are calm again.",
+        GoblinPointsPerKill = 10,
         Timetable = [],
         GameServerIds = [0, 1],
         Mobs =
@@ -31,45 +30,6 @@ public class SeaWormInvasionConfiguration : PeriodicInvasionConfiguration
         ],
         ForbiddenSpawnZones = CreateDefaultForbiddenZones(),
     };
-
-    /// <summary>
-    /// Gets or sets the ids of the game servers on which the event runs.
-    /// When empty, it runs on every game server.
-    /// </summary>
-    [Display(Name = "Game Server Ids", Description = "The event runs only on these game servers (empty = all).", Order = 8)]
-    public IList<byte> GameServerIds { get; set; } = [];
-
-    /// <summary>
-    /// Gets or sets the message which is shown instead of the end message when the event ends
-    /// because all Sea Worms were killed.
-    /// </summary>
-    [Display(Name = "All Killed Message", Order = 9)]
-    public LocalizedString AllKilledMessage { get; set; } = "[{mapName}] All Sea Worms have been defeated! The waters are calm again.";
-
-    /// <summary>
-    /// Gets or sets the Goblin Points which the killer of an event monster gets for each kill.
-    /// </summary>
-    [Display(Name = "Goblin Points Per Kill", Description = "The killer gets these Goblin Points (Cash Shop) for each killed event monster. 0 = none.", Order = 10)]
-    public int GoblinPointsPerKill { get; set; } = 10;
-
-    /// <summary>
-    /// Gets or sets the ids of the game servers on which the event monsters are weaker.
-    /// </summary>
-    [Display(Name = "Weaker On Game Server Ids", Description = "On these game servers the event monsters have only the 'Weaker Strength' percentage of their values.", Order = 11)]
-    public IList<byte> WeakerGameServerIds { get; set; } = [];
-
-    /// <summary>
-    /// Gets or sets the percentage of health, damage, defense, attack rate and defense rate which the
-    /// event monsters have on the <see cref="WeakerGameServerIds"/> (50 = half).
-    /// </summary>
-    [Display(Name = "Weaker Strength (%)", Description = "Health, damage, defense, attack rate and defense rate in percent of the normal values (50 = half).", Order = 12)]
-    public float WeakerStrengthPercentage { get; set; } = 50;
-
-    /// <summary>
-    /// Gets or sets the rectangles (per map) in which the event monsters must not spawn.
-    /// </summary>
-    [Display(Name = "Forbidden Spawn Zones", Description = "Rectangles (per map id) where the event monsters must not spawn.", Order = 13)]
-    public IList<SpawnForbiddenZone> ForbiddenSpawnZones { get; set; } = CreateDefaultForbiddenZones();
 
     /// <summary>
     /// The default forbidden spawn zones on Atlans (map 7), as the owner drew them on the map: the area around

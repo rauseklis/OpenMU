@@ -104,7 +104,7 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
                 Y2 = spawnPoint.Value.Y,
             };
 
-            var intelligence = new BasicMonsterIntelligence();
+            var intelligence = this.CreateIntelligence(monsterDefinition);
             var monster = new Monster(
                 area,
                 monsterDefinition,
@@ -130,6 +130,13 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
             this.OnMonsterCreated(monster, state);
         }
     }
+
+    /// <summary>
+    /// Creates the intelligence (behaviour) of a spawned monster of this invasion.
+    /// </summary>
+    /// <param name="monsterDefinition">The definition of the monster.</param>
+    /// <returns>The intelligence.</returns>
+    protected virtual BasicMonsterIntelligence CreateIntelligence(MonsterDefinition monsterDefinition) => new();
 
     /// <summary>
     /// Called before a monster of this invasion is initialized (and gets its health), e.g. to change its attributes.

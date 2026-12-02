@@ -32,6 +32,7 @@ internal class InvasionMobsInitialization : Version095d.InvasionMobsInitializati
         this.InitializeWhiteWizardInvasionMobs();
         ArenaWarriorMonsters.AddMissing(this.Context, this.GameConfiguration);
         DarkSkeletonMonsters.AddMissing(this.Context, this.GameConfiguration);
+        GhostAndPouchMonsters.AddMissing(this.Context, this.GameConfiguration);
     }
 
     /// <inheritdoc />
