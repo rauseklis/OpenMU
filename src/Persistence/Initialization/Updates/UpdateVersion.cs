@@ -953,8 +953,13 @@ public enum UpdateVersion
     AzurePhoenixMessages = 200,
 
     /// <summary>
+    /// The version of the <see cref="AddSeaWormUpdatePlugIn"/>.
+    /// </summary>
+    AddSeaWorm = 201,
+
+    /// <summary>
     /// The version of the <see cref="DoppelgangerChestRewardsUpdatePlugIn"/>.
-    /// Numbers 201 to 203 are taken by the open pull requests of the Sea Worm, Ghost/Pouch and Cherry Play-Box events.
+    /// Numbers 202 and 203 are taken by the open pull requests of the Ghost/Pouch and Cherry Play-Box events.
     /// </summary>
     DoppelgangerChestRewards = 204,
 }
