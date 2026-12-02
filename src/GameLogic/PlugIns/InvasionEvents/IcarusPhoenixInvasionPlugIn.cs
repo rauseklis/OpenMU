@@ -147,6 +147,12 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
     }
 
     /// <summary>
+    /// Gets Latvia's time zone with the European rules (UTC+2, UTC+3 from the last Sunday of March, 01:00 UTC,
+    /// to the last Sunday of October, 01:00 UTC), for systems which have no time zone data.
+    /// </summary>
+    internal static TimeZoneInfo BuiltInRigaTimeZone { get; } = CreateRigaTimeZone();
+
+    /// <summary>
     /// Determines whether the battle announcement is due at the given time.
     /// </summary>
     /// <param name="configuration">The configuration.</param>
@@ -331,6 +337,17 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         state.RemovedNormalMonsters.Clear();
     }
 
+    private static TimeZoneInfo CreateRigaTimeZone()
+    {
+        var rule = TimeZoneInfo.AdjustmentRule.CreateAdjustmentRule(
+            DateTime.MinValue.Date,
+            DateTime.MaxValue.Date,
+            TimeSpan.FromHours(1),
+            TimeZoneInfo.TransitionTime.CreateFloatingDateRule(new DateTime(1, 1, 1, 3, 0, 0), 3, 5, DayOfWeek.Sunday),
+            TimeZoneInfo.TransitionTime.CreateFloatingDateRule(new DateTime(1, 1, 1, 4, 0, 0), 10, 5, DayOfWeek.Sunday));
+        return TimeZoneInfo.CreateCustomTimeZone("Europe/Riga", TimeSpan.FromHours(2), "Riga", "Riga standard time", "Riga summer time", [rule]);
+    }
+
     private static TimeZoneInfo ResolveTimeZone(string? timeZoneId, TimeZoneInfo fallback)
     {
         if (string.IsNullOrWhiteSpace(timeZoneId))
@@ -344,7 +361,8 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
         }
         catch (Exception ex) when (ex is TimeZoneNotFoundException or InvalidTimeZoneException)
         {
-            return fallback;
+            // The live server runs in a container without time zone data: Latvia's rules are built in.
+            return string.Equals(timeZoneId, "Europe/Riga", StringComparison.OrdinalIgnoreCase) ? BuiltInRigaTimeZone : fallback;
         }
     }
 
