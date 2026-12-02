@@ -16,90 +16,87 @@ public class PhoenixRewardDrawTest
 
     private const double Share = 0.25;
 
+    private const double Participation = 0.05;
+
     /// <summary>
-    /// Nobody reached the minimum damage, so nobody gets a feather.
+    /// Nobody reached the minimum damage, so nobody gets a feather and nothing falls on the ground.
     /// </summary>
     [Test]
-    public void NobodyQualifies_ReturnsEmpty()
+    public void NobodyQualifies_GivesNothing()
     {
         var damage = new Dictionary<string, long> { ["a"] = 249_999, ["b"] = 1 };
 
-        Assert.That(PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 3, _ => 0), Is.Empty);
+        var reward = PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3);
+
+        Assert.That(reward.Winner, Is.Null);
+        Assert.That(reward.GroundFeathers, Is.Zero);
     }
 
     /// <summary>
-    /// One qualifier gets exactly one feather.
+    /// A player who fought alone gets exactly one feather, and nothing is dropped.
     /// </summary>
     [Test]
-    public void OneQualifier_GetsOnlyOneFeather()
+    public void OnePlayerAlone_GetsOneFeather_NothingOnTheGround()
     {
-        var damage = new Dictionary<string, long> { ["a"] = 300_000, ["b"] = 100 };
+        var damage = new Dictionary<string, long> { ["a"] = 1_000_000 };
 
-        Assert.That(PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 3, _ => 0), Is.EqualTo(new[] { "a" }));
+        var reward = PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3);
+
+        Assert.That(reward.Winner, Is.EqualTo("a"));
+        Assert.That(reward.GroundFeathers, Is.Zero);
     }
 
     /// <summary>
-    /// The top damage dealer always gets the first feather.
+    /// The top damage dealer is the winner, and one feather falls for each other participant, at most two.
     /// </summary>
     [Test]
-    public void TopDamageAlwaysWinsFirst()
+    public void TopDamageWins_AndEachOtherParticipantAddsAGroundFeather()
     {
-        var damage = new Dictionary<string, long> { ["low"] = 260_000, ["top"] = 400_000, ["mid"] = 300_000 };
+        var damage = new Dictionary<string, long> { ["low"] = 60_000, ["top"] = 400_000, ["mid"] = 300_000, ["tiny"] = 49_999 };
 
-        var winners = PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 3, n => n - 1);
+        var reward = PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3);
 
-        Assert.That(winners[0], Is.EqualTo("top"));
+        Assert.That(reward.Winner, Is.EqualTo("top"));
+        Assert.That(reward.GroundFeathers, Is.EqualTo(2), "mid and low took part, tiny did not.");
+
+        damage.Remove("low");
+        Assert.That(PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3).GroundFeathers, Is.EqualTo(1));
     }
 
     /// <summary>
-    /// Nobody wins twice and there are never more winners than feathers.
+    /// There are never more feathers than the feather count.
     /// </summary>
     [Test]
-    public void NoDuplicates_AndAtMostFeatherCount()
+    public void GroundFeathers_AreCappedByTheFeatherCount()
     {
-        var damage = new Dictionary<string, long> { ["a"] = 250_000, ["b"] = 250_000, ["c"] = 250_000, ["d"] = 250_000 };
+        var damage = new Dictionary<string, long> { ["a"] = 400_000, ["b"] = 200_000, ["c"] = 200_000, ["d"] = 200_000, ["e"] = 200_000 };
 
-        var winners = PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 3, _ => 0);
-
-        Assert.That(winners, Has.Count.EqualTo(3));
-        Assert.That(winners.Distinct().Count(), Is.EqualTo(3));
+        Assert.That(PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3).GroundFeathers, Is.EqualTo(2));
+        Assert.That(PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 1).GroundFeathers, Is.Zero);
     }
 
     /// <summary>
-    /// The lottery for the remaining feathers is weighted by the dealt damage.
+    /// The thresholds are inclusive.
     /// </summary>
     [Test]
-    public void LotteryIsWeightedByDamage()
+    public void Thresholds_AreInclusive()
     {
-        var damage = new Dictionary<string, long> { ["top"] = 400_000, ["big"] = 300_000, ["small"] = 250_000 };
+        var damage = new Dictionary<string, long> { ["a"] = 250_000, ["b"] = 50_000 };
 
-        // After "top", the remaining weights are big=300_000 and small=250_000 (ordered by damage).
-        var pickBig = PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 2, _ => 0);
-        var pickSmall = PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 2, n => n - 1);
+        var reward = PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 3);
 
-        Assert.That(pickBig, Is.EqualTo(new[] { "top", "big" }));
-        Assert.That(pickSmall, Is.EqualTo(new[] { "top", "small" }));
+        Assert.That(reward.Winner, Is.EqualTo("a"));
+        Assert.That(reward.GroundFeathers, Is.EqualTo(1));
     }
 
     /// <summary>
-    /// Exactly the minimum share qualifies.
+    /// Without feathers there is no reward.
     /// </summary>
     [Test]
-    public void ThresholdIsInclusive()
-    {
-        var damage = new Dictionary<string, long> { ["a"] = 250_000 };
-
-        Assert.That(PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 3, _ => 0), Is.EqualTo(new[] { "a" }));
-    }
-
-    /// <summary>
-    /// Without feathers there are no winners.
-    /// </summary>
-    [Test]
-    public void NonPositiveFeatherCount_ReturnsEmpty()
+    public void NonPositiveFeatherCount_GivesNothing()
     {
         var damage = new Dictionary<string, long> { ["a"] = 900_000 };
 
-        Assert.That(PhoenixRewardDraw.SelectWinners(damage, MaxHealth, Share, 0, _ => 0), Is.Empty);
+        Assert.That(PhoenixRewardDraw.Decide(damage, MaxHealth, Share, Participation, 0).Winner, Is.Null);
     }
 }

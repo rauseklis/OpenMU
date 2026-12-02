@@ -5,67 +5,46 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
 /// <summary>
-/// Decides who gets the Loch's Feathers when the event Phoenix is killed: the player with the most damage
-/// gets the first one, the others are drawn by lot, weighted by the damage which they dealt.
+/// The outcome of the Phoenix reward decision.
+/// </summary>
+/// <typeparam name="TKey">The type which identifies a player.</typeparam>
+/// <param name="Winner">The player with the most damage, who gets a feather directly into the inventory; <c>null</c> if nobody qualified.</param>
+/// <param name="GroundFeathers">The number of feathers which fall on the ground for everybody to fight over.</param>
+public readonly record struct PhoenixReward<TKey>(TKey? Winner, int GroundFeathers)
+    where TKey : class;
+
+/// <summary>
+/// Decides who gets the Loch's Feathers when the event boss is killed: the player with the most damage (if it is at least
+/// the minimum share of the boss's health) is guaranteed the first one in the inventory; every other player who took a real
+/// part in the fight adds one more feather which falls on the ground, up to the feather count.
 /// </summary>
 public static class PhoenixRewardDraw
 {
     /// <summary>
-    /// Selects the winners.
+    /// Decides the reward.
     /// </summary>
     /// <typeparam name="TKey">The type which identifies a player.</typeparam>
-    /// <param name="damage">The damage which each player dealt to the Phoenix.</param>
-    /// <param name="phoenixMaxHealth">The maximum health of the Phoenix.</param>
-    /// <param name="minimumShare">The share of the maximum health (0.25 = 25 %) which a player has to deal to qualify, inclusive.</param>
-    /// <param name="featherCount">The maximum number of feathers. Unclaimed ones are simply not created.</param>
-    /// <param name="nextInt">Returns a random number from 0 up to, but excluding, the given number.</param>
-    /// <returns>The winners; the first one is the top damage dealer. Nobody appears twice.</returns>
-    public static IReadOnlyList<TKey> SelectWinners<TKey>(IReadOnlyDictionary<TKey, long> damage, long phoenixMaxHealth, double minimumShare, int featherCount, Func<int, int> nextInt)
-        where TKey : notnull
+    /// <param name="damage">The damage which each player dealt to the boss.</param>
+    /// <param name="bossMaxHealth">The maximum health of the boss.</param>
+    /// <param name="minimumShare">The share of the maximum health (0.25 = 25 %) which the top player has to deal, inclusive.</param>
+    /// <param name="participationShare">The share of the maximum health which another player has to deal to count as a participant, inclusive.</param>
+    /// <param name="featherCount">The total number of feathers (the one for the winner included).</param>
+    /// <returns>The winner and the number of feathers on the ground.</returns>
+    public static PhoenixReward<TKey> Decide<TKey>(IReadOnlyDictionary<TKey, long> damage, long bossMaxHealth, double minimumShare, double participationShare, int featherCount)
+        where TKey : class
     {
-        if (featherCount <= 0)
+        if (featherCount <= 0 || damage.Count == 0)
         {
-            return [];
+            return default;
         }
 
-        var threshold = minimumShare * phoenixMaxHealth;
-        var candidates = damage
-            .Where(pair => pair.Value > 0 && pair.Value >= threshold)
-            .OrderByDescending(pair => pair.Value)
-            .ToList();
-
-        var winners = new List<TKey>(featherCount);
-        if (candidates.Count == 0)
+        var top = damage.OrderByDescending(pair => pair.Value).First();
+        if (top.Value <= 0 || top.Value < minimumShare * bossMaxHealth)
         {
-            return winners;
+            return default;
         }
 
-        winners.Add(candidates[0].Key);
-        candidates.RemoveAt(0);
-
-        while (winners.Count < featherCount && candidates.Count > 0)
-        {
-            // Scaled down so that the total always fits into an int.
-            var total = candidates.Sum(pair => pair.Value / 1000 + 1);
-            var roll = nextInt((int)Math.Min(total, int.MaxValue));
-            var index = 0;
-            long cumulative = 0;
-            for (var i = 0; i < candidates.Count; i++)
-            {
-                cumulative += (candidates[i].Value / 1000) + 1;
-                if (roll < cumulative)
-                {
-                    index = i;
-                    break;
-                }
-
-                index = i;
-            }
-
-            winners.Add(candidates[index].Key);
-            candidates.RemoveAt(index);
-        }
-
-        return winners;
+        var participants = damage.Count(pair => !ReferenceEquals(pair.Key, top.Key) && pair.Value > 0 && pair.Value >= participationShare * bossMaxHealth);
+        return new PhoenixReward<TKey>(top.Key, Math.Min(featherCount - 1, participants));
     }
 }

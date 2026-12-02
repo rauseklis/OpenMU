@@ -553,22 +553,37 @@ public sealed class IcarusPhoenixInvasionPlugIn : BaseInvasionPlugIn<IcarusPhoen
             .Where(pair => pair.Key.CurrentMap is not null && !pair.Key.PlayerState.CurrentState.IsDisconnectedOrFinished())
             .ToDictionary(pair => pair.Key, pair => pair.Value);
 
-        var winners = PhoenixRewardDraw.SelectWinners(online, (long)maxHealth, config.MinimumDamageShare, config.FeatherCount, Random.Shared.Next);
+        var reward = PhoenixRewardDraw.Decide(online, (long)maxHealth, config.MinimumDamageShare, config.ParticipationShare, config.FeatherCount);
         var logger = context.LoggerFactory.CreateLogger<IcarusPhoenixInvasionPlugIn>();
-        foreach (var winner in winners)
+        if (reward.Winner is not { } winner)
         {
-            logger.LogInformation("Icarus Phoenix invasion: Loch's Feather goes to {Winner} ({Damage} damage).", winner.Name, online[winner]);
-            if (definition is not null)
-            {
-                await GiveFeatherAsync(winner, definition).ConfigureAwait(false);
-            }
+            await this.BroadcastTextAsync(state, (string)config.PhoenixKilledNoWinnerMessage).ConfigureAwait(false);
+            return;
         }
 
-        var names = string.Join(", ", winners.Select(w => w.Name));
-        var message = winners.Count > 0
-            ? ((string)config.PhoenixKilledMessage).Replace("{winners}", names, StringComparison.Ordinal)
-            : (string)config.PhoenixKilledNoWinnerMessage;
-        await this.BroadcastTextAsync(state, message).ConfigureAwait(false);
+        logger.LogInformation("Icarus Phoenix invasion: Loch's Feather goes to {Winner} ({Damage} damage); {Ground} more fall on the ground.", winner.Name, online[winner], reward.GroundFeathers);
+        if (definition is not null)
+        {
+            await GiveFeatherAsync(winner, definition).ConfigureAwait(false);
+        }
+
+        await this.BroadcastTextAsync(state, ((string)config.PhoenixKilledMessage).Replace("{winners}", winner.Name, StringComparison.Ordinal)).ConfigureAwait(false);
+        if (reward.GroundFeathers > 0 && definition is not null && state.Phoenix is { CurrentMap: { } map } phoenix)
+        {
+            await DropFeathersOnGroundAsync(map, phoenix.Position, definition, reward.GroundFeathers).ConfigureAwait(false);
+            await this.BroadcastTextAsync(state, ((string)config.FeathersOnGroundMessage).Replace("{count}", reward.GroundFeathers.ToString(System.Globalization.CultureInfo.InvariantCulture), StringComparison.Ordinal)).ConfigureAwait(false);
+        }
+    }
+
+    private static async ValueTask DropFeathersOnGroundAsync(GameMap map, Point center, ItemDefinition definition, int count)
+    {
+        for (var i = 0; i < count; i++)
+        {
+            // Without owners: everybody can pick them up at once.
+            var position = map.Terrain.GetRandomCoordinate(center, 2);
+            var item = new TemporaryItem { Definition = definition, Durability = definition.Durability };
+            await map.AddAsync(new DroppedItem(item, position, map, null, null)).ConfigureAwait(false);
+        }
     }
 
     private static async ValueTask GiveFeatherAsync(Player player, ItemDefinition definition)
