@@ -72,6 +72,22 @@ public class IcarusPhoenixInvasionTest
     }
 
     /// <summary>
+    /// Without time zone data (the live container) Latvia's own rules are used: 20:00 in winter is 18:00 UTC, in summer 17:00 UTC.
+    /// </summary>
+    [Test]
+    public void BuiltInRigaTimeZone_FollowsTheEuropeanRules()
+    {
+        var zone = IcarusPhoenixInvasionPlugIn.BuiltInRigaTimeZone;
+
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 12, 1, 18, 0, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(2)));
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 7, 1, 17, 0, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(3)));
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 3, 29, 0, 59, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(2)), "before the change");
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 3, 29, 1, 1, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(3)), "after the change");
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 10, 25, 0, 59, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(3)));
+        Assert.That(zone.GetUtcOffset(new DateTime(2026, 10, 25, 1, 1, 0, DateTimeKind.Utc)), Is.EqualTo(TimeSpan.FromHours(2)));
+    }
+
+    /// <summary>
     /// An unknown time zone id falls back to the server time zone.
     /// </summary>
     [Test]
