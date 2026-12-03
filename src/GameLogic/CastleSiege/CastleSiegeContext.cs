@@ -897,6 +897,14 @@ public class CastleSiegeContext : IEventStateProvider
     private async ValueTask<CastleSiegeData> CreateDataAsync()
     {
         using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeData), false, this._gameContext.Configuration);
+
+        // Guard against creating a second row for this server (e.g. a re-entrant load): reuse an existing one.
+        if ((await context.GetAsync<CastleSiegeData>().ConfigureAwait(false))
+            .FirstOrDefault(existingData => existingData.GameServerId == this.GameServerId) is { } existing)
+        {
+            return existing;
+        }
+
         var data = context.CreateNew<CastleSiegeData>();
         data.GameServerId = this.GameServerId;
         await context.SaveChangesAsync().ConfigureAwait(false);
