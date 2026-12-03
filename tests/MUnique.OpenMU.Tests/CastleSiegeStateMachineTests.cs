@@ -607,6 +607,37 @@ public class CastleSiegeStateMachineTests
         Assert.That(plugIn.GetContext(gameContext.Object), Is.Null);
     }
 
+    /// <summary>
+    /// Verifies that the GM reset (the end of the cycle) works during a running battle: the battle stops,
+    /// the registrations are removed and a new guild registration starts at once.
+    /// </summary>
+    [Test]
+    public async ValueTask ResetDuringBattleStartsNewRegistrationAsync()
+    {
+        var fixture = await CreateFixtureAsync().ConfigureAwait(false);
+        var timeProvider = new ManualTimeProvider(new DateTimeOffset(2026, 8, 5, 12, 0, 0, TimeSpan.Zero));
+        var plugIn = new CastleSiegePlugIn(timeProvider);
+        var administration = new CastleSiegeAdministration(plugIn);
+        await plugIn.ExecuteTaskAsync(fixture.GameContext.Object).ConfigureAwait(false);
+        var context = plugIn.GetContext(fixture.GameContext.Object)!;
+        Assert.That(context.RegisteredGuilds, Is.Not.Empty);
+
+        administration.ForceState(fixture.GameContext.Object, CastleSiegeState.Start);
+        await plugIn.ExecuteTaskAsync(fixture.GameContext.Object).ConfigureAwait(false);
+        Assert.That(context.CurrentState, Is.EqualTo(CastleSiegeState.Start));
+
+        var result = administration.ForceState(fixture.GameContext.Object, CastleSiegeState.EndCycle);
+        await plugIn.ExecuteTaskAsync(fixture.GameContext.Object).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.IsSuccess, Is.True);
+            Assert.That(context.CurrentState, Is.EqualTo(CastleSiegeState.RegisterGuild));
+            Assert.That(context.RegisteredGuilds, Is.Empty);
+            Assert.That(context.StateEndTimeUtc, Is.GreaterThan(timeProvider.GetUtcNow().UtcDateTime));
+        });
+    }
+
     private static IEnumerable<CastleSiegeStateScheduleEntry> CreateSchedule()
     {
         yield return CreateScheduleEntry(CastleSiegeState.Idle1, DayOfWeek.Sunday, 0, 0);

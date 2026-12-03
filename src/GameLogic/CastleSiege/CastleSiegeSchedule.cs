@@ -19,10 +19,12 @@ internal sealed class CastleSiegeSchedule
     /// Initializes a new instance of the <see cref="CastleSiegeSchedule"/> class.
     /// </summary>
     /// <param name="entries">The configured state schedule.</param>
-    public CastleSiegeSchedule(IEnumerable<CastleSiegeStateScheduleEntry> entries)
+    /// <param name="dayShift">The number of days by which every state is moved later, wrapping around the week.</param>
+    public CastleSiegeSchedule(IEnumerable<CastleSiegeStateScheduleEntry> entries, int dayShift = 0)
     {
+        var shift = TimeSpan.FromDays(((dayShift % 7) + 7) % 7);
         this._states = entries
-            .Select(entry => new ScheduledState(entry.State, GetStartOfWeek(entry)))
+            .Select(entry => new ScheduledState(entry.State, ShiftWithinWeek(GetStartOfWeek(entry), shift)))
             .OrderBy(entry => entry.StartOfWeek)
             .ToList();
 
@@ -174,6 +176,12 @@ internal sealed class CastleSiegeSchedule
         return TimeSpan.FromDays((int)entry.DayOfWeek)
                + TimeSpan.FromHours(entry.Hour)
                + TimeSpan.FromMinutes(entry.Minute);
+    }
+
+    private static TimeSpan ShiftWithinWeek(TimeSpan startOfWeek, TimeSpan shift)
+    {
+        var shifted = startOfWeek + shift;
+        return shifted >= WeekDuration ? shifted - WeekDuration : shifted;
     }
 
     private static DateTime EnsureUtc(DateTime value)

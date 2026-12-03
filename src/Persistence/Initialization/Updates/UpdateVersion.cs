@@ -982,4 +982,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddIllusionTempleDataUpdatePlugIn"/>.
     /// </summary>
     AddIllusionTempleData = 206,
+
+    /// <summary>
+    /// The version of the <see cref="CastleSiegePerServerUpdatePlugIn"/>.
+    /// </summary>
+    CastleSiegePerServer = 207,
 }

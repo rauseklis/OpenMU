@@ -70,7 +70,8 @@ internal static class CastleSiegeExtensions
     /// <param name="builder">The builder.</param>
     public static void Apply(this EntityTypeBuilder<CastleSiegeNpcState> builder)
     {
-        builder.HasIndex(state => new { state.MonsterNumber, state.InstanceId }).IsUnique();
+        // Every game server has its own castle, so the gates and statues are unique per castle only.
+        builder.HasIndex("CastleSiegeDataId", nameof(CastleSiegeNpcState.MonsterNumber), nameof(CastleSiegeNpcState.InstanceId)).IsUnique();
     }
 
     /// <summary>

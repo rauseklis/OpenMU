@@ -84,6 +84,8 @@ public class EntityDataContext : ExtendedTypeContext
             entity.Property(e => e.SmallBonusDropsEnabled).HasDefaultValue(false);
             entity.Property(e => e.FruitNpcSaleDisabled).HasDefaultValue(false);
             entity.Property(e => e.RequestFilterDisabled).HasDefaultValue(false);
+            entity.Property(e => e.CastleSiegeDayShift).HasDefaultValue((byte)0);
+            entity.Property(e => e.CastleSiegeCrownWithoutSwitches).HasDefaultValue(false);
         });
         modelBuilder.Entity<ConfigurationUpdate>().Apply();
         modelBuilder.Entity<ConfigurationUpdateState>();

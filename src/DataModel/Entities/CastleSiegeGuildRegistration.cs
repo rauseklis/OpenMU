@@ -17,6 +17,11 @@ public class CastleSiegeGuildRegistration
     public Guid Id { get; set; }
 
     /// <summary>
+    /// Gets or sets the id of the game server on which the guild registered for the siege.
+    /// </summary>
+    public byte GameServerId { get; set; }
+
+    /// <summary>
     /// Gets or sets the persistent identifier of the registered guild.
     /// </summary>
     public Guid GuildId { get; set; }

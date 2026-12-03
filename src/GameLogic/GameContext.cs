@@ -125,6 +125,15 @@ public class GameContext : AsyncDisposable, IGameContext
     public virtual bool RequestFilterDisabled => false;
 
     /// <inheritdoc />
+    public virtual byte CastleSiegeDayShift => 0;
+
+    /// <inheritdoc />
+    public virtual int? CastleSiegeRegisterMinMembers => null;
+
+    /// <inheritdoc />
+    public virtual bool CastleSiegeCrownWithoutSwitches => false;
+
+    /// <inheritdoc />
     public virtual bool PvpEnabled { get; }
 
     /// <inheritdoc/>
