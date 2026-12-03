@@ -786,12 +786,10 @@ public sealed class IllusionTempleContext : MiniGameContext
 
     /// <inheritdoc />
     /// <remarks>
-    /// The rewards are only granted to the members of the leading team, which <see cref="IsWinner"/>
-    /// reports to the reward conditions of the mini game definition - the definition then only decides
-    /// what the winners receive. On a draw, nobody wins and nobody is rewarded.
-    /// Experience is granted right away, so it can be reported in the result packet - the remaining
-    /// reward types (e.g. an item drop) are granted later, when the player actually claims them via
-    /// <see cref="ClaimRewardAsync"/>.
+    /// The rewards are only granted to the members of the leading team (see <see cref="IsWinner"/>). On a draw,
+    /// nobody wins and nobody is rewarded. Each winner gets his experience (reported in the result packet) and
+    /// his items (into the Jewel Bank) right away, so nothing is lost if he closes the result dialog without
+    /// claiming or just leaves.
     /// </remarks>
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
