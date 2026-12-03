@@ -935,6 +935,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("The Doppelganger reward chests got their new rewards.");
         }
 
+        if (await ImperialGuardianDataInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Imperial Guardian event data.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

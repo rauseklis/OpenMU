@@ -13,6 +13,11 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 internal class EventTicketItems : InitializerBase
 {
     /// <summary>
+    /// The minimum monster level, from which on the suspicious scrap of paper drops: the level of the weakest monster of Tarkan (Mutant).
+    /// </summary>
+    internal const byte SuspiciousScrapOfPaperMinimumMonsterLevel = 72;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="EventTicketItems"/> class.
     /// </summary>
     /// <param name="context">The context.</param>
@@ -61,6 +66,37 @@ internal class EventTicketItems : InitializerBase
         this.CreateEventItem(107, 14, 1, 1, "Fifth Secromicon Fragment", false);
         this.CreateEventItem(108, 14, 1, 1, "Sixth Secromicon Fragment", false);
         this.CreateEventItem(109, 14, 1, 1, "Complete Secromicon", false);
+        if (this.CreateSuspiciousScrapOfPaperDropGroup() is { } scrapOfPaperDropGroup)
+        {
+            BaseMapInitializer.RegisterDefaultDropItemGroup(scrapOfPaperDropGroup);
+        }
+    }
+
+    /// <summary>
+    /// Creates the drop item group of the suspicious scrap of paper, of which five transform into a
+    /// Gaion's Order, the ticket of the imperial guardian event.
+    /// </summary>
+    /// <remarks>
+    /// It drops from the monster level of Tarkan on (the Mutant, level 72), instead of level 32 like in the original game.
+    /// </remarks>
+    /// <returns>The drop item group, if it was created.</returns>
+    internal DropItemGroup? CreateSuspiciousScrapOfPaperDropGroup()
+    {
+        var scrapOfPaper = this.GameConfiguration.Items.FirstOrDefault(item => item is { Group: 14, Number: 101 });
+        var id = GuidHelper.CreateGuid<DropItemGroup>(14, 101);
+        if (scrapOfPaper is null || this.GameConfiguration.DropItemGroups.Any(group => group.GetId() == id))
+        {
+            return null;
+        }
+
+        var dropItemGroup = this.Context.CreateNew<DropItemGroup>();
+        dropItemGroup.SetGuid(14, 101);
+        dropItemGroup.Chance = 0.001;
+        dropItemGroup.Description = "Suspicious Scrap of Paper";
+        dropItemGroup.MinimumMonsterLevel = SuspiciousScrapOfPaperMinimumMonsterLevel;
+        dropItemGroup.PossibleItems.Add(scrapOfPaper);
+        this.GameConfiguration.DropItemGroups.Add(dropItemGroup);
+        return dropItemGroup;
     }
 
     /// <summary>

@@ -984,4 +984,7 @@
   <data name="CrywolfContractMounted" xml:space="preserve">
     <value>An altar can not be contracted on a mount.</value>
   </data>
+  <data name="ImperialGuardianLevelTooLow" xml:space="preserve">
+    <value>You need at least level {0} to enter the Fortress of Imperial Guardian.</value>
+  </data>
 </root>
