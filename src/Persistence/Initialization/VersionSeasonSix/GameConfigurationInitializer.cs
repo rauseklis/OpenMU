@@ -85,6 +85,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new AncientRewardBoxes(this.Context, this.GameConfiguration).Initialize();
         this.CreateJewelMixes();
         new NpcInitialization(this.Context, this.GameConfiguration).Initialize();
+        IllusionTempleData.AddArenaMonsters(this.Context, this.GameConfiguration);
         new AncientBoxShop(this.Context, this.GameConfiguration).Initialize();
         new RibbonBoxShop(this.Context, this.GameConfiguration).Initialize();
         new ReusableEventTicketShop(this.Context, this.GameConfiguration).Initialize();
@@ -108,6 +109,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new DoppelgangerInitializer(this.Context, this.GameConfiguration).Initialize();
         new CrywolfInitializer(this.Context, this.GameConfiguration).Initialize();
         new ImperialGuardianInitializer(this.Context, this.GameConfiguration).Initialize();
+        new IllusionTempleInitializer(this.Context, this.GameConfiguration).Initialize();
 
         // After all items exist.
         new ItemRules(this.Context, this.GameConfiguration).Initialize();

@@ -13922,7 +13922,7 @@ public readonly ref struct IllusionTempleSkillRequestRef
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 8;
+    public static int Length => 9;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -13941,10 +13941,10 @@ public readonly ref struct IllusionTempleSkillRequestRef
     /// <summary>
     /// Gets or sets the target object index.
     /// </summary>
-    public byte TargetObjectIndex
+    public ushort TargetObjectIndex
     {
-        get => this._data[6];
-        set => this._data[6] = value;
+        get => ReadUInt16BigEndian(this._data[6..]);
+        set => WriteUInt16BigEndian(this._data[6..], value);
     }
 
     /// <summary>
@@ -13952,8 +13952,8 @@ public readonly ref struct IllusionTempleSkillRequestRef
     /// </summary>
     public byte Distance
     {
-        get => this._data[7];
-        set => this._data[7] = value;
+        get => this._data[8];
+        set => this._data[8] = value;
     }
 
     /// <summary>

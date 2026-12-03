@@ -87,6 +87,12 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
     /// </summary>
     public ushort Id { get; set; }
 
+    /// <summary>
+    /// Gets a value indicating whether only the owners can pick up this item, during its whole lifetime on the ground,
+    /// e.g. the relic of the illusion temple, which only the participants may pick up.
+    /// </summary>
+    public bool OwnerOnly { get; init; }
+
     /// <inheritdoc/>
     public GameMap CurrentMap { get; }
 
@@ -140,7 +146,7 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
             return (false, stackTarget);
         }
 
-        if (this.Item.Definition!.IsBoundToCharacter && !this.IsPlayerAnOwner(player))
+        if ((this.Item.Definition!.IsBoundToCharacter || this.OwnerOnly) && !this.IsPlayerAnOwner(player))
         {
             return (false, stackTarget);
         }
@@ -164,7 +170,7 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
     public async ValueTask<bool> TryPickUpIntoBankAsync(Player player, Func<ValueTask<bool>> creditAsync)
     {
         if (!this._availableToPick
-            || (this.Item.Definition!.IsBoundToCharacter && !this.IsPlayerAnOwner(player))
+            || ((this.Item.Definition!.IsBoundToCharacter || this.OwnerOnly) && !this.IsPlayerAnOwner(player))
             || (!this.IsPlayerAnOwner(player) && DateTime.UtcNow < this._dropTimestamp.Add(this._ownerPriorityDuration)))
         {
             return false;

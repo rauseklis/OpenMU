@@ -3706,5 +3706,95 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CastleSiegeLifeStoneConsumeHandlerPlugIn_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Illusion Temple Event Chat Command.
+        /// </summary>
+        public static string StartIllusionTempleEventChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("StartIllusionTempleEventChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the chat command '/startit'. Starts the illusion temple event at the next possible time..
+        /// </summary>
+        public static string StartIllusionTempleEventChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("StartIllusionTempleEventChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Temple Stone Statue.
+        /// </summary>
+        public static string IllusionTempleStoneStatueTalkPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleStoneStatueTalkPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles talking to the Stone Statue in the illusion temple event, where players pick up the sacred relic..
+        /// </summary>
+        public static string IllusionTempleStoneStatueTalkPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleStoneStatueTalkPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Temple Alliance Item Storage.
+        /// </summary>
+        public static string IllusionTempleAllianceStorageTalkPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleAllianceStorageTalkPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles talking to the Alliance Item Storage in the illusion temple event, to which the allied forces carry the sacred relic to score a point..
+        /// </summary>
+        public static string IllusionTempleAllianceStorageTalkPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleAllianceStorageTalkPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illusion Temple Illusion Item Storage.
+        /// </summary>
+        public static string IllusionTempleIllusionStorageTalkPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleIllusionStorageTalkPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles talking to the Illusion Item Storage in the illusion temple event, to which the illusion forces carry the sacred relic to score a point..
+        /// </summary>
+        public static string IllusionTempleIllusionStorageTalkPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleIllusionStorageTalkPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NPC.
+        /// </summary>
+        public static string NpcTalkPlugInConfiguration_Npc_Name {
+            get {
+                return ResourceManager.GetString("NpcTalkPlugInConfiguration_Npc_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NPC which is handled by this plugin. If no NPC is set, the plugin doesn't handle any NPC..
+        /// </summary>
+        public static string NpcTalkPlugInConfiguration_Npc_Description {
+            get {
+                return ResourceManager.GetString("NpcTalkPlugInConfiguration_Npc_Description", resourceCulture);
+            }
+        }
     }
 }

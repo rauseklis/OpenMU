@@ -987,4 +987,19 @@
   <data name="ImperialGuardianLevelTooLow" xml:space="preserve">
     <value>You need at least level {0} to enter the Fortress of Imperial Guardian.</value>
   </data>
+  <data name="IllusionTempleRelicPickedUpFormat" xml:space="preserve">
+    <value>{0} has taken the holy relic!</value>
+  </data>
+  <data name="IllusionTempleBattleStartedMessage" xml:space="preserve">
+    <value>The battle has begun!</value>
+  </data>
+  <data name="IllusionTempleRelicDroppedFormat" xml:space="preserve">
+    <value>{0} dropped the holy relic!</value>
+  </data>
+  <data name="IllusionTempleStatueSpawnedMessage" xml:space="preserve">
+    <value>A new sacred relic has appeared!</value>
+  </data>
+  <data name="MiniGameNotConfigured" xml:space="preserve">
+    <value>This event isn't configured on this server and can't be started.</value>
+  </data>
 </root>

@@ -945,6 +945,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Imperial Guardian event data.");
         }
 
+        if (await IllusionTempleDataInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Illusion Temple event data.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

@@ -7349,5 +7349,59 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("CastleSiegeLifeStoneStatePlugIn_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IllusionTemple Enter Handler.
+        /// </summary>
+        public static string IllusionTempleEnterHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleEnterHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handler for illusion temple enter request packets..
+        /// </summary>
+        public static string IllusionTempleEnterHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleEnterHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IllusionTemple Reward Request Handler.
+        /// </summary>
+        public static string IllusionTempleRewardRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleRewardRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handler for illusion temple reward request packets, sent when the player closes the result dialog..
+        /// </summary>
+        public static string IllusionTempleRewardRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleRewardRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IllusionTemple Skill Request Handler.
+        /// </summary>
+        public static string IllusionTempleSkillRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("IllusionTempleSkillRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handler for illusion temple special skill request packets..
+        /// </summary>
+        public static string IllusionTempleSkillRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("IllusionTempleSkillRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
