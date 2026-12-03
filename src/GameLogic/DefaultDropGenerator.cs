@@ -24,6 +24,10 @@ public class DefaultDropGenerator : IDropGenerator
     // Own drop chances adding up to 100% (a tiny tolerance for the rounding of 0.9 + 0.1).
     private const double CompleteDropTableChance = 1.0 - 1e-9;
 
+    private const short GoldenCherryBlossomBranchNumber = 90;
+
+    private const int MaximumGoldenBranchesPerBox = 5;
+
     private const byte DefaultMaxItemOptionLevelDrop = 3;
     private const byte MinItemOptionLevelDrop = 1;
     private const byte MaxItemOptionLevelDrop = 4;
@@ -606,9 +610,14 @@ public class DefaultDropGenerator : IDropGenerator
     {
         item.Level = (byte)this._randomizer.NextInt(group.MinimumLevel, group.MaximumLevel + 1);
         BoxRewardOptions.Apply(item, group, this._randomizer);
-        if (item.Definition is { Group: 14, Number: >= 88 and <= 90 })
+        if (item.Definition is { Group: 14, Number: GoldenCherryBlossomBranchNumber })
         {
-            // Cherry Blossom stacks are collected one branch per box, not born full.
+            // A Golden Cherry Blossom Branch comes as 1 to 5 branches at once, each count equally likely.
+            item.Durability = (byte)this._randomizer.NextInt(1, MaximumGoldenBranchesPerBox + 1);
+        }
+        else if (item.Definition is { Group: 14, Number: >= 88 and <= 89 })
+        {
+            // White and Red Cherry Blossom stacks are collected one branch per box, not born full.
             item.Durability = 1;
         }
     }

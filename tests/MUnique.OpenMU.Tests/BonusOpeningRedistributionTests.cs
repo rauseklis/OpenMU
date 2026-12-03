@@ -160,7 +160,7 @@ public class BonusOpeningRedistributionTests
     [Test]
     public void OnlyGoldHeartAndHeavenChangeTheirMonsterChance()
     {
-        var expected = new Dictionary<byte, double> { [1] = .0005, [2] = .0015, [3] = .003, [5] = .01, [6] = .0035, [7] = .0005 };
+        var expected = new Dictionary<byte, double> { [0] = .0005, [1] = .0005, [2] = .0015, [3] = .003, [5] = .01, [6] = .0035, [7] = .0005 };
         var seen = new HashSet<byte>();
         foreach (var group in this._configuration.Maps.SelectMany(map => map.DropItemGroups).Where(group => group.ItemType == SpecialItemType.SmallBonus))
         {

@@ -963,8 +963,12 @@ public enum UpdateVersion
     AddGhostAndPouch = 202,
 
     /// <summary>
+    /// The version of the <see cref="CherryPlayBoxUpdatePlugIn"/>.
+    /// </summary>
+    CherryPlayBox = 203,
+
+    /// <summary>
     /// The version of the <see cref="DoppelgangerChestRewardsUpdatePlugIn"/>.
-    /// Number 203 is taken by the open pull request of the Cherry Play-Box event.
     /// </summary>
     DoppelgangerChestRewards = 204,
 

@@ -124,6 +124,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new RewardCategoryRatios(this.Context, this.GameConfiguration).Initialize();
         new BonusOpeningRedistribution(this.Context, this.GameConfiguration).Initialize();
         new BonusLevelSources(this.Context, this.GameConfiguration).Initialize();
+        new CherryPlayBoxBonusSources(this.Context, this.GameConfiguration).Initialize();
         new ShopValuablesCleanup(this.Context, this.GameConfiguration).Initialize();
         new MonsterBalance(this.Context, this.GameConfiguration).Initialize();
         new HealthLossPerHit(this.Context, this.GameConfiguration).Initialize();

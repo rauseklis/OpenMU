@@ -36,6 +36,9 @@ public class CherryBlossomRewardTests
         Assert.That(group.PossibleItems.Select(item => item.Number), Is.EquivalentTo(new short[] { 85, 86, 87, 88, 89, 90 }));
         var random = new Mock<IRandomizer>();
         random.Setup(value => value.NextDouble()).Returns(0.99);
+
+        // The Golden branch count is drawn from 1 to 5 (each equally likely); here the draw gives 4.
+        random.Setup(value => value.NextInt(1, 6)).Returns(4);
         foreach (var number in new short[] { 88, 89, 90 })
         {
             var index = group.PossibleItems.ToList().FindIndex(item => item.Number == number);
@@ -43,8 +46,10 @@ public class CherryBlossomRewardTests
             var item = new DefaultDropGenerator(configuration, random.Object).GenerateItemDrop(group);
             Assert.That(item, Is.Not.Null);
             Assert.That(item!.Definition!.Number, Is.EqualTo(number));
-            Assert.That(item.Durability, Is.EqualTo(1), "A Play-Box must drop one branch, not a full stack.");
+            Assert.That(item.Durability, Is.EqualTo(number == 90 ? 4 : 1), "White and Red come as one branch, Golden as 1 to 5 branches.");
         }
+
+        random.Verify(value => value.NextInt(1, 6), Times.Once, "Only the Golden branch draws its count, from 1 to 5.");
     }
 
     [TestCase(88, 10)]
@@ -71,10 +76,10 @@ public class CherryBlossomRewardTests
         {
             88 => new[] { (14, 13), (12, 15), (14, 16), (14, 14), (13, 48), (13, 65) },
             89 => new[] { (14, 11), (12, 33), (13, 46), (13, 47), (13, 123), (13, 106), (13, 80) },
-            _ => new[] { (13, 47), (13, 46), (12, 30), (12, 31), (14, 124), (14, 11) },
+            _ => new[] { (13, 47), (13, 46), (12, 30), (12, 31), (14, 124), (14, 11), (13, 14) },
         };
         Assert.That(results.Select(result => ((int)result.ItemDefinition!.Group, (int)result.ItemDefinition.Number)).Distinct(), Is.EquivalentTo(expected));
-        Assert.That(results, Has.Length.EqualTo(branchNumber == 89 ? 900 : branchNumber == 90 ? 12 : 6), "Exact weighted selection slots.");
+        Assert.That(results, Has.Length.EqualTo(branchNumber == 89 ? 900 : branchNumber == 90 ? 600 : 6), "Exact weighted selection slots.");
         foreach (var outcome in results.GroupBy(result => (result.ItemDefinition!.Group, result.ItemDefinition.Number, result.RandomMinimumLevel)))
         {
             var expectedWeight = branchNumber switch
@@ -83,8 +88,10 @@ public class CherryBlossomRewardTests
                 89 when outcome.Key.Group == 13 && outcome.Key.Number == 123 => 47,
                 89 when outcome.Key.Group == 13 && outcome.Key.Number == 106 => 74,
                 89 => 150,
-                90 when outcome.Key.Number == 124 || (outcome.Key.Group == 14 && outcome.Key.RandomMinimumLevel == 0) => 1,
-                90 => 2,
+                90 when outcome.Key.Group == 14 && outcome.Key.Number == 124 => 38, // Silver Box 6.33%
+                90 when outcome.Key.Group == 14 && outcome.Key.RandomMinimumLevel == 0 => 50, // Box of Luck 8.33%
+                90 when outcome.Key.Group == 13 && outcome.Key.Number == 14 => 6, // Loch's Feather and Crest of Monarch 1% each
+                90 => 100,
                 _ => 1,
             };
             Assert.That(outcome.Count(), Is.EqualTo(expectedWeight));
@@ -98,8 +105,8 @@ public class CherryBlossomRewardTests
             .All(result => result.Durability == (branchNumber == 90 ? 10 : 1)), Is.True);
         foreach (var result in results)
         {
-            var level = result.ItemDefinition is { Group: 14, Number: 11 } ? result.RandomMinimumLevel : 0;
-            Assert.That(level, Is.AnyOf(0, 2, 8, 10));
+            var level = result.ItemDefinition is { Group: 14, Number: 11 } or { Group: 13, Number: 14 } ? result.RandomMinimumLevel : 0;
+            Assert.That(level, Is.AnyOf(0, 1, 2, 8, 10));
             Assert.That(result.RandomMinimumLevel, Is.EqualTo(level));
             Assert.That(result.RandomMaximumLevel, Is.EqualTo(level));
         }

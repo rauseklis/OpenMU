@@ -53,7 +53,7 @@ public class AbsoluteBonusProgressionTests
     [Test]
     public void EveryBonusUsesItsAbsoluteChance()
     {
-        var chances = new Dictionary<byte, double> { [5] = .01, [6] = .005, [3] = .0035, [7] = .0025, [2] = .0015, [1] = .0005 };
+        var chances = new Dictionary<byte, double> { [0] = .0005, [5] = .01, [6] = .005, [3] = .0035, [7] = .0025, [2] = .0015, [1] = .0005 };
         foreach (var group in this._configuration.Maps.SelectMany(map => map.DropItemGroups).Where(group => group.ItemType == SpecialItemType.SmallBonus))
         {
             Assert.That(group.Chance, Is.EqualTo(chances[group.ItemLevel!.Value]).Within(1e-12), group.Description);

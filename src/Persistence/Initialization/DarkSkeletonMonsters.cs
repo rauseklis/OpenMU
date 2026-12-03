@@ -41,13 +41,15 @@ internal static class DarkSkeletonMonsters
     private const short FirstDeviasSpawnNumber = 200;
     private const short DeviasQuantity = 1;
 
-    // Drops (the owner's choice): every kill drops exactly one box, a Box of Heaven (Box of Luck +7) in 45% of the
+    // Drops (the owner's choice): every kill drops exactly one box, a Box of Heaven (Box of Luck +7) in 40% of the
     // kills, the second box of the monster (Firecracker = Box of Luck +2, Star of the Sacred Birth = Box of Luck +1)
-    // in 45%, a chocolate box in the other 10%; nothing else (no zen, no map drops, no bonuses).
+    // in 40%, a chocolate box in 10% and a Cherry Blossom Play-Box in 10%; the Dark Mage drops each of its five boxes
+    // in 18% and the Play-Box in 10%. Nothing else (no zen, no map drops, no bonuses).
     private const byte BoxGroup = 14;
     private const short BoxOfLuckNumber = 11;
     private const short PinkChocolateBoxNumber = 32;
     private const short BlueChocolateBoxNumber = 34;
+    private const short CherryBlossomPlayBoxNumber = 84;
 
     // The levels of the Box of Luck (14, 11) which are boxes of their own.
     private const byte StarOfTheSacredBirthLevel = 1;
@@ -64,23 +66,26 @@ internal static class DarkSkeletonMonsters
     [
         new(DarkSkeletonNumber, "Dark Skeleton", SkillNumber.EvilSpirit, 10, 221, 81, new(25000, 100, 100, 300, 100, 3, 2000),
         [
-            BoxOfLuck("Box of Heaven", 0.45, BoxOfHeavenLevel),
-            BoxOfLuck("Firecracker", 0.45, FirecrackerLevel),
+            BoxOfLuck("Box of Heaven", 0.4, BoxOfHeavenLevel),
+            BoxOfLuck("Firecracker", 0.4, FirecrackerLevel),
             new("Pink Chocolate Box", 0.1, PinkChocolateBoxNumber, 0),
+            new("Cherry Blossom Play-Box", 0.1, CherryBlossomPlayBoxNumber, 0),
         ]),
         new(DarkReaperNumber, "Dark Reaper", SkillNumber.Hellfire, 20, 222, 85, new(50000, 300, 300, 1000, 1000, 2, 5000),
         [
-            BoxOfLuck("Box of Heaven", 0.45, BoxOfHeavenLevel),
-            BoxOfLuck("Star of the Sacred Birth", 0.45, StarOfTheSacredBirthLevel),
+            BoxOfLuck("Box of Heaven", 0.4, BoxOfHeavenLevel),
+            BoxOfLuck("Star of the Sacred Birth", 0.4, StarOfTheSacredBirthLevel),
             new("Blue Chocolate Box", 0.1, BlueChocolateBoxNumber, 0),
+            new("Cherry Blossom Play-Box", 0.1, CherryBlossomPlayBoxNumber, 0),
         ]),
         new(DarkMageNumber, "Dark Mage", SkillNumber.Flame, 10, 223, 83, new(10000, 100, 100, 100, 100, 4, 2000),
         [
-            BoxOfLuck("Silver Medal", 0.2, SilverMedalLevel),
-            BoxOfLuck("Gold Medal", 0.2, GoldMedalLevel),
-            BoxOfLuck("Box of Heaven", 0.2, BoxOfHeavenLevel),
-            BoxOfLuck("Firecracker", 0.2, FirecrackerLevel),
-            BoxOfLuck("Heart of Love", 0.2, HeartOfLoveLevel),
+            BoxOfLuck("Silver Medal", 0.18, SilverMedalLevel),
+            BoxOfLuck("Gold Medal", 0.18, GoldMedalLevel),
+            BoxOfLuck("Box of Heaven", 0.18, BoxOfHeavenLevel),
+            BoxOfLuck("Firecracker", 0.18, FirecrackerLevel),
+            BoxOfLuck("Heart of Love", 0.18, HeartOfLoveLevel),
+            new("Cherry Blossom Play-Box", 0.1, CherryBlossomPlayBoxNumber, 0),
         ]),
     ];
 
@@ -108,7 +113,7 @@ internal static class DarkSkeletonMonsters
     }
 
     /// <summary>
-    /// Adds the box drops (Box of Heaven 45%, Firecracker or Star 45%, chocolate box 10%) to the dark skeletons which don't
+    /// Adds the box drops (Box of Heaven 40%, Firecracker or Star 40%, chocolate box 10%, Cherry Blossom Play-Box 10%) to the dark skeletons which don't
     /// have drops of their own yet.
     /// </summary>
     /// <param name="context">The persistence context.</param>
@@ -189,7 +194,7 @@ internal static class DarkSkeletonMonsters
     }
 
     /// <summary>
-    /// Replaces the drops of the dark skeletons by their current box drops (Box of Heaven 45%, Firecracker or Star 45%,
+    /// Replaces the drops of the dark skeletons by their current box drops (Box of Heaven 40%, Firecracker or Star 40%,
     /// chocolate box 10%). Their old drop groups are deleted. Running it again gives the same result.
     /// </summary>
     /// <param name="context">The persistence context.</param>

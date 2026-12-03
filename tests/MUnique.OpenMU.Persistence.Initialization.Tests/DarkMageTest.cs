@@ -158,9 +158,12 @@ internal class DarkMageTest
 
         Assert.That(mage.NumberOfMaximumItemDrops, Is.EqualTo(1));
         Assert.That(DefaultDropGenerator.HasCompleteOwnDropTable(mage), Is.True);
-        Assert.That(mage.DropItemGroups, Has.Count.EqualTo(5));
-        Assert.That(mage.DropItemGroups.All(g => g.Chance == 0.2 && g.PossibleItems.Single() is { Group: BoxGroup, Number: BoxOfLuck }), Is.True);
-        Assert.That(mage.DropItemGroups.Select(g => g.ItemLevel).OrderBy(l => l), Is.EqualTo(DropLevels));
+        Assert.That(mage.DropItemGroups, Has.Count.EqualTo(6));
+        var boxes = mage.DropItemGroups.Where(g => g.PossibleItems.Single() is { Group: BoxGroup, Number: BoxOfLuck }).ToList();
+        Assert.That(boxes.All(g => g.Chance == 0.18), Is.True);
+        Assert.That(boxes.Select(g => g.ItemLevel).OrderBy(l => l), Is.EqualTo(DropLevels));
+        var playBox = mage.DropItemGroups.Single(g => g.PossibleItems.Single() is { Group: BoxGroup, Number: 84 });
+        Assert.That((playBox.Chance, playBox.ItemLevel), Is.EqualTo((0.1, (byte?)0)));
         Assert.That(mage.DropItemGroups.All(g => g.Monster == mage && configuration.DropItemGroups.Contains(g)), Is.True);
     }
 }
