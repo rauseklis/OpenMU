@@ -2669,5 +2669,50 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CharacterNotStrongEnoughMessage", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has taken the holy relic!.
+        /// </summary>
+        public static string IllusionTempleRelicPickedUpFormat {
+            get {
+                return ResourceManager.GetString("IllusionTempleRelicPickedUpFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The battle has begun!.
+        /// </summary>
+        public static string IllusionTempleBattleStartedMessage {
+            get {
+                return ResourceManager.GetString("IllusionTempleBattleStartedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} dropped the holy relic!.
+        /// </summary>
+        public static string IllusionTempleRelicDroppedFormat {
+            get {
+                return ResourceManager.GetString("IllusionTempleRelicDroppedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A new sacred relic has appeared!.
+        /// </summary>
+        public static string IllusionTempleStatueSpawnedMessage {
+            get {
+                return ResourceManager.GetString("IllusionTempleStatueSpawnedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This event isn't configured on this server and can't be started..
+        /// </summary>
+        public static string MiniGameNotConfigured {
+            get {
+                return ResourceManager.GetString("MiniGameNotConfigured", resourceCulture);
+            }
+        }
     }
 }

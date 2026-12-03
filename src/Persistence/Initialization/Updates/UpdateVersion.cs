@@ -977,4 +977,9 @@ public enum UpdateVersion
     /// In the original OpenMU it's version 121, which is taken here. Numbers 201 to 204 are taken by other updates and open pull requests.
     /// </summary>
     AddImperialGuardianData = 205,
+
+    /// <summary>
+    /// The version of the <see cref="AddIllusionTempleDataUpdatePlugIn"/>.
+    /// </summary>
+    AddIllusionTempleData = 206,
 }

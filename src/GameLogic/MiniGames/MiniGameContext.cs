@@ -221,6 +221,14 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     }
 
     /// <summary>
+    /// Gets the spawn gate at which the specified player should be placed on this game's map,
+    /// e.g. when he respawns after his death. It's used by the <see cref="PlugIns.MiniGameSpawnGatePlugIn"/>.
+    /// </summary>
+    /// <param name="player">The player for which the spawn gate is requested.</param>
+    /// <returns>The spawn gate, or <c>null</c> if this game doesn't define one for the player.</returns>
+    public virtual ExitGate? GetSpawnGate(Player player) => null;
+
+    /// <summary>
     /// Determines whether an item allowed to be equipped during this game.
     /// </summary>
     /// <param name="item">The item.</param>

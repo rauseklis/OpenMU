@@ -2547,4 +2547,22 @@
   <data name="ImperialGuardianViewPlugIn_Name" xml:space="preserve">
     <value>Imperial Guardian View</value>
   </data>
+  <data name="IllusionTempleEnterHandlerPlugIn_Name" xml:space="preserve">
+    <value>IllusionTemple Enter Handler</value>
+  </data>
+  <data name="IllusionTempleEnterHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handler for illusion temple enter request packets.</value>
+  </data>
+  <data name="IllusionTempleRewardRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>IllusionTemple Reward Request Handler</value>
+  </data>
+  <data name="IllusionTempleRewardRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handler for illusion temple reward request packets, sent when the player closes the result dialog.</value>
+  </data>
+  <data name="IllusionTempleSkillRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>IllusionTemple Skill Request Handler</value>
+  </data>
+  <data name="IllusionTempleSkillRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handler for illusion temple special skill request packets.</value>
+  </data>
 </root>
