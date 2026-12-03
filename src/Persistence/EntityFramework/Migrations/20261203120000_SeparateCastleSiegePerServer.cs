@@ -46,12 +46,13 @@ public sealed class SeparateCastleSiegePerServer : Migration
 
         migrationBuilder.DropIndex(name: "IX_CastleSiegeNpcState_CastleSiegeDataId_MonsterNumber_InstanceId", schema: "data", table: "CastleSiegeNpcState");
         migrationBuilder.CreateIndex(name: "IX_CastleSiegeNpcState_CastleSiegeDataId", schema: "data", table: "CastleSiegeNpcState", column: "CastleSiegeDataId");
+        // Not unique on rollback: once each game server has its own castle, two castles legitimately hold NPC
+        // states with the same MonsterNumber/InstanceId, so a unique index here would fail to rebuild.
         migrationBuilder.CreateIndex(
             name: "IX_CastleSiegeNpcState_MonsterNumber_InstanceId",
             schema: "data",
             table: "CastleSiegeNpcState",
-            columns: new[] { "MonsterNumber", "InstanceId" },
-            unique: true);
+            columns: new[] { "MonsterNumber", "InstanceId" });
 
         migrationBuilder.DropColumn(name: "GameServerId", schema: "data", table: "CastleSiegeGuildRegistration");
         migrationBuilder.DropColumn(name: "GameServerId", schema: "data", table: "CastleSiegeData");
