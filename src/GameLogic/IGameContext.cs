@@ -48,6 +48,22 @@ public interface IGameContext
     bool RequestFilterDisabled { get; }
 
     /// <summary>
+    /// Gets the number of days by which the weekly Castle Siege schedule is moved later on this server.
+    /// </summary>
+    byte CastleSiegeDayShift { get; }
+
+    /// <summary>
+    /// Gets the minimum number of guild members to register for the Castle Siege on this server,
+    /// or <see langword="null"/> to use the Castle Siege configuration.
+    /// </summary>
+    int? CastleSiegeRegisterMinMembers { get; }
+
+    /// <summary>
+    /// Gets a value indicating whether the Castle Siege crown can be captured without the two crown switches on this server.
+    /// </summary>
+    bool CastleSiegeCrownWithoutSwitches { get; }
+
+    /// <summary>
     /// Gets a value indicating whether PVP is enabled.
     /// </summary>
     bool PvpEnabled { get; }

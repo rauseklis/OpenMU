@@ -81,6 +81,26 @@ public partial class GameServerDefinition
     public bool RequestFilterDisabled { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of days by which the weekly Castle Siege schedule is moved later on this server.
+    /// 0 keeps the configured schedule (battle on Saturday); 1 moves every state one day later (battle on Sunday).
+    /// Reload the server after changing it.
+    /// </summary>
+    public byte CastleSiegeDayShift { get; set; }
+
+    /// <summary>
+    /// Gets or sets the minimum number of guild members to register for the Castle Siege on this server.
+    /// Null uses the value of the Castle Siege configuration. Reload the server after changing it.
+    /// </summary>
+    public int? CastleSiegeRegisterMinMembers { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the Castle Siege crown can be captured without holding
+    /// the two crown switches on this server. Only meant for tests with few players; off by default.
+    /// Reload the server after changing it.
+    /// </summary>
+    public bool CastleSiegeCrownWithoutSwitches { get; set; }
+
+    /// <summary>
     /// Gets or sets the server configuration.
     /// </summary>
     [Required]

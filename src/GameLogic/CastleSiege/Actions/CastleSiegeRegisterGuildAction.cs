@@ -61,7 +61,7 @@ public class CastleSiegeRegisterGuildAction
             }
 
             var members = await gameServerContext.GuildServer.GetGuildListAsync(guild.RuntimeId).ConfigureAwait(false);
-            if (members.Count < context.Configuration.RegisterMinMembers)
+            if (members.Count < context.RegisterMinMembers)
             {
                 return (CastleSiegeRegistrationResult.NotEnoughMembers, guild.Name);
             }

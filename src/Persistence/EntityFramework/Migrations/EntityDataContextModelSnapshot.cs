@@ -1044,6 +1044,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<byte>("GameServerId")
+                        .HasColumnType("smallint");
+
                     b.Property<bool>("IsHuntZoneEnabled")
                         .HasColumnType("boolean");
 
@@ -1113,6 +1116,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<byte>("GameServerId")
+                        .HasColumnType("smallint");
 
                     b.Property<Guid>("GuildId")
                         .HasColumnType("uuid");
@@ -1204,9 +1210,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CastleSiegeDataId");
-
-                    b.HasIndex("MonsterNumber", "InstanceId")
+                    b.HasIndex("CastleSiegeDataId", "MonsterNumber", "InstanceId")
                         .IsUnique();
 
                     b.ToTable("CastleSiegeNpcState", "data");
@@ -2323,6 +2327,19 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("real");
 
                     b.Property<bool>("RequestFilterDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<byte>("CastleSiegeDayShift")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint")
+                        .HasDefaultValue((byte)0);
+
+                    b.Property<int?>("CastleSiegeRegisterMinMembers")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("CastleSiegeCrownWithoutSwitches")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);

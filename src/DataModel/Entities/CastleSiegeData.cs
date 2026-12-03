@@ -5,7 +5,8 @@
 namespace MUnique.OpenMU.DataModel.Entities;
 
 /// <summary>
-/// Persistent state of the castle siege, stored as a single row across siege cycles.
+/// Persistent state of the castle siege, stored as one row per game server across siege cycles.
+/// Every game server has its own castle: owner, taxes, tribute and the state of its gates and statues.
 /// </summary>
 [AggregateRoot]
 public class CastleSiegeData
@@ -14,6 +15,11 @@ public class CastleSiegeData
     /// Gets or sets the unique identifier of this record.
     /// </summary>
     public Guid Id { get; set; }
+
+    /// <summary>
+    /// Gets or sets the id of the game server to which this castle belongs.
+    /// </summary>
+    public byte GameServerId { get; set; }
 
     /// <summary>
     /// Gets or sets the persistent identifier of the guild that currently owns the castle.

@@ -40,9 +40,26 @@ public class CastleSiegeContext : IEventStateProvider
         this._gameContext = gameContext;
         this._timeProvider = timeProvider ?? TimeProvider.System;
         this.Configuration = configuration;
-        this.Schedule = new CastleSiegeSchedule(configuration.StateSchedule);
+        this.GameServerId = (gameContext as IGameServerContext)?.Id ?? 0;
+        this.Schedule = new CastleSiegeSchedule(configuration.StateSchedule, gameContext.CastleSiegeDayShift);
         this.NpcController = new CastleSiegeNpcController(this);
     }
+
+    /// <summary>
+    /// Gets the id of the game server whose castle this context runs. Every game server has its own castle,
+    /// registrations and schedule.
+    /// </summary>
+    public byte GameServerId { get; }
+
+    /// <summary>
+    /// Gets the minimum number of guild members to register for the siege on this game server.
+    /// </summary>
+    public int RegisterMinMembers => this._gameContext.CastleSiegeRegisterMinMembers ?? this.Configuration.RegisterMinMembers;
+
+    /// <summary>
+    /// Gets a value indicating whether the crown can be captured without holding the two crown switches (test mode).
+    /// </summary>
+    public bool CrownWithoutSwitches => this._gameContext.CastleSiegeCrownWithoutSwitches;
 
     /// <summary>
     /// Gets the current state.
@@ -512,12 +529,15 @@ public class CastleSiegeContext : IEventStateProvider
     }
 
     /// <summary>
-    /// Deletes all guild registrations of the completed cycle.
+    /// Deletes all guild registrations of this game server for the completed cycle.
+    /// The registrations of other game servers are kept.
     /// </summary>
     public async ValueTask ClearRegistrationsAsync()
     {
         using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeGuildRegistration), false, this._gameContext.Configuration);
-        foreach (var registration in (await context.GetAsync<CastleSiegeGuildRegistration>().ConfigureAwait(false)).ToList())
+        foreach (var registration in (await context.GetAsync<CastleSiegeGuildRegistration>().ConfigureAwait(false))
+                     .Where(registration => registration.GameServerId == this.GameServerId)
+                     .ToList())
         {
             await context.DeleteAsync(registration).ConfigureAwait(false);
         }
@@ -676,6 +696,7 @@ public class CastleSiegeContext : IEventStateProvider
             false,
             this._gameContext.Configuration);
         var registration = context.CreateNew<CastleSiegeGuildRegistration>();
+        registration.GameServerId = this.GameServerId;
         registration.GuildId = guildId;
         registration.GuildName = guildName;
 
@@ -869,13 +890,15 @@ public class CastleSiegeContext : IEventStateProvider
     private async ValueTask<CastleSiegeData?> LoadDataAsync()
     {
         using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeData), false, this._gameContext.Configuration);
-        return (await context.GetAsync<CastleSiegeData>().ConfigureAwait(false)).FirstOrDefault();
+        return (await context.GetAsync<CastleSiegeData>().ConfigureAwait(false))
+            .FirstOrDefault(data => data.GameServerId == this.GameServerId);
     }
 
     private async ValueTask<CastleSiegeData> CreateDataAsync()
     {
         using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeData), false, this._gameContext.Configuration);
         var data = context.CreateNew<CastleSiegeData>();
+        data.GameServerId = this.GameServerId;
         await context.SaveChangesAsync().ConfigureAwait(false);
         return data;
     }
@@ -885,7 +908,7 @@ public class CastleSiegeContext : IEventStateProvider
         using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeGuildRegistration), false, this._gameContext.Configuration);
         var registrations = await context.GetAsync<CastleSiegeGuildRegistration>().ConfigureAwait(false);
         this.RegisteredGuilds.Clear();
-        foreach (var registration in registrations)
+        foreach (var registration in registrations.Where(registration => registration.GameServerId == this.GameServerId))
         {
             this.RegisteredGuilds[registration.GuildId] = registration;
         }

@@ -232,8 +232,26 @@ public static class CastleSiegeCrownMechanics
         }).ConfigureAwait(false);
     }
 
-    private static CastleSiegeJoinSide? GetCaptureSide(CastleSiegeContext context, Player? crownUser)
+    /// <summary>
+    /// Gets the attacking side which captures the crown with the current crown and switch users.
+    /// </summary>
+    /// <param name="context">The Castle Siege context.</param>
+    /// <param name="crownUser">The player at the crown.</param>
+    /// <returns>The capturing side, or <see langword="null"/> if nobody can capture the crown now.</returns>
+    internal static CastleSiegeJoinSide? GetCaptureSide(CastleSiegeContext context, Player? crownUser)
     {
+        if (context.CrownWithoutSwitches)
+        {
+            // Test mode: the attacker at the crown captures it alone, the switches are not needed.
+            if (crownUser is not { IsAlive: true, GuildStatus: not null })
+            {
+                return null;
+            }
+
+            var side = context.GetPlayerJoinSide(crownUser);
+            return IsAttackingSide(side) ? side : null;
+        }
+
         if (crownUser is not { IsAlive: true, GuildStatus: not null }
             || context.SwitchUsers[0] is not { IsAlive: true, GuildStatus: not null } firstSwitchUser
             || context.SwitchUsers[1] is not { IsAlive: true, GuildStatus: not null } secondSwitchUser)

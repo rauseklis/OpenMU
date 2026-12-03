@@ -135,6 +135,53 @@ public class CastleSiegeCrownMechanicsTests
     }
 
     /// <summary>
+    /// Verifies that in the crown test mode one attacker at the crown captures it alone, without switch users,
+    /// and that the defending side still cannot capture it.
+    /// </summary>
+    [Test]
+    public async ValueTask TestModeCapturesCrownWithoutSwitchesAsync()
+    {
+        var fixture = await CreateFixtureAsync(crownWithoutSwitches: true).ConfigureAwait(false);
+        var crownUser = await fixture.CreatePlayerAsync(
+                AttackGuildId,
+                "CrownUser",
+                CastleSiegeJoinSide.Attack1,
+                60,
+                60)
+            .ConfigureAwait(false);
+        fixture.Context.CrownUser = crownUser;
+
+        fixture.Context.PlayerJoinSides[crownUser.SelectedCharacter!.Id] = CastleSiegeJoinSide.Defense;
+        await fixture.CheckCrownAsync().ConfigureAwait(false);
+        Assert.That(fixture.Context.CrownAccumulatedTime, Is.EqualTo(TimeSpan.Zero), "The defending side must not capture.");
+
+        fixture.Context.PlayerJoinSides[crownUser.SelectedCharacter.Id] = CastleSiegeJoinSide.Attack1;
+        await fixture.CheckCrownAsync().ConfigureAwait(false);
+        Assert.That(fixture.Context.CrownAccumulatedTime, Is.EqualTo(TimeSpan.FromSeconds(1)), "One attacker captures without switches.");
+    }
+
+    /// <summary>
+    /// Verifies that without the test mode one attacker at the crown cannot capture it without switch users.
+    /// </summary>
+    [Test]
+    public async ValueTask NormalModeNeedsSwitchesAsync()
+    {
+        var fixture = await CreateFixtureAsync().ConfigureAwait(false);
+        var crownUser = await fixture.CreatePlayerAsync(
+                AttackGuildId,
+                "CrownUser",
+                CastleSiegeJoinSide.Attack1,
+                60,
+                60)
+            .ConfigureAwait(false);
+        fixture.Context.CrownUser = crownUser;
+
+        await fixture.CheckCrownAsync().ConfigureAwait(false);
+
+        Assert.That(fixture.Context.CrownAccumulatedTime, Is.EqualTo(TimeSpan.Zero));
+    }
+
+    /// <summary>
     /// Verifies that changing the Crown user fails the previous attempt without resetting its progress.
     /// </summary>
     [Test]
@@ -616,7 +663,7 @@ public class CastleSiegeCrownMechanicsTests
                 Times.Once);
     }
 
-    private static async ValueTask<TestFixture> CreateFixtureAsync()
+    private static async ValueTask<TestFixture> CreateFixtureAsync(bool crownWithoutSwitches = false)
     {
         var persistenceContextProvider = new InMemoryPersistenceContextProvider();
         BasicModel.GameConfiguration gameConfiguration;
@@ -713,6 +760,7 @@ public class CastleSiegeCrownMechanicsTests
         var gameServerContext = new GameServerContext(
             new BasicModel.GameServerDefinition
             {
+                CastleSiegeCrownWithoutSwitches = crownWithoutSwitches,
                 GameConfiguration = gameConfiguration,
                 ServerConfiguration = new BasicModel.GameServerConfiguration(),
             },

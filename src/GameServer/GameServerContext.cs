@@ -118,6 +118,15 @@ public class GameServerContext : GameContext, IGameServerContext
     public override bool RequestFilterDisabled => this._gameServerDefinition.RequestFilterDisabled;
 
     /// <inheritdoc />
+    public override byte CastleSiegeDayShift => this._gameServerDefinition.CastleSiegeDayShift;
+
+    /// <inheritdoc />
+    public override int? CastleSiegeRegisterMinMembers => this._gameServerDefinition.CastleSiegeRegisterMinMembers;
+
+    /// <inheritdoc />
+    public override bool CastleSiegeCrownWithoutSwitches => this._gameServerDefinition.CastleSiegeCrownWithoutSwitches;
+
+    /// <inheritdoc />
     public override string ToString()
     {
         return $"Game Server {this.Id}";
