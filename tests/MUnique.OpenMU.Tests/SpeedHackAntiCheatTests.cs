@@ -169,6 +169,33 @@ public class SpeedHackAntiCheatTests
     }
 
     /// <summary>
+    /// Tests that casts are judged by the faster of attack speed and magic speed: the same burst which is detected
+    /// with a low magic speed is normal for a character whose magic speed is high.
+    /// </summary>
+    [Test]
+    public async Task TestHighMagicSpeedIsNotReportedAsAttackSpeedHackAsync()
+    {
+        var player = await CreatePlayerWithSpeedAttributesAsync().ConfigureAwait(false);
+        player.Attributes![Stats.AttackSpeed] = 20;
+        player.Attributes[Stats.MagicSpeed] = 330;
+
+        var speedCheck = player.GameContext.PlugInManager.GetPlugInPoint<ISpeedHackCheatCheckPlugIn>();
+        Assert.That(speedCheck, Is.Not.Null);
+
+        // The minimum interval is 60 ms with magic speed 330, so a short burst does not use up the tokens.
+        var detected = false;
+        for (var i = 0; i < 4; i++)
+        {
+            var args = new SpeedHackCheckEventArgs();
+            await speedCheck!.AttackCheatCheckAsync(player, args).ConfigureAwait(false);
+            detected |= args.IsCheatDetected;
+            await Task.Delay(70).ConfigureAwait(false);
+        }
+
+        Assert.That(detected, Is.False);
+    }
+
+    /// <summary>
     /// Tests that teleporting/warping to a different coordinate clears recent walks
     /// and doesn't trigger speed hack warnings on subsequent movements.
     /// </summary>
