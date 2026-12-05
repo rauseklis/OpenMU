@@ -13,7 +13,7 @@ using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// Adds the five fallen angels (1114-1118): the Chaos Castle warrior bodies with the white Blood Castle Archangel wings
-/// and an Archangel weapon, drawn by the client (FallenAngels.cpp). Plus temporary test spawns in Devias and the Arena.
+/// and an Archangel weapon, drawn by the client (FallenAngels.cpp). Plus temporary test spawns in the Arena (the Devias ones were removed by update 208).
 /// </summary>
 /// <remarks>
 /// All stats are temporary and the same for all five: level 100, 10 000 HP, everything else 100. The hit itself is the
@@ -34,9 +34,7 @@ public class AddFallenAngelsPlugIn : UpdatePlugInBase
     /// <summary>
     /// The plug-in description.
     /// </summary>
-    internal const string PlugInDescription = "Adds the five fallen angel monsters (1114-1118) and temporary test spawns in Devias and the Arena.";
-
-    private const byte DeviasMapNumber = 2;
+    internal const string PlugInDescription = "Adds the five fallen angel monsters (1114-1118) and temporary test spawns in the Arena.";
 
     private const byte ArenaMapNumber = 6;
 
@@ -72,16 +70,10 @@ public class AddFallenAngelsPlugIn : UpdatePlugInBase
     /// <inheritdoc />
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
-        var devias = gameConfiguration.Maps.FirstOrDefault(m => m.Number == DeviasMapNumber);
         var arena = gameConfiguration.Maps.FirstOrDefault(m => m.Number == ArenaMapNumber);
         foreach (var angel in Angels)
         {
             var monster = this.GetOrCreateMonster(context, gameConfiguration, angel);
-            if (devias is not null)
-            {
-                this.AddSpawn(context, devias, monster, angel.DeviasX, angel.DeviasY);
-            }
-
             if (arena is not null)
             {
                 this.AddSpawn(context, arena, monster, angel.ArenaX, angel.ArenaY);

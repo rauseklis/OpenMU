@@ -1020,6 +1020,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Moved the Brass armor set to the Gold Medal rewards and added Bronze to the Silver Medal.");
         }
+
+        if (await RemoveDeviasTestSpawnsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Removed the test monster spawns (Dark Skeleton, Reaper, Mage and the fallen angels) from Devias.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
