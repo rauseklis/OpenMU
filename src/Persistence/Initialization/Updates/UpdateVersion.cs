@@ -987,4 +987,9 @@ public enum UpdateVersion
     /// The version of the <see cref="CastleSiegePerServerUpdatePlugIn"/>.
     /// </summary>
     CastleSiegePerServer = 207,
+
+    /// <summary>
+    /// The version of the <see cref="RemoveDeviasTestSpawnsPlugIn"/>.
+    /// </summary>
+    RemoveDeviasTestSpawns = 208,
 }

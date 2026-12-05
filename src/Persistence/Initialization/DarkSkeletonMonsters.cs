@@ -15,8 +15,8 @@ using MUnique.OpenMU.Persistence.Initialization.Skills;
 /// Every kill drops exactly one box of the monster's own drop table (see <see cref="All"/>), nothing else.
 /// Dark Skeleton carries a Gorgon Staff and its attacks are shown as Evil Spirit; Dark Reaper carries a Rune Blade and its
 /// attacks are shown as Hellfire; Dark Mage carries a Skull Staff and its attacks are shown as Flame. The client draws
-/// them (size, darkness, sparks, weapon); the server only knows their values, drops and where they spawn. For now one of
-/// each stands in Devias for testing.
+/// them (size, darkness, sparks, weapon); the server only knows their values and drops. They have no standing spawns:
+/// they only appear in the Dark Skeleton invasion.
 /// </summary>
 internal static class DarkSkeletonMonsters
 {
@@ -36,10 +36,6 @@ internal static class DarkSkeletonMonsters
     private const short ViewRange = 5;
     private const int MoveDelayMilliseconds = 400;
     private const byte FireAttribute = 2;
-
-    // Devias spawn areas 1-9 are NPCs and 100-108 the original monsters; ours start well above them.
-    private const short FirstDeviasSpawnNumber = 200;
-    private const short DeviasQuantity = 1;
 
     // Drops (the owner's choice): every kill drops exactly one box, a Box of Heaven (Box of Luck +7) in 40% of the
     // kills, the second box of the monster (Firecracker = Box of Luck +2, Star of the Sacred Birth = Box of Luck +1)
@@ -222,53 +218,6 @@ internal static class DarkSkeletonMonsters
         }
 
         return replaced;
-    }
-
-    /// <summary>
-    /// Adds the Devias test spawns (one of each monster) which don't exist yet. A monster which isn't defined is skipped.
-    /// </summary>
-    /// <param name="context">The persistence context.</param>
-    /// <param name="devias">The Devias map definition.</param>
-    /// <param name="gameConfiguration">The game configuration.</param>
-    /// <returns>The number of added spawn areas.</returns>
-    internal static int AddDeviasSpawns(IContext context, GameMapDefinition devias, GameConfiguration gameConfiguration)
-    {
-        var added = 0;
-        var spawnNumber = FirstDeviasSpawnNumber;
-        foreach (var skeleton in All)
-        {
-            var currentSpawnNumber = spawnNumber++;
-            if (devias.MonsterSpawns.Any(a => a.MonsterDefinition?.Number == skeleton.Number))
-            {
-                continue;
-            }
-
-            if (gameConfiguration.Monsters.FirstOrDefault(m => m.Number == skeleton.Number) is not { } monster)
-            {
-                continue;
-            }
-
-            AddSpawn(context, devias, monster, skeleton, currentSpawnNumber);
-            added++;
-        }
-
-        return added;
-    }
-
-    private static void AddSpawn(IContext context, GameMapDefinition devias, MonsterDefinition monster, DarkSkeleton skeleton, short spawnNumber)
-    {
-        var area = context.CreateNew<MonsterSpawnArea>();
-        area.SetGuid(devias.Number, spawnNumber);
-        area.GameMap = devias;
-        area.MonsterDefinition = monster;
-        area.Quantity = DeviasQuantity;
-        area.Direction = Direction.Undefined;
-        area.SpawnTrigger = SpawnTrigger.Automatic;
-        area.X1 = skeleton.DeviasX;
-        area.X2 = skeleton.DeviasX;
-        area.Y1 = skeleton.DeviasY;
-        area.Y2 = skeleton.DeviasY;
-        devias.MonsterSpawns.Add(area);
     }
 
     private static void Add(IContext context, GameConfiguration gameConfiguration, DarkSkeleton skeleton)

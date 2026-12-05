@@ -13,7 +13,7 @@ using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
 /// Tests the Dark Mage (1113): a dark skeleton with a Skull Staff whose attacks are shown as Flame, 10 000 health,
-/// everything else 100, attack range 4, a hit every 2 seconds, one in Devias at 223/83 (respawn 10 s), and one box per
+/// everything else 100, attack range 4, a hit every 2 seconds, respawn 10 s, no standing spawn (only the invasion), and one box per
 /// kill: Silver Medal, Gold Medal, Box of Heaven, Firecracker or Heart of Love, 20% each.
 /// </summary>
 [TestFixture]
@@ -152,9 +152,7 @@ internal class DarkMageTest
         Assert.That(mage[Stats.AttackRatePvm], Is.EqualTo(100));
         Assert.That(mage[Stats.DefenseRatePvm], Is.EqualTo(100));
 
-        var spawns = configuration.Maps.Single(m => m.Number == DeviasNumber).MonsterSpawns.Where(s => s.MonsterDefinition?.Number == DarkMage).ToList();
-        Assert.That(spawns, Has.Count.EqualTo(1));
-        Assert.That((spawns[0].X1, spawns[0].X2, spawns[0].Y1, spawns[0].Y2, spawns[0].Quantity), Is.EqualTo(((byte)223, (byte)223, (byte)83, (byte)83, (short)1)));
+        Assert.That(configuration.Maps.Single(m => m.Number == DeviasNumber).MonsterSpawns.Any(s => s.MonsterDefinition?.Number == DarkMage), Is.False, "no standing test spawn in Devias");
 
         Assert.That(mage.NumberOfMaximumItemDrops, Is.EqualTo(1));
         Assert.That(DefaultDropGenerator.HasCompleteOwnDropTable(mage), Is.True);

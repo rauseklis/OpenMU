@@ -11,7 +11,7 @@ using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
-/// Tests the data of the dark skeletons (Dark Skeleton 1111, Dark Reaper 1112) and their Devias test spawns.
+/// Tests the data of the dark skeletons (Dark Skeleton 1111, Dark Reaper 1112) (the standing Devias test spawns were removed).
 /// </summary>
 [TestFixture]
 internal class DarkSkeletonDataTest
@@ -122,12 +122,6 @@ internal class DarkSkeletonDataTest
         Assert.That(skeleton.RespawnDelay, Is.EqualTo(TimeSpan.FromSeconds(10)));
         Assert.That(reaper.RespawnDelay, Is.EqualTo(TimeSpan.FromSeconds(20)));
 
-        var spawns = GetDevias(gameConfiguration).MonsterSpawns.Where(IsDarkSkeletonSpawn).ToList();
-        Assert.That(spawns, Has.Count.EqualTo(2));
-        Assert.That(spawns.All(s => s.Quantity == 1 && s.SpawnTrigger == SpawnTrigger.Automatic), Is.True);
-        var skeletonSpawn = spawns.Single(s => s.MonsterDefinition!.Number == DarkSkeleton);
-        Assert.That((skeletonSpawn.X1, skeletonSpawn.X2, skeletonSpawn.Y1, skeletonSpawn.Y2), Is.EqualTo(((byte)221, (byte)221, (byte)81, (byte)81)));
-        var reaperSpawn = spawns.Single(s => s.MonsterDefinition!.Number == DarkReaper);
-        Assert.That((reaperSpawn.X1, reaperSpawn.X2, reaperSpawn.Y1, reaperSpawn.Y2), Is.EqualTo(((byte)222, (byte)222, (byte)85, (byte)85)));
+        Assert.That(GetDevias(gameConfiguration).MonsterSpawns.Where(IsDarkSkeletonSpawn), Is.Empty, "no standing test spawns in Devias");
     }
 }

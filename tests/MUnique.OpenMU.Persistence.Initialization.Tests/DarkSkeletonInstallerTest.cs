@@ -65,9 +65,8 @@ internal class DarkSkeletonInstallerTest
         Assert.That(reloadedConfiguration.Monsters.Count(IsDarkSkeleton), Is.EqualTo(2));
         var reloadedDevias = reloadedConfiguration.Maps.Single(m => m.Number == DeviasNumber);
         var skeletonSpawns = reloadedDevias.MonsterSpawns.Where(IsDarkSkeletonSpawn).ToList();
-        Assert.That(skeletonSpawns, Has.Count.EqualTo(2));
-        Assert.That(skeletonSpawns.Sum(s => s.Quantity), Is.EqualTo(2));
-        Assert.That(reloadedDevias.MonsterSpawns.Count - skeletonSpawns.Count, Is.EqualTo(unrelatedSpawns));
+        Assert.That(skeletonSpawns, Is.Empty, "no standing test spawns in Devias");
+        Assert.That(reloadedDevias.MonsterSpawns.Count, Is.EqualTo(unrelatedSpawns));
         var installed = (await reloaded.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.AddDarkSkeletonMonsters).ToList();
         Assert.That(installed, Has.Count.EqualTo(1));
         Assert.That(installed[0].InstalledAt, Is.Not.Null);

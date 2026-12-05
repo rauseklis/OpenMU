@@ -49,11 +49,6 @@ public class AddDarkMageUpdatePlugIn : UpdatePlugInBase
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         DarkSkeletonMonsters.AddMissing(context, gameConfiguration);
-        if (gameConfiguration.Maps.FirstOrDefault(m => m.Number == Version075.Maps.Devias.Number) is { } devias)
-        {
-            DarkSkeletonMonsters.AddDeviasSpawns(context, devias, gameConfiguration);
-        }
-
         DarkSkeletonMonsters.AddMissingDrops(context, gameConfiguration);
 
         return ValueTask.CompletedTask;
