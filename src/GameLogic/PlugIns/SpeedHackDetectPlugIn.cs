@@ -150,12 +150,16 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             return;
         }
 
-        var attackSpeed = attributes[Stats.AttackSpeed];
+        // Spells and skills are cast at the magic speed, which can be higher than the attack speed of the same
+        // character (casters, but also skills of other classes). Judging every cast by the attack speed alone
+        // reported normal play as a violation, so the faster of both is used.
+        var attackSpeed = Math.Max(attributes[Stats.AttackSpeed], attributes[Stats.MagicSpeed]);
         var now = DateTime.UtcNow;
 
         var minIntervalMs = Math.Max(config.AttackSpeedMinIntervalMs, config.AttackSpeedBaseDelayMs - (attackSpeed * config.AttackSpeedScalingFactor));
         var state = this.GetState(player);
         bool shouldRecordViolation = false;
+        string? detail = null;
 
         lock (state.Lock)
         {
@@ -179,12 +183,13 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             }
 
             shouldRecordViolation = true;
+            detail = $"attack speed {attributes[Stats.AttackSpeed]}, magic speed {attributes[Stats.MagicSpeed]}, minimum interval {minIntervalMs:F0}ms, tokens left {state.AttackTokens:F2}";
         }
 
         if (shouldRecordViolation)
         {
             eventArgs.IsCheatDetected = true;
-            await this.RecordViolationAsync(player, state, config).ConfigureAwait(false);
+            await this.RecordViolationAsync(player, state, config, detail).ConfigureAwait(false);
         }
     }
 
@@ -247,7 +252,7 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
         return this._playerStates.GetValue(player, p => new SpeedHackState(this.Configuration?.MaxAttackTokens ?? 5.0));
     }
 
-    private async ValueTask RecordViolationAsync(Player player, SpeedHackState state, SpeedHackDetectConfiguration config)
+    private async ValueTask RecordViolationAsync(Player player, SpeedHackState state, SpeedHackDetectConfiguration config, string? detail = null)
     {
         var now = DateTime.UtcNow;
         bool shouldBan = false;
@@ -269,7 +274,7 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
                 state.AlertTimes.Dequeue();
             }
 
-            player.Logger.LogWarning("Speedhack warning issued for player {0}. Total warnings in last hour: {1}", player.Name, state.AlertTimes.Count);
+            player.Logger.LogWarning("Speedhack warning issued for player {0}. Total warnings in last hour: {1}. {2}", player.Name, state.AlertTimes.Count, detail ?? string.Empty);
 
             if (state.AlertTimes.Count > config.MaxWarnings)
             {
