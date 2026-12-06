@@ -244,6 +244,9 @@ public class PersistenceContextProvider : IMigratableDatabaseContextProvider
     /// <inheritdoc />
     public Persistence.CashShop.ICashShopRepository CreateCashShopRepository() => new CashShop.CashShopRepository();
 
+    /// <inheritdoc />
+    public Persistence.CatchUp.ICatchUpRankingRepository CreateCatchUpRankingRepository() => new CatchUp.CatchUpRankingRepository();
+
     public IContext CreateNewTradeContext()
     {
         return new CachingEntityFrameworkContext(new TradeContext(), this.RepositoryProvider, null, this._loggerFactory.CreateLogger<CachingEntityFrameworkContext>());
