@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns;
 
 using System.Runtime.InteropServices;
+using System.Threading;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.PlugIns;
@@ -19,7 +20,11 @@ using MUnique.OpenMU.PlugIns;
 [Guid("C7A3E5B1-4D29-4F86-9B10-6E2D8A7F3C54")]
 public sealed class CatchUpExperiencePlugIn : IExperienceCalculationPlugIn, IPeriodicTaskPlugIn, ISupportCustomConfiguration<CatchUpExperienceConfiguration>, ISupportDefaultCustomConfiguration
 {
+    private const int BuffUpdateSeconds = 10;
+
     private readonly CatchUpRankingCache _cache = new();
+    private long _ticks;
+    private int _buffUpdateRunning;
 
     /// <inheritdoc />
     public CatchUpExperienceConfiguration? Configuration { get; set; }
@@ -56,7 +61,63 @@ public sealed class CatchUpExperiencePlugIn : IExperienceCalculationPlugIn, IPer
             _ = Task.Run(() => this.RefreshAsync(gameContext, serverContext.Id, configuration));
         }
 
+        if (Interlocked.Increment(ref this._ticks) % BuffUpdateSeconds == 0 && Interlocked.CompareExchange(ref this._buffUpdateRunning, 1, 0) == 0)
+        {
+            _ = Task.Run(() => this.UpdateBuffsAsync(gameContext));
+        }
+
         return ValueTask.CompletedTask;
+    }
+
+    /// <summary>
+    /// Shows, changes or removes the buff of a player, depending on the bonus the player currently gets.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The task.</returns>
+    internal async ValueTask UpdateBuffAsync(Player player)
+    {
+        var multiplier = this.GetMultiplier(player);
+        player.MagicEffectList.TryGetEffect(CatchUpMagicEffect.EffectNumber, out var existing);
+        var shown = (existing as CatchUpMagicEffect)?.Multiplier;
+        if (multiplier == shown)
+        {
+            return;
+        }
+
+        if (existing is not null)
+        {
+            await existing.DisposeAsync().ConfigureAwait(false);
+        }
+
+        if (multiplier is { } value)
+        {
+            await player.MagicEffectList.AddEffectAsync(new CatchUpMagicEffect(value)).ConfigureAwait(false);
+        }
+    }
+
+    private async Task UpdateBuffsAsync(GameContext gameContext)
+    {
+        try
+        {
+            await gameContext.ForEachPlayerAsync(async player =>
+            {
+                try
+                {
+                    if (player.PlayerState.CurrentState == PlayerState.EnteredWorld)
+                    {
+                        await this.UpdateBuffAsync(player).ConfigureAwait(false);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    gameContext.LoggerFactory.CreateLogger<CatchUpExperiencePlugIn>().LogWarning(ex, "The catch-up experience buff of a player could not be updated.");
+                }
+            }).ConfigureAwait(false);
+        }
+        finally
+        {
+            Interlocked.Exchange(ref this._buffUpdateRunning, 0);
+        }
     }
 
     /// <inheritdoc />

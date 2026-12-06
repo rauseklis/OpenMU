@@ -153,6 +153,24 @@ public class CatchUpExperienceTests
     }
 
     /// <summary>
+    /// Tests that the buff only displays the bonus: it has no power-ups (so it cannot change any experience formula), and its tooltip shows the percentage.
+    /// </summary>
+    /// <param name="multiplier">The multiplier of the buff.</param>
+    /// <param name="expectedLine">The expected tooltip line.</param>
+    [TestCase(1.25f, "Catch-up EXP: +25%")]
+    [TestCase(1.05f, "Catch-up EXP: +5%")]
+    public void BuffOnlyDisplaysThePercentage(float multiplier, string expectedLine)
+    {
+        using var effect = new CatchUpMagicEffect(multiplier);
+
+        Assert.That(effect.Id, Is.EqualTo(188));
+        Assert.That(effect.PowerUpElements, Is.Empty);
+        var lines = GameLogic.MagicEffectTooltip.Build(effect, new Moq.Mock<MUnique.OpenMU.AttributeSystem.IAttributeSystem>().Object);
+        Assert.That(lines, Has.Count.EqualTo(1));
+        Assert.That(lines[0].Text, Is.EqualTo(expectedLine));
+    }
+
+    /// <summary>
     /// Tests that master experience is never changed, even when the character would get a bonus.
     /// </summary>
     /// <returns>The task.</returns>
