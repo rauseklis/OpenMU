@@ -62,6 +62,12 @@ public interface IPersistenceContextProvider
     /// <returns>The repository, or <c>null</c>.</returns>
     JewelBank.IJewelBankRepository? CreateJewelBankRepository() => null;
 
+    /// <summary>
+    /// Creates the repository which reads the catch-up experience ranking, or <c>null</c> when the provider has no database to run it against.
+    /// </summary>
+    /// <returns>The repository, or <c>null</c>.</returns>
+    CatchUp.ICatchUpRankingRepository? CreateCatchUpRankingRepository() => null;
+
     /// <summary>Creates the Cash Shop repository, or null when persistence is unavailable.</summary>
     /// <returns>The persistent wallet repository, or null.</returns>
     CashShop.ICashShopRepository? CreateCashShopRepository() => null;
