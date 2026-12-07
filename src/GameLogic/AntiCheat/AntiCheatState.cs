@@ -66,6 +66,9 @@ public static class AntiCheatState
     /// <summary>Gets the counter of NPC windows which were closed (or, in shadow mode, would have been) because the player moved away.</summary>
     public static Counter<int> NpcWindowsOutOfReach { get; } = AntiCheatMeter.CreateCounter<int>("npc_window_out_of_reach");
 
+    /// <summary>Gets the counter of traffic reports which do not match or are missing.</summary>
+    public static Counter<int> TrafficFindings { get; } = AntiCheatMeter.CreateCounter<int>("traffic_findings");
+
     /// <summary>Gets the counter of received pings.</summary>
     public static Counter<int> PingsReceived { get; } = AntiCheatMeter.CreateCounter<int>("ping_received");
 

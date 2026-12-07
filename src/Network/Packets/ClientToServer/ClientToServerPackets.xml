@@ -4935,6 +4935,39 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1Header</HeaderType>
+      <Code>FA</Code>
+      <Name>ClientTrafficReport</Name>
+      <Caption>Client Traffic Report</Caption>
+      <Length>31</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>Regularly after the player logged in. It tells how many messages and bytes the client itself has sent on this connection before this report.</SentWhen>
+      <CausedReaction>The server compares the numbers with what it received. Nothing changes in the game.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>3</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Sequence</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>PacketCount</Name>
+        </Field>
+        <Field>
+          <Index>11</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ByteCount</Name>
+        </Field>
+        <Field>
+          <Index>15</Index>
+          <Type>Binary</Type>
+          <Name>Signature</Name>
+          <Length>16</Length>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>
