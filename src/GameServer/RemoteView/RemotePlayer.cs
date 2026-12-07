@@ -17,9 +17,12 @@ using MUnique.OpenMU.PlugIns;
 /// <summary>
 /// A player that is playing through a remote connection.
 /// </summary>
-public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConnectionTracked
+public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConnectionTracked, MUnique.OpenMU.GameLogic.AntiCheat.IReceivedTraffic
 {
     private readonly byte[] _packetBuffer = new byte[0xFF];
+    private readonly DateTime _connectedUtc = DateTime.UtcNow;
+    private long _receivedPackets;
+    private long _receivedBytes;
 
     private readonly string? _ipAddress;
     private readonly PacketErrorBudget _packetErrors = new();
@@ -54,6 +57,15 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
 
     /// <inheritdoc />
     public TrackedConnection? TrackedConnection { get; set; }
+
+    /// <inheritdoc />
+    public long ReceivedPackets => System.Threading.Interlocked.Read(ref this._receivedPackets);
+
+    /// <inheritdoc />
+    public long ReceivedBytes => System.Threading.Interlocked.Read(ref this._receivedBytes);
+
+    /// <inheritdoc />
+    public MUnique.OpenMU.GameLogic.AntiCheat.TrafficReportState TrafficReports { get; } = new();
 
     /// <summary>
     /// Gets the time of the last received packet.
@@ -143,6 +155,16 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
     /// <inheritdoc/>
     protected override async ValueTask InternalDisconnectAsync()
     {
+        try
+        {
+            MUnique.OpenMU.GameLogic.AntiCheat.TrafficCheck.OnSessionEnd(this, this, DateTime.UtcNow - this._connectedUtc);
+        }
+        catch (Exception ex)
+        {
+            // The check must never prevent a disconnect.
+            this.Logger.LogDebug(ex, "The traffic check at the end of the session failed.");
+        }
+
         await base.InternalDisconnectAsync().ConfigureAwait(false);
         if (this.Connection is { Connected: true })
         {
@@ -195,6 +217,8 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
     {
         this.LastPacketUtc = DateTime.UtcNow;
         this.TrackedConnection?.Touch(this.LastPacketUtc);
+        System.Threading.Interlocked.Increment(ref this._receivedPackets);
+        System.Threading.Interlocked.Add(ref this._receivedBytes, sequence.Length);
 
         using var loggingScope = this.Logger.BeginScope(
             ("GameServer", this.GameServerContext.Id),

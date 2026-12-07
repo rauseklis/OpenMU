@@ -6211,4 +6211,38 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="ClientTrafficReport" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="sequence">The sequence.</param>
+    /// <param name="packetCount">The packet count.</param>
+    /// <param name="byteCount">The byte count.</param>
+    /// <param name="signature">The signature.</param>
+    /// <remarks>
+    /// Is sent by the client when: Regularly after the player logged in. It tells how many messages and bytes the client itself has sent on this connection before this report.
+    /// Causes reaction on server side: The server compares the numbers with what it received. Nothing changes in the game.
+    /// </remarks>
+    public static async ValueTask SendClientTrafficReportAsync(this IConnection? connection, uint @sequence, uint @packetCount, uint @byteCount, Memory<byte> @signature)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = ClientTrafficReportRef.Length;
+            var packet = new ClientTrafficReportRef(connection.Output.GetSpan(length)[..length]);
+            packet.Sequence = @sequence;
+            packet.PacketCount = @packetCount;
+            packet.ByteCount = @byteCount;
+            @signature.Span.CopyTo(packet.Signature);
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

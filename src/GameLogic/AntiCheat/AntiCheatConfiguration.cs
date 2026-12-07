@@ -77,6 +77,15 @@ public class AntiCheatConfiguration
     /// </summary>
     public AntiCheatMode BuildMode { get; set; } = AntiCheatMode.Shadow;
 
+    /// <summary>
+    /// Gets or sets the mode of the traffic check: the client reports how many messages it sent, the server compares them
+    /// with what it received (Enforce disconnects on a mismatch or a forged report).
+    /// </summary>
+    public AntiCheatMode TrafficMode { get; set; } = AntiCheatMode.Shadow;
+
+    /// <summary>Gets or sets after how many seconds without a traffic report a session is reported.</summary>
+    public int TrafficReportMaximumGapSeconds { get; set; } = 120;
+
     /// <summary>Gets or sets the mode of the reach check of melee hits (a hit from further away than the maximum distance).</summary>
     public AntiCheatMode HitReachMode { get; set; } = AntiCheatMode.Shadow;
 

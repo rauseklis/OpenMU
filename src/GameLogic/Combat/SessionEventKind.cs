@@ -26,4 +26,7 @@ public enum SessionEventKind
 
     /// <summary>The client reported which build it is and a fingerprint of its program files.</summary>
     IntegrityReported,
+
+    /// <summary>What the client reported about its own traffic does not match what the server received, or reports are missing.</summary>
+    TrafficFinding,
 }
