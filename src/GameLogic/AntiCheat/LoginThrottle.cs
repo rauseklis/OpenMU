@@ -1,18 +1,21 @@
-// <copyright file="LoginThrottle.cs" company="MUnique">
+﻿// <copyright file="LoginThrottle.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameLogic.AntiCheat;
 
 /// <summary>
-/// Limits failed login attempts. Locks are per (account, address) pair and per address; an account which is
-/// attacked from many addresses is only slowed down (never locked), so that nobody can lock out somebody else.
+/// Limits failed login attempts. Locks are per (account, address) pair and per address. An account which is
+/// attacked from many addresses is slowed down and, above a higher limit, only accepts attempts from addresses
+/// which logged in to it successfully before, so that the owner of the account is not locked out.
 /// </summary>
 public sealed class LoginThrottle
 {
     private readonly FailureWindows _pairs;
     private readonly FailureWindows _addresses;
     private readonly FailureWindows _accounts;
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, KnownAddresses> _knownAddresses = new();
+    private readonly int _maxEntries;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="LoginThrottle"/> class.
@@ -24,6 +27,7 @@ public sealed class LoginThrottle
         this._pairs = new FailureWindows(clock, maxEntries);
         this._addresses = new FailureWindows(clock, maxEntries);
         this._accounts = new FailureWindows(clock, maxEntries);
+        this._maxEntries = maxEntries;
     }
 
     /// <summary>
@@ -42,6 +46,11 @@ public sealed class LoginThrottle
         if (this._pairs.IsLocked(PairKey(account, address)))
         {
             return LoginThrottleDecision.BlockedPair;
+        }
+
+        if (this._accounts.IsLocked(AccountKey(account)) && !this.IsKnownAddress(account, address))
+        {
+            return LoginThrottleDecision.BlockedAccount;
         }
 
         return LoginThrottleDecision.Allow;
@@ -71,18 +80,28 @@ public sealed class LoginThrottle
             this._addresses.Lock(normalizedAddress, TimeSpan.FromSeconds(configuration.LoginIpLockSeconds));
         }
 
-        var accountCount = this._accounts.Add(account.ToLowerInvariant(), TimeSpan.FromSeconds(configuration.LoginPairWindowSeconds));
+        var accountCount = this._accounts.Add(AccountKey(account), TimeSpan.FromSeconds(configuration.LoginPairWindowSeconds));
+        if (configuration.LoginAccountLockFailures > 0 && accountCount >= configuration.LoginAccountLockFailures)
+        {
+            this._accounts.Lock(AccountKey(account), TimeSpan.FromSeconds(configuration.LoginAccountLockSeconds));
+        }
+
         return accountCount >= configuration.LoginAccountTarpitFailures ? configuration.LoginTarpitDelayMs : 0;
     }
 
     /// <summary>
-    /// Records a successful login. Clears the failures of the account/address pair only.
+    /// Records a successful login. Clears the failures of the account/address pair only and remembers the address
+    /// as known for the account.
     /// </summary>
     /// <param name="account">The account name.</param>
     /// <param name="address">The remote address.</param>
     public void RecordSuccess(string account, string address)
     {
         this._pairs.Remove(PairKey(account, address));
+        if (this._knownAddresses.Count < this._maxEntries || this._knownAddresses.ContainsKey(AccountKey(account)))
+        {
+            this._knownAddresses.GetOrAdd(AccountKey(account), _ => new KnownAddresses()).Add(NormalizeAddress(address));
+        }
     }
 
     /// <summary>
@@ -98,7 +117,12 @@ public sealed class LoginThrottle
 
     private static string NormalizeAddress(string address) => address.Trim().ToLowerInvariant();
 
+    private static string AccountKey(string account) => account.ToLowerInvariant();
+
     private static string PairKey(string account, string address) => account.ToLowerInvariant() + "|" + NormalizeAddress(address);
+
+    private bool IsKnownAddress(string account, string address)
+        => this._knownAddresses.TryGetValue(AccountKey(account), out var known) && known.Contains(NormalizeAddress(address));
 
     private int TrustFactor(string address, AntiCheatConfiguration configuration)
     {
@@ -106,5 +130,35 @@ public sealed class LoginThrottle
         return configuration.LoginTrustedIps.Any(ip => string.Equals(ip.Trim(), normalized, StringComparison.OrdinalIgnoreCase))
             ? Math.Max(1, configuration.LoginTrustedMultiplier)
             : 1;
+    }
+
+    /// <summary>
+    /// The most recent addresses which logged in to one account.
+    /// </summary>
+    private sealed class KnownAddresses
+    {
+        private const int MaxAddresses = 16;
+        private readonly LinkedList<string> _addresses = new();
+
+        public void Add(string address)
+        {
+            lock (this._addresses)
+            {
+                this._addresses.Remove(address);
+                this._addresses.AddFirst(address);
+                while (this._addresses.Count > MaxAddresses)
+                {
+                    this._addresses.RemoveLast();
+                }
+            }
+        }
+
+        public bool Contains(string address)
+        {
+            lock (this._addresses)
+            {
+                return this._addresses.Contains(address);
+            }
+        }
     }
 }

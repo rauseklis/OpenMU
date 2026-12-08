@@ -1,4 +1,4 @@
-// <copyright file="SpeedHackDetectPlugIn.cs" company="MUnique">
+﻿// <copyright file="SpeedHackDetectPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -26,6 +26,12 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
 {
     private const int NormalStepDelayMs = 300;
     private readonly ConditionalWeakTable<Player, SpeedHackState> _playerStates = new();
+
+    /// <summary>
+    /// The warning history per account. It is kept apart from the per-connection state, so that logging in
+    /// again does not start the warning count from zero.
+    /// </summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Queue<DateTime>> _accountAlertTimes = new(StringComparer.OrdinalIgnoreCase);
 
     /// <inheritdoc/>
     public SpeedHackDetectConfiguration? Configuration { get; set; }
@@ -214,7 +220,7 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
     public int GetWarningCount(Player player)
     {
         var state = this.GetState(player);
-        lock (state.Lock)
+        lock (state.AlertTimes)
         {
             return state.AlertTimes.Count;
         }
@@ -249,7 +255,11 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
 
     private SpeedHackState GetState(Player player)
     {
-        return this._playerStates.GetValue(player, p => new SpeedHackState(this.Configuration?.MaxAttackTokens ?? 5.0));
+        return this._playerStates.GetValue(
+            player,
+            p => new SpeedHackState(
+                this.Configuration?.MaxAttackTokens ?? 5.0,
+                p.Account?.LoginName is { } loginName ? this._accountAlertTimes.GetOrAdd(loginName, _ => new Queue<DateTime>()) : new Queue<DateTime>()));
     }
 
     private async ValueTask RecordViolationAsync(Player player, SpeedHackState state, SpeedHackDetectConfiguration config, string? detail = null)
@@ -267,16 +277,24 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             }
 
             state.LastAlertTime = now;
-            state.AlertTimes.Enqueue(now);
+            int warningCount;
 
-            while (state.AlertTimes.Count > 0 && now - state.AlertTimes.Peek() > TimeSpan.FromHours(config.WarningHistoryHours))
+            // The history may be shared with an older connection of the same account.
+            lock (state.AlertTimes)
             {
-                state.AlertTimes.Dequeue();
+                state.AlertTimes.Enqueue(now);
+
+                while (state.AlertTimes.Count > 0 && now - state.AlertTimes.Peek() > TimeSpan.FromHours(config.WarningHistoryHours))
+                {
+                    state.AlertTimes.Dequeue();
+                }
+
+                warningCount = state.AlertTimes.Count;
             }
 
-            player.Logger.LogWarning("Speedhack warning issued for player {0}. Total warnings in last hour: {1}. {2}", player.Name, state.AlertTimes.Count, detail ?? string.Empty);
+            player.Logger.LogWarning("Speedhack warning issued for player {0}. Total warnings in last hour: {1}. {2}", player.Name, warningCount, detail ?? string.Empty);
 
-            if (state.AlertTimes.Count > config.MaxWarnings)
+            if (warningCount > config.MaxWarnings)
             {
                 if (config.AutoBan)
                 {
@@ -332,9 +350,10 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
 
     private class SpeedHackState
     {
-        public SpeedHackState(double maxAttackTokens)
+        public SpeedHackState(double maxAttackTokens, Queue<DateTime> alertTimes)
         {
             this.AttackTokens = maxAttackTokens;
+            this.AlertTimes = alertTimes;
         }
 
         public object Lock { get; } = new();
@@ -345,7 +364,7 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
 
         public DateTime LastAlertTime { get; set; } = DateTime.MinValue;
 
-        public Queue<DateTime> AlertTimes { get; } = new();
+        public Queue<DateTime> AlertTimes { get; }
 
         public Queue<WalkHistoryEntry> RecentWalks { get; } = new();
 

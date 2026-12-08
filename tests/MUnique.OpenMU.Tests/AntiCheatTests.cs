@@ -1,4 +1,4 @@
-// <copyright file="AntiCheatTests.cs" company="MUnique">
+﻿// <copyright file="AntiCheatTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -97,7 +97,7 @@ public class AntiCheatTests
     }
 
     /// <summary>
-    /// An account attacked from many addresses is slowed down but never locked.
+    /// An account attacked from a few addresses is only slowed down.
     /// </summary>
     [Test]
     public void AccountAttackedFromManyAddressesIsOnlyDelayed()
@@ -113,6 +113,48 @@ public class AntiCheatTests
         Assert.That(delay, Is.EqualTo(123));
         Assert.That(throttle.Check("victim", "10.0.1.1"), Is.EqualTo(LoginThrottleDecision.Allow));
         Assert.That(throttle.Check("victim", "10.0.0.1"), Is.EqualTo(LoginThrottleDecision.Allow));
+    }
+
+    /// <summary>
+    /// Above the account limit, an account attacked from many addresses only accepts addresses which logged in
+    /// to it before, until the lock expires.
+    /// </summary>
+    [Test]
+    public void AccountAttackedFromManyAddressesOnlyAcceptsKnownAddresses()
+    {
+        var throttle = new LoginThrottle(this.Clock);
+        var config = new AntiCheatConfiguration { LoginAccountLockFailures = 50, LoginAccountLockSeconds = 900, LoginPairMaxFailures = 100, LoginIpMaxFailures = 100 };
+        throttle.RecordSuccess("victim", "5.5.5.5");
+        for (var i = 0; i < 49; i++)
+        {
+            throttle.RecordFailure("victim", "10.0." + (i / 200) + "." + (i % 200), config);
+        }
+
+        Assert.That(throttle.Check("victim", "10.9.9.9"), Is.EqualTo(LoginThrottleDecision.Allow));
+        throttle.RecordFailure("victim", "10.9.9.8", config);
+
+        Assert.That(throttle.Check("victim", "10.9.9.9"), Is.EqualTo(LoginThrottleDecision.BlockedAccount));
+        Assert.That(throttle.Check("VICTIM", "5.5.5.5"), Is.EqualTo(LoginThrottleDecision.Allow), "the owner's known address still works");
+        Assert.That(throttle.Check("other", "10.9.9.9"), Is.EqualTo(LoginThrottleDecision.Allow));
+
+        this._now = this._now.AddSeconds(901);
+        Assert.That(throttle.Check("victim", "10.9.9.9"), Is.EqualTo(LoginThrottleDecision.Allow));
+    }
+
+    /// <summary>
+    /// The account limit can be switched off.
+    /// </summary>
+    [Test]
+    public void AccountLimitCanBeSwitchedOff()
+    {
+        var throttle = new LoginThrottle(this.Clock);
+        var config = new AntiCheatConfiguration { LoginAccountLockFailures = 0, LoginPairMaxFailures = 100, LoginIpMaxFailures = 100 };
+        for (var i = 0; i < 500; i++)
+        {
+            throttle.RecordFailure("victim", "10.1." + (i / 200) + "." + (i % 200), config);
+        }
+
+        Assert.That(throttle.Check("victim", "10.9.9.9"), Is.EqualTo(LoginThrottleDecision.Allow));
     }
 
     /// <summary>
