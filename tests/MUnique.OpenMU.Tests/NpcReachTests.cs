@@ -10,6 +10,7 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.AntiCheat;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameServer;
 using MUnique.OpenMU.GameServer.MessageHandler;
 using MUnique.OpenMU.Pathfinding;
@@ -112,9 +113,68 @@ public class NpcReachTests
         Assert.That(configuration.NpcReachMaximumDistance, Is.GreaterThanOrEqualTo(8));
     }
 
-    private static NonPlayerCharacter CreateNpc(Point position)
+    /// <summary>
+    /// An NPC which is only remembered (no dialog open) is forgotten when walking away, so that this is
+    /// reported once and not on every following step.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task WalkingAwayFromARememberedNpcForgetsItAsync()
     {
-        var definition = new MonsterDefinition { Id = Guid.NewGuid(), ObjectKind = NpcObjectKind.PassiveNpc };
+        AntiCheatState.DefaultConfiguration.NpcReachMaximumDistance = 3;
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.SelectedCharacter!.PositionX = StartPoint.X;
+        player.SelectedCharacter.PositionY = StartPoint.Y;
+        Assert.That(player.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld), "precondition");
+        player.OpenedNpc = CreateNpc(StartPoint);
+
+        await WalkEastAsync(player).ConfigureAwait(false);
+
+        Assert.That(player.OpenedNpc, Is.Null);
+        Assert.That(player.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
+    }
+
+    /// <summary>
+    /// Talking to an NPC without a dialog (for example a guard) does not leave it opened.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TalkingToAnNpcWithoutDialogDoesNotLeaveItOpenedAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.SelectedCharacter!.PositionX = StartPoint.X;
+        player.SelectedCharacter.PositionY = StartPoint.Y;
+        var npc = CreateNpc(StartPoint);
+
+        await new TalkNpcAction().TalkToNpcAsync(player, npc).ConfigureAwait(false);
+
+        Assert.That(player.OpenedNpc, Is.Null);
+        Assert.That(player.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
+    }
+
+    /// <summary>
+    /// A town guard answers with its line and keeps no window open; other NPCs are left to their own handling.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task GuardAnswersWithItsLineAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var guardTalk = new GuardTalkPlugIn();
+
+        var guardArgs = new NpcTalkEventArgs();
+        await guardTalk.PlayerTalksToNpcAsync(player, CreateNpc(StartPoint, NpcObjectKind.Guard), guardArgs).ConfigureAwait(false);
+        Assert.That(guardArgs.HasBeenHandled, Is.True);
+        Assert.That(guardArgs.LeavesDialogOpen, Is.False);
+
+        var otherArgs = new NpcTalkEventArgs();
+        await guardTalk.PlayerTalksToNpcAsync(player, CreateNpc(StartPoint), otherArgs).ConfigureAwait(false);
+        Assert.That(otherArgs.HasBeenHandled, Is.False);
+    }
+
+    private static NonPlayerCharacter CreateNpc(Point position, NpcObjectKind kind = NpcObjectKind.PassiveNpc)
+    {
+        var definition = new MonsterDefinition { Id = Guid.NewGuid(), ObjectKind = kind };
         var npc = new Mock<NonPlayerCharacter>(null!, definition, null!) { CallBase = true };
         npc.Setup(n => n.Position).Returns(position);
         return npc.Object;

@@ -283,6 +283,11 @@ internal sealed class PlayerMovement : IDisposable
         if (configuration.NpcReachMode == AntiCheatMode.Enforce)
         {
             await new PlayerActions.CloseNpcDialogAction().CloseNpcDialogAsync(this._player).ConfigureAwait(false);
+            if (this._player.OpenedNpc == npc && this._player.PlayerState.CurrentState != PlayerState.NpcDialogOpened)
+            {
+                // There was no open dialog to close (the NPC was only remembered); forget it, so this is not repeated on every step.
+                this._player.OpenedNpc = null;
+            }
         }
     }
 

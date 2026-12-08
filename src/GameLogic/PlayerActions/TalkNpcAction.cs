@@ -110,6 +110,8 @@ public class TalkNpcAction
                         await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.TalkingNotImplementedFormat), npcStats.Number, npcStats.Designation).ConfigureAwait(false);
                     }
 
+                    // No dialog stays open, so the NPC must not count as opened anymore.
+                    player.OpenedNpc = null;
                     await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
                 }
                 else if (!eventArgs.LeavesDialogOpen)
