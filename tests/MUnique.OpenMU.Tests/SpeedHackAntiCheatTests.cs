@@ -1,4 +1,4 @@
-// <copyright file="SpeedHackAntiCheatTests.cs" company="MUnique">
+﻿// <copyright file="SpeedHackAntiCheatTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -509,6 +509,31 @@ public class SpeedHackAntiCheatTests
         await offlinePlayer.PlayerState.TryAdvanceToAsync(PlayerState.CharacterSelection).ConfigureAwait(false);
         await offlinePlayer.SetSelectedCharacterAsync(regularPlayer.SelectedCharacter!).ConfigureAwait(false);
         return offlinePlayer;
+    }
+
+    /// <summary>
+    /// Tests that the warning count belongs to the account, so that logging in again does not reset it.
+    /// </summary>
+    [Test]
+    public async Task TestWarningsSurviveReconnectAsync()
+    {
+        var firstConnection = await CreatePlayerWithSpeedAttributesAsync().ConfigureAwait(false);
+        var secondConnection = await CreatePlayerWithSpeedAttributesAsync().ConfigureAwait(false);
+        var otherAccount = await CreatePlayerWithSpeedAttributesAsync().ConfigureAwait(false);
+        firstConnection.Account!.LoginName = "same";
+        secondConnection.Account!.LoginName = "SAME";
+        otherAccount.Account!.LoginName = "other";
+
+        var plugIn = firstConnection.GameContext.FeaturePlugIns.GetPlugIn<SpeedHackDetectPlugIn>()!;
+        for (var i = 0; i < 20 && plugIn.GetWarningCount(firstConnection) < 2; i++)
+        {
+            plugIn.SetLastAlertTime(firstConnection, DateTime.MinValue);
+            await plugIn.AttackCheatCheckAsync(firstConnection, new SpeedHackCheckEventArgs()).ConfigureAwait(false);
+        }
+
+        Assert.That(plugIn.GetWarningCount(firstConnection), Is.EqualTo(2));
+        Assert.That(plugIn.GetWarningCount(secondConnection), Is.EqualTo(2), "a new connection of the same account keeps the warnings");
+        Assert.That(plugIn.GetWarningCount(otherAccount), Is.EqualTo(0));
     }
 
     private static async ValueTask<Player> CreatePlayerWithSpeedAttributesAsync(List<Item>? inventoryItems = null)

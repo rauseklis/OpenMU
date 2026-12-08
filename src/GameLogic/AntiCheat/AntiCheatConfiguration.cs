@@ -32,8 +32,17 @@ public class AntiCheatConfiguration
     /// <summary>Gets or sets how long an address is refused after reaching the limit, in seconds.</summary>
     public int LoginIpLockSeconds { get; set; } = 600;
 
-    /// <summary>Gets or sets the failures for one account (from any address) after which answers get delayed. Never locks.</summary>
+    /// <summary>Gets or sets the failures for one account (from any address) after which answers get delayed.</summary>
     public int LoginAccountTarpitFailures { get; set; } = 30;
+
+    /// <summary>
+    /// Gets or sets the failures for one account (from any address) within <see cref="LoginPairWindowSeconds"/> after which
+    /// the account only accepts attempts from addresses which logged in to it successfully before. 0 switches this off.
+    /// </summary>
+    public int LoginAccountLockFailures { get; set; } = 50;
+
+    /// <summary>Gets or sets how long an account stays restricted to known addresses, in seconds.</summary>
+    public int LoginAccountLockSeconds { get; set; } = 900;
 
     /// <summary>Gets or sets the delay in milliseconds applied by the tarpit.</summary>
     public int LoginTarpitDelayMs { get; set; } = 500;

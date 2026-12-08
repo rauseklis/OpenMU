@@ -1,4 +1,4 @@
-// <copyright file="LoginThrottleDecision.cs" company="MUnique">
+﻿// <copyright file="LoginThrottleDecision.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -17,4 +17,7 @@ public enum LoginThrottleDecision
 
     /// <summary>This address is locked.</summary>
     BlockedIp,
+
+    /// <summary>The account is under attack and this address never logged in to it.</summary>
+    BlockedAccount,
 }
