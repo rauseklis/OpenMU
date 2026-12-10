@@ -40,7 +40,12 @@ public class TradeButtonAction : BaseTradeAction
             && tradingPartner is not null
             && tradingPartner.PlayerState.CurrentState == PlayerState.TradeButtonPressed)
         {
-            TradeResult result = await this.InternalFinishTradeAsync(trader, tradingPartner).ConfigureAwait(false);
+            if (await this.InternalFinishTradeAsync(trader, tradingPartner).ConfigureAwait(false) is not { } result)
+            {
+                // The partner finished (or somebody cancelled) the trade in the meantime.
+                return;
+            }
+
             if (result == TradeResult.Success)
             {
                 await SaveAfterTradeAsync(trader, tradingPartner).ConfigureAwait(false);
@@ -80,7 +85,7 @@ public class TradeButtonAction : BaseTradeAction
         {
             try
             {
-                if (!await party.SaveProgressAsync().ConfigureAwait(false))
+                if (!await party.SaveProgressWithTimeLimitAsync().ConfigureAwait(false))
                 {
                     (party as Player)?.Logger.LogWarning("Saving {Trader} after a finished trade did not succeed; the next regular save will retry.", party.Name);
                 }
@@ -106,6 +111,24 @@ public class TradeButtonAction : BaseTradeAction
         return (long)receiver.Money + sender.TradingMoney <= maximum;
     }
 
+    private static List<(byte Slot, Item Item)> GetOfferedItems(ITrader trader)
+        => trader.TemporaryStorage!.Items.Select(item => (item.ItemSlot, item)).ToList();
+
+    /// <summary>
+    /// Takes the items which the receiver already got out of its inventory, back into the offer of their owner.
+    /// </summary>
+    private static async ValueTask ReturnToOfferAsync(ITrader receiver, ITrader owner, List<(byte Slot, Item Item)> offered)
+    {
+        foreach (var (slot, item) in offered)
+        {
+            await receiver.Inventory!.RemoveItemAsync(item).ConfigureAwait(false);
+            if (!await owner.TemporaryStorage!.AddItemAsync(slot, item).ConfigureAwait(false))
+            {
+                owner.Logger.LogError("CRITICAL: Failed to give item {Item} back to the offer of {Owner}.", item, owner.Name);
+            }
+        }
+    }
+
     private static async ValueTask<bool> TryAddItemsOfTradingPartnerAsync(ITrader trader)
     {
         if (trader.TradingPartner?.TemporaryStorage?.Items.Any() ?? false)
@@ -116,10 +139,35 @@ public class TradeButtonAction : BaseTradeAction
         return true;
     }
 
-    private async ValueTask<TradeResult> InternalFinishTradeAsync(ITrader trader, ITrader tradingPartner)
+    /// <summary>
+    /// Finishes the trade, if both traders still confirm it.
+    /// </summary>
+    /// <param name="trader">The trader who pressed the button last.</param>
+    /// <param name="tradingPartner">The trading partner.</param>
+    /// <returns>The result; <c>null</c>, if there is nothing left to finish.</returns>
+    private async ValueTask<TradeResult?> InternalFinishTradeAsync(ITrader trader, ITrader tradingPartner)
     {
-        await using var context = await trader.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
-        await using var partnerContext = await tradingPartner.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        // Both state machines are locked in the same order, whoever of the two finishes the trade.
+        // Otherwise two buttons pressed at the same moment would wait for each other forever.
+        var traderIsFirst = string.CompareOrdinal(trader.Name, tradingPartner.Name) <= 0;
+        var first = traderIsFirst ? trader : tradingPartner;
+        var second = traderIsFirst ? tradingPartner : trader;
+        await using var firstContext = await first.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        await using var secondContext = await second.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        var context = traderIsFirst ? firstContext : secondContext;
+        var partnerContext = traderIsFirst ? secondContext : firstContext;
+
+        // Checked while both are locked: one side may have taken the confirmation back, or the other
+        // side's thread may have finished the trade already.
+        if (trader.TradingPartner is null
+            || trader.PlayerState.CurrentState != PlayerState.TradeButtonPressed
+            || tradingPartner.PlayerState.CurrentState != PlayerState.TradeButtonPressed)
+        {
+            context.Allowed = false;
+            partnerContext.Allowed = false;
+            return null;
+        }
+
         if (!context.Allowed || !partnerContext.Allowed)
         {
             context.Allowed = false;
@@ -154,19 +202,31 @@ public class TradeButtonAction : BaseTradeAction
         this.AttachItemsToPersistenceContext(traderItems, itemContext);
         this.AttachItemsToPersistenceContext(tradePartnerItems, itemContext);
 
-        if (!await TryAddItemsOfTradingPartnerAsync(trader).ConfigureAwait(false) || !await TryAddItemsOfTradingPartnerAsync(tradingPartner).ConfigureAwait(false))
+        // Both directions have to succeed, or nothing moves: when only the second one fails, what the first
+        // one already took has to go back into the offer, before the trade gets cancelled.
+        var offeredByTrader = GetOfferedItems(trader);
+        var offeredByPartner = GetOfferedItems(tradingPartner);
+        var traderTookItems = await TryAddItemsOfTradingPartnerAsync(trader).ConfigureAwait(false);
+        if (!traderTookItems || !await TryAddItemsOfTradingPartnerAsync(tradingPartner).ConfigureAwait(false))
         {
+            if (traderTookItems)
+            {
+                await ReturnToOfferAsync(trader, tradingPartner, offeredByPartner).ConfigureAwait(false);
+            }
+
             // TODO: Maybe notify which player has the full inventory.
             await this.SendMessageAsync(trader, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
             return TradeResult.FailedByFullInventory;
         }
 
+        var itemsSaved = false;
         try
         {
             this.DetachItemsFromPersistenceContext(traderItems, trader.PersistenceContext);
             this.DetachItemsFromPersistenceContext(tradePartnerItems, trader.TradingPartner!.PersistenceContext);
             await itemContext.SaveChangesAsync().ConfigureAwait(false);
+            itemsSaved = true;
             this.AttachItemsToPersistenceContext(traderItems, trader.TradingPartner.PersistenceContext);
             this.AttachItemsToPersistenceContext(tradePartnerItems, trader.PersistenceContext);
             trader.Money += trader.TradingPartner.TradingMoney;
@@ -183,6 +243,16 @@ public class TradeButtonAction : BaseTradeAction
         }
         catch (Exception exception)
         {
+            if (!itemsSaved)
+            {
+                // Nothing was stored, so everybody gets their own items back.
+                await ReturnToOfferAsync(trader, tradingPartner, offeredByPartner).ConfigureAwait(false);
+                await ReturnToOfferAsync(tradingPartner, trader, offeredByTrader).ConfigureAwait(false);
+                this.DetachItemsFromPersistenceContext(traderItems.Concat(tradePartnerItems), itemContext);
+                this.AttachItemsToPersistenceContext(traderItems, trader.PersistenceContext);
+                this.AttachItemsToPersistenceContext(tradePartnerItems, tradingPartner.PersistenceContext);
+            }
+
             await this.SendMessageAsync(trader, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
             context.Allowed = false;

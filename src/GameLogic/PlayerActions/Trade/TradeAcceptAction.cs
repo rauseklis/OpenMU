@@ -18,6 +18,14 @@ public class TradeAcceptAction : BaseTradeAction
     /// <param name="accept">Indicates if the trader accepted the trade request.</param>
     public async ValueTask HandleTradeAcceptAsync(ITrader tradeAccepter, bool accept)
     {
+        // Only a pending request can be answered, and only by the one who was asked. An answer in the middle of
+        // a trade would open it again and forget what was already offered.
+        if (tradeAccepter.PlayerState.CurrentState != PlayerState.TradeRequested
+            || (accept && TradeOfferGuard.IsWaitingForAnswer(tradeAccepter)))
+        {
+            return;
+        }
+
         var tradePartner = tradeAccepter.TradingPartner;
         if (accept && tradePartner != null)
         {
@@ -64,7 +72,7 @@ public class TradeAcceptAction : BaseTradeAction
     internal async ValueTask OpenTradeAsync(ITrader trader)
     {
         // first make sure that all items which could be transferred are already present in the database
-        await trader.SaveProgressAsync().ConfigureAwait(false);
+        await trader.SaveProgressWithTimeLimitAsync().ConfigureAwait(false);
 
         // Items which another window (e.g. the chaos machine) left in the temporary storage go back to
         // the inventory first. The trade uses the same storage, so they would be offered in the trade,

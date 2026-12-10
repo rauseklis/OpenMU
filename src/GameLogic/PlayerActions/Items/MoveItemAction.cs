@@ -324,6 +324,12 @@ public class MoveItemAction
     private Movement ItemFitsAtNewLocation(Player player, Item item, byte toSlot, byte fromSlot, StorageInfo toStorage, StorageInfo fromStorage)
     {
         var targetItem = toStorage.Storage.GetItem(toSlot);
+        if (ReferenceEquals(targetItem, item))
+        {
+            // Dropped onto its own place. Stacking an item onto itself would remove it.
+            return Movement.None;
+        }
+
         if (targetItem != null)
         {
             var insidePlayerInventory = toStorage.Storage == player.Inventory && fromStorage.Storage == player.Inventory;

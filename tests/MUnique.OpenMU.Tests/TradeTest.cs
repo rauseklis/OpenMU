@@ -390,6 +390,229 @@ public class TradeTest
         Assert.That(trader2.Money, Is.EqualTo(800));
     }
 
+    /// <summary>
+    /// Tests that both traders pressing the button at the same moment finishes the trade, once, without
+    /// both of them waiting for each other forever.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task BothTradersPressingAtTheSameTimeFinishesTheTradeOnceAsync()
+    {
+        var trader1 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var trader2 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        trader1.GameContext.Configuration.MaximumInventoryMoney = int.MaxValue;
+        trader2.GameContext.Configuration.MaximumInventoryMoney = int.MaxValue;
+        trader1.SelectedCharacter!.Name = "Alice";
+        trader2.SelectedCharacter!.Name = "Bob";
+        trader1.Money = 1000;
+        trader2.Money = 500;
+        await new TradeRequestAction().RequestTradeAsync(trader1, trader2).ConfigureAwait(false);
+        await new TradeAcceptAction().HandleTradeAcceptAsync(trader2, true).ConfigureAwait(false);
+        await new TradeMoneyAction().TradeMoneyAsync(trader1, 300).ConfigureAwait(false);
+
+        var bothPressed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var bothFinishing = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var pressed = 0;
+        var finishing = 0;
+        foreach (var trader in new[] { trader1, trader2 })
+        {
+            // Neither side looks at the other before both buttons are pressed.
+            trader.PlayerState.StateChanged += async args =>
+            {
+                if (args.CurrentStateState == PlayerState.TradeButtonPressed)
+                {
+                    if (Interlocked.Increment(ref pressed) == 2)
+                    {
+                        bothPressed.SetResult();
+                    }
+
+                    await bothPressed.Task.ConfigureAwait(false);
+                }
+            };
+
+            // Both get the chance to hold their own lock before one of them asks for the other one.
+            trader.PlayerState.StateChanges += async args =>
+            {
+                if (args.NextState == PlayerState.EnteredWorld)
+                {
+                    if (Interlocked.Increment(ref finishing) == 2)
+                    {
+                        bothFinishing.TrySetResult();
+                    }
+
+                    await Task.WhenAny(bothFinishing.Task, Task.Delay(200)).ConfigureAwait(false);
+                }
+            };
+        }
+
+        var action = new TradeButtonAction();
+        var presses = Task.WhenAll(
+            Task.Run(async () => await action.TradeButtonChangedAsync(trader1, TradeButtonState.Checked).ConfigureAwait(false)),
+            Task.Run(async () => await action.TradeButtonChangedAsync(trader2, TradeButtonState.Checked).ConfigureAwait(false)));
+        var first = await Task.WhenAny(presses, Task.Delay(TimeSpan.FromSeconds(10))).ConfigureAwait(false);
+        Assert.That(first, Is.SameAs(presses), "the two traders are waiting for each other");
+        await presses.ConfigureAwait(false);
+
+        Assert.That(trader1.Money, Is.EqualTo(700));
+        Assert.That(trader2.Money, Is.EqualTo(800));
+        foreach (var trader in new[] { trader1, trader2 })
+        {
+            Assert.That(trader.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
+            var view = Mock.Get(trader.ViewPlugIns.GetPlugIn<ITradeFinishedPlugIn>()!);
+            view.Verify(v => v!.TradeFinishedAsync(TradeResult.Success), Times.Once);
+            view.Verify(v => v!.TradeFinishedAsync(TradeResult.Cancelled), Times.Never);
+        }
+    }
+
+    /// <summary>
+    /// Tests that the one who asked for a trade cannot accept it in the name of the other one.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task RequesterCannotAcceptOwnTradeRequestAsync()
+    {
+        var requester = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var asked = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        await new TradeRequestAction().RequestTradeAsync(requester, asked).ConfigureAwait(false);
+
+        await new TradeAcceptAction().HandleTradeAcceptAsync(requester, true).ConfigureAwait(false);
+
+        Assert.That(requester.PlayerState.CurrentState, Is.EqualTo(PlayerState.TradeRequested));
+        Assert.That(asked.PlayerState.CurrentState, Is.EqualTo(PlayerState.TradeRequested));
+
+        await new TradeAcceptAction().HandleTradeAcceptAsync(asked, true).ConfigureAwait(false);
+
+        Assert.That(requester.PlayerState.CurrentState, Is.EqualTo(PlayerState.TradeOpened));
+        Assert.That(asked.PlayerState.CurrentState, Is.EqualTo(PlayerState.TradeOpened));
+    }
+
+    /// <summary>
+    /// Tests that an answer to a trade request in the middle of the trade changes nothing. It would open the
+    /// trade again and forget the offered zen.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task AcceptingAgainKeepsTheOfferedZenAsync()
+    {
+        var trader1 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var trader2 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        trader1.Money = 1000;
+        await new TradeRequestAction().RequestTradeAsync(trader1, trader2).ConfigureAwait(false);
+        await new TradeAcceptAction().HandleTradeAcceptAsync(trader2, true).ConfigureAwait(false);
+        await new TradeMoneyAction().TradeMoneyAsync(trader1, 300).ConfigureAwait(false);
+        await new TradeButtonAction().TradeButtonChangedAsync(trader1, TradeButtonState.Checked).ConfigureAwait(false);
+
+        await new TradeAcceptAction().HandleTradeAcceptAsync(trader1, true).ConfigureAwait(false);
+        await new TradeAcceptAction().HandleTradeAcceptAsync(trader2, true).ConfigureAwait(false);
+
+        Assert.That(trader1.TradingMoney, Is.EqualTo(300));
+        Assert.That(trader1.Money, Is.EqualTo(700));
+        await new TradeCancelAction().CancelTradeAsync(trader1).ConfigureAwait(false);
+        Assert.That(trader1.Money, Is.EqualTo(1000));
+    }
+
+    /// <summary>
+    /// Tests that a request of one trader waits until the running request of the other one is done, because
+    /// both change the same trade.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task RequestsOfTradingPlayersRunOneAfterTheOtherAsync()
+    {
+        var trader1 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var trader2 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        trader1.SelectedCharacter!.Name = "Alice";
+        trader2.SelectedCharacter!.Name = "Bob";
+        await new TradeRequestAction().RequestTradeAsync(trader1, trader2).ConfigureAwait(false);
+
+        foreach (var (busy, waiting) in new[] { (trader1, trader2), (trader2, trader1) })
+        {
+            var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var first = Task.Run(async () => await busy.RunRequestExclusiveAsync(async () =>
+            {
+                started.SetResult();
+                await release.Task.ConfigureAwait(false);
+            }).ConfigureAwait(false));
+            await started.Task.ConfigureAwait(false);
+
+            var ran = false;
+            var second = Task.Run(async () => await waiting.RunRequestExclusiveAsync(() =>
+            {
+                ran = true;
+                return default;
+            }).ConfigureAwait(false));
+            await Task.Delay(100).ConfigureAwait(false);
+            Assert.That(ran, Is.False);
+
+            release.SetResult();
+            await Task.WhenAll(first, second).WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+            Assert.That(ran, Is.True);
+        }
+    }
+
+    /// <summary>
+    /// Tests that a stack which is dropped onto its own slot stays where it is.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task MovingAStackOntoItselfKeepsItAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var item = this.GetItem();
+        item.Definition!.Durability = 3;
+        item.Durability = 1;
+        await player.Inventory!.AddItemAsync(20, item).ConfigureAwait(false);
+
+        await new MoveItemAction().MoveItemAsync(player, 20, Storages.Inventory, 20, Storages.Inventory).ConfigureAwait(false);
+
+        Assert.That(player.Inventory.GetItem(20), Is.SameAs(item));
+        Assert.That(item.Durability, Is.EqualTo(1));
+    }
+
+    /// <summary>
+    /// Tests that a trade which fails because only one side has no room leaves both with their own items,
+    /// whoever pressed the button last.
+    /// </summary>
+    /// <param name="fullTraderPressesLast">Whether the one without room pressed last.</param>
+    /// <returns>The task.</returns>
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task TradeWhichOnlyFitsOneSideMovesNothingAsync(bool fullTraderPressesLast)
+    {
+        var full = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var other = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+
+        // Every slot of the one is taken, so only the slot of the offered item becomes free there.
+        for (byte slot = (byte)(InventoryConstants.LastEquippableItemSlotIndex + 1); slot < InventoryConstants.LastEquippableItemSlotIndex + 65; slot++)
+        {
+            await full.Inventory!.AddItemAsync(slot, this.GetItem()).ConfigureAwait(false);
+        }
+
+        var smallItem = full.Inventory!.GetItem(20)!;
+        var bigItem = this.GetItem();
+        bigItem.Definition!.Width = 2;
+        bigItem.Definition.Height = 4;
+        await other.Inventory!.AddItemAsync(20, bigItem).ConfigureAwait(false);
+
+        await new TradeRequestAction().RequestTradeAsync(full, other).ConfigureAwait(false);
+        await new TradeAcceptAction().HandleTradeAcceptAsync(other, true).ConfigureAwait(false);
+        var move = new MoveItemAction();
+        await move.MoveItemAsync(full, 20, Storages.Inventory, 0, Storages.Trade).ConfigureAwait(false);
+        await move.MoveItemAsync(other, 20, Storages.Inventory, 0, Storages.Trade).ConfigureAwait(false);
+        Assert.That(full.TemporaryStorage!.Items, Does.Contain(smallItem));
+        Assert.That(other.TemporaryStorage!.Items, Does.Contain(bigItem));
+
+        var button = new TradeButtonAction();
+        await button.TradeButtonChangedAsync(fullTraderPressesLast ? other : full, TradeButtonState.Checked).ConfigureAwait(false);
+        await button.TradeButtonChangedAsync(fullTraderPressesLast ? full : other, TradeButtonState.Checked).ConfigureAwait(false);
+
+        Assert.That(full.Inventory.Items, Does.Contain(smallItem));
+        Assert.That(full.Inventory.Items, Does.Not.Contain(bigItem));
+        Assert.That(other.Inventory.Items, Does.Contain(bigItem));
+        Assert.That(other.Inventory.Items, Does.Not.Contain(smallItem));
+    }
+
     private ITrader CreateTrader(State playerState)
     {
         var trader = new Mock<ITrader>();

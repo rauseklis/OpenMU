@@ -48,6 +48,7 @@ public class TradeRequestAction
 
         player.TradingPartner = partner;
         partner.TradingPartner = player;
+        TradeOfferGuard.Asked(player, partner);
         await partner.InvokeViewPlugInAsync<IShowTradeRequestPlugIn>(p => p.ShowTradeRequestAsync(player)).ConfigureAwait(false);
         return true;
     }

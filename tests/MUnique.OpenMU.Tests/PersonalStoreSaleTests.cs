@@ -86,6 +86,43 @@ public class PersonalStoreSaleTests
         Assert.That(seller.ShopStorage!.Items, Does.Contain(item));
     }
 
+    /// <summary>
+    /// Two players who buy from each other at the same moment must not end up waiting for each other forever.
+    /// Each of them runs the purchase while holding their own save lock, like a request from the network does.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task BuyingFromEachOtherAtTheSameTimeDoesNotFreezeAsync()
+    {
+        var (first, second, itemOfSecond) = await CreateStoreAsync().ConfigureAwait(false);
+        var itemOfFirst = NewItem();
+        itemOfFirst.StorePrice = Price;
+        Assert.That(await first.ShopStorage!.AddItemAsync((byte)InventoryConstants.FirstStoreItemSlotIndex, itemOfFirst).ConfigureAwait(false), Is.True);
+        first.ShopStorage.StoreOpen = true;
+
+        var bothBusy = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var busy = 0;
+        Task BuyAsync(Player buyer, Player seller) => Task.Run(async () => await buyer.RunPersistenceExclusiveAsync(async () =>
+        {
+            if (System.Threading.Interlocked.Increment(ref busy) == 2)
+            {
+                bothBusy.SetResult();
+            }
+
+            await bothBusy.Task.ConfigureAwait(false);
+            await new BuyRequestAction().BuyItemAsync(buyer, seller, (byte)InventoryConstants.FirstStoreItemSlotIndex).ConfigureAwait(false);
+        }).ConfigureAwait(false));
+
+        var purchases = Task.WhenAll(BuyAsync(first, second), BuyAsync(second, first));
+        var done = await Task.WhenAny(purchases, Task.Delay(TimeSpan.FromSeconds(20))).ConfigureAwait(false);
+        Assert.That(done, Is.SameAs(purchases), "the two players are waiting for each other");
+        await purchases.ConfigureAwait(false);
+
+        Assert.That(first.Inventory!.Items, Does.Contain(itemOfSecond));
+        Assert.That(second.Inventory!.Items, Does.Contain(itemOfFirst));
+        Assert.That(first.Money + second.Money, Is.EqualTo(1500));
+    }
+
     private static Item NewItem()
     {
         var mock = new Mock<Item>();
