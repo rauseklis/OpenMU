@@ -13,8 +13,11 @@ using MUnique.OpenMU.GameLogic.Views.Login;
 /// </summary>
 public sealed class OfflinePlayerManager
 {
+    private static readonly TimeSpan MaximumWaitForStart = TimeSpan.FromSeconds(30);
+
+    // Login names differ by upper and lower case in the database, so "Bob" must not reach the session of "bob".
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, OfflinePlayer> _activePlayers =
-        new(StringComparer.OrdinalIgnoreCase);
+        new(StringComparer.Ordinal);
 
     /// <summary>
     /// Gets a snapshot of all currently active offline players.
@@ -49,12 +52,13 @@ public sealed class OfflinePlayerManager
         if (!this.TryChargeInitialZenCost(realPlayer))
         {
             await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
+            sentinel.StartFinished.TrySetResult();
             return false;
         }
 
         try
         {
-            await this.TransitionToOfflineAsync(realPlayer, loginName).ConfigureAwait(false);
+            await this.TransitionToOfflineAsync(realPlayer).ConfigureAwait(false);
 
             if (!await sentinel.InitializeAsync(loginName, characterName).ConfigureAwait(false))
             {
@@ -70,6 +74,10 @@ public sealed class OfflinePlayerManager
             await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
             throw;
         }
+        finally
+        {
+            sentinel.StartFinished.TrySetResult();
+        }
     }
 
     /// <summary>
@@ -82,6 +90,17 @@ public sealed class OfflinePlayerManager
         {
             // The session might have been started and stopped outside the manager (e.g. in tests).
             return;
+        }
+
+        // A session which is still starting would otherwise keep running after it got "stopped",
+        // next to the login which asked for the stop.
+        try
+        {
+            await offlinePlayer.StartFinished.Task.WaitAsync(MaximumWaitForStart).ConfigureAwait(false);
+        }
+        catch (TimeoutException)
+        {
+            offlinePlayer.Logger.LogError("The offline session of {LoginName} did not finish starting in time; stopping it anyway.", loginName);
         }
 
         Combat.SessionEventPublisher.Publish(offlinePlayer, Combat.SessionEventKind.OfflineStopped);
@@ -115,13 +134,13 @@ public sealed class OfflinePlayerManager
     public bool TryGetPlayer(string loginName, out OfflinePlayer? player)
         => this._activePlayers.TryGetValue(loginName, out player);
 
-    private async ValueTask TransitionToOfflineAsync(Player realPlayer, string loginName)
+    private async ValueTask TransitionToOfflineAsync(Player realPlayer)
     {
-        await this.LogOffFromLoginServerAsync(realPlayer, loginName).ConfigureAwait(false);
-
         // Send a close-game packet so the client exits cleanly without auto-reconnecting.
-        // DisconnectAsync will then fire PlayerDisconnected, which triggers
-        // RemovePlayerAsync (player list cleanup) and OnPlayerDisconnectedAsync (dispose).
+        // DisconnectAsync saves the character and then fires PlayerDisconnected, which triggers
+        // RemovePlayerAsync (player list cleanup) and OnPlayerDisconnectedAsync (log off at the login
+        // server and dispose). The account must not get logged off before it is saved, or a second login
+        // could load it while the first one is still in the game.
         await realPlayer.InvokeViewPlugInAsync<ILogoutPlugIn>(p => p.LogoutAsync(LogoutType.CloseGame)).ConfigureAwait(false);
 
         await realPlayer.DisconnectAsync().ConfigureAwait(false);
@@ -169,32 +188,6 @@ public sealed class OfflinePlayerManager
     /// </summary>
     /// <param name="player">The player being transitioned to offline.</param>
     /// <param name="loginName">The account login name.</param>
-    private async ValueTask LogOffFromLoginServerAsync(Player player, string loginName)
-    {
-        if (player.GameContext is not IGameServerContext gsCtx)
-        {
-            return;
-        }
-
-        try
-        {
-            await gsCtx.LoginServer.LogOffAsync(loginName, gsCtx.Id).ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            player.Logger.LogWarning(ex, "Could not log off from login server during offline player start.");
-        }
-    }
-
-    /// <summary>
-    /// Removes the sentinel entry from the active players dictionary and disposes the ghost.
-    /// Used when startup fails before the ghost is fully initialized. The ghost is already part of the
-    /// game context when the failure happened after <see cref="Player.SetSelectedCharacterAsync"/> was
-    /// reached, and it is never disconnected on this path - the disposal takes it out of the player
-    /// list (see <see cref="Player.DisposeAsyncCore"/>).
-    /// </summary>
-    /// <param name="loginName">The account login name.</param>
-    /// <param name="sentinel">The ghost player to dispose.</param>
     private async ValueTask RemoveAndDisposeAsync(string loginName, OfflinePlayer sentinel)
     {
         this._activePlayers.TryRemove(loginName, out _);

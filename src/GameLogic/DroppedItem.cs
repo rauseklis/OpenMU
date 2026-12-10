@@ -232,6 +232,27 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Timer callback; DisposeAndDeleteAsync catches all exceptions.")]
     private async void OnRemoveTimerElapsed(object? state)
     {
+        await this.ExpireAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Removes the drop because its time on the ground is over.
+    /// </summary>
+    /// <returns>A task which completes when the drop is removed.</returns>
+    internal async ValueTask ExpireAsync()
+    {
+        // Claim the drop like a pickup does. Otherwise the item could be deleted from the database while
+        // somebody puts it into their inventory, and every later save of that player would fail.
+        using (await this._pickupLock.LockAsync())
+        {
+            if (!this._availableToPick)
+            {
+                return;
+            }
+
+            this._availableToPick = false;
+        }
+
         await this.DisposeAndDeleteAsync().ConfigureAwait(false);
     }
 

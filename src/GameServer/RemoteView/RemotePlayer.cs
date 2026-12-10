@@ -249,7 +249,7 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
                     this.Logger.LogDebug("[C->S] {0}", buffer.ToArray().AsString());
                 }
 
-                await this.RunPersistenceExclusiveAsync(() => this.MainPacketHandler.HandlePacketAsync(this, buffer)).ConfigureAwait(false);
+                await this.RunPersistenceExclusiveAsync(() => this.HandlePacketIfConnectedAsync(buffer)).ConfigureAwait(false);
             }
             finally
             {
@@ -260,6 +260,18 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
         {
             await this.HandlePacketErrorAsync(ex, buffer).ConfigureAwait(false);
         }
+    }
+
+    private ValueTask HandlePacketIfConnectedAsync(Memory<byte> buffer)
+    {
+        // A packet which had to wait for the teardown of this player must not act on it anymore.
+        var state = this.PlayerState.CurrentState;
+        if (state == GameLogic.PlayerState.Disconnected || state == GameLogic.PlayerState.Finished)
+        {
+            return ValueTask.CompletedTask;
+        }
+
+        return this.MainPacketHandler.HandlePacketAsync(this, buffer);
     }
 
     private async ValueTask HandlePacketErrorAsync(Exception exception, Memory<byte> buffer)

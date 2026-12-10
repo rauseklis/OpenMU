@@ -228,6 +228,11 @@ public class OfflinePlayer : Player
     }
 
     /// <summary>
+    /// Gets the signal that the start of this session is over, successful or not.
+    /// </summary>
+    internal TaskCompletionSource StartFinished { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    /// <summary>
     /// Stops the offline player and removes it from the world.
     /// </summary>
     public virtual async ValueTask StopAsync()
