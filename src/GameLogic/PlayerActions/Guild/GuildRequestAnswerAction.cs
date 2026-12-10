@@ -27,8 +27,11 @@ public class GuildRequestAnswerAction
         }
 
         var lastGuildRequester = player.LastGuildRequester;
-        if (lastGuildRequester?.SelectedCharacter is null)
+        if (lastGuildRequester?.SelectedCharacter is null
+            || lastGuildRequester.SelectedCharacter.Id != player.LastGuildRequesterCharacterId)
         {
+            // Nobody asked, or the one who asked left or switched to another character.
+            player.LastGuildRequester = null;
             return;
         }
 
@@ -49,6 +52,8 @@ public class GuildRequestAnswerAction
             || lastGuildRequester.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildMasterOrRequesterIsBusy)).ConfigureAwait(false);
+            player.LastGuildRequester = null;
+            return;
         }
 
         if (accept)

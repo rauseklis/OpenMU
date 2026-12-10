@@ -97,6 +97,43 @@ public class OfflinePlayerManagerTests
     }
 
     /// <summary>
+    /// A login which arrives while the offline session is still starting waits for the start to finish and then
+    /// stops the session. Otherwise the session would keep running next to the new login.
+    /// </summary>
+    [Test]
+    public async ValueTask StopAsync_WhileSessionIsStarting_LeavesNoSessionBehindAsync()
+    {
+        var manager = new OfflinePlayerManager();
+        var realPlayer = await this.CreatePlayerWithPersistedAccountAsync().ConfigureAwait(false);
+        realPlayer.TryAddMoney(1_000_000);
+        realPlayer.Attributes![Stats.Level] = 100;
+
+        // The start has to wait for this action before it can disconnect the real player.
+        var actionStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var finishAction = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var action = Task.Run(() => realPlayer.RunPersistenceExclusiveAsync(async () =>
+        {
+            actionStarted.SetResult();
+            await finishAction.Task.ConfigureAwait(false);
+        }).AsTask());
+        await actionStarted.Task.ConfigureAwait(false);
+
+        var start = manager.StartAsync(realPlayer, TestUserLoginName).AsTask();
+        Assert.That(manager.TryGetPlayer(TestUserLoginName, out var offlinePlayer), Is.True);
+        var stop = manager.StopAsync(TestUserLoginName).AsTask();
+        await Task.Delay(200).ConfigureAwait(false);
+        Assert.That(stop.IsCompleted, Is.False);
+
+        finishAction.SetResult();
+        await action.ConfigureAwait(false);
+        await start.WaitAsync(TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+        await stop.WaitAsync(TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+
+        Assert.That(manager.IsActive(TestUserLoginName), Is.False);
+        Assert.That(offlinePlayer!.PlayerState.CurrentState, Is.EqualTo(PlayerState.Finished));
+    }
+
+    /// <summary>
     /// Creates a player whose account is stored in the in-memory repository,
     /// so that <see cref="OfflinePlayer.InitializeAsync"/> can find it.
     /// </summary>

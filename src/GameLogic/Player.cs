@@ -56,6 +56,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// </summary>
     private static readonly TimeSpan HeroStateDuration = TimeSpan.FromHours(1);
 
+    private static readonly TimeSpan MaximumWaitForRunningAction = TimeSpan.FromSeconds(30);
+
     private readonly PlayerExperience _experience;
     private readonly object _skillCostLock = new();
 
@@ -409,6 +411,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Gets or sets the last guild requester.
     /// </summary>
     public Player? LastGuildRequester { get; set; }
+
+    /// <summary>
+    /// Gets or sets the identifier of the character which asked to join the guild. The requesting player can switch
+    /// to another character before the answer arrives.
+    /// </summary>
+    public Guid LastGuildRequesterCharacterId { get; set; }
 
     /// <summary>
     /// Gets or sets how this player reacts to incoming requests (chat command /re).
@@ -1033,6 +1041,31 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Disconnects the player from the game. Remote connections will be closed and data will be saved.
     /// </summary>
     public async ValueTask DisconnectAsync()
+    {
+        // A kick can come from outside while an action of this player is still running. The character
+        // must not get unloaded and saved under that action, so the teardown waits for it. This also makes
+        // a second caller wait until the first one has saved, e.g. when a new login takes the account over.
+        var lockAcquired = false;
+        using var waitLimit = new CancellationTokenSource(MaximumWaitForRunningAction);
+        try
+        {
+            await this.RunPersistenceExclusiveAsync(
+                async () =>
+                {
+                    lockAcquired = true;
+                    await this.DisconnectCoreAsync().ConfigureAwait(false);
+                },
+                waitLimit.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!lockAcquired)
+        {
+            // An action which hangs must not keep the player in the game forever.
+            this.Logger.LogWarning("An action of player {Player} did not finish in time; disconnecting anyway.", this);
+            await this.DisconnectCoreAsync().ConfigureAwait(false);
+        }
+    }
+
+    private async ValueTask DisconnectCoreAsync()
     {
         await this.CloseTradeIfNeededAsync().ConfigureAwait(false);
         if (await this.PlayerState.TryAdvanceToAsync(GameLogic.PlayerState.Disconnected).ConfigureAwait(false))

@@ -52,6 +52,7 @@ public class GuildRequestAction
         }
 
         guildMaster.LastGuildRequester = player;
+        guildMaster.LastGuildRequesterCharacterId = player.SelectedCharacter!.Id;
         await guildMaster.InvokeViewPlugInAsync<IShowGuildJoinRequestPlugIn>(p => p.ShowGuildJoinRequestAsync(player)).ConfigureAwait(false);
     }
 }

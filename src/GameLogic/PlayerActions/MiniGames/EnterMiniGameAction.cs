@@ -37,7 +37,8 @@ public class EnterMiniGameAction
             .FirstOrDefault(def => def.Type == miniGameType && def.GameLevel == gameLevel);
         if (miniGameDefinition is null
             || (miniGameDefinition.RequiresMasterClass && !player.SelectedCharacter.CharacterClass.IsMasterClass)
-            || player.CurrentMiniGame is not null)
+            || player.CurrentMiniGame is not null
+            || !WarpAction.IsStateAllowed(player))
         {
             await player.InvokeViewPlugInAsync<IShowMiniGameEnterResultPlugIn>(p => p.ShowResultAsync(miniGameType, EnterResult.Failed)).ConfigureAwait(false);
             return;
