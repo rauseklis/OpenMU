@@ -57,6 +57,12 @@ public class GuildWarRequestAction
 
         var targetGuildId = await serverContext.GuildServer.GetGuildIdByNameAsync(targetGuildName).ConfigureAwait(false);
 
+        if (targetGuildId == guildStatus.GuildId)
+        {
+            await player.InvokeViewPlugInAsync<IShowShowGuildWarRequestResultPlugIn>(p => p.ShowResultAsync(GuildWarRequestResult.Failed)).ConfigureAwait(false);
+            return;
+        }
+
         Player? targetGuildMaster = null;
         await serverContext.ForEachGuildPlayerAsync(targetGuildId, p =>
         {

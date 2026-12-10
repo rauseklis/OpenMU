@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions;
 
+using MUnique.OpenMU.GameLogic.AntiCheat;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
@@ -49,6 +50,12 @@ public class InstantMoveAction
             || !player.IsInRange(target, MaximumDistance))
         {
             player.Logger.LogInformation("[AC] rule=move.instant action=refuse player={Player} from={From} to={To}", player, player.Position, target);
+            await player.InvokeViewPlugInAsync<IObjectMovedPlugIn>(p => p.ObjectMovedAsync(player, MoveType.Instant)).ConfigureAwait(false);
+            return;
+        }
+
+        if (InstantMoveBudget.ShouldRefuse(AntiCheatState.GetConfiguration(player.GameContext), player.Logger, player, player.Account?.LoginName ?? string.Empty, player.GetDistanceTo(target), DateTime.UtcNow))
+        {
             await player.InvokeViewPlugInAsync<IObjectMovedPlugIn>(p => p.ObjectMovedAsync(player, MoveType.Instant)).ConfigureAwait(false);
             return;
         }
