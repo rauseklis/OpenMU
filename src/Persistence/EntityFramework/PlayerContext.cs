@@ -63,6 +63,17 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<int> CountLettersOfReceiverAsync(Interfaces.LetterHeader letterHeader, CancellationToken cancellationToken = default)
+    {
+        if (letterHeader is not Model.LetterHeader { Receiver: { } receiver })
+        {
+            return 0;
+        }
+
+        return await this.Context.Set<Model.LetterHeader>().CountAsync(letter => letter.ReceiverId == receiver.Id, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async ValueTask<DataModel.Entities.AccountState?> AuthenticateAsync(string loginName, string password, CancellationToken cancellationToken = default)
     {
         using (this.RepositoryProvider.ContextStack.UseContext(this))
