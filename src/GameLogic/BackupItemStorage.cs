@@ -41,4 +41,22 @@ public class BackupItemStorage
     {
         this._initialItemStates.ForEach(state => state.Item.ItemSlot = state.Slot);
     }
+
+    /// <summary>
+    /// Gets the slot which the item had when this backup was taken.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <returns>The slot, or <c>null</c> if the item wasn't in the storage then.</returns>
+    public byte? GetOriginalSlot(Item item)
+    {
+        foreach (var (candidate, slot) in this._initialItemStates)
+        {
+            if (ReferenceEquals(candidate, item))
+            {
+                return slot;
+            }
+        }
+
+        return null;
+    }
 }

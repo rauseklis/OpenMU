@@ -193,6 +193,8 @@ public class MoveItemAction
             {
                 await tradingPartner.InvokeViewPlugInAsync<ITradeItemAppearPlugIn>(p => p.TradeItemAppearAsync(toSlot, item)).ConfigureAwait(false);
             }
+
+            await Trade.TradeOfferGuard.OfferChangedAsync(player, toItemStorage != player.TemporaryStorage).ConfigureAwait(false);
         }
     }
 

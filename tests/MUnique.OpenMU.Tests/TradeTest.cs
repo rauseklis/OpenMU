@@ -266,6 +266,8 @@ public class TradeTest
             Items = new List<Item> { brokenItem.Object, validItem.Object },
         };
 
+        Mock.Get(trader1.TemporaryStorage!).Setup(t => t.Items).Returns(new List<Item> { brokenItem.Object, validItem.Object });
+
         var inventoryMock = Mock.Get(trader1.Inventory!);
         inventoryMock.Setup(i => i.AddItemAsync(20, brokenItem.Object)).Throws(new InvalidOperationException("broken test item"));
         inventoryMock.Setup(i => i.AddItemAsync(21, validItem.Object)).Returns(new ValueTask<bool>(true));
@@ -275,7 +277,7 @@ public class TradeTest
 
         Assert.That(trader1.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
         Assert.That(trader2.PlayerState.CurrentState, Is.EqualTo(PlayerState.EnteredWorld));
-        inventoryMock.Verify(i => i.AddItemAsync(21, validItem.Object), Times.Once);
+        inventoryMock.Verify(i => i.AddItemAsync(validItem.Object), Times.Once);
         Assert.That(trader1.BackupInventory, Is.Null);
     }
 
