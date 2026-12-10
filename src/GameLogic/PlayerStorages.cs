@@ -74,7 +74,7 @@ internal sealed class PlayerStorages
             if (this.TemporaryStorage is { } temporaryStorage && temporaryStorage.Items.Any())
             {
                 this._player.Logger.LogInformation("Returning {count} items from temporary storage to inventory for player {player}", temporaryStorage.Items.Count(), this._player.Name);
-                await TemporaryItemReturn.ReturnAsync(temporaryStorage, inventory, this.BackupInventory, this._player.Logger, this._player.Name).ConfigureAwait(false);
+                await TemporaryItemReturn.ReturnAsync(temporaryStorage, inventory, this.BackupInventory, this._player.Logger, this._player.Name, this.ShopStorage).ConfigureAwait(false);
                 this.TemporaryStorage = null;
             }
 

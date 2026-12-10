@@ -512,6 +512,38 @@ public class TradeTest
     }
 
     /// <summary>
+    /// Tests that an offered item isn't lost when the inventory got filled up before the trade was cancelled.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task CancelWithFullInventoryKeepsTheOfferedItemAsync()
+    {
+        var trader1 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var trader2 = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        await new TradeRequestAction().RequestTradeAsync(trader1, trader2).ConfigureAwait(false);
+        await new TradeAcceptAction().HandleTradeAcceptAsync(trader2, true).ConfigureAwait(false);
+        var offered = NewSmallItem();
+        Assert.That(await trader1.TemporaryStorage!.AddItemAsync(offered).ConfigureAwait(false), Is.True);
+        while (await trader1.Inventory!.AddItemAsync(NewSmallItem()).ConfigureAwait(false))
+        {
+            // fill every free slot
+        }
+
+        await new TradeCancelAction().CancelTradeAsync(trader1).ConfigureAwait(false);
+
+        Assert.That(trader1.ShopStorage!.Items, Does.Contain(offered));
+
+        static Item NewSmallItem()
+        {
+            var item = new Mock<Item>();
+            item.SetupAllProperties();
+            item.Object.Definition = new ItemDefinition { Width = 1, Height = 1 };
+            item.Setup(i => i.ItemOptions).Returns(new List<ItemOptionLink>());
+            return item.Object;
+        }
+    }
+
+    /// <summary>
     /// Tests that a request of one trader waits until the running request of the other one is done, because
     /// both change the same trade.
     /// </summary>
