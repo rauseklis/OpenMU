@@ -15,6 +15,11 @@ using MUnique.OpenMU.Persistence;
 public class LetterSendAction
 {
     /// <summary>
+    /// The longest text which the client lets a player write.
+    /// </summary>
+    private const int MaximumMessageLength = 1000;
+
+    /// <summary>
     /// Sends the letter.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -53,6 +58,13 @@ public class LetterSendAction
                     return;
                 }
 
+                var maximumLetters = player.GameContext.Configuration.MaximumLetters;
+                if (maximumLetters > 0 && await context.CountLettersOfReceiverAsync(letter).ConfigureAwait(false) >= maximumLetters)
+                {
+                    await player.InvokeViewPlugInAsync<ILetterSendResultPlugIn>(p => p.LetterSendResultAsync(LetterSendSuccess.MailboxFull, letterId)).ConfigureAwait(false);
+                    return;
+                }
+
                 await context.SaveChangesAsync().ConfigureAwait(false);
             }
 
@@ -84,7 +96,7 @@ public class LetterSendAction
 
         var letterBody = context.CreateNew<LetterBody>();
         letterBody.Header = letterHeader;
-        letterBody.Message = message;
+        letterBody.Message = message.Length > MaximumMessageLength ? message[..MaximumMessageLength] : message;
         letterBody.SenderAppearance = context.CreateNew<AppearanceData>();
         letterBody.SenderAppearance.CharacterClass = player.AppearanceData.CharacterClass;
         player.AppearanceData.EquippedItems.Select(i => i.MakePersistent(context, player.GameContext.Configuration)).ForEach(letterBody.SenderAppearance.EquippedItems.Add);

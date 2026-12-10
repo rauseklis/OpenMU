@@ -45,6 +45,15 @@ public interface IPlayerContext : IContext
     ValueTask<bool> CanSaveLetterAsync(LetterHeader letterHeader, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Counts the letters which the receiver of the given, not yet saved letter already has.
+    /// Call it after <see cref="CanSaveLetterAsync"/>.
+    /// </summary>
+    /// <param name="letterHeader">The letter header.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The number of letters of the receiver.</returns>
+    ValueTask<int> CountLettersOfReceiverAsync(LetterHeader letterHeader, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Authenticates the account by login name and password, returning minimal account state.
     /// This is a lightweight alternative to <see cref="GetAccountByLoginNameAsync(string, string, CancellationToken)"/>
     /// that avoids loading the full account data.

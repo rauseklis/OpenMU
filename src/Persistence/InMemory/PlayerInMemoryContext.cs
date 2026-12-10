@@ -75,6 +75,13 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
         return true;
     }
 
+    /// <inheritdoc/>
+    public async ValueTask<int> CountLettersOfReceiverAsync(Interfaces.LetterHeader letterHeader, CancellationToken cancellationToken = default)
+    {
+        var letters = await this.Provider.GetRepository<Interfaces.LetterHeader>().GetAllAsync(cancellationToken).ConfigureAwait(false);
+        return letters.Count(letter => !ReferenceEquals(letter, letterHeader) && letter.ReceiverName == letterHeader.ReceiverName);
+    }
+
     /// <inheritdoc />
     public async ValueTask<DataModel.Entities.Account?> GetAccountByCharacterNameAsync(string characterName, CancellationToken cancellationToken = default)
     {
