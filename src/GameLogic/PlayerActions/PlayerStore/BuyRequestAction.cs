@@ -56,6 +56,11 @@ public class BuyRequestAction
             return;
         }
 
+        if (ReferenceEquals(player, requestedPlayer))
+        {
+            return;
+        }
+
         if (!(requestedPlayer.ShopStorage?.StoreOpen ?? false))
         {
             player.Logger.LogDebug("Store not open, Character {0}", requestedPlayer.SelectedCharacter?.Name);
@@ -109,6 +114,7 @@ public class BuyRequestAction
             return;
         }
 
+        var requestedItem = item;
         bool itemSold = false;
         using (await requestedPlayer.ShopStorage.StoreLock.LockAsync())
         {
@@ -123,6 +129,15 @@ public class BuyRequestAction
             if (item is null)
             {
                 await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.InvalidShopSlot, null)).ConfigureAwait(false);
+                return;
+            }
+
+            // The seller must not be able to swap the item or its price while the purchase is on its way.
+            if (!ReferenceEquals(item, requestedItem)
+                || item.StorePrice != itemPrice
+                || item.Definition is { IsPersonalStoreSellable: false })
+            {
+                await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.NameMismatchOrPriceMissing, null)).ConfigureAwait(false);
                 return;
             }
 

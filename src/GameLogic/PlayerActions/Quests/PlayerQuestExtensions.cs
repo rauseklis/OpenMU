@@ -52,6 +52,24 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
+    /// Determines whether a quest which can't be repeated is already behind the character. Such quests of a
+    /// group are done in the order of their numbers, so every one up to the last finished one is done.
+    /// </summary>
+    /// <param name="state">The quest state of the group of the quest.</param>
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c>, if the quest must not be started again.</returns>
+    public static bool IsDoneForGood(this CharacterQuestState? state, QuestDefinition quest)
+    {
+        if (quest.Repeatable || state?.LastFinishedQuest is not { } lastFinished)
+        {
+            return false;
+        }
+
+        return Equals(lastFinished, quest)
+            || (!lastFinished.Repeatable && lastFinished.Group == quest.Group && quest.Number <= lastFinished.Number);
+    }
+
+    /// <summary>
     /// Gets the available quests of the currently opened NPC depending on the players character class.
     /// </summary>
     /// <param name="player">The player.</param>

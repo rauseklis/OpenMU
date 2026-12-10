@@ -123,7 +123,7 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
 
         var ipAddress = await this._addressResolver.ResolveIPv4Async().ConfigureAwait(false);
         var index = room.GetNextClientIndex();
-        var authenticationInfo = new ChatServerAuthenticationInfo(index, roomId, clientName, ipAddress.ToString(), this.GetRandomAuthenticationToken(index));
+        var authenticationInfo = new ChatServerAuthenticationInfo(index, roomId, clientName, ipAddress.ToString(), this.GetRandomAuthenticationToken());
         room.RegisterClient(authenticationInfo);
         return authenticationInfo;
     }
@@ -280,15 +280,14 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
     /// <summary>
     /// Gets a random authentication token.
     /// </summary>
-    /// <param name="clientIndex">Index of the client.</param>
     /// <returns>The random authentication token as a string.</returns>
     /// <remarks>
-    ///  This is the original way of generating the token - not especially secure, but to keep it simple, I leave it that way.
+    /// The clients send it back as it is, so all of its 32 bits can be random.
     /// </remarks>
-    private string GetRandomAuthenticationToken(byte clientIndex)
+    private string GetRandomAuthenticationToken()
     {
-        var authenticationToken = new byte[] { clientIndex, 0, 0, 0 };
-        this._randomNumberGenerator.GetBytes(authenticationToken, 2, 2);
+        var authenticationToken = new byte[4];
+        this._randomNumberGenerator.GetBytes(authenticationToken);
         var tokenAsString = authenticationToken.MakeDwordBigEndian(0).ToString();
         return tokenAsString;
     }

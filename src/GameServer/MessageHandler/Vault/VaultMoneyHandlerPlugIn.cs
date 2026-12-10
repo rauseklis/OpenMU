@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer.MessageHandler.Vault;
 
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Views.Vault;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
@@ -29,6 +30,16 @@ internal class VaultMoneyHandlerPlugIn : IPacketHandlerPlugIn
     public async ValueTask HandlePacketAsync(Player player, Memory<byte> packet)
     {
         VaultMoveMoneyRequest request = packet;
+        var isVaultOpen = player.PlayerState.CurrentState == PlayerState.NpcDialogOpened
+            && player.OpenedNpc?.Definition.NpcWindow == NpcWindow.VaultStorage;
+        var isLockedWithdrawal = request.Direction == VaultMoveMoneyRequest.VaultMoneyMoveDirection.VaultToInventory
+            && player.IsVaultLocked;
+        if (!isVaultOpen || isLockedWithdrawal)
+        {
+            await player.InvokeViewPlugInAsync<IUpdateVaultMoneyPlugIn>(p => p.UpdateVaultMoneyAsync(false)).ConfigureAwait(false);
+            return;
+        }
+
         switch (request.Direction)
         {
             case VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault:

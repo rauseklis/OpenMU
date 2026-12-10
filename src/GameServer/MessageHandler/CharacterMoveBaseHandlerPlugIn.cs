@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.MessageHandler;
 
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
 using MUnique.OpenMU.Pathfinding;
 
@@ -13,6 +14,8 @@ using MUnique.OpenMU.Pathfinding;
 /// </summary>
 internal abstract class CharacterMoveBaseHandlerPlugIn : IPacketHandlerPlugIn
 {
+    private readonly InstantMoveAction _moveAction = new();
+
     /// <inheritdoc/>
     public bool IsEncryptionExpected => false;
 
@@ -27,11 +30,7 @@ internal abstract class CharacterMoveBaseHandlerPlugIn : IPacketHandlerPlugIn
             return;
         }
 
-        // We don't move the player anymore by his request. This was usually requested after a player performed a skill.
-        // However, it adds way for cheaters to move through the map.
-        // So, we just allow it for developers when the debugger is attached.
-        // When handling a skill which moves to the target, we'll handle the move on server-side, instead.
         InstantMoveRequest moveRequest = packet;
-        await player.MoveAsync(new Point(moveRequest.TargetX, moveRequest.TargetY)).ConfigureAwait(false);
+        await this._moveAction.MoveAsync(player, new Point(moveRequest.TargetX, moveRequest.TargetY)).ConfigureAwait(false);
     }
 }

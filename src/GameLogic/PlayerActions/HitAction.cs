@@ -23,7 +23,7 @@ public class HitAction
     /// <param name="lookingDirection">The looking direction.</param>
     public async ValueTask HitAsync(Player player, IAttackable target, byte attackAnimation, Direction lookingDirection)
     {
-        if (player.Attributes is not { } attributes)
+        if (player.Attributes is not { } attributes || !player.IsAlive)
         {
             return;
         }

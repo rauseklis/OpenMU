@@ -80,6 +80,12 @@ public class DuelActions
             return;
         }
 
+        if (duelRoom.State != DuelState.DuelRequested)
+        {
+            player.Logger.LogWarning("Player {Player} answered a duel request which is not open anymore.", player);
+            return;
+        }
+
         if (!await CheckIfDuelCanBeStartedAsync(player, target).ConfigureAwait(false))
         {
             await duelRoom.ResetAndDisposeAsync(DuelStartResult.FailedByError).ConfigureAwait(false);

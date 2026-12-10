@@ -36,6 +36,12 @@ public abstract class ItemModifyConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
+        // An item which is offered in an open personal store must stay as the buyers see it.
+        if (targetItem.ItemSlot >= InventoryConstants.FirstStoreItemSlotIndex && player.ShopStorage?.StoreOpen is true)
+        {
+            return false;
+        }
+
         if (!this.CheckPreconditions(player, item))
         {
             return false;

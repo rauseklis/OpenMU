@@ -21,6 +21,8 @@ public class AreaSkillAttackAction
 {
     private const int UndefinedTarget = 0xFFFF;
     private const short ElectricSpikeSkillId = 65;
+    private const int MinimumAreaReach = 6;
+    private const int AreaReachTolerance = 4;
 
     private static readonly ConcurrentDictionary<AreaSkillSettings, FrustumBasedTargetFilter> FrustumFilters = new();
 
@@ -36,9 +38,17 @@ public class AreaSkillAttackAction
     public async ValueTask AttackAsync(Player player, ushort extraTargetId, ushort skillId, Point targetAreaCenter, byte rotation, bool hitImplicitlyForExplicitSkill = false)
     {
         var skillEntry = player.SkillList?.GetSkill(skillId);
-        if (skillEntry?.Skill is not { } skill || skill.SkillType == SkillType.PassiveBoost)
+        if (skillEntry?.Skill is not { } skill || skill.SkillType == SkillType.PassiveBoost || !player.IsAlive)
         {
             return;
+        }
+
+        // An area far outside of the skill's reach is cast around the player instead. Some skills which hit
+        // around the caster send an outdated position, so the cast is not refused.
+        var reach = Math.Max(Math.Max((int)skill.Range, (int)(skill.AreaSkillSettings?.EffectRange ?? 0)), MinimumAreaReach) + AreaReachTolerance;
+        if (!player.IsInRange(targetAreaCenter, reach))
+        {
+            targetAreaCenter = player.Position;
         }
 
         if (skill.SkillType != SkillType.Buff && skill.SkillType != SkillType.Regeneration)

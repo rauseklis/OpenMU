@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Character;
 
 using System.Text.RegularExpressions;
 using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Character;
 
@@ -92,7 +93,7 @@ public class CreateCharacterAction
             return null;
         }
 
-        if (!characterClass.CanGetCreated || characterClass.HomeMap is null)
+        if (!characterClass.CanGetCreated || characterClass.HomeMap is null || !IsUnlocked(account, characterClass))
         {
             return null;
         }
@@ -143,6 +144,16 @@ public class CreateCharacterAction
 
         player.Logger.LogDebug("Creating Character Complete.");
         return character;
+    }
+
+    /// <summary>
+    /// Classes with a level requirement have to be earned. The client only greys them out.
+    /// </summary>
+    private static bool IsUnlocked(Account account, CharacterClass characterClass)
+    {
+        return characterClass.LevelRequirementByCreation <= 0
+            || account.UnlockedCharacterClasses.Any(c => c.Number == characterClass.Number)
+            || account.Characters.Any(c => (c.Attributes.FirstOrDefault(a => a.Definition == Stats.Level)?.Value ?? 0) >= characterClass.LevelRequirementByCreation);
     }
 
     private byte? GetFreeSlot(Player player)

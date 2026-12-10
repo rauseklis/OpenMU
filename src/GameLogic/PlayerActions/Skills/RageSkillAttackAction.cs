@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.World;
 
@@ -24,9 +26,24 @@ public class RageSkillAttackAction
     /// <param name="skillId">The skill identifier.</param>
     public async ValueTask AttackAsync(Player player, ushort explicitTargetId, ushort skillId)
     {
+        // The game client uses this request for Dark Side only.
+        if (!DarkSideCooldown.IsDarkSide(skillId)
+            || player.CurrentMap is null
+            || player.Attributes is not { } attributes
+            || !player.IsAlive
+            || attributes[Stats.IsStunned] > 0
+            || attributes[Stats.IsAsleep] > 0
+            || player.IsAtSafezone())
+        {
+            return;
+        }
+
         var explicitTarget = player.GetObject(explicitTargetId) as IAttackable;
         if (player.SkillList is null || player.SkillList.GetSkill(skillId) is not { } skill
-                                     || (explicitTarget is not null && !explicitTarget.IsInRange(player.Position, skill.Skill!.Range)))
+                                     || (explicitTarget is not null
+                                         && (!explicitTarget.IsInRange(player.Position, skill.Skill!.Range)
+                                             || !explicitTarget.IsActive()
+                                             || explicitTarget.IsAtSafezone())))
         {
             return;
         }
@@ -42,6 +59,8 @@ public class RageSkillAttackAction
                 .GetAttackablesInRange(player.Position, skill.Skill!.Range)
                 .Where(t => t != explicitTarget && t != player)
                 .Where(t => t is not Player)
+                .Where(t => t.IsActive() && !t.IsAtSafezone())
+                .Where(t => t is not NPC.Monster { SummonedBy: not null })
                 .OrderBy(t => t.GetDistanceTo(player))
                 .Take(MaximumTargetsPerAttack - targets.Count));
 
@@ -50,7 +69,17 @@ public class RageSkillAttackAction
             return;
         }
 
-        if (DarkSideCooldown.IsDarkSide(skillId) && !DarkSideCooldown.TryBegin(player))
+        if (player.GameContext.PlugInManager.GetPlugInPoint<ISpeedHackCheatCheckPlugIn>() is { } speedCheck)
+        {
+            var eventArgs = new SpeedHackCheckEventArgs();
+            await speedCheck.AttackCheatCheckAsync(player, eventArgs).ConfigureAwait(false);
+            if (eventArgs.IsCheatDetected)
+            {
+                return;
+            }
+        }
+
+        if (!DarkSideCooldown.TryBegin(player) || !await player.TryConsumeForSkillAsync(skill).ConfigureAwait(false))
         {
             return;
         }
