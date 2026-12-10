@@ -436,12 +436,10 @@ public sealed class CastleSiegeNpcController
                     && candidate.InstanceId == definition.InstanceId);
                 if (state is null)
                 {
-                    state = new CastleSiegeNpcState
-                    {
-                        MonsterNumber = monsterNumber,
-                        InstanceId = definition.InstanceId,
-                        CurrentHp = this.GetInitialHealth(monsterNumber),
-                    };
+                    state = this._context.CreateNpcState();
+                    state.MonsterNumber = monsterNumber;
+                    state.InstanceId = definition.InstanceId;
+                    state.CurrentHp = this.GetInitialHealth(monsterNumber);
                     this._context.SiegeData.NpcStates.Add(state);
                 }
             }
