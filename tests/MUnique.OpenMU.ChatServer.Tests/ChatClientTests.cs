@@ -299,4 +299,44 @@ public class ChatClientTests
         Assert.That(room.ConnectedClients, Has.Count.EqualTo(1));
         Assert.That(room.ConnectedClients, Contains.Item(aliceClient));
     }
+
+    /// <summary>
+    /// Tests that keep-alive packets don't keep a connection open which never joined a room.
+    /// </summary>
+    /// <returns>The async task.</returns>
+    [Test]
+    public async Task KeepAliveWithoutAuthenticationDoesNotCountAsActivityAsync()
+    {
+        var manager = new ChatRoomManager(new NullLoggerFactory());
+        var duplexPipe = new DuplexPipe();
+        var connection = new Connection(duplexPipe, null, null, new NullLogger<Connection>());
+        var client = new ChatClient(connection, manager, new NullLogger<ChatClient>());
+        var connectedAt = client.LastActivity;
+        await Task.Delay(50).ConfigureAwait(false);
+
+        await duplexPipe.ReceivePipe.Writer.WriteAndWaitForFlushAsync(new byte[] { 0xC1, 0x03, 0x05 }).ConfigureAwait(false);
+
+        Assert.That(client.LastActivity, Is.EqualTo(connectedAt));
+    }
+
+    /// <summary>
+    /// Tests that the number of connections of one address and in total is limited.
+    /// </summary>
+    [Test]
+    public void ConnectionsAreLimited()
+    {
+        var limiter = new ChatConnectionLimiter(2, 3);
+        var first = System.Net.IPAddress.Parse("10.0.0.1");
+        var second = System.Net.IPAddress.Parse("10.0.0.2");
+
+        Assert.That(limiter.TryAdd(first), Is.True);
+        Assert.That(limiter.TryAdd(first), Is.True);
+        Assert.That(limiter.TryAdd(first), Is.False, "per address");
+        Assert.That(limiter.TryAdd(second), Is.True);
+        Assert.That(limiter.TryAdd(second), Is.False, "in total");
+
+        limiter.Remove(first);
+
+        Assert.That(limiter.TryAdd(second), Is.True);
+    }
 }
