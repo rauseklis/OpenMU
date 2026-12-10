@@ -18,13 +18,16 @@ public static class PlayerMoneyExtensions
     /// <returns><c>True</c>, if the player inventory had enough money to remove; Otherwise, <c>false</c>.</returns>
     public static bool TryRemoveMoney(this Player player, int value)
     {
-        if (player.Money < value)
+        lock (player.MoneyLock)
         {
-            return false;
-        }
+            if (player.Money < value)
+            {
+                return false;
+            }
 
-        player.Money = checked(player.Money - value);
-        return true;
+            player.Money = checked(player.Money - value);
+            return true;
+        }
     }
 
     /// <summary>
@@ -35,18 +38,21 @@ public static class PlayerMoneyExtensions
     /// <returns><c>True</c>, if the player inventory had space to add money; Otherwise, <c>false</c>.</returns>
     public static bool TryAddMoney(this Player player, int value)
     {
-        if ((long)player.Money + value > player.GameContext?.Configuration?.MaximumInventoryMoney)
+        lock (player.MoneyLock)
         {
-            return false;
-        }
+            if ((long)player.Money + value > player.GameContext?.Configuration?.MaximumInventoryMoney)
+            {
+                return false;
+            }
 
-        if ((long)player.Money + value < 0)
-        {
-            return false;
-        }
+            if ((long)player.Money + value < 0)
+            {
+                return false;
+            }
 
-        player.Money = checked(player.Money + value);
-        return true;
+            player.Money = checked(player.Money + value);
+            return true;
+        }
     }
 
     /// <summary>

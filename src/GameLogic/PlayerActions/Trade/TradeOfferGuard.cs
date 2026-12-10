@@ -20,6 +20,26 @@ internal static class TradeOfferGuard
 
     private static readonly ConditionalWeakTable<ITrader, StrongBox<DateTime>> ReducedOffers = new();
 
+    private static readonly ConditionalWeakTable<ITrader, ITrader> Requesters = new();
+
+    /// <summary>
+    /// Has to be called when a trader asked another one for a trade.
+    /// </summary>
+    /// <param name="requester">The trader who asked.</param>
+    /// <param name="asked">The trader who has to answer.</param>
+    public static void Asked(ITrader requester, ITrader asked)
+    {
+        Requesters.Remove(asked);
+        Requesters.AddOrUpdate(requester, requester);
+    }
+
+    /// <summary>
+    /// Determines whether the trader is the one who sent the last request, and therefore can't accept it.
+    /// </summary>
+    /// <param name="trader">The trader.</param>
+    /// <returns><c>true</c>, if the trader is waiting for an answer.</returns>
+    public static bool IsWaitingForAnswer(ITrader trader) => Requesters.TryGetValue(trader, out _);
+
     /// <summary>
     /// Has to be called after a trader changed the offer. Takes back the confirmation of the partner.
     /// </summary>

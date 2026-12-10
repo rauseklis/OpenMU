@@ -23,12 +23,10 @@ using Nito.AsyncEx;
 /// and the save against each other closes that window. The lock is re-entrant per asynchronous
 /// flow, so an inline save inside an already-serialized handler does not deadlock.
 /// <para>
-/// Invariant: never acquire another player's persistence lock (via their
-/// <see cref="Player.SaveProgressAsync"/> or <see cref="RunExclusiveAsync{T}"/>) from inside a
-/// packet handler, which already holds this player's lock, unless a global lock order is enforced.
-/// Today only the trade accept does a cross-player save, and it cannot form a cycle because a trade
-/// has a single accepting side (so the A-then-B acquisition order has no concurrent B-then-A
-/// counterpart). A second cross-player caller with the opposite order could deadlock.
+/// Invariant: a packet handler, which already holds this player's lock, must never wait without a
+/// time limit for another player's lock. Two players can do that to each other at the same moment
+/// (e.g. by buying from each other's stores), and neither of them would ever continue. Use
+/// <see cref="BoundedSave.SaveProgressWithTimeLimitAsync"/> to save somebody else.
 /// </para>
 /// </remarks>
 internal sealed class PlayerPersistence

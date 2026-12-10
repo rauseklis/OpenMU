@@ -104,6 +104,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private SkillHitValidator? _skillHitValidator;
 
+    private PlayerRequestLock? _requestLock;
+
     private IPetCommandManager? _petCommandManager;
 
     private PetRentalLifetime? _petRentalLifetime;
@@ -242,6 +244,16 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Gets the persistence context.
     /// </summary>
     public IPlayerContext PersistenceContext { get; }
+
+    /// <summary>
+    /// Gets the lock which serializes the requests of this player.
+    /// </summary>
+    internal PlayerRequestLock RequestLock => LazyInitializer.EnsureInitialized(ref this._requestLock, () => new PlayerRequestLock(this));
+
+    /// <summary>
+    /// Gets the lock for changes of the carried zen, which other players can cause too (e.g. a sale).
+    /// </summary>
+    internal object MoneyLock { get; } = new();
 
     /// <inheritdoc/>
     public ushort Id { get; set; }
@@ -1049,7 +1061,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         using var waitLimit = new CancellationTokenSource(MaximumWaitForRunningAction);
         try
         {
-            await this.RunPersistenceExclusiveAsync(
+            await this.RunRequestExclusiveAsync(
                 async () =>
                 {
                     lockAcquired = true;
@@ -1344,6 +1356,16 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <returns>The result of the operation.</returns>
     public ValueTask<T> RunPersistenceExclusiveAsync<T>(Func<ValueTask<T>> operation, CancellationToken cancellationToken = default)
         => this._persistence.RunExclusiveAsync(operation, cancellationToken);
+
+    /// <summary>
+    /// Runs a request of this player, e.g. a received packet. Requests of one player run one after the other,
+    /// and so do the requests of two players who trade with each other. See <see cref="PlayerRequestLock"/>.
+    /// </summary>
+    /// <param name="request">The request.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>A value task which completes when the request completed.</returns>
+    public ValueTask RunRequestExclusiveAsync(Func<ValueTask> request, CancellationToken cancellationToken = default)
+        => this.RequestLock.RunAsync(request, cancellationToken);
 
     /// <summary>
     /// Runs the given operation while holding this player's persistence lock.

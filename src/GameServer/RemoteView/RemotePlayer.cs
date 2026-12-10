@@ -249,7 +249,7 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress, IConn
                     this.Logger.LogDebug("[C->S] {0}", buffer.ToArray().AsString());
                 }
 
-                await this.RunPersistenceExclusiveAsync(() => this.HandlePacketIfConnectedAsync(buffer)).ConfigureAwait(false);
+                await this.RunRequestExclusiveAsync(() => this.HandlePacketIfConnectedAsync(buffer)).ConfigureAwait(false);
             }
             finally
             {

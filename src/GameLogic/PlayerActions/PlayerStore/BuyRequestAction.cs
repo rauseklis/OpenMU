@@ -29,7 +29,7 @@ public class BuyRequestAction
         {
             try
             {
-                if (!await player.SaveProgressAsync().ConfigureAwait(false))
+                if (!await player.SaveProgressWithTimeLimitAsync().ConfigureAwait(false))
                 {
                     player.Logger.LogWarning("Saving {Player} after a sale in a personal store did not succeed; the next regular save will retry.", player);
                 }
