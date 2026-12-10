@@ -30,7 +30,9 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
 
     private readonly RandomNumberGenerator _randomNumberGenerator;
 
-    private readonly IList<IChatClient> _connectedClients = new List<IChatClient>();
+    private readonly List<IChatClient> _connectedClients = new();
+
+    private readonly ChatConnectionLimiter _connectionLimiter = new();
 
     private readonly IList<ChatServerListener> _listeners = new List<ChatServerListener>();
 
@@ -92,14 +94,23 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
     public int MaximumConnections => this.Settings.MaximumConnections;
 
     /// <inheritdoc/>
-    public int CurrentConnections => this._connectedClients.Count;
+    public int CurrentConnections
+    {
+        get
+        {
+            lock (this._connectedClients)
+            {
+                return this._connectedClients.Count;
+            }
+        }
+    }
 
     private ChatServerSettings Settings => this._settings ?? throw new InvalidOperationException("The server was not initialized before");
 
     /// <inheritdoc />
     public ValueTask<IReadOnlyList<ICapturedConnectionInfo>> GetConnectionsAsync()
     {
-        IReadOnlyList<ICapturedConnectionInfo> result = this._connectedClients
+        IReadOnlyList<ICapturedConnectionInfo> result = this.GetClientsSnapshot()
             .OfType<ChatClient>()
             .Select(client => client.Connection is { } connection
                 ? new ChatClientConnectionInfo(client, connection, this.Id, this.Description)
@@ -214,7 +225,7 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
         this._listeners.Clear();
 
         this._logger.LogDebug("Disconnecting all clients");
-        var clients = this._connectedClients.ToList();
+        var clients = this.GetClientsSnapshot();
         foreach (var client in clients)
         {
             try
@@ -304,17 +315,44 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
 
     private async ValueTask ChatClientAcceptedAsync(ClientAcceptedEventArgs e)
     {
+        var address = (e.AcceptedConnection.EndPoint as IPEndPoint)?.Address ?? IPAddress.None;
+        if (!this._connectionLimiter.TryAdd(address))
+        {
+            this._logger.LogDebug("Too many chat connections, refusing {Address}.", address);
+            await e.AcceptedConnection.DisconnectAsync().ConfigureAwait(false);
+            return;
+        }
+
         var chatClient = new ChatClient(e.AcceptedConnection, this._manager, this._loggerFactory.CreateLogger<ChatClient>());
-        this._connectedClients.Add(chatClient);
+        chatClient.Disconnected += (sender, args) =>
+        {
+            this._connectionLimiter.Remove(address);
+            this.ChatClientDisconnected(sender, args);
+        };
+        lock (this._connectedClients)
+        {
+            this._connectedClients.Add(chatClient);
+        }
+
         this.RaisePropertyChanged(nameof(this.CurrentConnections));
-        chatClient.Disconnected += this.ChatClientDisconnected;
+    }
+
+    private List<IChatClient> GetClientsSnapshot()
+    {
+        lock (this._connectedClients)
+        {
+            return this._connectedClients.ToList();
+        }
     }
 
     private void ChatClientDisconnected(object? sender, EventArgs e)
     {
         if (sender is IChatClient client)
         {
-            this._connectedClients.Remove(client);
+            lock (this._connectedClients)
+            {
+                this._connectedClients.Remove(client);
+            }
         }
 
         this.RaisePropertyChanged(nameof(this.CurrentConnections));
@@ -327,9 +365,8 @@ public sealed class ChatServer : IChatServer, IDisposable, IConnectionSource
         {
             var bottomDateTimeMargin = DateTime.Now.Subtract(this.Settings.ClientTimeout);
 
-            for (int i = this._connectedClients.Count - 1; i >= 0; i--)
+            foreach (var client in this.GetClientsSnapshot())
             {
-                var client = this._connectedClients[i];
                 if (client.LastActivity >= bottomDateTimeMargin)
                 {
                     continue;

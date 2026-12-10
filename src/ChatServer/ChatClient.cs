@@ -22,6 +22,14 @@ internal class ChatClient : IChatClient
 {
     private const int TokenOffset = 6;
     private const int MessageOffset = 5;
+
+    /// <summary>
+    /// The number of messages which can be sent in a quick succession; afterwards, one per
+    /// <see cref="SecondsPerMessage"/> gets through.
+    /// </summary>
+    private const int MaximumMessageBurst = 10;
+
+    private const double SecondsPerMessage = 0.5;
     private static readonly ISpanDecryptor TokenDecryptor = new Xor3Decryptor(TokenOffset);
 
     /// <summary>
@@ -39,6 +47,8 @@ internal class ChatClient : IChatClient
     private readonly byte[] _packetBuffer = new byte[0xFF];
     private IConnection? _connection;
     private ChatRoom? _room;
+    private double _messageAllowance = MaximumMessageBurst;
+    private DateTime _lastMessage = DateTime.UtcNow;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ChatClient" /> class.
@@ -204,6 +214,13 @@ internal class ChatClient : IChatClient
             return;
         }
 
+        if (sequence.Length > this._packetBuffer.Length)
+        {
+            // The client never sends packets this big.
+            await this.LogOffAsync().ConfigureAwait(false);
+            return;
+        }
+
         sequence.CopyTo(this._packetBuffer);
         var packet = this._packetBuffer.AsMemory(0, (int)sequence.Length);
         if (this._packetBuffer[0] != Authenticate.HeaderType)
@@ -211,7 +228,13 @@ internal class ChatClient : IChatClient
             return;
         }
 
-        this.LastActivity = DateTime.Now;
+        // Before joining a room, only joining counts. Otherwise a connection which never
+        // authenticates could keep itself open forever by sending keep-alive packets.
+        if (this._room is not null)
+        {
+            this.LastActivity = DateTime.Now;
+        }
+
         switch (this._packetBuffer[2])
         {
             case 0:
@@ -223,7 +246,7 @@ internal class ChatClient : IChatClient
                 // We did never capture such packets, but they don't seem to be wrong (next is 4), so do nothing.
                 break;
             case 4:
-                if (this._room != null && this.CheckMessage(packet))
+                if (this._room != null && this.CheckMessage(packet) && this.TryConsumeMessageAllowance())
                 {
                     MessageDecryptor.Decrypt(packet.Span);
                     var message = packet.Span.ExtractString(5, int.MaxValue, Encoding.UTF8);
@@ -255,8 +278,29 @@ internal class ChatClient : IChatClient
         return packet.Length > 4 && (packet.Span[4] + 5) <= packet.Length;
     }
 
+    private bool TryConsumeMessageAllowance()
+    {
+        var now = DateTime.UtcNow;
+        this._messageAllowance = Math.Min(MaximumMessageBurst, this._messageAllowance + ((now - this._lastMessage).TotalSeconds / SecondsPerMessage));
+        this._lastMessage = now;
+        if (this._messageAllowance < 1)
+        {
+            return false;
+        }
+
+        this._messageAllowance--;
+        return true;
+    }
+
     private async ValueTask AuthenticateAsync(Memory<byte> packet)
     {
+        if (this._room is not null || packet.Length <= TokenOffset)
+        {
+            // Joining a second room would leave this client behind in the first one.
+            await this.LogOffAsync().ConfigureAwait(false);
+            return;
+        }
+
         var roomId = NumberConversionExtensions.MakeWord(packet.Span[4], packet.Span[5]);
         var requestedRoom = this._manager.GetChatRoom(roomId);
         if (requestedRoom is null)
@@ -279,6 +323,7 @@ internal class ChatClient : IChatClient
         if (await requestedRoom.TryJoinAsync(this).ConfigureAwait(false))
         {
             this._room = requestedRoom;
+            this.LastActivity = DateTime.Now;
         }
         else
         {
