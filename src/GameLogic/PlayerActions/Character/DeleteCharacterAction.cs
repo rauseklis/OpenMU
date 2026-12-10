@@ -46,14 +46,17 @@ public class DeleteCharacterAction
             return CharacterDeleteResult.Unsuccessful;
         }
 
-        var checkAsPassword = string.IsNullOrEmpty(account.SecurityCode);
-        if (checkAsPassword && !BCrypt.Net.BCrypt.Verify(securityCode, account.PasswordHash))
+        if (SecurityCodeThrottle.IsBlocked(account.LoginName))
         {
             return CharacterDeleteResult.WrongSecurityCode;
         }
 
-        if (!checkAsPassword && account.SecurityCode != securityCode)
+        var isCorrect = string.IsNullOrEmpty(account.SecurityCode)
+            ? BCrypt.Net.BCrypt.Verify(securityCode, account.PasswordHash)
+            : account.SecurityCode == securityCode;
+        if (!isCorrect)
         {
+            SecurityCodeThrottle.RecordFailure(account.LoginName);
             return CharacterDeleteResult.WrongSecurityCode;
         }
 
