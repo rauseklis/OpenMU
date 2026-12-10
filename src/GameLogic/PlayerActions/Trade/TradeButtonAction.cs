@@ -21,6 +21,12 @@ public class TradeButtonAction : BaseTradeAction
     public async ValueTask TradeButtonChangedAsync(ITrader trader, TradeButtonState tradeButtonState)
     {
         using var loggerScope = (trader as Player)?.Logger.BeginScope(this.GetType());
+        if (tradeButtonState == TradeButtonState.Checked && TradeOfferGuard.IsConfirmationTooEarly(trader))
+        {
+            await trader.InvokeViewPlugInAsync<IChangeTradeButtonStatePlugIn>(p => p.ChangeTradeButtonStateAsync(TradeButtonState.Red)).ConfigureAwait(false);
+            return;
+        }
+
         var success = (tradeButtonState == TradeButtonState.Checked && await trader.PlayerState.TryAdvanceToAsync(PlayerState.TradeButtonPressed).ConfigureAwait(false))
                       || (tradeButtonState == TradeButtonState.Unchecked && await trader.PlayerState.TryAdvanceToAsync(PlayerState.TradeOpened).ConfigureAwait(false));
         if (!success)

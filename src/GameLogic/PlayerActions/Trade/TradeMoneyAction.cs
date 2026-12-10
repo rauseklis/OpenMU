@@ -26,15 +26,15 @@ public class TradeMoneyAction
             return;
         }
 
-        // Check if the Player got enough Zen/Money
-        if (player.Money < moneyAmount)
+        // The balance plus what is offered already is what the player can offer in total.
+        var total = (long)player.Money + player.TradingMoney;
+        if (moneyAmount > total || total - moneyAmount > int.MaxValue)
         {
             return;
         }
 
-        // Add the Money to the Trade
-        player.TryAddMoney(player.TradingMoney);
-        player.TryAddMoney((int)(-1 * moneyAmount));
+        var isReduced = moneyAmount < player.TradingMoney;
+        player.Money = (int)(total - moneyAmount);
         player.TradingMoney = (int)moneyAmount;
         await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IRequestedTradeMoneyHasBeenSetPlugIn>(p => p.RequestedTradeMoneyHasBeenSetAsync()).ConfigureAwait(false);
@@ -47,5 +47,7 @@ public class TradeMoneyAction
             await tradingPartner.PlayerState.TryAdvanceToAsync(PlayerState.TradeOpened).ConfigureAwait(false);
             await tradingPartner.InvokeViewPlugInAsync<IChangeTradeButtonStatePlugIn>(p => p.ChangeTradeButtonStateAsync(TradeButtonState.Red)).ConfigureAwait(false);
         }
+
+        await TradeOfferGuard.OfferChangedAsync(player, isReduced).ConfigureAwait(false);
     }
 }

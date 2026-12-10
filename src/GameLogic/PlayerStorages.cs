@@ -71,76 +71,18 @@ internal sealed class PlayerStorages
                 return;
             }
 
-            if (this.BackupInventory is { } backupInventory)
+            if (this.TemporaryStorage is { } temporaryStorage && temporaryStorage.Items.Any())
             {
-                await this.RestoreBackupInventoryAsync(inventory, backupInventory).ConfigureAwait(false);
-                return;
-            }
-
-            if (this.TemporaryStorage is not { ItemStorage.Items.Count: > 0 } temporaryStorage)
-            {
-                // Nothing to restore.
-                return;
-            }
-
-            var count = temporaryStorage.ItemStorage.Items.Count;
-            this._player.Logger.LogInformation("Returning {count} items from temporary storage to inventory for player {player}", count, this._player.Name);
-
-            if (await inventory.TryTakeAllAsync(temporaryStorage).ConfigureAwait(false))
-            {
-                this._player.Logger.LogInformation("Returned {count} items from temporary storage to inventory for player {player}", count, this._player.Name);
+                this._player.Logger.LogInformation("Returning {count} items from temporary storage to inventory for player {player}", temporaryStorage.Items.Count(), this._player.Name);
+                await TemporaryItemReturn.ReturnAsync(temporaryStorage, inventory, this.BackupInventory, this._player.Logger, this._player.Name).ConfigureAwait(false);
                 this.TemporaryStorage = null;
-                return;
             }
 
-            // We should never get so far, since the space is checked before doing anything with the temporary storage.
-            // Log this critical situation - items may be lost if fallback also fails
-            var items = temporaryStorage.Items.ToList();
-            this._player.Logger.LogError(
-                "CRITICAL: Could not return {count} items from temporary storage to inventory due to full inventory. Attempting fallback. Items: {items}",
-                items.Count,
-                string.Join(", ", items.Select(i => $"{i.Definition?.Name.ValueInNeutralLanguage ?? "Unknown"}(Slot:{i.ItemSlot})")));
-
-            // Try one more time to force-add items individually using the captured list
-            foreach (var item in items)
-            {
-                await temporaryStorage.RemoveItemAsync(item).ConfigureAwait(false);
-                if (!await inventory.AddItemAsync(item).ConfigureAwait(false))
-                {
-                    this._player.Logger.LogError("Failed to return item {item} to inventory. Item is lost. id: {itemid}", item, item.GetId());
-                }
-            }
-
-            this.TemporaryStorage = null;
+            this.BackupInventory = null;
         }
         catch (Exception ex)
         {
             this._player.Logger.LogError(ex, "Error returning items from temporary storage to inventory");
         }
-    }
-
-    private async ValueTask RestoreBackupInventoryAsync(IInventoryStorage inventory, BackupItemStorage backupInventory)
-    {
-        inventory.Clear();
-        backupInventory.RestoreItemStates();
-        foreach (var item in backupInventory.Items)
-        {
-            try
-            {
-                if (!await inventory.AddItemAsync(item.ItemSlot, item).ConfigureAwait(false)
-                    && !await inventory.AddItemAsync(item).ConfigureAwait(false))
-                {
-                    this._player.Logger.LogError("Failed to restore item {item} from backup inventory of player {player}.", item, this._player.Name);
-                }
-            }
-            catch (Exception ex)
-            {
-                this._player.Logger.LogError(ex, "Error restoring item {item} from backup inventory of player {player}.", item, this._player.Name);
-            }
-        }
-
-        inventory.ItemStorage.Money = backupInventory.Money;
-        this.BackupInventory = null;
-        this.TemporaryStorage = null;
     }
 }

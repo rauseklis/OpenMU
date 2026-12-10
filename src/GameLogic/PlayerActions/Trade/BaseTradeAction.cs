@@ -45,43 +45,21 @@ public class BaseTradeAction
                 return;
             }
 
-            if (trader.BackupInventory != null)
+            // The offered money was already taken from the character's balance, so it has to be given back.
+            // The backup only exists while a trade is open, which prevents a refund after a finished trade.
+            if (trader.BackupInventory is not null && trader.TradingMoney > 0)
             {
-                // The offered money was already taken from the character's balance, so it has to be given back.
-                // The backup only exists while a trade is open, which prevents a refund after a finished trade.
-                if (trader.TradingMoney > 0)
-                {
-                    trader.Money += trader.TradingMoney;
-                }
-
-                trader.Inventory!.Clear();
-                trader.BackupInventory.RestoreItemStates();
-                foreach (var item in trader.BackupInventory.Items)
-                {
-                    try
-                    {
-                        if (!await trader.Inventory.AddItemAsync(item.ItemSlot, item).ConfigureAwait(false)
-                            && !await trader.Inventory.AddItemAsync(item).ConfigureAwait(false))
-                        {
-                            trader.Logger.LogError(
-                                "Failed to restore item {item} during trade cancellation for {trader}.",
-                                item,
-                                trader.Name);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        trader.Logger.LogError(
-                            ex,
-                            "Error restoring item {item} during trade cancellation for {trader}.",
-                            item,
-                            trader.Name);
-                    }
-                }
-
-                trader.BackupInventory = null;
+                trader.Money += trader.TradingMoney;
             }
 
+            // Only what is still offered goes back. Restoring the whole inventory from the backup would
+            // also bring back items which left it in another way while the trade was open.
+            if (trader.TemporaryStorage is { } offered && trader.Inventory is { } inventory)
+            {
+                await TemporaryItemReturn.ReturnAsync(offered, inventory, trader.BackupInventory, trader.Logger, trader.Name).ConfigureAwait(false);
+            }
+
+            trader.BackupInventory = null;
             trader.TradingMoney = 0;
         }
 

@@ -90,6 +90,18 @@ public class PickupItemAction
         return true;
     }
 
+    /// <summary>
+    /// While items are offered in a trade or lie in a crafting window, their places in the inventory must
+    /// stay free, so that they can return.
+    /// </summary>
+    private static bool IsInventorySpaceReserved(Player player)
+    {
+        var state = player.PlayerState.CurrentState;
+        return state == PlayerState.TradeOpened
+               || state == PlayerState.TradeButtonPressed
+               || (state == PlayerState.NpcDialogOpened && (player.TemporaryStorage?.Items.Any() ?? false));
+    }
+
     private static bool IsLimitReached(Player player, ItemDefinition? itemDefinition)
     {
         if (itemDefinition is null)
@@ -122,7 +134,7 @@ public class PickupItemAction
 
     private static async ValueTask<(bool Success, Item? StackTarget)> TryPickupItemAsync(Player player, DroppedItem droppedItem)
     {
-        if (!CanPickup(player, droppedItem))
+        if (!CanPickup(player, droppedItem) || IsInventorySpaceReserved(player))
         {
             return (false, null);
         }
