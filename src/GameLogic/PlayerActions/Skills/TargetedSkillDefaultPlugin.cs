@@ -48,7 +48,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             return;
         }
 
-        if (player.Attributes is not { } attributes)
+        if (player.Attributes is not { } attributes || !player.IsAlive)
         {
             return;
         }

@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using MUnique.OpenMU.GameLogic.Views;
@@ -19,6 +20,9 @@ using MUnique.OpenMU.PlugIns;
 public class PostChatCommandPlugIn : IChatCommandPlugIn
 {
     private const string CommandKey = "/post";
+
+    private static readonly TimeSpan MinimumInterval = TimeSpan.FromSeconds(5);
+    private static readonly ConditionalWeakTable<Player, StrongBox<DateTime>> LastPosts = new();
 
     /// <inheritdoc />
     public string Key => CommandKey;
@@ -37,6 +41,19 @@ public class PostChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
+        var now = DateTime.UtcNow;
+        if (player.Account?.ChatBanUntil > now)
+        {
+            return;
+        }
+
+        var lastPost = LastPosts.GetValue(player, _ => new StrongBox<DateTime>(DateTime.MinValue));
+        if (now - lastPost.Value < MinimumInterval)
+        {
+            return;
+        }
+
+        lastPost.Value = now;
         message = $"{player.SelectedCharacter?.Name}: {message}";
         await player.GameContext.SendGlobalChatMessageAsync("[POST]", message, ChatMessageType.Gens).ConfigureAwait(false);
     }

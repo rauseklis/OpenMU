@@ -21,6 +21,11 @@ public class WarpAction
     /// <param name="warpInfo">The warp information.</param>
     public async ValueTask WarpToAsync(Player player, WarpInfo warpInfo)
     {
+        if (!IsStateAllowed(player))
+        {
+            return;
+        }
+
         if (this.CheckRequirements(player, warpInfo, out var errorMessage))
         {
             await player.WarpToAsync(warpInfo.Gate!).ConfigureAwait(false);
@@ -29,6 +34,20 @@ public class WarpAction
         {
             await player.ShowBlueMessageAsync(errorMessage).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Determines whether the player is able to ask for a change of the map: it has to be alive and
+    /// must not have an open trade.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player may warp.</returns>
+    internal static bool IsStateAllowed(Player player)
+    {
+        var state = player.PlayerState.CurrentState;
+        return player.IsAlive
+            && state != PlayerState.TradeOpened
+            && state != PlayerState.TradeButtonPressed;
     }
 
     private bool CheckRequirements(Player player, WarpInfo warpInfo, [MaybeNullWhen(true)] out string errorMessage)

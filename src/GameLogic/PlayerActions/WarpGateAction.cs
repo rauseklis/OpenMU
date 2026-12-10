@@ -22,7 +22,7 @@ public class WarpGateAction
     /// <param name="gate">The enter gate.</param>
     public async ValueTask EnterGateAsync(Player player, EnterGate gate)
     {
-        if (await this.IsWarpLegitAsync(player, gate).ConfigureAwait(false))
+        if (WarpAction.IsStateAllowed(player) && await this.IsWarpLegitAsync(player, gate).ConfigureAwait(false))
         {
             var eventArgs = new CancelEventArgs();
             if (player.GameContext.PlugInManager.GetPlugInPoint<IWarpGateEnteringPlugIn>() is { } plugInPoint)
