@@ -38,9 +38,10 @@ public class ShowLetterPlugIn : IShowLetterPlugIn
 
         var appearanceSerializer = this._player.AppearanceSerializer;
         var letterIndex = this._player.SelectedCharacter.Letters.IndexOf(letter.Header!);
+        var message = ClientTextLimit.Apply(letter.Message, ClientTextLimit.LetterText);
         int Write()
         {
-            var size = OpenLetterRef.GetRequiredSize(letter.Message);
+            var size = OpenLetterRef.GetRequiredSize(message);
             var span = connection.Output.GetSpan(size)[..size];
             var result = new OpenLetterRef(span)
             {
@@ -48,7 +49,7 @@ public class ShowLetterPlugIn : IShowLetterPlugIn
                 MessageSize = (ushort)Encoding.UTF8.GetByteCount(letter.Message),
                 Animation = letter.Animation,
                 Rotation = letter.Rotation,
-                Message = letter.Message,
+                Message = message,
             };
 
             // TODO: Somewhere is the GM-Sign defined.
