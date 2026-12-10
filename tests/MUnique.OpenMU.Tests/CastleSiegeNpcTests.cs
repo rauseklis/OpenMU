@@ -91,6 +91,30 @@ public class CastleSiegeNpcTests
     }
 
     /// <summary>
+    /// A castle which has no structures stored yet gets them created, as it is the case for every new game server.
+    /// </summary>
+    [Test]
+    public async ValueTask MissingStructureStatesAreCreatedAsync()
+    {
+        var fixture = await CreateFixtureAsync();
+        try
+        {
+            await fixture.Context.NpcController.DespawnAllAsync();
+            var structureCount = fixture.Context.SiegeData.NpcStates.Count;
+            fixture.Context.ActiveNpcs.Clear();
+            fixture.Context.SiegeData.NpcStates.Clear();
+
+            fixture.Context.NpcController.InitializePersistentStructures();
+
+            Assert.That(fixture.Context.SiegeData.NpcStates, Has.Count.EqualTo(structureCount));
+        }
+        finally
+        {
+            await fixture.Context.NpcController.DespawnAllAsync();
+        }
+    }
+
+    /// <summary>
     /// Verifies that a castle owner can repair a persistent structure during truce without spawning it.
     /// </summary>
     [Test]

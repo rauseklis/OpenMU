@@ -18,7 +18,7 @@ public class RemoveVaultPinAction
     /// <param name="accountPassword">The account password.</param>
     public async ValueTask RemovePinAsync(Player player, string accountPassword)
     {
-        if (player.Account is not null && BCrypt.Net.BCrypt.Verify(accountPassword, player.Account.PasswordHash))
+        if (player.Account is not null && VaultPasswordCheck.Verify(player.Account, accountPassword))
         {
             player.Account.VaultPassword = string.Empty;
             player.IsVaultLocked = false;

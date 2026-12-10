@@ -479,6 +479,17 @@ public class CastleSiegeContext : IEventStateProvider
     }
 
     /// <summary>
+    /// Creates a new structure state of the type which the collections of the persisted data accept.
+    /// It gets stored by <see cref="SaveNpcStatesAsync"/>.
+    /// </summary>
+    /// <returns>The new, empty state.</returns>
+    internal CastleSiegeNpcState CreateNpcState()
+    {
+        using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeData), false, this._gameContext.Configuration);
+        return context.CreateNew<CastleSiegeNpcState>();
+    }
+
+    /// <summary>
     /// Updates the persistent NPC states from a complete runtime snapshot.
     /// </summary>
     public async ValueTask SaveNpcStatesAsync()

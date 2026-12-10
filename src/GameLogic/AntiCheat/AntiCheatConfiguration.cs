@@ -107,6 +107,15 @@ public class AntiCheatConfiguration
     /// <summary>Gets or sets the largest distance in tiles between the player and the cell where an item is dropped.</summary>
     public int DropReachMaximumDistance { get; set; } = 8;
 
+    /// <summary>Gets or sets the mode of the limit for the distance moved without walking, as some skills do it.</summary>
+    public AntiCheatMode InstantMoveMode { get; set; } = AntiCheatMode.Shadow;
+
+    /// <summary>Gets or sets the window of <see cref="InstantMoveMaximumTilesPerWindow"/> in seconds.</summary>
+    public int InstantMoveWindowSeconds { get; set; } = 3;
+
+    /// <summary>Gets or sets the tiles which a player may move without walking within one window.</summary>
+    public int InstantMoveMaximumTilesPerWindow { get; set; } = 40;
+
     /// <summary>Gets or sets the mode of the limit for packets which make a handler fail (Enforce disconnects a connection which exceeds it).</summary>
     public AntiCheatMode PacketErrorMode { get; set; } = AntiCheatMode.Shadow;
 

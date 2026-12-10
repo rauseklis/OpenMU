@@ -90,9 +90,18 @@ public abstract class EnterQuestMapAction
             return;
         }
 
-        foreach (var partyPlayer in partyPlayers)
+        // Party members only come along if they are free to leave where they are.
+        foreach (var partyPlayer in partyPlayers.Where(p => p == player || CanComeAlong(player, p)))
         {
             await partyPlayer.WarpToAsync(targetGate).ConfigureAwait(false);
         }
+    }
+
+    private static bool CanComeAlong(Player leader, Player member)
+    {
+        return member.CurrentMap == leader.CurrentMap
+            && member.PlayerState.CurrentState == PlayerState.EnteredWorld
+            && member.IsAlive
+            && member.CurrentMiniGame is null;
     }
 }
