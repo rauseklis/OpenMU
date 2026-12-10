@@ -50,8 +50,9 @@ public class SummonPartySkillPlugin : TargetedSkillPluginBase
     private async ValueTask RunSummonPartyAsync(Player player, CancellationTokenSource cancellationTokenSource)
     {
         var cancellationToken = cancellationTokenSource.Token;
-        var partyList = player.Party!.PartyList;
-        var targetPlayers = partyList.OfType<Player>().Where(p => p != player).ToList();
+        var party = player.Party!;
+        var startMap = player.CurrentMap;
+        var targetPlayers = party.PartyList.OfType<Player>().Where(p => p != player).ToList();
 
         try
         {
@@ -67,21 +68,30 @@ public class SummonPartySkillPlugin : TargetedSkillPluginBase
                         p => p.ChatMessageAsync($"Summoning in {count} second(s)...", player.Name, ChatMessageType.Party)).ConfigureAwait(false);
                 }
 
-                if (!player.IsAlive || player.IsAtSafezone())
+                if (!this.CanCompleteSummon(player, startMap, party))
                 {
-                    await player.Party.SendChatMessageAsync("Summoning canceled.", player.Name).ConfigureAwait(false);
+                    await party.SendChatMessageAsync("Summoning canceled.", player.Name).ConfigureAwait(false);
                     return;
                 }
 
                 await Task.Delay(1000, cancellationToken).ConfigureAwait(false);
             }
 
+            // Anything could have happened during the last second, so everything is checked again.
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!this.CanCompleteSummon(player, startMap, party))
+            {
+                await party.SendChatMessageAsync("Summoning canceled.", player.Name).ConfigureAwait(false);
+                return;
+            }
+
+            targetPlayers.RemoveAll(target => !this.CanPlayerSummonTarget(player, target));
             await this.SummonTargetsAsync(player, targetPlayers).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
             // Handle cancellation (if needed)
-            await player.Party.SendChatMessageAsync("Summoning canceled.", player.Name).ConfigureAwait(false);
+            await party.SendChatMessageAsync("Summoning canceled.", player.Name).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
@@ -130,11 +140,21 @@ public class SummonPartySkillPlugin : TargetedSkillPluginBase
         }
     }
 
+    private bool CanCompleteSummon(Player player, GameMap? startMap, GameLogic.Party party)
+    {
+        return player.IsAlive
+               && ReferenceEquals(player.CurrentMap, startMap)
+               && ReferenceEquals(player.Party, party)
+               && !player.IsAtSafezone()
+               && this.CanPlayerSummon(player);
+    }
+
     private bool CanPlayerSummon(Player player)
     {
         return player.Party is not null
                && player.OpenedNpc is null
-               && player.CurrentMiniGame is null;
+               && player.CurrentMiniGame is null
+               && player.DuelRoom is null;
 
         // todo, not in:
         // * Kalima
@@ -150,7 +170,8 @@ public class SummonPartySkillPlugin : TargetedSkillPluginBase
             && target.Party?.Equals(player.Party) is true
             && target.OpenedNpc is null
             && target.TradingPartner is null
-            && target.CurrentMiniGame is null;
+            && target.CurrentMiniGame is null
+            && target.DuelRoom is null;
 
         // todo: not during castle siege for players which are not in the same ally
         if (!allowedByState)

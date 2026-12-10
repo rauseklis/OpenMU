@@ -219,6 +219,11 @@ public class AreaSkillAttackAction
 
         IAttackable? extraTarget = null;
         var targets = GetTargets(player, targetAreaCenter, skill, rotation, extraTargetId);
+        if (skill.SkillType != SkillType.Buff)
+        {
+            targets = targets.Where(target => !target.IsAttackBlockedByEvent(player));
+        }
+
         if (skill.AreaSkillSettings is not { } areaSkillSettings
             || AreaSkillSettingsAreDefault(areaSkillSettings))
         {

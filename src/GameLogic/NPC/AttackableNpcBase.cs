@@ -117,6 +117,7 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     {
         if (this.Definition.ObjectKind == NpcObjectKind.Guard
             || this.IsAttackBlockedBySafezone(attacker)
+            || this.IsAttackBlockedByEvent(attacker)
             || !this.CanBeAttackedBy(attacker))
         {
             return null;
