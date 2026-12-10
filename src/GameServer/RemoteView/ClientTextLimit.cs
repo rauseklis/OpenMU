@@ -10,7 +10,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView;
 /// <remarks>
 /// The client has a fixed amount of room for each of these texts.
 /// </remarks>
-ublic static class ClientTextLimit
+public static class ClientTextLimit
 {
     /// <summary>
     /// The maximum size of a chat or whisper message in bytes, without the terminating zero.
