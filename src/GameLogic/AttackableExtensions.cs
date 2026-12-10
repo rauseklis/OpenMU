@@ -55,6 +55,23 @@ public static class AttackableExtensions
     }
 
     /// <summary>
+    /// Determines whether an attack is blocked because it's between players, or their summons, in an event
+    /// which doesn't allow fighting each other.
+    /// </summary>
+    /// <param name="target">The attack target.</param>
+    /// <param name="attacker">The attacker.</param>
+    /// <returns><c>true</c>, if the attack is blocked; otherwise, <c>false</c>.</returns>
+    public static bool IsAttackBlockedByEvent(this IAttackable target, IAttacker attacker)
+    {
+        var attackingPlayer = attacker as Player ?? (attacker as IPlayerSurrogate)?.Owner ?? (attacker as Monster)?.SummonedBy;
+        var targetPlayer = target as Player ?? (target as Monster)?.SummonedBy;
+        return attackingPlayer is not null
+               && targetPlayer is not null
+               && !ReferenceEquals(attackingPlayer, targetPlayer)
+               && targetPlayer.CurrentMiniGame is { AllowPlayerKilling: false };
+    }
+
+    /// <summary>
     /// Calculates the damage using a skill.
     /// </summary>
     /// <param name="attacker">The object that is attacking.</param>
@@ -436,7 +453,7 @@ public static class AttackableExtensions
     /// <returns>The success of the appliance.</returns>
     public static async ValueTask<bool> TryApplyElementalEffectsAsync(this IAttackable target, IAttacker attacker, SkillEntry skillEntry, HitInfo? hitInfo = null)
     {
-        if (!target.IsAlive)
+        if (!target.IsAlive || target.IsAttackBlockedByEvent(attacker))
         {
             return false;
         }
@@ -485,7 +502,7 @@ public static class AttackableExtensions
     /// <returns>The success of the appliance.</returns>
     public static async ValueTask<bool> TryApplyElementalEffectsAsync(this IAttackable target, IAttacker attacker, Skill skill, IReadOnlyCollection<(AttributeDefinition Target, IElement Boost)> powerUps, IElement? duration, HitInfo? hitInfo)
     {
-        if (!target.IsAlive)
+        if (!target.IsAlive || target.IsAttackBlockedByEvent(attacker))
         {
             return false;
         }

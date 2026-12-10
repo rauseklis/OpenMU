@@ -56,7 +56,7 @@ public class HitAction
             }
         }
 
-        if (target.IsAtSafezone())
+        if (target.IsAtSafezone() || target.IsAttackBlockedByEvent(player))
         {
             return;
         }

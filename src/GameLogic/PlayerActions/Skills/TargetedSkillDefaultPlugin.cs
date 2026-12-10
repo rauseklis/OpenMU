@@ -102,6 +102,11 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             return;
         }
 
+        if (!isBuff && target.IsAttackBlockedByEvent(player))
+        {
+            return;
+        }
+
         if (!target.CheckSkillTargetRestrictions(player, skill))
         {
             return;
@@ -271,6 +276,11 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
 
         foreach (var target in targets)
         {
+            if (skill.SkillType is not (SkillType.Buff or SkillType.Regeneration) && target.IsAttackBlockedByEvent(player))
+            {
+                continue;
+            }
+
             if (skill.SkillType == SkillType.DirectHit || skill.SkillType == SkillType.CastleSiegeSkill)
             {
                 if (player.Attributes![Stats.AmmunitionConsumptionRate] > player.Attributes[Stats.AmmunitionAmount])
