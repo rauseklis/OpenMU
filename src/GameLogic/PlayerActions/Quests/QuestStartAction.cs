@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
+using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.Quest;
 
@@ -12,6 +13,8 @@ using MUnique.OpenMU.GameLogic.Views.Quest;
 /// </summary>
 public class QuestStartAction
 {
+    private const short LegacyQuestGroup = 0;
+
     /// <summary>
     /// Tries to start the quest of the given group and number for the specified player.
     /// </summary>
@@ -55,6 +58,12 @@ public class QuestStartAction
             return;
         }
 
+        if (!HasFinishedPreviousStep(player, questState, quest))
+        {
+            player.Logger.LogWarning("Failed, the previous quest of the chain hasn't been finished: group {Group}, number {Number}.", quest.Group, quest.Number);
+            return;
+        }
+
         if (quest.RequiredStartMoney > 0)
         {
             if (player.TryRemoveMoney(quest.RequiredStartMoney))
@@ -71,5 +80,24 @@ public class QuestStartAction
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         questState.ActiveQuest = quest;
         await player.InvokeViewPlugInAsync<IQuestStartedPlugIn>(p => p.QuestStartedAsync(quest)).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The legacy quests which are open to every class build on each other: if the quest before this one
+    /// is such a quest too, it has to be finished first. Quests of a specific class are not checked, because
+    /// a character which already evolved can't take the ones of the previous class anymore.
+    /// </summary>
+    private static bool HasFinishedPreviousStep(Player player, CharacterQuestState questState, QuestDefinition quest)
+    {
+        if (quest.Group != LegacyQuestGroup || quest.QualifiedCharacter is not null)
+        {
+            return true;
+        }
+
+        var hasPreviousStep = player.OpenedNpc?.Definition.Quests
+            .Any(q => q.Group == quest.Group && q.Number == quest.Number - 1 && q.QualifiedCharacter is null) ?? false;
+
+        return !hasPreviousStep
+               || (questState.LastFinishedQuest is { } lastFinished && lastFinished.Number >= quest.Number - 1);
     }
 }
