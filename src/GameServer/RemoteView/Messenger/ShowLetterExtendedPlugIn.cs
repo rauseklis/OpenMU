@@ -40,16 +40,17 @@ public class ShowLetterExtendedPlugIn : IShowLetterPlugIn
 
         var appearanceSerializer = this._player.AppearanceSerializer;
         var letterIndex = this._player.SelectedCharacter.Letters.IndexOf(letter.Header!);
+        var message = ClientTextLimit.Apply(letter.Message, ClientTextLimit.LetterText);
         int Write()
         {
-            var size = OpenLetterExtendedRef.GetRequiredSize(letter.Message);
+            var size = OpenLetterExtendedRef.GetRequiredSize(message);
             var span = connection.Output.GetSpan(size)[..size];
             var result = new OpenLetterExtendedRef(span)
             {
                 LetterIndex = (ushort)letterIndex,
                 Animation = letter.Animation,
                 Rotation = letter.Rotation,
-                Message = letter.Message,
+                Message = message,
             };
 
             if (letter.SenderAppearance is not null)

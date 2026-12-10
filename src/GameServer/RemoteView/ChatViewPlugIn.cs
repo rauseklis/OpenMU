@@ -31,7 +31,7 @@ public class ChatViewPlugIn : IChatViewPlugIn
     /// <inheritdoc/>
     public async ValueTask ChatMessageAsync(string message, string sender, ChatMessageType type)
     {
-        await this._player.Connection.SendChatMessageAsync(ConvertChatMessageType(type), sender, message).ConfigureAwait(false);
+        await this._player.Connection.SendChatMessageAsync(ConvertChatMessageType(type), sender, ClientTextLimit.Apply(message, ClientTextLimit.ChatMessage)).ConfigureAwait(false);
     }
 
     private static ChatMessage.ChatMessageType ConvertChatMessageType(ChatMessageType type)
