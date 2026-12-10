@@ -56,7 +56,7 @@ public class BaseTradeAction
             // also bring back items which left it in another way while the trade was open.
             if (trader.TemporaryStorage is { } offered && trader.Inventory is { } inventory)
             {
-                await TemporaryItemReturn.ReturnAsync(offered, inventory, trader.BackupInventory, trader.Logger, trader.Name).ConfigureAwait(false);
+                await TemporaryItemReturn.ReturnAsync(offered, inventory, trader.BackupInventory, trader.Logger, trader.Name, (trader as Player)?.ShopStorage).ConfigureAwait(false);
             }
 
             trader.BackupInventory = null;
