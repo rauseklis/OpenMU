@@ -14,6 +14,8 @@ public class GuildCreateAction
 {
     private const int MinimumCreatorLevel = 100;
 
+    private const int MaximumNameLength = 8;
+
     /// <summary>
     /// Gets the reason why the player is not allowed to create a guild, or <c>null</c> if the player is allowed.
     /// The same rule applies when the guild master npc is asked for the creation dialog and when the creation is requested.
@@ -33,6 +35,18 @@ public class GuildCreateAction
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Determines whether the name can be used for a guild. The client doesn't allow empty names, spaces or
+    /// invisible characters, but a modified one could send them, for example to imitate another guild.
+    /// </summary>
+    /// <param name="name">The name.</param>
+    /// <returns><c>true</c>, if the name is valid.</returns>
+    public static bool IsValidName(string name)
+    {
+        return name.Length is > 0 and <= MaximumNameLength
+               && !name.Any(c => char.IsWhiteSpace(c) || char.IsControl(c) || char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.Format);
     }
 
     /// <summary>
@@ -62,6 +76,13 @@ public class GuildCreateAction
         if (guildServer is null)
         {
             creator.Logger.LogError($"No guild server available");
+            return;
+        }
+
+        if (!IsValidName(guildName))
+        {
+            creator.Logger.LogWarning("The guild creation was requested with an invalid name.");
+            await creator.InvokeViewPlugInAsync<IShowGuildCreateResultPlugIn>(p => p.ShowGuildCreateResultAsync(GuildCreateErrorDetail.GuildAlreadyExist)).ConfigureAwait(false);
             return;
         }
 

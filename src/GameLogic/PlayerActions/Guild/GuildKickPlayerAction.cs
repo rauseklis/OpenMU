@@ -41,10 +41,17 @@ public class GuildKickPlayerAction
             return;
         }
 
-        if (player.Account!.SecurityCode != null && player.Account.SecurityCode != securityCode)
+        var account = player.Account!;
+        var isBlocked = account.SecurityCode != null && SecurityCodeThrottle.IsBlocked(account.LoginName);
+        if (account.SecurityCode != null && (isBlocked || account.SecurityCode != securityCode))
         {
+            if (!isBlocked)
+            {
+                SecurityCodeThrottle.RecordFailure(account.LoginName);
+            }
+
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WrongSecurityCode)).ConfigureAwait(false);
-            player.Logger.LogDebug("Wrong Security Code: [{0}] <> [{1}], Player: {2}", securityCode, player.Account.SecurityCode, player.SelectedCharacter?.Name);
+            player.Logger.LogDebug("Wrong security code, player: {Player}", player.SelectedCharacter?.Name);
 
             await player.InvokeViewPlugInAsync<IGuildKickResultPlugIn>(p => p.GuildKickResultAsync(GuildKickSuccess.Failed)).ConfigureAwait(false);
             return;

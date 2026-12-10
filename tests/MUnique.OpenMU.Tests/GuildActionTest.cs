@@ -70,6 +70,23 @@ public class GuildActionTest : GuildTestBase
     }
 
     /// <summary>
+    /// Tests which guild names are accepted.
+    /// </summary>
+    /// <param name="name">The name.</param>
+    /// <param name="expected">Whether it is accepted.</param>
+    [TestCase("Foobar", true)]
+    [TestCase("12345678", true)]
+    [TestCase("", false)]
+    [TestCase("123456789", false)]
+    [TestCase("Foo bar", false)]
+    [TestCase("Foo\u200Bbar", false)]
+    [TestCase("Foo\nbar", false)]
+    public void GuildNamesAreValidated(string name, bool expected)
+    {
+        Assert.That(GuildCreateAction.IsValidName(name), Is.EqualTo(expected));
+    }
+
+    /// <summary>
     /// Tests if a guild request from a player to a guild master gets forwarded to the guild masters view.
     /// </summary>
     [Test]
