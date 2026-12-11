@@ -102,6 +102,7 @@ public class GuildRelationshipChangeAction
 
         // Store the pending request on the target player and ask for consent
         targetPlayer.PendingAllianceRequest = (player, relationshipType, requestType);
+        targetPlayer.PendingAllianceRequesterCharacterId = player.SelectedCharacter!.Id;
         await targetPlayer.InvokeViewPlugInAsync<IShowGuildRelationshipRequestPlugIn>(p => p.ShowRequestAsync(
             player,
             relationshipType,
@@ -172,6 +173,15 @@ public class GuildRelationshipChangeAction
             || player.GuildStatus is not { } responderGuildStatus
             || player.GameContext is not IGameServerContext serverContext)
         {
+            return;
+        }
+
+        // Both sides still have to be the guild masters who made and received the request.
+        if (requesterGuildStatus.Position != GuildPosition.GuildMaster
+            || responderGuildStatus.Position != GuildPosition.GuildMaster
+            || requester.SelectedCharacter?.Id != player.PendingAllianceRequesterCharacterId)
+        {
+            player.Logger.LogWarning("Player {Player} answered a guild relationship request which isn't open for them.", player);
             return;
         }
 

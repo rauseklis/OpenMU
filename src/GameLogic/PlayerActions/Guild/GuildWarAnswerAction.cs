@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Guild;
 using System.ComponentModel;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.Views.Guild;
+using MUnique.OpenMU.Interfaces;
 
 /// <summary>
 /// Action to handle the response of the requested guild master about the guild war.
@@ -27,6 +28,14 @@ public class GuildWarAnswerAction
             return;
         }
 
+        // A request can be answered once, and only by the guild master. Members of a running war share this context.
+        if (guildWarContext.State != GuildWarState.Requested
+            || player.GuildStatus?.Position != GuildPosition.GuildMaster)
+        {
+            player.Logger.LogWarning("Player {Player} answered a guild war request which isn't open for them.", player);
+            return;
+        }
+
         SoccerGameMap? soccerMap = null;
         if (guildWarContext.WarType == GuildWarType.Soccer
             && player.GameContext.Configuration.Maps.FirstOrDefault(m => m.BattleZone?.Type == BattleType.Soccer) is { } definition)
@@ -41,14 +50,24 @@ public class GuildWarAnswerAction
             await player.InvokeViewPlugInAsync<IShowShowGuildWarRequestResultPlugIn>(p => p.ShowResultAsync(GuildWarRequestResult.Failed)).ConfigureAwait(false);
         }
 
+        // The requester may have switched the character or sent another request in the meantime.
+        var requesterGuildWarContext = requester.GuildWarContext?.Score == guildWarContext.Score ? requester.GuildWarContext : null;
         if (!isWarAccepted
-            || requester.GuildWarContext is not { } requesterGuildWarContext
+            || requesterGuildWarContext is null
+            || requester.GuildStatus is not { Position: GuildPosition.GuildMaster } requesterGuildStatus
             || soccerInitFailed)
         {
             player.GuildWarContext = null;
-            requester.GuildWarContext = null;
+            if (requesterGuildWarContext is not null)
+            {
+                requester.GuildWarContext = null;
+            }
+
             return;
         }
+
+        var playerGuildId = player.GuildStatus.GuildId;
+        var requesterGuildId = requesterGuildStatus.GuildId;
 
         soccerMap?.InitializeBattle();
         guildWarContext.State = GuildWarState.Started;
@@ -70,7 +89,7 @@ public class GuildWarAnswerAction
                 requesterGuildWarContext.State = GuildWarState.Ended;
                 if (player.GameContext is IGameServerContext gameContext && score.Winners.HasValue)
                 {
-                    var winner = score.Winners == player.GuildWarContext.Team ? player.GuildStatus!.GuildId : requester.GuildStatus!.GuildId;
+                    var winner = score.Winners == guildWarContext.Team ? playerGuildId : requesterGuildId;
                     await gameContext.GuildServer.IncreaseGuildScoreAsync(winner, 1).ConfigureAwait(false);
                 }
             }
@@ -99,8 +118,8 @@ public class GuildWarAnswerAction
 
         if (guildWarContext.WarType == GuildWarType.Soccer && soccerMap is { })
         {
-            await this.MovePartyToArenaAsync(player.GuildWarContext.Team, playerTeam, soccerMap).ConfigureAwait(false);
-            await this.MovePartyToArenaAsync(requester.GuildWarContext.Team, requesterTeam, soccerMap).ConfigureAwait(false);
+            await this.MovePartyToArenaAsync(guildWarContext.Team, playerTeam, soccerMap).ConfigureAwait(false);
+            await this.MovePartyToArenaAsync(requesterGuildWarContext.Team, requesterTeam, soccerMap).ConfigureAwait(false);
             await soccerMap.StartBattleAsync(score).ConfigureAwait(false);
         }
     }

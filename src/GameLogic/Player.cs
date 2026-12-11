@@ -442,6 +442,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public (Player? Player, GuildRelationshipType RelationshipType, GuildRelationshipRequestType RequestType) PendingAllianceRequest { get; set; }
 
     /// <summary>
+    /// Gets or sets the identifier of the character which made the <see cref="PendingAllianceRequest"/>.
+    /// </summary>
+    public Guid PendingAllianceRequesterCharacterId { get; set; }
+
+    /// <summary>
     /// Gets or sets the guild war context.
     /// </summary>
     public GuildWarContext? GuildWarContext { get; set; }
@@ -728,6 +733,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             }
 
             this.DuelRoom = null;
+            this.DropOpenRequests();
 
             this._selectedCharacter = null;
         }
@@ -739,6 +745,25 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
             this._appearanceData.RaiseAppearanceChanged();
         }
+    }
+
+    /// <summary>
+    /// Forgets the requests and the guild war of the character which leaves the world, so that the next
+    /// character can't answer or take part in them.
+    /// </summary>
+    private void DropOpenRequests()
+    {
+        this.PendingAllianceRequest = default;
+        this.LastGuildRequester = null;
+        this.LastPartyRequester = null;
+
+        if (this.GuildWarContext is { State: GuildWar.GuildWarState.Requested, Requester: { } requester } request
+            && requester.GuildWarContext?.Score == request.Score)
+        {
+            requester.GuildWarContext = null;
+        }
+
+        this.GuildWarContext = null;
     }
 
     /// <summary>
