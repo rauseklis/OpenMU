@@ -997,4 +997,9 @@ public enum UpdateVersion
     /// The version of the <see cref="RolandQuestMasterUpdatePlugIn"/>.
     /// </summary>
     RolandQuestMaster = 209,
+
+    /// <summary>
+    /// The version of the <see cref="RolandFirstQuestUpdatePlugIn"/>.
+    /// </summary>
+    RolandFirstQuest = 210,
 }
