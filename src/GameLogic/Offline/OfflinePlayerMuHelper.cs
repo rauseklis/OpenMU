@@ -184,7 +184,7 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
         {
             if (this._player.Account?.LoginName is { } loginName)
             {
-                await this._player.GameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
+                this.RequestSessionStop(loginName);
             }
 
             return;
@@ -247,13 +247,38 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
             if (this._player.Account?.LoginName is { } loginName)
             {
                 this._player.Logger.LogInformation("Offline player died and successfully respawned. Stopping session for {0}.", loginName);
-                await this._player.GameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
+                this.RequestSessionStop(loginName);
             }
 
             return true;
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Stops the session without waiting for it. Stopping waits for this helper's loop to end, so the loop
+    /// must not wait for the stop; neither may the stop inherit the lock which the current tick holds.
+    /// </summary>
+    /// <param name="loginName">The login name of the session.</param>
+    private void RequestSessionStop(string loginName)
+    {
+        var manager = this._player.GameContext.OfflinePlayerManager;
+        var logger = this._player.Logger;
+        using (ExecutionContext.SuppressFlow())
+        {
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    await manager.StopAsync(loginName).ConfigureAwait(false);
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Error stopping the offline session of {LoginName}.", loginName);
+                }
+            });
+        }
     }
 
     private bool IsOnSkillCooldown()
