@@ -1373,6 +1373,21 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<long>("Experience")
                         .HasColumnType("bigint");
 
+                    b.Property<int>("FruitPointsAgility")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsEnergy")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsLeadership")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsStrength")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("FruitPointsVitality")
+                        .HasColumnType("integer");
+
                     b.Property<byte>("GameServerId")
                         .HasColumnType("smallint");
 
@@ -1417,6 +1432,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<byte>("PositionY")
                         .HasColumnType("smallint");
 
+                    b.Property<int>("QuestStatPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("State")
                         .HasColumnType("integer");
 
@@ -1430,21 +1448,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("integer");
 
                     b.Property<int>("UsedNegFruitPoints")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FruitPointsStrength")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FruitPointsAgility")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FruitPointsVitality")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FruitPointsEnergy")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("FruitPointsLeadership")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -2291,42 +2294,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<float>("ExperienceRate")
-                        .HasColumnType("real");
-
-                    b.Property<Guid?>("GameConfigurationId")
-                        .HasColumnType("uuid");
-
-                    b.Property<bool>("PvpEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<Guid?>("ServerConfigurationId")
-                        .HasColumnType("uuid");
-
-                    b.Property<byte>("ServerID")
-                        .HasColumnType("smallint");
-
-                    b.Property<bool>("SmallBonusDropsEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<double?>("SmallBonusDropChance")
-                        .HasColumnType("double precision");
-
-                    b.Property<string>("SmallBonusLevelChances")
-                        .HasColumnType("text");
-
-                    b.Property<float?>("ZenDropExperienceRate")
-                        .HasColumnType("real");
-
-                    b.Property<bool>("RequestFilterDisabled")
+                    b.Property<bool>("CastleSiegeCrownWithoutSwitches")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);
@@ -2339,15 +2307,50 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int?>("CastleSiegeRegisterMinMembers")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("CastleSiegeCrownWithoutSwitches")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<float>("ExperienceRate")
+                        .HasColumnType("real");
 
                     b.Property<bool>("FruitNpcSaleDisabled")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);
+
+                    b.Property<Guid?>("GameConfigurationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("PvpEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("RequestFilterDisabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<Guid?>("ServerConfigurationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte>("ServerID")
+                        .HasColumnType("smallint");
+
+                    b.Property<double?>("SmallBonusDropChance")
+                        .HasColumnType("double precision");
+
+                    b.Property<bool>("SmallBonusDropsEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("SmallBonusLevelChances")
+                        .HasColumnType("text");
+
+                    b.Property<float?>("ZenDropExperienceRate")
+                        .HasColumnType("real");
 
                     b.HasKey("Id");
 
@@ -2909,6 +2912,12 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int>("DropEffect")
                         .HasColumnType("integer");
 
+                    b.Property<double?>("ExcellentSecondOptionChance")
+                        .HasColumnType("double precision");
+
+                    b.Property<bool>("GuaranteeJewelryOption")
+                        .HasColumnType("boolean");
+
                     b.Property<Guid?>("ItemDefinitionId")
                         .HasColumnType("uuid");
 
@@ -2917,6 +2926,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<int>("ItemType")
                         .HasColumnType("integer");
+
+                    b.Property<double?>("LuckChance")
+                        .HasColumnType("double precision");
 
                     b.Property<byte>("MaximumLevel")
                         .HasColumnType("smallint");
@@ -2939,23 +2951,14 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<short>("RequiredCharacterLevel")
                         .HasColumnType("smallint");
 
-                    b.Property<double?>("ExcellentSecondOptionChance")
-                        .HasColumnType("double precision");
-
                     b.Property<double?>("SkillChance")
                         .HasColumnType("double precision");
 
-                    b.Property<double?>("LuckChance")
-                        .HasColumnType("double precision");
-
-                    b.Property<bool>("GuaranteeJewelryOption")
-                        .HasColumnType("boolean");
+                    b.Property<byte>("SourceItemLevel")
+                        .HasColumnType("smallint");
 
                     b.Property<bool>("SuppressAdditionalOption")
                         .HasColumnType("boolean");
-
-                    b.Property<byte>("SourceItemLevel")
-                        .HasColumnType("smallint");
 
                     b.HasKey("Id");
 
@@ -4102,7 +4105,13 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int>("MaximumCharacterLevel")
                         .HasColumnType("integer");
 
+                    b.Property<int>("MaximumResets")
+                        .HasColumnType("integer");
+
                     b.Property<int>("MinimumCharacterLevel")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MinimumResets")
                         .HasColumnType("integer");
 
                     b.Property<Guid?>("MonsterDefinitionId")
@@ -4127,10 +4136,16 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<bool>("Repeatable")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("RequiredPartySize")
+                        .HasColumnType("integer");
+
                     b.Property<int>("RequiredStartMoney")
                         .HasColumnType("integer");
 
                     b.Property<bool>("RequiresClientAction")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("RequiresPreviousQuest")
                         .HasColumnType("boolean");
 
                     b.Property<short>("StartingNumber")
@@ -4145,6 +4160,55 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.HasIndex("QuestGiverId");
 
                     b.ToTable("QuestDefinition", "config");
+                });
+
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestEventRequirement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<byte>("EventLevel")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("EventType")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MinimumNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("QuestDefinitionId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuestDefinitionId");
+
+                    b.ToTable("QuestEventRequirement", "config");
+                });
+
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestEventRequirementState", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CharacterQuestStateId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("RequirementId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterQuestStateId");
+
+                    b.HasIndex("RequirementId");
+
+                    b.ToTable("QuestEventRequirementState", "data");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestItemRequirement", b =>
@@ -4233,6 +4297,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<Guid?>("AttributeRewardId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("BuffRewardId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("ItemRewardId")
                         .HasColumnType("uuid");
 
@@ -4251,6 +4318,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AttributeRewardId");
+
+                    b.HasIndex("BuffRewardId");
 
                     b.HasIndex("ItemRewardId")
                         .IsUnique();
@@ -6161,6 +6230,28 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Navigation("RawQuestGiver");
                 });
 
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestEventRequirement", b =>
+                {
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestDefinition", null)
+                        .WithMany("RawRequiredEvents")
+                        .HasForeignKey("QuestDefinitionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestEventRequirementState", b =>
+                {
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.CharacterQuestState", null)
+                        .WithMany("RawEventStates")
+                        .HasForeignKey("CharacterQuestStateId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestEventRequirement", "RawRequirement")
+                        .WithMany()
+                        .HasForeignKey("RequirementId");
+
+                    b.Navigation("RawRequirement");
+                });
+
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestItemRequirement", b =>
                 {
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.DropItemGroup", "RawDropItemGroup")
@@ -6215,6 +6306,10 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .WithMany()
                         .HasForeignKey("AttributeRewardId");
 
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.MagicEffectDefinition", "RawBuffReward")
+                        .WithMany()
+                        .HasForeignKey("BuffRewardId");
+
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Item", "RawItemReward")
                         .WithOne()
                         .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestReward", "ItemRewardId")
@@ -6230,6 +6325,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasForeignKey("SkillRewardId");
 
                     b.Navigation("RawAttributeReward");
+
+                    b.Navigation("RawBuffReward");
 
                     b.Navigation("RawItemReward");
 
@@ -6432,6 +6529,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CharacterQuestState", b =>
                 {
+                    b.Navigation("RawEventStates");
+
                     b.Navigation("RawRequirementStates");
                 });
 
@@ -6642,6 +6741,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestDefinition", b =>
                 {
+                    b.Navigation("RawRequiredEvents");
+
                     b.Navigation("RawRequiredItems");
 
                     b.Navigation("RawRequiredMonsterKills");

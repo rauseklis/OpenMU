@@ -16,4 +16,11 @@ public interface IShowAvailableQuestsPlugIn : IViewPlugIn
     /// Shows the available quests.
     /// </summary>
     ValueTask ShowAvailableQuestsAsync();
+
+    /// <summary>
+    /// Shows the quests of the opened npc which can be handed in now. They are sent in the same
+    /// message as the available quests; the client knows which of the two it asked for.
+    /// </summary>
+    /// <returns>The task.</returns>
+    ValueTask ShowCompletableQuestsAsync();
 }

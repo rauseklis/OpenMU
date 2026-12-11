@@ -161,6 +161,10 @@ public sealed class KanturuContext : MiniGameContext
     }
 
     /// <inheritdoc/>
+    /// <remarks>Everybody who stayed, after a victory.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => Volatile.Read(ref this._isVictory) != 0 ? finishers.ToList() : [];
+
+    /// <inheritdoc/>
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         var isVictory = Volatile.Read(ref this._isVictory) != 0;

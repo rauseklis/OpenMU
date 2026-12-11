@@ -106,6 +106,32 @@ internal partial class QuestReward : MUnique.OpenMU.DataModel.Configuration.Ques
         }
     }
 
+    /// <summary>
+    /// Gets or sets the identifier of <see cref="BuffReward"/>.
+    /// </summary>
+    public Guid? BuffRewardId { get; set; }
+
+    /// <summary>
+    /// Gets the raw object of <see cref="BuffReward" />.
+    /// </summary>
+    [ForeignKey(nameof(BuffRewardId))]
+    public MagicEffectDefinition RawBuffReward
+    {
+        get => base.BuffReward as MagicEffectDefinition;
+        set => base.BuffReward = value;
+    }
+
+    /// <inheritdoc/>
+    [NotMapped]
+    public override MUnique.OpenMU.DataModel.Configuration.MagicEffectDefinition BuffReward
+    {
+        get => base.BuffReward;set
+        {
+            base.BuffReward = value;
+            this.BuffRewardId = this.RawBuffReward?.Id;
+        }
+    }
+
     /// <inheritdoc />
     public override MUnique.OpenMU.DataModel.Configuration.Quests.QuestReward Clone(MUnique.OpenMU.DataModel.Configuration.GameConfiguration gameConfiguration)
     {

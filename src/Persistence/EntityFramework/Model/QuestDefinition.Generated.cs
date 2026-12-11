@@ -47,6 +47,15 @@ internal partial class QuestDefinition : MUnique.OpenMU.DataModel.Configuration.
     public override ICollection<MUnique.OpenMU.DataModel.Configuration.Quests.QuestItemRequirement> RequiredItems => base.RequiredItems ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Configuration.Quests.QuestItemRequirement, QuestItemRequirement>(this.RawRequiredItems);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="RequiredEvents" />.
+    /// </summary>
+    public ICollection<QuestEventRequirement> RawRequiredEvents { get; } = new EntityFramework.List<QuestEventRequirement>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement> RequiredEvents => base.RequiredEvents ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement, QuestEventRequirement>(this.RawRequiredEvents);
+
+    /// <summary>
     /// Gets the raw collection of <see cref="Rewards" />.
     /// </summary>
     public ICollection<QuestReward> RawRewards { get; } = new EntityFramework.List<QuestReward>();

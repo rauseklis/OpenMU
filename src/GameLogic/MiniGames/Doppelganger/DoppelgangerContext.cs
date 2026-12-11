@@ -303,6 +303,10 @@ public sealed class DoppelgangerContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    /// <remarks>The living players, when the magic circle was defended.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => this.IsDefenseFailed ? [] : finishers.Where(player => player.IsAlive).ToList();
+
+    /// <inheritdoc />
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         this._pathMonsters.Clear();

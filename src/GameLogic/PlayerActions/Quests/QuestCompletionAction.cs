@@ -62,6 +62,18 @@ public class QuestCompletionAction
             return;
         }
 
+        foreach (var requiredEvent in activeQuest.RequiredEvents)
+        {
+            var completions = questState!.EventStates.FirstOrDefault(s => object.Equals(s.Requirement, requiredEvent))?.Count ?? 0;
+            if (completions >= requiredEvent.MinimumNumber)
+            {
+                continue;
+            }
+
+            player.Logger.LogDebug("Failed, required completions of event {0}: {1}/{2};", requiredEvent.EventType, completions, requiredEvent.MinimumNumber);
+            return;
+        }
+
         if (activeQuest.RequiresClientAction && !questState!.ClientActionPerformed)
         {
             player.Logger.LogDebug("Failed, client action not performed.");
@@ -100,6 +112,53 @@ public class QuestCompletionAction
 
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IQuestCompletionResponsePlugIn>(p => p.QuestCompletedAsync(activeQuest)).ConfigureAwait(false);
+        await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
+        if (activeQuest.Group != 0)
+        {
+            await player.ShowBlueMessageAsync($"Quest completed: {activeQuest.Name}").ConfigureAwait(false);
+        }
+    }
+
+    private static async ValueTask AddLevelsAsync(Player player, int levels)
+    {
+        var experienceTable = player.GameContext.ExperienceTable;
+        for (var i = 0; i < levels; i++)
+        {
+            var level = (int)player.Attributes![Stats.Level];
+            if (level >= player.GameContext.Configuration.MaximumLevel)
+            {
+                return;
+            }
+
+            var missingExperience = experienceTable[level + 1] - player.SelectedCharacter!.Experience;
+            await player.AddExperienceAsync(checked((int)Math.Max(1, missingExperience)), null).ConfigureAwait(false);
+            if ((int)player.Attributes[Stats.Level] == level)
+            {
+                // Experience is blocked for this character.
+                return;
+            }
+        }
+    }
+
+    private static async ValueTask AddBuffAsync(Player player, QuestReward reward)
+    {
+        if (reward.BuffReward is not { } effectDefinition || reward.Value <= 0)
+        {
+            player.Logger.LogError("Buff reward {Reward} has no effect or no duration defined.", reward.GetId());
+            return;
+        }
+
+        var boosts = effectDefinition.PowerUpDefinitions
+            .Where(def => def.Boost is not null && def.TargetAttribute is not null)
+            .Select(def => new MagicEffect.ElementWithTarget(player.Attributes!.CreateElement(def), def.TargetAttribute!))
+            .ToArray();
+        if (boosts.Length == 0)
+        {
+            player.Logger.LogError("Buff reward {Reward} has an effect without any boost.", reward.GetId());
+            return;
+        }
+
+        await player.MagicEffectList.AddEffectAsync(new MagicEffect(TimeSpan.FromMinutes(reward.Value), effectDefinition, boosts)).ConfigureAwait(false);
     }
 
     private static async ValueTask AddRewardAsync(Player player, QuestReward reward, QuestDefinition quest)
@@ -140,7 +199,21 @@ public class QuestCompletionAction
                 break;
             case QuestRewardType.LevelUpPoints:
                 player.SelectedCharacter!.LevelUpPoints += reward.Value;
-                await player.InvokeViewPlugInAsync<ILegacyQuestRewardPlugIn>(p => p.ShowAsync(player, QuestRewardType.LevelUpPoints, reward.Value, null)).ConfigureAwait(false);
+                player.SelectedCharacter.QuestStatPoints += reward.Value;
+
+                // The message which tells the client about the points can only carry one byte at once.
+                for (var remaining = reward.Value; remaining > 0; remaining -= byte.MaxValue)
+                {
+                    var points = Math.Min(remaining, byte.MaxValue);
+                    await player.InvokeViewPlugInAsync<ILegacyQuestRewardPlugIn>(p => p.ShowAsync(player, QuestRewardType.LevelUpPoints, points, null)).ConfigureAwait(false);
+                }
+
+                break;
+            case QuestRewardType.Levels:
+                await AddLevelsAsync(player, reward.Value).ConfigureAwait(false);
+                break;
+            case QuestRewardType.Buff:
+                await AddBuffAsync(player, reward).ConfigureAwait(false);
                 break;
             case QuestRewardType.CharacterEvolutionFirstToSecond:
                 player.SelectedCharacter!.CharacterClass = player.SelectedCharacter.CharacterClass?.NextGenerationClass

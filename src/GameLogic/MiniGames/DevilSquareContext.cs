@@ -54,6 +54,10 @@ public sealed class DevilSquareContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    /// <remarks>Everybody who stayed until the end.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => finishers.ToList();
+
+    /// <inheritdoc />
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         var sortedFinishers = finishers

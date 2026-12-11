@@ -21,6 +21,18 @@ internal class Devias : Version095d.Maps.Devias
     {
     }
 
+    /// <summary>The x coordinate of Roland the Quest Master.</summary>
+    internal const byte RolandX = 197;
+
+    /// <summary>The y coordinate of Roland the Quest Master.</summary>
+    internal const byte RolandY = 53;
+
+    /// <summary>The x coordinate of the Illusion Sorcerer, who stands next to Roland.</summary>
+    internal const byte IllusionSorcererX = 200;
+
+    /// <summary>The y coordinate of the Illusion Sorcerer.</summary>
+    internal const byte IllusionSorcererY = 53;
+
     /// <inheritdoc/>
     protected override string TerrainVersionPrefix => string.Empty;
 
@@ -34,7 +46,8 @@ internal class Devias : Version095d.Maps.Devias
 
         yield return this.CreateMonsterSpawn(30, this.NpcDictionary[540], 233, 66, Direction.SouthWest);
         yield return this.CreateMonsterSpawn(31, this.NpcDictionary[406], 181, 35, Direction.SouthEast);
-        yield return this.CreateMonsterSpawn(32, this.NpcDictionary[385], 197, 53, Direction.SouthWest);
+        yield return this.CreateMonsterSpawn(32, this.NpcDictionary[385], RolandX, RolandY, Direction.SouthWest); // Roland the Quest Master
+        yield return this.CreateMonsterSpawn(43, this.NpcDictionary[405], IllusionSorcererX, IllusionSorcererY, Direction.SouthWest); // Illusion Sorcerer
         yield return this.CreateMonsterSpawn(33, this.NpcDictionary[478], 191, 17, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(34, this.NpcDictionary[256], 193, 13, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(35, this.NpcDictionary[522], 229, 221, Direction.SouthWest);

@@ -18,7 +18,7 @@ using MUnique.OpenMU.Persistence.InMemory;
 [TestFixture]
 internal class IllusionTempleDataTest
 {
-    private const short MirageNumber = 385;
+    private const short EntranceNpcNumber = 405;
     private const short StoneStatueNumber = 380;
     private const short DeviasNumber = 2;
     private static readonly short[] TempleMapNumbers = [45, 46, 47, 48, 49, 50];
@@ -88,7 +88,7 @@ internal class IllusionTempleDataTest
             group.Chance = 0.01;
         }
 
-        gameConfiguration.Monsters.Single(monster => monster.Number == MirageNumber).NpcWindow = NpcWindow.Undefined;
+        gameConfiguration.Monsters.Single(monster => monster.Number == EntranceNpcNumber).NpcWindow = NpcWindow.Undefined;
 
         var update = new AddIllusionTempleDataUpdatePlugIn();
         await update.ApplyUpdateAsync(contextProvider.CreateNewContext(), gameConfiguration).ConfigureAwait(false);
@@ -181,7 +181,7 @@ internal class IllusionTempleDataTest
         Assert.That(gameConfiguration.Items.Count(item => item is { Group: 14, Number: 64 }), Is.EqualTo(1), "The sacred relic.");
         Assert.That(gameConfiguration.MagicEffects.Count(effect => effect.Number == 210), Is.EqualTo(1), "Order of Protection.");
         Assert.That(gameConfiguration.MagicEffects.Count(effect => effect.Number == 211), Is.EqualTo(1), "Restraint.");
-        Assert.That(gameConfiguration.Monsters.Single(monster => monster.Number == MirageNumber).NpcWindow, Is.EqualTo(NpcWindow.IllusionTemple));
+        Assert.That(gameConfiguration.Monsters.Single(monster => monster.Number == EntranceNpcNumber).NpcWindow, Is.EqualTo(NpcWindow.IllusionTemple));
 
         var ticketPartGroups = gameConfiguration.DropItemGroups.Where(IsTicketPartGroup).ToList();
         Assert.That(ticketPartGroups, Has.Count.EqualTo(12), "6 levels of the Old Scroll and of the Illusion Sorcerer Covenant.");

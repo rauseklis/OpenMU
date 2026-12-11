@@ -42,9 +42,9 @@ public class QuestSelectAction
             return;
         }
 
-        if (quest.MinimumCharacterLevel > player.Level || (quest.MaximumCharacterLevel > 0 && quest.MaximumCharacterLevel < player.Level))
+        if (!player.MeetsRequirementsOf(quest) || !questState.HasFinishedRequiredQuest(quest))
         {
-            player.Logger.LogDebug("Failed, character level {0} not in allowed range {1} to {2}.", player.Level, quest.MinimumCharacterLevel, quest.MaximumCharacterLevel);
+            player.Logger.LogDebug("Failed, the character doesn't meet the requirements of quest {Group}/{Number}.", quest.Group, quest.Number);
             return;
         }
 

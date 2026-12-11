@@ -47,6 +47,8 @@ public class CurrentlyActiveQuestsPlugIn : ICurrentlyActiveQuestsPlugIn
             var activeQuests = character.QuestStates
                 .Where(state => state.Group != QuestConstants.LegacyQuestGroup && state.ActiveQuest != null)
                 .Select(s => s.ActiveQuest!)
+                .OrderBy(q => q.Group)
+                .ThenBy(q => q.Number)
                 .Take(maxQuestsPerPacket)
                 .ToList();
             var size = QuestStateListRef.GetRequiredSize(activeQuests.Count);

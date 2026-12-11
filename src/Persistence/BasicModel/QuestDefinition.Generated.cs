@@ -68,6 +68,27 @@ public partial class QuestDefinition : MUnique.OpenMU.DataModel.Configuration.Qu
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="RequiredEvents" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("requiredEvents")]
+    public ICollection<QuestEventRequirement> RawRequiredEvents { get; } = new List<QuestEventRequirement>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement> RequiredEvents
+    {
+        get => base.RequiredEvents ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement, QuestEventRequirement>(this.RawRequiredEvents);
+        protected set
+        {
+            this.RequiredEvents.Clear();
+            foreach (var item in value)
+            {
+                this.RequiredEvents.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw collection of <see cref="Rewards" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("rewards")]

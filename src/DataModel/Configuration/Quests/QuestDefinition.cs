@@ -76,6 +76,28 @@ public partial class QuestDefinition
     public int MaximumCharacterLevel { get; set; }
 
     /// <summary>
+    /// Gets or sets the minimum number of resets of the character.
+    /// </summary>
+    public int MinimumResets { get; set; }
+
+    /// <summary>
+    /// Gets or sets the maximum number of resets of the character. <c>0</c> means there is no maximum.
+    /// </summary>
+    public int MaximumResets { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the quest with the previous <see cref="Number"/> of the same
+    /// <see cref="Group"/> has to be finished before this one can be started.
+    /// </summary>
+    public bool RequiresPreviousQuest { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of party members (including the player) which have to be nearby and alive,
+    /// so that kills and events count for this quest. <c>0</c> means no party is needed; <c>5</c> is a gold party.
+    /// </summary>
+    public int RequiredPartySize { get; set; }
+
+    /// <summary>
     /// Gets or sets the qualified character class. If <c>null</c>, it's valid for all character classes.
     /// </summary>
     public virtual CharacterClass? QualifiedCharacter { get; set; }
@@ -92,6 +114,12 @@ public partial class QuestDefinition
     /// </summary>
     [MemberOfAggregate]
     public virtual ICollection<QuestItemRequirement> RequiredItems { get; protected set; } = null!;
+
+    /// <summary>
+    /// Gets or sets the events which have to be completed to be able to complete this quest.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<QuestEventRequirement> RequiredEvents { get; protected set; } = null!;
 
     /// <summary>
     /// Gets or sets the rewards when completing the quest successfully.

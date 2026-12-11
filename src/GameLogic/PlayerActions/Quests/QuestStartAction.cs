@@ -31,9 +31,9 @@ public class QuestStartAction
             return;
         }
 
-        if (quest.MinimumCharacterLevel > player.Level || (quest.MaximumCharacterLevel > 0 && quest.MaximumCharacterLevel < player.Level))
+        if (!player.MeetsRequirementsOf(quest))
         {
-            player.Logger.LogDebug("Failed, character level {0} not in allowed range {1} to {2}.", player.Level, quest.MinimumCharacterLevel, quest.MaximumCharacterLevel);
+            player.Logger.LogDebug("Failed, the level or the resets of the character don't allow quest {Group}/{Number}.", quest.Group, quest.Number);
             return;
         }
 
@@ -58,7 +58,7 @@ public class QuestStartAction
             return;
         }
 
-        if (!HasFinishedPreviousStep(player, questState, quest))
+        if (!HasFinishedPreviousStep(player, questState, quest) || !questState.HasFinishedRequiredQuest(quest))
         {
             player.Logger.LogWarning("Failed, the previous quest of the chain hasn't been finished: group {Group}, number {Number}.", quest.Group, quest.Number);
             return;
@@ -80,6 +80,12 @@ public class QuestStartAction
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         questState.ActiveQuest = quest;
         await player.InvokeViewPlugInAsync<IQuestStartedPlugIn>(p => p.QuestStartedAsync(quest)).ConfigureAwait(false);
+        await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
+        if (quest.Group != LegacyQuestGroup)
+        {
+            var partyHint = quest.RequiredPartySize > 0 ? $" (needs a party of {quest.RequiredPartySize} nearby)" : string.Empty;
+            await player.ShowBlueMessageAsync($"Quest accepted: {quest.Name}{partyHint}").ConfigureAwait(false);
+        }
     }
 
     /// <summary>

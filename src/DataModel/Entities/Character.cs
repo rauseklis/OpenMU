@@ -231,6 +231,11 @@ public class Character
     public int FruitPointsLeadership { get; set; }
 
     /// <summary>
+    /// Gets or sets the stat points which the character got from quests. A reset which replaces the points adds them again.
+    /// </summary>
+    public int QuestStatPoints { get; set; }
+
+    /// <summary>
     /// Gets or sets the number of inventory extensions.
     /// </summary>
     public int InventoryExtensions { get; set; }

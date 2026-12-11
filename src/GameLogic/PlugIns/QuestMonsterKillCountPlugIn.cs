@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlugIns;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -30,47 +31,31 @@ public class QuestMonsterKillCountPlugIn : IAttackableGotKilledPlugIn, ISupportC
         var configuration = this.Configuration ??= CreateDefaultConfiguration();
 
         if (!(killer is Player player && killed is Monster monster)
-            || player.SelectedCharacter?.QuestStates is null)
+            || player.SelectedCharacter is null)
         {
             return;
         }
 
-        foreach (var questState in player.SelectedCharacter.QuestStates)
-        {
-            if (questState.ActiveQuest is null)
+        await QuestProgressTracker.AddMonsterKillAsync(
+            player,
+            monster.Definition,
+            async (member, quest, requirement, count) =>
             {
-                continue;
-            }
-
-            foreach (var killRequirement in questState.ActiveQuest.RequiredMonsterKills.Where(r => object.Equals(r.Monster, monster.Definition)))
-            {
-                if (questState.RequirementStates.FirstOrDefault(s => object.Equals(s.Requirement, killRequirement))
-                    is not { } requirementState)
-                {
-                    requirementState = player.PersistenceContext.CreateNew<QuestMonsterKillRequirementState>();
-                    requirementState.Requirement = killRequirement;
-                    questState.RequirementStates.Add(requirementState);
-                }
-
-                requirementState!.KillCount++;
-
-                if (killRequirement.MinimumNumber >= requirementState!.KillCount
-                    && configuration.Message.GetTranslation(player.Culture) is { Length: > 0 } translation)
+                if (requirement.MinimumNumber >= count
+                    && configuration.Message.GetTranslation(member.Culture) is { Length: > 0 } translation)
                 {
                     var message = string.Format(
                         translation,
-                        questState.ActiveQuest.Name.GetTranslation(player.Culture),
-                        monster.Definition.Designation.GetTranslation(player.Culture),
-                        requirementState.KillCount,
-                        killRequirement.MinimumNumber);
+                        quest.Name.GetTranslation(member.Culture),
+                        monster.Definition.Designation.GetTranslation(member.Culture),
+                        count,
+                        requirement.MinimumNumber);
 
-                    await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
+                    await member.ShowBlueMessageAsync(message).ConfigureAwait(false);
                 }
-            }
-        }
+            }).ConfigureAwait(false);
     }
 
-    /// <inheritdoc/>
     public object CreateDefaultConfig()
     {
         return CreateDefaultConfiguration();

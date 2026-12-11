@@ -4519,4 +4519,34 @@ public class PacketStructureTests
         Assert.That(19 + 32, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'ProgramHash' exceeds packet boundary");
     }
+
+    /// <summary>
+    /// Tests the packet size calculation for ClientTrafficReport.
+    /// </summary>
+    [Test]
+    public void ClientTrafficReport_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 31;
+        var actualLength = ClientTrafficReportRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Sequence' boundary
+        Assert.That(3 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Sequence' exceeds packet boundary");
+        
+        // Validate field 'PacketCount' boundary
+        Assert.That(7 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PacketCount' exceeds packet boundary");
+        
+        // Validate field 'ByteCount' boundary
+        Assert.That(11 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ByteCount' exceeds packet boundary");
+        
+        // Validate field 'Signature' boundary
+        Assert.That(15 + 16, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Signature' exceeds packet boundary");
+    }
 }

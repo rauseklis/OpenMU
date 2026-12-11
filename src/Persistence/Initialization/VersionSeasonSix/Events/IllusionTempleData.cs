@@ -25,9 +25,9 @@ internal static class IllusionTempleData
     internal const double TicketPartDropChance = 0.002;
 
     /// <summary>
-    /// The number of the Mirage NPC, which opens the illusion temple dialog.
+    /// The number of the Illusion Sorcerer NPC, which opens the illusion temple dialog.
     /// </summary>
-    internal const short MirageNpcNumber = 385;
+    internal const short EntranceNpcNumber = 405;
 
     /// <summary>
     /// The item group of the sacred relic ("Cursed Castle Water").
@@ -191,14 +191,14 @@ internal static class IllusionTempleData
     }
 
     /// <summary>
-    /// Lets Mirage open the illusion temple dialog.
+    /// Lets the Illusion Sorcerer open the illusion temple dialog.
     /// </summary>
     /// <param name="gameConfiguration">The game configuration.</param>
-    internal static void ConfigureMirage(GameConfiguration gameConfiguration)
+    internal static void ConfigureEntranceNpc(GameConfiguration gameConfiguration)
     {
-        if (gameConfiguration.Monsters.FirstOrDefault(monster => monster.Number == MirageNpcNumber) is { } mirage)
+        if (gameConfiguration.Monsters.FirstOrDefault(monster => monster.Number == EntranceNpcNumber) is { } sorcerer)
         {
-            mirage.NpcWindow = NpcWindow.IllusionTemple;
+            sorcerer.NpcWindow = NpcWindow.IllusionTemple;
         }
     }
 

@@ -48,7 +48,7 @@ internal class IllusionTempleInitializer : InitializerBase
         IllusionTempleData.AddRelicItem(this.Context, this.GameConfiguration);
         IllusionTempleData.AddSpecialSkillEffects(this.Context, this.GameConfiguration);
         IllusionTempleData.SetTicketPartDropChance(this.GameConfiguration);
-        IllusionTempleData.ConfigureMirage(this.GameConfiguration);
+        IllusionTempleData.ConfigureEntranceNpc(this.GameConfiguration);
     }
 
     /// <summary>

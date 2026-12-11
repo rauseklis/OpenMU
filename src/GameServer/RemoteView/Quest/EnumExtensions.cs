@@ -25,8 +25,10 @@ public static class EnumExtensions
             QuestRewardType.Experience => RewardType.Experience,
             QuestRewardType.Money => RewardType.Money,
             QuestRewardType.GensAttribution => RewardType.GensContribution,
-            QuestRewardType.Undefined => RewardType.None,
-            _ => throw new ArgumentException($"Unknown reward type {questRewardType}."),
+            QuestRewardType.Buff => RewardType.Buff,
+            QuestRewardType.LevelUpPoints => RewardType.LevelUpPoints,
+            QuestRewardType.Levels => RewardType.Levels,
+            _ => RewardType.None, // the quest window can't show the others, e.g. skills or class changes.
         };
     }
 }

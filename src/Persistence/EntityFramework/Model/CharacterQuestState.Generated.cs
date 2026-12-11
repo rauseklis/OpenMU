@@ -38,6 +38,15 @@ internal partial class CharacterQuestState : MUnique.OpenMU.DataModel.Entities.C
     public override ICollection<MUnique.OpenMU.DataModel.Entities.QuestMonsterKillRequirementState> RequirementStates => base.RequirementStates ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.QuestMonsterKillRequirementState, QuestMonsterKillRequirementState>(this.RawRequirementStates);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="EventStates" />.
+    /// </summary>
+    public ICollection<QuestEventRequirementState> RawEventStates { get; } = new EntityFramework.List<QuestEventRequirementState>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState> EventStates => base.EventStates ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState, QuestEventRequirementState>(this.RawEventStates);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="LastFinishedQuest"/>.
     /// </summary>
     public Guid? LastFinishedQuestId { get; set; }

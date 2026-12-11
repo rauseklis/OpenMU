@@ -47,6 +47,27 @@ public partial class CharacterQuestState : MUnique.OpenMU.DataModel.Entities.Cha
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="EventStates" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("eventStates")]
+    public ICollection<QuestEventRequirementState> RawEventStates { get; } = new List<QuestEventRequirementState>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState> EventStates
+    {
+        get => base.EventStates ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState, QuestEventRequirementState>(this.RawEventStates);
+        protected set
+        {
+            this.EventStates.Clear();
+            foreach (var item in value)
+            {
+                this.EventStates.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="LastFinishedQuest" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("lastFinishedQuest")]

@@ -5,12 +5,119 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
 using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
 /// Quest related extension methods.
 /// </summary>
 public static class PlayerQuestExtensions
 {
+    /// <summary>
+    /// The number of quests which the quest list of the game client can hold.
+    /// </summary>
+    public const int MaximumQuestListLength = 20;
+
+    /// <summary>
+    /// The number of Roland the Quest Master, the npc which gives the quests of the quest engine.
+    /// </summary>
+    public const short QuestMasterNpcNumber = 385;
+
+    /// <summary>
+    /// Determines whether the level and the number of resets of the player allow the quest.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c>, if the level and resets are in the range of the quest.</returns>
+    public static bool MeetsRequirementsOf(this Player player, QuestDefinition quest)
+    {
+        var resets = (int)(player.Attributes?[Stats.Resets] ?? 0);
+        return quest.MinimumCharacterLevel <= player.Level
+               && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
+               && quest.MinimumResets <= resets
+               && (quest.MaximumResets == default || quest.MaximumResets >= resets);
+    }
+
+    /// <summary>
+    /// Determines whether the quest which has to be finished before this one has been finished.
+    /// </summary>
+    /// <param name="state">The quest state of the group of the quest.</param>
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c>, if the quest doesn't require a previous one, or the previous one is finished.</returns>
+    public static bool HasFinishedRequiredQuest(this CharacterQuestState? state, QuestDefinition quest)
+    {
+        if (!quest.RequiresPreviousQuest)
+        {
+            return true;
+        }
+
+        if (state?.LastFinishedQuest is not { } lastFinished)
+        {
+            return false;
+        }
+
+        // The quest before this one in the same group, whatever its number is; each quest of a chain has
+        // its own numbers for the offer, the task and the refusal.
+        var previousNumber = quest.QuestGiver?.Quests
+            .Where(q => q.Group == quest.Group && q.Number < quest.Number)
+            .Where(q => q.QualifiedCharacter is null || quest.QualifiedCharacter is null || Equals(q.QualifiedCharacter, quest.QualifiedCharacter))
+            .Select(q => (int)q.Number)
+            .DefaultIfEmpty(quest.Number - 1)
+            .Max() ?? quest.Number - 1;
+        return lastFinished.Number >= previousNumber;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the opened npc keeps its quest lists apart: the quests which can be
+    /// accepted are listed under "Accept a quest" and the ones which can be handed in under "Complete a quest".
+    /// The other npcs show both in one list.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c> if the lists are separate.</returns>
+    public static bool UsesSeparateQuestLists(this Player player)
+    {
+        return player.OpenedNpc?.Definition.Number == QuestMasterNpcNumber;
+    }
+
+    /// <summary>
+    /// Gets the quests of the opened npc which the player has finished and can hand in now.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The quests which are ready to be handed in.</returns>
+    public static IReadOnlyList<QuestDefinition> GetCompletableQuestsOfOpenedNpc(this Player player)
+    {
+        return player.OpenedNpc?.Definition.Quests
+                   .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+                   .Where(player.IsReadyToComplete)
+                   .Take(MaximumQuestListLength)
+                   .ToList()
+               ?? [];
+    }
+
+    /// <summary>
+    /// Gets the quest list which the opened NPC shows to the player: the running quests first, then the available ones
+    /// which can be started, cut to <see cref="MaximumQuestListLength"/>.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The quest list of the opened NPC.</returns>
+    public static IReadOnlyList<QuestDefinition> GetQuestListOfOpenedNpc(this Player player)
+    {
+        // A running quest stays listed even when the player doesn't meet its requirements anymore, e.g. after a reset.
+        // At the quest master it is only listed under "Complete a quest" once it is finished.
+        var running = player.UsesSeparateQuestLists()
+            ? Enumerable.Empty<QuestDefinition>()
+            : player.OpenedNpc?.Definition.Quests
+                  .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+              ?? Enumerable.Empty<QuestDefinition>();
+        var startable = player.GetAvailableQuestsOfOpenedNpc()
+            .Where(quest => player.GetQuestState(quest.Group)?.ActiveQuest is null || !player.UsesSeparateQuestLists())
+            .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
+            .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest));
+
+        return running.Union(startable)
+            .Take(MaximumQuestListLength)
+            .ToList();
+    }
+
     /// <summary>
     /// Gets the state of the quest.
     /// </summary>
@@ -79,8 +186,7 @@ public static class PlayerQuestExtensions
         return player.OpenedNpc?.Definition.Quests
                    .Where(q => q.QualifiedCharacter is null
                                || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass))
-                   .Where(q => q.MinimumCharacterLevel <= player.Level
-                               && (q.MaximumCharacterLevel == default || q.MaximumCharacterLevel >= player.Level))
+                   .Where(player.MeetsRequirementsOf)
                ?? Enumerable.Empty<QuestDefinition>();
     }
 }

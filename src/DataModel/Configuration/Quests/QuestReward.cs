@@ -44,6 +44,12 @@ public partial class QuestReward
     /// </summary>
     public virtual Skill? SkillReward { get; set; }
 
+    /// <summary>
+    /// Gets or sets the buff reward. It's set when <see cref="RewardType"/> is <see cref="QuestRewardType.Buff"/>.
+    /// The <see cref="Value"/> contains the duration in minutes.
+    /// </summary>
+    public virtual MagicEffectDefinition? BuffReward { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {
@@ -57,12 +63,17 @@ public partial class QuestReward
             return $"Skill: {this.SkillReward?.Name}";
         }
 
+        if (this.RewardType == QuestRewardType.Buff)
+        {
+            return $"Buff: {this.BuffReward?.Name} for {this.Value} minutes";
+        }
+
         if (this.RewardType == QuestRewardType.Attribute)
         {
             return $"Attribute: {this.Value} x {this.AttributeReward}";
         }
 
-        if (this.RewardType is QuestRewardType.Experience or QuestRewardType.Money or QuestRewardType.LevelUpPoints or QuestRewardType.GensAttribution)
+        if (this.RewardType is QuestRewardType.Experience or QuestRewardType.Money or QuestRewardType.LevelUpPoints or QuestRewardType.GensAttribution or QuestRewardType.Levels)
         {
             return $"{this.Value} x {this.RewardType}";
         }

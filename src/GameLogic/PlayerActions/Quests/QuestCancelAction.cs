@@ -28,5 +28,6 @@ public class QuestCancelAction
         var quest = questState.ActiveQuest;
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IQuestCancelledPlugIn>(p => p.QuestCancelledAsync(quest)).ConfigureAwait(false);
+        await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
     }
 }

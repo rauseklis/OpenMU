@@ -207,6 +207,10 @@ public sealed class BloodCastleContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    /// <remarks>Everybody who stayed, when the quest item was brought back.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => this._winner is null ? [] : finishers.ToList();
+
+    /// <inheritdoc />
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         await this.UpdateStateForAllAsync(BloodCastleStatus.Ended).ConfigureAwait(false);

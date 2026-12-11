@@ -1,0 +1,217 @@
+﻿// <copyright file="QuestUpgradeTests.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Tests;
+
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
+using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
+
+/// <summary>
+/// Tests the reset requirement, the quest order, the stat point reward, party quests and event quests.
+/// </summary>
+[TestFixture]
+public class QuestUpgradeTests
+{
+    /// <summary>
+    /// A quest is only offered when the number of resets is in its range.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ResetsDecideWhichQuestsAreOfferedAsync()
+    {
+        var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var beginner = CreateQuest(1);
+        beginner.MaximumResets = 2;
+        var veteran = CreateQuest(2);
+        veteran.MinimumResets = 5;
+        npc.Quests.Add(beginner);
+        npc.Quests.Add(veteran);
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { beginner }));
+
+        await new QuestStartAction().StartQuestAsync(player, 2, 1).ConfigureAwait(false);
+        Assert.That(player.SelectedCharacter!.QuestStates.FirstOrDefault()?.ActiveQuest, Is.Null);
+
+        player.Attributes![Stats.Resets] = 5;
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { veteran }));
+    }
+
+    /// <summary>
+    /// A running quest stays listed after a reset, even if the character no longer meets its requirements.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task RunningQuestStaysListedAfterAResetAsync()
+    {
+        var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var quest = CreateQuest(1);
+        quest.MaximumResets = 1;
+        npc.Quests.Add(quest);
+        StartDirectly(player, quest);
+        player.Attributes![Stats.Resets] = 2;
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { quest }));
+    }
+
+    /// <summary>
+    /// A quest which requires the previous one can't be started before that is finished.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ChainQuestNeedsThePreviousOneAsync()
+    {
+        var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var first = CreateQuest(1);
+        var second = CreateQuest(1, 2);
+        second.RequiresPreviousQuest = true;
+        npc.Quests.Add(first);
+        npc.Quests.Add(second);
+        var action = new QuestStartAction();
+
+        await action.StartQuestAsync(player, 1, 2).ConfigureAwait(false);
+        var state = player.SelectedCharacter!.QuestStates.Single();
+        Assert.That(state.ActiveQuest, Is.Null);
+
+        state.LastFinishedQuest = first;
+        await action.StartQuestAsync(player, 1, 2).ConfigureAwait(false);
+        Assert.That(state.ActiveQuest, Is.SameAs(second));
+    }
+
+    /// <summary>
+    /// Stat points from a quest are added at once and remembered, so that a reset can give them back.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task QuestStatPointsAreRememberedAsync()
+    {
+        var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var quest = CreateQuest(1);
+        quest.Rewards.Add(new BasicModel.QuestReward { Id = Guid.NewGuid(), RewardType = QuestRewardType.LevelUpPoints, Value = 25 });
+        StartDirectly(player, quest);
+        var before = player.SelectedCharacter!.LevelUpPoints;
+
+        await new QuestCompletionAction().CompleteQuestAsync(player, 1, 1).ConfigureAwait(false);
+
+        Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(before + 25));
+        Assert.That(player.SelectedCharacter.QuestStatPoints, Is.EqualTo(25));
+    }
+
+    /// <summary>
+    /// An event quest counts the right event and level only, and can't be completed before it's done often enough.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EventQuestCountsTheRequiredEventAsync()
+    {
+        var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var quest = CreateQuest(1);
+        quest.RequiredEvents.Add(new BasicModel.QuestEventRequirement { Id = Guid.NewGuid(), EventType = MiniGameType.BloodCastle, EventLevel = 3, MinimumNumber = 2 });
+        var state = StartDirectly(player, quest);
+
+        await QuestProgressTracker.AddEventCompletionAsync([player], MiniGameType.BloodCastle, 2).ConfigureAwait(false);
+        await QuestProgressTracker.AddEventCompletionAsync([player], MiniGameType.DevilSquare, 3).ConfigureAwait(false);
+        Assert.That(state.EventStates, Is.Empty);
+
+        await QuestProgressTracker.AddEventCompletionAsync([player], MiniGameType.BloodCastle, 3).ConfigureAwait(false);
+        await new QuestCompletionAction().CompleteQuestAsync(player, 1, 1).ConfigureAwait(false);
+        Assert.That(state.ActiveQuest, Is.SameAs(quest), "Completed after only one of two events.");
+
+        await QuestProgressTracker.AddEventCompletionAsync([player], MiniGameType.BloodCastle, 3).ConfigureAwait(false);
+        await new QuestCompletionAction().CompleteQuestAsync(player, 1, 1).ConfigureAwait(false);
+        Assert.That(state.ActiveQuest, Is.Null);
+        Assert.That(state.LastFinishedQuest, Is.SameAs(quest));
+    }
+
+    /// <summary>
+    /// A normal quest counts the kill for the killer only; a party quest counts it for the whole nearby party,
+    /// but only when the party is big enough.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task KillsAreSharedOnPartyQuestsOnlyAsync()
+    {
+        var (killer, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var member = await PlayerTestHelper.CreatePlayerAsync(killer.GameContext).ConfigureAwait(false);
+        GiveQuestLog(member);
+        var party = new Party(new PartyManager(5, new NullLogger<Party>()), 5, new NullLogger<Party>());
+        await party.AddAsync(killer).ConfigureAwait(false);
+        await party.AddAsync(member).ConfigureAwait(false);
+        await killer.AddObserverAsync(member).ConfigureAwait(false);
+        killer.IsAlive = true;
+        member.IsAlive = true;
+        var monster = new BasicModel.MonsterDefinition { Id = Guid.NewGuid() };
+
+        var normal = CreateKillQuest(1, monster, 0);
+        var pair = CreateKillQuest(2, monster, 2);
+        var gold = CreateKillQuest(3, monster, 5);
+        var killerStates = new[] { normal, pair, gold }.Select(q => StartDirectly(killer, q)).ToList();
+        var memberStates = new[] { normal, pair, gold }.Select(q => StartDirectly(member, q)).ToList();
+
+        await QuestProgressTracker.AddMonsterKillAsync(killer, monster, (_, _, _, _) => ValueTask.CompletedTask).ConfigureAwait(false);
+
+        Assert.That(killerStates.Select(Kills), Is.EqualTo(new[] { 1, 1, 0 }));
+        Assert.That(memberStates.Select(Kills), Is.EqualTo(new[] { 0, 1, 0 }));
+    }
+
+    /// <summary>
+    /// The quest item of a party quest only drops when the party is big enough.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task PartyQuestItemNeedsThePartyToDropAsync()
+    {
+        var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var drop = new BasicModel.DropItemGroup { Id = Guid.NewGuid() };
+        var quest = CreateQuest(1);
+        quest.RequiredPartySize = 5;
+        quest.RequiredItems.Add(new BasicModel.QuestItemRequirement { Id = Guid.NewGuid(), DropItemGroup = drop, MinimumNumber = 1 });
+        StartDirectly(player, quest);
+
+        Assert.That(player.SelectedCharacter!.GetQuestDropItemGroups(), Is.Empty);
+        Assert.That(player.SelectedCharacter!.GetQuestDropItemGroups(4), Is.Empty);
+        Assert.That(player.SelectedCharacter!.GetQuestDropItemGroups(5), Is.EqualTo(new[] { drop }));
+    }
+
+    private static int Kills(CharacterQuestState state) => state.RequirementStates.FirstOrDefault()?.KillCount ?? 0;
+
+    private static BasicModel.QuestDefinition CreateQuest(short group, short number = 1) => new() { Id = Guid.NewGuid(), Group = group, Number = number };
+
+    private static BasicModel.QuestDefinition CreateKillQuest(short group, MonsterDefinition monster, int partySize)
+    {
+        var quest = CreateQuest(group);
+        quest.RequiredPartySize = partySize;
+        quest.RequiredMonsterKills.Add(new BasicModel.QuestMonsterKillRequirement { Id = Guid.NewGuid(), Monster = monster, MinimumNumber = 10 });
+        return quest;
+    }
+
+    private static CharacterQuestState StartDirectly(Player player, QuestDefinition quest)
+    {
+        var state = new BasicModel.CharacterQuestState { Id = Guid.NewGuid(), Group = quest.Group, ActiveQuest = quest };
+        player.SelectedCharacter!.QuestStates.Add(state);
+        return state;
+    }
+
+    private static void GiveQuestLog(Player player)
+    {
+        var questStates = new List<CharacterQuestState>();
+        Mock.Get(player.SelectedCharacter!).Setup(c => c.QuestStates).Returns(questStates);
+    }
+
+    private static async Task<(Player Player, BasicModel.MonsterDefinition Npc)> CreatePlayerAtNpcAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        GiveQuestLog(player);
+        var npc = new BasicModel.MonsterDefinition();
+        player.OpenedNpc = new NonPlayerCharacter(null!, npc, null!);
+        return (player, npc);
+    }
+}
