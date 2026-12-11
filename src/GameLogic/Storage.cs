@@ -66,15 +66,21 @@ public class Storage : IStorage
         for (var index = unfittingItems.Count - 1; index >= 0; index--)
         {
             var item = unfittingItems[index];
-            var freeSlot = this.CheckInvSpace(item);
-
-            if (freeSlot is not null && this.ContainsSlot(freeSlot.Value) && this.AddItem(freeSlot.Value, item))
+            if (this.ItemArray.Contains(item))
             {
+                // The same item is listed twice.
+                this.ItemStorage.Items.Remove(item);
                 unfittingItems.RemoveAt(index);
-                if (this.ItemStorage.Items.Count(i => item == i) > 1)
-                {
-                    this.ItemStorage.Items.Remove(item);
-                }
+                continue;
+            }
+
+            // The item is in the list already, so it only gets another slot. The list must not be changed:
+            // the stock of a merchant is shared, and other maps may be reading it right now.
+            var freeSlot = this.CheckInvSpace(item);
+            if (freeSlot is not null && this.ContainsSlot(freeSlot.Value) && this.AddItemInternal((byte)(freeSlot.Value - this._slotOffset), item))
+            {
+                item.ItemSlot = freeSlot.Value;
+                unfittingItems.RemoveAt(index);
             }
         }
 
