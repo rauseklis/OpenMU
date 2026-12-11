@@ -12,8 +12,6 @@ using MUnique.OpenMU.QuestContent.Catalog;
 [TestFixture]
 public class CatalogTests
 {
-    private static GameCatalog? _catalog;
-
     /// <summary>
     /// The Elite Yeti is a monster which spawns on Devias.
     /// </summary>
@@ -21,7 +19,7 @@ public class CatalogTests
     [Test]
     public async Task CatalogHasEliteYetiOnDeviasAsync()
     {
-        var catalog = await GetCatalogAsync().ConfigureAwait(false);
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
 
         var yeti = catalog.Monsters.Single(m => m.Number == 20);
         Assert.That(yeti.Name, Is.EqualTo("Elite Yeti"));
@@ -35,7 +33,7 @@ public class CatalogTests
     [Test]
     public async Task EverySpawningMonsterHasLevelAndHealthAsync()
     {
-        var catalog = await GetCatalogAsync().ConfigureAwait(false);
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
 
         var spawning = catalog.Spawns.Select(s => s.Monster).Distinct().ToList();
         Assert.That(spawning, Is.Not.Empty);
@@ -46,6 +44,4 @@ public class CatalogTests
             Assert.That(monster.Health, Is.GreaterThan(0), monster.Name);
         }
     }
-
-    private static async Task<GameCatalog> GetCatalogAsync() => _catalog ??= await CatalogBuilder.BuildAsync().ConfigureAwait(false);
 }
