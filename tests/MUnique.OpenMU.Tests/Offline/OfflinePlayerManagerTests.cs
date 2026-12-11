@@ -134,6 +134,37 @@ public class OfflinePlayerManagerTests
     }
 
     /// <summary>
+    /// A session which ends itself, because the character died, gets cleaned up completely.
+    /// </summary>
+    [Test]
+    public async ValueTask SessionWhichEndsItself_IsCleanedUpAsync()
+    {
+        var manager = this._gameContext.OfflinePlayerManager;
+        var realPlayer = await this.CreatePlayerWithPersistedAccountAsync().ConfigureAwait(false);
+        realPlayer.TryAddMoney(1_000_000);
+        realPlayer.Attributes![Stats.Level] = 100;
+        Assert.That(await manager.StartAsync(realPlayer, TestUserLoginName).ConfigureAwait(false), Is.True);
+        Assert.That(manager.TryGetPlayer(TestUserLoginName, out var offlinePlayer), Is.True);
+
+        // Same as after a death: the next tick of the helper stops the session.
+        const System.Reflection.BindingFlags Fields = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var helper = typeof(OfflinePlayer).GetField("_intelligence", Fields)!.GetValue(offlinePlayer)!;
+        helper.GetType().GetField("_isDead", Fields)!.SetValue(helper, true);
+
+        var disposeField = typeof(OfflinePlayer).GetField("_intelligenceDisposeTask", Fields)!;
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (disposeField.GetValue(offlinePlayer) is null && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(50).ConfigureAwait(false);
+        }
+
+        var cleanup = (Task?)disposeField.GetValue(offlinePlayer);
+        Assert.That(cleanup, Is.Not.Null, "The session should have been stopped.");
+        await cleanup!.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+        Assert.That(manager.IsActive(TestUserLoginName), Is.False);
+    }
+
+    /// <summary>
     /// Creates a player whose account is stored in the in-memory repository,
     /// so that <see cref="OfflinePlayer.InitializeAsync"/> can find it.
     /// </summary>

@@ -93,7 +93,9 @@ public class MuHelper : AsyncDisposable
     /// <summary>
     /// Stops the MU Helper.
     /// </summary>
-    public async ValueTask StopAsync()
+    public ValueTask StopAsync() => this.StopAsync(true);
+
+    private async ValueTask StopAsync(bool waitForLoop)
     {
         if (this._runTask is not { } runTask
             || this._stopCts is not { } stopCts)
@@ -107,9 +109,8 @@ public class MuHelper : AsyncDisposable
 
             await stopCts.CancelAsync().ConfigureAwait(false);
 
-            // Skip awaiting the loop task if we are currently executing inside it
-            // (i.e. CollectAsync triggered StopAsync), to avoid a self-deadlock.
-            if (runTask.Id != Task.CurrentId)
+            // The loop must not wait for itself, e.g. when it stops because the money ran out.
+            if (waitForLoop)
             {
                 await runTask.ConfigureAwait(false);
             }
@@ -175,7 +176,7 @@ public class MuHelper : AsyncDisposable
         }
         else
         {
-            await this.StopAsync().ConfigureAwait(false);
+            await this.StopAsync(false).ConfigureAwait(false);
         }
     }
 }

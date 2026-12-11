@@ -36,6 +36,32 @@ internal sealed class PlayerRequestLock
     }
 
     /// <summary>
+    /// Waits until no request of the player is running, and keeps further ones waiting until the result is disposed.
+    /// Meant for another player's request which changes this player, e.g. a purchase from their store. It gives
+    /// up after the timeout, so that two players who wait for each other don't wait forever.
+    /// </summary>
+    /// <param name="timeout">The maximum time to wait.</param>
+    /// <returns>The lock, or <see langword="null"/> if the player stayed busy.</returns>
+    public async ValueTask<IDisposable?> TryLockAsync(TimeSpan timeout)
+    {
+        var held = Held.Value;
+        if (held.First == this || held.Second == this)
+        {
+            return AlreadyHeld.Instance;
+        }
+
+        using var waitLimit = new CancellationTokenSource(timeout);
+        try
+        {
+            return await this._lock.LockAsync(waitLimit.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
     /// Runs a request of the player.
     /// </summary>
     /// <param name="request">The request.</param>
@@ -71,6 +97,16 @@ internal sealed class PlayerRequestLock
         finally
         {
             Held.Value = held;
+        }
+    }
+
+    private sealed class AlreadyHeld : IDisposable
+    {
+        public static readonly AlreadyHeld Instance = new();
+
+        public void Dispose()
+        {
+            // The outer request releases the lock.
         }
     }
 }

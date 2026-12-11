@@ -123,6 +123,65 @@ public class PersonalStoreSaleTests
         Assert.That(first.Money + second.Money, Is.EqualTo(1500));
     }
 
+    /// <summary>
+    /// A purchase waits until the seller finished what they are doing, e.g. dropping the item which is being bought.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task PurchaseWaitsForTheRunningActionOfTheSellerAsync()
+    {
+        var (buyer, seller, item) = await CreateStoreAsync().ConfigureAwait(false);
+        var sellerIsBusy = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var finishAction = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var sellerAction = Task.Run(async () => await seller.RunRequestExclusiveAsync(async () =>
+        {
+            sellerIsBusy.SetResult();
+            await finishAction.Task.ConfigureAwait(false);
+        }).ConfigureAwait(false));
+        await sellerIsBusy.Task.ConfigureAwait(false);
+
+        var purchase = Task.Run(async () => await new BuyRequestAction().BuyItemAsync(buyer, seller, (byte)InventoryConstants.FirstStoreItemSlotIndex).ConfigureAwait(false));
+        await Task.Delay(300).ConfigureAwait(false);
+
+        Assert.That(seller.ShopStorage!.Items, Does.Contain(item), "the item must not leave while the seller is busy");
+        Assert.That(buyer.Money, Is.EqualTo(1000));
+
+        finishAction.SetResult();
+        await sellerAction.ConfigureAwait(false);
+        await purchase.WaitAsync(TimeSpan.FromSeconds(20)).ConfigureAwait(false);
+
+        Assert.That(buyer.Inventory!.Items, Does.Contain(item));
+        Assert.That(buyer.Money, Is.EqualTo(1000 - Price));
+    }
+
+    /// <summary>
+    /// When the seller stays busy, the purchase is given up and nothing changes hands.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task PurchaseIsGivenUpWhenTheSellerStaysBusyAsync()
+    {
+        var (buyer, seller, item) = await CreateStoreAsync().ConfigureAwait(false);
+        var sellerIsBusy = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var finishAction = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var sellerAction = Task.Run(async () => await seller.RunRequestExclusiveAsync(async () =>
+        {
+            sellerIsBusy.SetResult();
+            await finishAction.Task.ConfigureAwait(false);
+        }).ConfigureAwait(false));
+        await sellerIsBusy.Task.ConfigureAwait(false);
+
+        await new BuyRequestAction().BuyItemAsync(buyer, seller, (byte)InventoryConstants.FirstStoreItemSlotIndex).AsTask().WaitAsync(TimeSpan.FromSeconds(20)).ConfigureAwait(false);
+
+        Assert.That(seller.ShopStorage!.Items, Does.Contain(item));
+        Assert.That(buyer.Inventory!.Items, Does.Not.Contain(item));
+        Assert.That(buyer.Money, Is.EqualTo(1000));
+        Assert.That(seller.Money, Is.EqualTo(500));
+
+        finishAction.SetResult();
+        await sellerAction.ConfigureAwait(false);
+    }
+
     private static Item NewItem()
     {
         var mock = new Mock<Item>();
