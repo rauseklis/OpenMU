@@ -180,6 +180,9 @@ public class ResetCharacterAction
             await this.MoveHomeAsync(configuration.LogOut).ConfigureAwait(false);
         }
 
+        // The chapter of the old reset is over; this has to happen before the character is saved by the logout.
+        await QuestResetCleanup.ApplyAsync(this._player).ConfigureAwait(false);
+
         if (configuration.LogOut)
         {
             await this._logoutAction.LogoutAsync(this._player, LogoutType.BackToCharacterSelection).ConfigureAwait(false);
@@ -407,13 +410,15 @@ public class ResetCharacterAction
 
         if (configuration.ReplacePointsPerReset)
         {
-            // The points from quests are kept on top of the points of the resets.
-            this._player.SelectedCharacter!.LevelUpPoints = resetProgression.TotalPointsAfterReset + this._player.SelectedCharacter.QuestStatPoints;
+            // The points from quests disappear with the reset; only the points of the resets are given.
+            this._player.SelectedCharacter!.LevelUpPoints = resetProgression.TotalPointsAfterReset;
         }
         else
         {
             // The stats went back to their start values, so the points which were spent on them are given back as well.
-            this._player.SelectedCharacter!.LevelUpPoints += resetProgression.PointsForReset + investedPoints;
+            // The points which came from quests are not given back.
+            var character = this._player.SelectedCharacter!;
+            character.LevelUpPoints = Math.Max(0, character.LevelUpPoints + resetProgression.PointsForReset + investedPoints - character.QuestStatPoints);
         }
     }
 

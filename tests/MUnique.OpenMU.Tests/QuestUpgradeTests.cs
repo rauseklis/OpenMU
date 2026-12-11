@@ -181,6 +181,57 @@ public class QuestUpgradeTests
         Assert.That(player.SelectedCharacter!.GetQuestDropItemGroups(5), Is.EqualTo(new[] { drop }));
     }
 
+    /// <summary>
+    /// A chapter quest of a limited reset range is only for exactly that range, also when the maximum is 0.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ChapterOneQuestIsOnlyForZeroResetsAsync()
+    {
+        var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var chapterOne = CreateQuest(100);
+        chapterOne.LimitedToResets = true;
+        chapterOne.MinimumResets = 0;
+        chapterOne.MaximumResets = 0;
+        var oldStyle = CreateQuest(101);
+
+        player.Attributes![Stats.Resets] = 0;
+        Assert.That(player.MeetsRequirementsOf(chapterOne), Is.True);
+
+        player.Attributes[Stats.Resets] = 1;
+        Assert.That(player.MeetsRequirementsOf(chapterOne), Is.False);
+
+        player.Attributes[Stats.Resets] = 5;
+        Assert.That(player.MeetsRequirementsOf(oldStyle), Is.True, "without the flag, a maximum of 0 still means no limit");
+    }
+
+    /// <summary>
+    /// A reset closes the chapter: its running quest, the kills of it and the quest stat points are gone.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ResetCleanupRemovesClosedQuestsAndQuestStatPointsAsync()
+    {
+        var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var chapter = CreateQuest(100);
+        chapter.LimitedToResets = true;
+        var oldStyle = CreateQuest(101);
+        var chapterState = StartDirectly(player, chapter);
+        chapterState.RequirementStates.Add(new BasicModel.QuestMonsterKillRequirementState { Id = Guid.NewGuid(), KillCount = 7 });
+        var oldState = StartDirectly(player, oldStyle);
+        player.SelectedCharacter!.QuestStatPoints = 120;
+        player.SelectedCharacter.LevelUpPoints = 900;
+        player.Attributes![Stats.Resets] = 1;
+
+        await QuestResetCleanup.ApplyAsync(player).ConfigureAwait(false);
+
+        Assert.That(chapterState.ActiveQuest, Is.Null);
+        Assert.That(chapterState.RequirementStates, Is.Empty);
+        Assert.That(oldState.ActiveQuest, Is.EqualTo(oldStyle), "quests without a reset window keep running");
+        Assert.That(player.SelectedCharacter.QuestStatPoints, Is.EqualTo(0));
+        Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(900), "the normal points are not touched by the cleanup");
+    }
+
     private static int Kills(CharacterQuestState state) => state.RequirementStates.FirstOrDefault()?.KillCount ?? 0;
 
     private static BasicModel.QuestDefinition CreateQuest(short group, short number = 1) => new() { Id = Guid.NewGuid(), Group = group, Number = number };

@@ -34,7 +34,7 @@ public static class PlayerQuestExtensions
         return quest.MinimumCharacterLevel <= player.Level
                && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
                && quest.MinimumResets <= resets
-               && (quest.MaximumResets == default || quest.MaximumResets >= resets);
+               && (quest.MaximumResets == default && !quest.LimitedToResets || quest.MaximumResets >= resets);
     }
 
     /// <summary>
