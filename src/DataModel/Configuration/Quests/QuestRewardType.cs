@@ -64,4 +64,14 @@ public enum QuestRewardType
     /// The completed quest rewards an additional skill, if not yet learned.
     /// </summary>
     Skill,
+
+    /// <summary>
+    /// The completed quest raises the character level by the specified value, up to the maximum level.
+    /// </summary>
+    Levels,
+
+    /// <summary>
+    /// The completed quest gives a buff for the specified number of minutes.
+    /// </summary>
+    Buff,
 }

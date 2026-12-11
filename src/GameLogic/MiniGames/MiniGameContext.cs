@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Threading;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions.MiniGames;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.Interfaces;
@@ -376,6 +377,29 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     }
 
     /// <summary>
+    /// Gets the players who completed the event successfully, when the game ends.
+    /// </summary>
+    /// <param name="finishers">The players which finished the game to the end.</param>
+    /// <returns>The players who completed the event.</returns>
+    protected virtual IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => [];
+
+    /// <summary>
+    /// Counts the completed event for the quests of the players.
+    /// </summary>
+    /// <param name="completers">The players who completed the event.</param>
+    protected async ValueTask ReportEventCompletedAsync(IReadOnlyCollection<Player> completers)
+    {
+        try
+        {
+            await QuestProgressTracker.AddEventCompletionAsync(completers, this.Definition.Type, this.Definition.GameLevel).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "{context}: Could not count the event for the quests of the players.", this);
+        }
+    }
+
+    /// <summary>
     /// Will be called when the game has been ended.
     /// </summary>
     /// <param name="finishers">The players which finished the game to the end.</param>
@@ -676,7 +700,10 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
 
         var players = await this._players.GetSnapshotAsync().ConfigureAwait(false);
 
+        // Decided before the game ends, because ending it can move players away.
+        var completers = this.GetEventCompleters(players);
         await this.GameEndedAsync(players).ConfigureAwait(false);
+        await this.ReportEventCompletedAsync(completers).ConfigureAwait(false);
     }
 
     private GameMap CreateMap()

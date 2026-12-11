@@ -26,5 +26,12 @@ public static class QuestExtensions
         }
 
         questState.RequirementStates.Clear();
+
+        foreach (var eventState in questState.EventStates)
+        {
+            await persistenceContext.DeleteAsync(eventState).ConfigureAwait(false);
+        }
+
+        questState.EventStates.Clear();
     }
 }

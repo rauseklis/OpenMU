@@ -303,6 +303,9 @@ public sealed class ImperialGuardianContext : MiniGameContext
             await GoblinPointsReward.GiveAsync(player, this._definition.GetGoblinPoints(this.Day), "Imperial Guardian completed", this.Logger).ConfigureAwait(false);
         }).ConfigureAwait(false);
 
+        // This event is reported when it's won, because the players can leave before the game ends.
+        await this.ReportEventCompletedAsync(finishers.ToList()).ConfigureAwait(false);
+
         try
         {
             await this.DropRewardsAsync(finishers.ToList()).ConfigureAwait(false);

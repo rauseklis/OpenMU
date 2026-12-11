@@ -204,6 +204,10 @@ public sealed class ChaosCastleContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    /// <remarks>Everybody who is still inside at the end.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => finishers.ToList();
+
+    /// <inheritdoc />
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         this.Logger.LogDebug("Game ended... Event: {0}, game id {1}", this.Definition.Name, (this._gameContext as IGameServerContext)?.Id ?? 0);

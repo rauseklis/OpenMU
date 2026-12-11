@@ -15878,6 +15878,21 @@
           <Description>The condition is to talk to a specific NPC.</Description>
           <Value>17</Value>
         </EnumValue>
+        <EnumValue>
+          <Name>WinDoppelganger</Name>
+          <Description>The condition is to defend the magic circle in the doppelganger event.</Description>
+          <Value>18</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>WinImperialGuardian</Name>
+          <Description>The condition is to complete the imperial guardian event.</Description>
+          <Value>19</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>WinKanturu</Name>
+          <Description>The condition is to win the kanturu event.</Description>
+          <Value>20</Value>
+        </EnumValue>
       </Values>
     </Enum>
     <Enum>
@@ -15913,6 +15928,21 @@
           <Name>Random</Name>
           <Description>The reward is random?.</Description>
           <Value>32</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Buff</Name>
+          <Description>The reward is a buff. The reward id is the effect number, the count is the duration in minutes.</Description>
+          <Value>8</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>LevelUpPoints</Name>
+          <Description>The reward is added stat points.</Description>
+          <Value>64</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Levels</Name>
+          <Description>The reward is added character levels.</Description>
+          <Value>128</Value>
         </EnumValue>
       </Values>
     </Enum>

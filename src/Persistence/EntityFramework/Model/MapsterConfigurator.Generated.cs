@@ -129,6 +129,9 @@ public static class MapsterConfigurator
         Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Entities.LetterBody, MUnique.OpenMU.DataModel.Entities.LetterBody>()
             .Include<LetterBody, BasicModel.LetterBody>();
 
+        Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState, MUnique.OpenMU.DataModel.Entities.QuestEventRequirementState>()
+            .Include<QuestEventRequirementState, BasicModel.QuestEventRequirementState>();
+
         Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Entities.QuestMonsterKillRequirementState, MUnique.OpenMU.DataModel.Entities.QuestMonsterKillRequirementState>()
             .Include<QuestMonsterKillRequirementState, BasicModel.QuestMonsterKillRequirementState>();
 
@@ -284,6 +287,9 @@ public static class MapsterConfigurator
 
         Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Configuration.Quests.QuestDefinition, MUnique.OpenMU.DataModel.Configuration.Quests.QuestDefinition>()
             .Include<QuestDefinition, BasicModel.QuestDefinition>();
+
+        Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement, MUnique.OpenMU.DataModel.Configuration.Quests.QuestEventRequirement>()
+            .Include<QuestEventRequirement, BasicModel.QuestEventRequirement>();
 
         Mapster.TypeAdapterConfig.GlobalSettings.NewConfig<MUnique.OpenMU.DataModel.Configuration.Quests.QuestItemRequirement, MUnique.OpenMU.DataModel.Configuration.Quests.QuestItemRequirement>()
             .Include<QuestItemRequirement, BasicModel.QuestItemRequirement>();

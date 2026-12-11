@@ -258,7 +258,7 @@ public sealed class Party : AsyncDisposable
             }
 
             var result = this._distributionList
-                .SelectMany(m => m.SelectedCharacter?.GetQuestDropItemGroups() ?? [])
+                .SelectMany(m => m.SelectedCharacter?.GetQuestDropItemGroups(this._distributionList.Count) ?? [])
                 .ToList();
 
             return result.Count == 0 ? [] : result;

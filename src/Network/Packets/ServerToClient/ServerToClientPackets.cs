@@ -42757,6 +42757,21 @@ public readonly struct ImperialGuardianResult
         /// The condition is to talk to a specific NPC.
         /// </summary>
             NpcTalk = 17,
+
+        /// <summary>
+        /// The condition is to defend the magic circle in the doppelganger event.
+        /// </summary>
+            WinDoppelganger = 18,
+
+        /// <summary>
+        /// The condition is to complete the imperial guardian event.
+        /// </summary>
+            WinImperialGuardian = 19,
+
+        /// <summary>
+        /// The condition is to win the kanturu event.
+        /// </summary>
+            WinKanturu = 20,
     }
 
     /// <summary>
@@ -42793,6 +42808,21 @@ public readonly struct ImperialGuardianResult
         /// The reward is random?.
         /// </summary>
             Random = 32,
+
+        /// <summary>
+        /// The reward is a buff. The reward id is the effect number, the count is the duration in minutes.
+        /// </summary>
+            Buff = 8,
+
+        /// <summary>
+        /// The reward is added stat points.
+        /// </summary>
+            LevelUpPoints = 64,
+
+        /// <summary>
+        /// The reward is added character levels.
+        /// </summary>
+            Levels = 128,
     }
 
     /// <summary>

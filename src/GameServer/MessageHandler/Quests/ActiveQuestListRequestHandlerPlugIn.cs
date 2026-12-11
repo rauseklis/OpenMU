@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer.MessageHandler.Quests;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
 using MUnique.OpenMU.PlugIns;
@@ -28,6 +29,13 @@ internal class ActiveQuestListRequestHandlerPlugIn : ISubPacketHandlerPlugIn
     /// <inheritdoc />
     public async ValueTask HandlePacketAsync(Player player, Memory<byte> packet)
     {
+        if (player.UsesSeparateQuestLists())
+        {
+            // At the quest master the client uses this request for its "Complete a quest" choice.
+            await player.InvokeViewPlugInAsync<IShowAvailableQuestsPlugIn>(p => p.ShowCompletableQuestsAsync()).ConfigureAwait(false);
+            return;
+        }
+
         await player.InvokeViewPlugInAsync<ICurrentlyActiveQuestsPlugIn>(p => p.ShowActiveQuestsAsync()).ConfigureAwait(false);
     }
 }

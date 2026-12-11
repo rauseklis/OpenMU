@@ -992,4 +992,9 @@ public enum UpdateVersion
     /// The version of the <see cref="RemoveDeviasTestSpawnsPlugIn"/>.
     /// </summary>
     RemoveDeviasTestSpawns = 208,
+
+    /// <summary>
+    /// The version of the <see cref="RolandQuestMasterUpdatePlugIn"/>.
+    /// </summary>
+    RolandQuestMaster = 209,
 }

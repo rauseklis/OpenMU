@@ -79,6 +79,24 @@ public partial class QuestReward : MUnique.OpenMU.DataModel.Configuration.Quests
         set => base.SkillReward = value;
     }
 
+    /// <summary>
+    /// Gets the raw object of <see cref="BuffReward" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("buffReward")]
+    public MagicEffectDefinition RawBuffReward
+    {
+        get => base.BuffReward as MagicEffectDefinition;
+        set => base.BuffReward = value;
+    }
+
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override MUnique.OpenMU.DataModel.Configuration.MagicEffectDefinition BuffReward
+    {
+        get => base.BuffReward;
+        set => base.BuffReward = value;
+    }
+
     /// <inheritdoc />
     public override MUnique.OpenMU.DataModel.Configuration.Quests.QuestReward Clone(MUnique.OpenMU.DataModel.Configuration.GameConfiguration gameConfiguration)
     {

@@ -785,6 +785,10 @@ public sealed class IllusionTempleContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    /// <remarks>The members of the winning team.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => finishers.Where(this.IsWinner).ToList();
+
+    /// <inheritdoc />
     /// <remarks>
     /// The rewards are only granted to the members of the leading team (see <see cref="IsWinner"/>). On a draw,
     /// nobody wins and nobody is rewarded. Each winner gets his experience (reported in the result packet) and

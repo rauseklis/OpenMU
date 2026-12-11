@@ -1,0 +1,137 @@
+﻿// <copyright file="QuestProgressTracker.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
+
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameLogic.NPC;
+
+/// <summary>
+/// Counts kills and completed events for the running quests of players.
+/// </summary>
+public static class QuestProgressTracker
+{
+    /// <summary>
+    /// Counts a monster kill for the killer. Quests which require a party (<see cref="QuestDefinition.RequiredPartySize"/>)
+    /// count it for every party member who is nearby and alive as well.
+    /// </summary>
+    /// <param name="killer">The player who killed the monster.</param>
+    /// <param name="monster">The definition of the killed monster.</param>
+    /// <param name="onProgress">Is called when a requirement of a player advanced.</param>
+    public static async ValueTask AddMonsterKillAsync(Player killer, MonsterDefinition monster, Func<Player, QuestDefinition, QuestMonsterKillRequirement, int, ValueTask> onProgress)
+    {
+        var players = await GetNearbyGroupAsync(killer).ConfigureAwait(false);
+
+        // Quests which need a full party don't count kills of a smaller group; tell the killer why.
+        var tooSmallParty = killer.SelectedCharacter?.QuestStates
+            .Select(state => state.ActiveQuest)
+            .FirstOrDefault(quest => quest is { RequiredPartySize: > 0 } && quest.RequiredPartySize > players.Count
+                                     && quest.RequiredMonsterKills.Any(r => Equals(r.Monster, monster)));
+        if (tooSmallParty is not null)
+        {
+            await killer.ShowBlueMessageAsync($"{tooSmallParty.Name}: needs a party of {tooSmallParty.RequiredPartySize} nearby (now {players.Count}). This kill does not count.").ConfigureAwait(false);
+        }
+
+        foreach (var player in players)
+        {
+            var questStates = GetCountingQuests(player, players.Count)
+                .Where(state => player == killer || state.ActiveQuest!.RequiredPartySize > 0);
+            foreach (var questState in questStates)
+            {
+                var quest = questState.ActiveQuest!;
+                foreach (var requirement in quest.RequiredMonsterKills.Where(r => Equals(r.Monster, monster)))
+                {
+                    int count;
+                    lock (questState)
+                    {
+                        // Party members can kill at the same time, so only one of them may create or raise the count.
+                        var state = questState.RequirementStates.FirstOrDefault(s => Equals(s.Requirement, requirement));
+                        if (state is null)
+                        {
+                            state = player.PersistenceContext.CreateNew<QuestMonsterKillRequirementState>();
+                            state.Requirement = requirement;
+                            questState.RequirementStates.Add(state);
+                        }
+
+                        count = ++state.KillCount;
+                    }
+
+                    await onProgress(player, quest, requirement, count).ConfigureAwait(false);
+                }
+            }
+
+            await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Counts a completed event for every player who completed it.
+    /// </summary>
+    /// <param name="completers">The players who completed the event together.</param>
+    /// <param name="eventType">The type of the event.</param>
+    /// <param name="eventLevel">The level of the event.</param>
+    public static async ValueTask AddEventCompletionAsync(IReadOnlyCollection<Player> completers, MiniGameType eventType, byte eventLevel)
+    {
+        foreach (var player in completers)
+        {
+            var partySize = 1 + completers.Count(other => other != player && player.Party is { } party && other.Party == party);
+            foreach (var questState in GetCountingQuests(player, partySize))
+            {
+                var quest = questState.ActiveQuest!;
+                var requirements = quest.RequiredEvents
+                    .Where(r => r.EventType == eventType && (r.EventLevel == 0 || r.EventLevel == eventLevel));
+                foreach (var requirement in requirements)
+                {
+                    int count;
+                    lock (questState)
+                    {
+                        var state = questState.EventStates.FirstOrDefault(s => Equals(s.Requirement, requirement));
+                        if (state is null)
+                        {
+                            state = player.PersistenceContext.CreateNew<QuestEventRequirementState>();
+                            state.Requirement = requirement;
+                            questState.EventStates.Add(state);
+                        }
+
+                        count = ++state.Count;
+                    }
+
+                    if (count <= requirement.MinimumNumber)
+                    {
+                        var name = quest.Name.GetTranslation(player.Culture);
+                        await player.ShowBlueMessageAsync($"{name}: {requirement.EventType} {count}/{requirement.MinimumNumber}").ConfigureAwait(false);
+                    }
+                }
+            }
+
+            await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
+        }
+    }
+
+    private static List<CharacterQuestState> GetCountingQuests(Player player, int partySize)
+    {
+        return player.SelectedCharacter?.QuestStates?
+                   .Where(state => state.ActiveQuest is { } quest && quest.RequiredPartySize <= partySize)
+                   .ToList()
+               ?? [];
+    }
+
+    private static async ValueTask<IReadOnlyList<Player>> GetNearbyGroupAsync(Player killer)
+    {
+        if (killer.Party is not { } party)
+        {
+            return [killer];
+        }
+
+        var members = party.PartyList.OfType<Player>().Where(member => member != killer).ToList();
+        var group = new List<Player> { killer };
+        using (await killer.ObserverLock.ReaderLockAsync().ConfigureAwait(false))
+        {
+            group.AddRange(members.Where(member => member.IsAlive && member.CurrentMap == killer.CurrentMap && killer.Observers.Contains(member)));
+        }
+
+        return group;
+    }
+}

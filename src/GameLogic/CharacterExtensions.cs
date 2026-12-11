@@ -184,11 +184,13 @@ public static class CharacterExtensions
     /// Gets the quest drop item groups of a character.
     /// </summary>
     /// <param name="character">The character.</param>
+    /// <param name="partySize">The number of party members who are there, including the character.</param>
     /// <returns>The quest drop item groups of a character.</returns>
-    public static IEnumerable<DropItemGroup> GetQuestDropItemGroups(this Character character)
+    public static IEnumerable<DropItemGroup> GetQuestDropItemGroups(this Character character, int partySize = 1)
     {
         return character.QuestStates?
-            .SelectMany(q => q.ActiveQuest?.RequiredItems ?? Enumerable.Empty<QuestItemRequirement>())
+            .Where(q => q.ActiveQuest is { } quest && quest.RequiredPartySize <= partySize)
+            .SelectMany(q => q.ActiveQuest!.RequiredItems)
             .Select(i => i.DropItemGroup)
             .WhereNotNull()
             ?? Enumerable.Empty<DropItemGroup>();

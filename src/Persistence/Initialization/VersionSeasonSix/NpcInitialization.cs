@@ -293,8 +293,9 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 385;
-            def.Designation = "Mirage";
+            def.Designation = "Roland the Quest Master";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
+            def.NpcWindow = NpcWindow.NpcDialog;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);
         }

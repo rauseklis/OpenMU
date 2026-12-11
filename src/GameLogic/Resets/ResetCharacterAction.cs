@@ -11,6 +11,7 @@ using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.Login;
 using MUnique.OpenMU.GameLogic.Views.NPC;
@@ -406,7 +407,8 @@ public class ResetCharacterAction
 
         if (configuration.ReplacePointsPerReset)
         {
-            this._player.SelectedCharacter!.LevelUpPoints = resetProgression.TotalPointsAfterReset;
+            // The points from quests are kept on top of the points of the resets.
+            this._player.SelectedCharacter!.LevelUpPoints = resetProgression.TotalPointsAfterReset + this._player.SelectedCharacter.QuestStatPoints;
         }
         else
         {
@@ -446,5 +448,6 @@ public class ResetCharacterAction
         }
 
         await this._player.InvokeViewPlugInAsync<IUpdateLevelPlugIn>(p => p.UpdateLevelAsync()).ConfigureAwait(false);
+        await this._player.UpdateQuestMarkersAsync().ConfigureAwait(false);
     }
 }

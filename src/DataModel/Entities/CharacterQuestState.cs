@@ -38,6 +38,12 @@ public class CharacterQuestState
     [MemberOfAggregate]
     public virtual ICollection<QuestMonsterKillRequirementState> RequirementStates { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the event requirement states for the current <see cref="ActiveQuest"/>.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<QuestEventRequirementState> EventStates { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

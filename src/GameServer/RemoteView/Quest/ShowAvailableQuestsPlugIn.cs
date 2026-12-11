@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.Quest;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.Network;
@@ -31,7 +32,18 @@ public class ShowAvailableQuestsPlugIn : IShowAvailableQuestsPlugIn
     }
 
     /// <inheritdoc />
-    public async ValueTask ShowAvailableQuestsAsync()
+    public ValueTask ShowAvailableQuestsAsync()
+    {
+        return this.SendQuestListAsync(this._player.GetQuestListOfOpenedNpc());
+    }
+
+    /// <inheritdoc />
+    public ValueTask ShowCompletableQuestsAsync()
+    {
+        return this.SendQuestListAsync(this._player.GetCompletableQuestsOfOpenedNpc());
+    }
+
+    private async ValueTask SendQuestListAsync(IReadOnlyList<QuestDefinition> totalQuests)
     {
         var connection = this._player.Connection;
         if (connection is null || this._player.OpenedNpc is null)
@@ -39,7 +51,6 @@ public class ShowAvailableQuestsPlugIn : IShowAvailableQuestsPlugIn
             return;
         }
 
-        var totalQuests = this._player.GetAvailableQuestsOfOpenedNpc().ToList();
         var questCount = totalQuests.Count;
         int Write()
         {
