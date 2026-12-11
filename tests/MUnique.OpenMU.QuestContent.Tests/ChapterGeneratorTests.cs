@@ -117,6 +117,37 @@ public class ChapterGeneratorTests
         Assert.That(System.Text.Json.JsonSerializer.Serialize(second), Is.EqualTo(System.Text.Json.JsonSerializer.Serialize(first)));
     }
 
+    /// <summary>
+    /// Quests are only hunted on normal maps, never in event or boss areas.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task NoQuestUsesAnEventMapAsync()
+    {
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        var maps = quests.SelectMany(q => q.Kills).Select(k => k.MapName).Distinct().ToList();
+        foreach (var word in new[] { "Fortress", "Boss", "Event", "Castle", "Square", "Temple" })
+        {
+            Assert.That(maps.Where(m => m.Contains(word)), Is.Empty, word);
+        }
+    }
+
+    /// <summary>
+    /// The monsters of the hunting chain get stronger with every quest.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task HuntingMonstersGetStrongerAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        var levels = quests.Where(q => q.Chain == "hunting").OrderBy(q => q.Number)
+            .Select(q => catalog.Monsters.Single(m => m.Number == q.Kills[0].Monster).Level).ToList();
+        Assert.That(levels, Is.Ordered);
+    }
+
     private static async Task<IReadOnlyList<QuestSpec>> GenerateAsync(ServerProfile server)
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);

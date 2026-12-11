@@ -24,7 +24,7 @@ public static class ChapterGenerator
         ("gold", 1),
     };
 
-    private static readonly string[] ExcludedMapWords = { "Castle", "Square", "Temple", "Kalima", "Crywolf", "Doppelganger", "Market", "Arena", "Siege", "Test" };
+    private static readonly string[] ExcludedMapWords = { "Castle", "Square", "Temple", "Kalima", "Crywolf", "Doppelganger", "Market", "Arena", "Siege", "Test", "Fortress", "Boss", "Event", "Imperial", "Refuge", "Barracks" };
 
     // Stat points per quest: chain, step (0-based), points. Ordinary quests give 25 to 100, milestones more.
     private static readonly Dictionary<(string, int), int> StatPoints = new()
