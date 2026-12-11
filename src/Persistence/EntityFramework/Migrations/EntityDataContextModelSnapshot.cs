@@ -4093,6 +4093,28 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.ToTable("PowerUpDefinitionValue", "config");
                 });
 
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.AccountQuestClaim", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<short>("Group")
+                        .HasColumnType("smallint");
+
+                    b.Property<short>("Number")
+                        .HasColumnType("smallint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.ToTable("AccountQuestClaim", "data");
+                });
+
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestDefinition", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4104,6 +4126,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<int>("MaximumCharacterLevel")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("LimitedToResets")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("MaximumResets")
                         .HasColumnType("integer");
@@ -4135,6 +4160,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<bool>("Repeatable")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("RequiredDistinctClasses")
+                        .HasColumnType("integer");
 
                     b.Property<int>("RequiredPartySize")
                         .HasColumnType("integer");
@@ -4302,6 +4330,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<Guid?>("ItemRewardId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("OncePerAccount")
+                        .HasColumnType("boolean");
 
                     b.Property<Guid?>("QuestDefinitionId")
                         .HasColumnType("uuid");
@@ -6210,6 +6241,14 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Navigation("RawTargetAttribute");
                 });
 
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.AccountQuestClaim", b =>
+                {
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Account", null)
+                        .WithMany("RawQuestClaims")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.QuestDefinition", b =>
                 {
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.MonsterDefinition", null)
@@ -6470,6 +6509,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Navigation("RawCharacters");
 
                     b.Navigation("RawExtraVaults");
+
+                    b.Navigation("RawQuestClaims");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.AppearanceData", b =>
