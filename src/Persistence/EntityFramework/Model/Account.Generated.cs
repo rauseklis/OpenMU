@@ -61,6 +61,15 @@ internal partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIde
     public override ICollection<MUnique.OpenMU.AttributeSystem.StatAttribute> Attributes => base.Attributes ??= new CollectionAdapter<MUnique.OpenMU.AttributeSystem.StatAttribute, StatAttribute>(this.RawAttributes);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="QuestClaims" />.
+    /// </summary>
+    public ICollection<AccountQuestClaim> RawQuestClaims { get; } = new EntityFramework.List<AccountQuestClaim>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.AccountQuestClaim> QuestClaims => base.QuestClaims ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.AccountQuestClaim, AccountQuestClaim>(this.RawQuestClaims);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="Vault"/>.
     /// </summary>
     public Guid? VaultId { get; set; }

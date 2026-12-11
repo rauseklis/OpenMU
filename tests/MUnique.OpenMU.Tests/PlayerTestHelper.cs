@@ -139,6 +139,7 @@ public static class PlayerTestHelper
         accountMock.As<MUnique.OpenMU.Persistence.IIdentifiable>().SetupGet(a => a.Id).Returns(Guid.NewGuid());
         accountMock.Setup(mock => mock.Attributes).Returns(new List<StatAttribute>());
         accountMock.Setup(mock => mock.UnlockedCharacterClasses).Returns(new List<CharacterClass>());
+        accountMock.Setup(mock => mock.QuestClaims).Returns(new List<AccountQuestClaim>());
         var player = new TestPlayer(gameContext) { Account = accountMock.Object };
         await player.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.Authenticated).ConfigureAwait(false);

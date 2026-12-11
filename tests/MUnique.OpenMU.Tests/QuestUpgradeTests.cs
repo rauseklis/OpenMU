@@ -265,6 +265,51 @@ public class QuestUpgradeTests
             Times.AtLeastOnce);
     }
 
+    /// <summary>
+    /// A reward marked as once per account is paid to the first character only; the other rewards are paid again.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task SecondCharacterOfAccountGetsNoValuableAgainAsync()
+    {
+        var (first, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var quest = CreateQuest(1);
+        quest.Rewards.Add(new BasicModel.QuestReward { Id = Guid.NewGuid(), RewardType = QuestRewardType.LevelUpPoints, Value = 100, OncePerAccount = true });
+        quest.Rewards.Add(new BasicModel.QuestReward { Id = Guid.NewGuid(), RewardType = QuestRewardType.LevelUpPoints, Value = 25 });
+        var second = await PlayerTestHelper.CreatePlayerAsync(first.GameContext).ConfigureAwait(false);
+        GiveQuestLog(second);
+        second.Account = first.Account;
+        StartDirectly(first, quest);
+        StartDirectly(second, quest);
+
+        await new QuestCompletionAction().CompleteQuestAsync(first, 1, 1).ConfigureAwait(false);
+        await new QuestCompletionAction().CompleteQuestAsync(second, 1, 1).ConfigureAwait(false);
+
+        Assert.That(first.SelectedCharacter!.QuestStatPoints, Is.EqualTo(125));
+        Assert.That(second.SelectedCharacter!.QuestStatPoints, Is.EqualTo(25), "only the 25 points of the character bound reward are paid; the 100 of the valuable are not");
+    }
+
+    /// <summary>
+    /// A different account gets the valuable of the same quest.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task DifferentAccountStillGetsTheValuableAsync()
+    {
+        var (first, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var second = await PlayerTestHelper.CreatePlayerAsync(first.GameContext).ConfigureAwait(false);
+        GiveQuestLog(second);
+        var quest = CreateQuest(1);
+        quest.Rewards.Add(new BasicModel.QuestReward { Id = Guid.NewGuid(), RewardType = QuestRewardType.LevelUpPoints, Value = 100, OncePerAccount = true });
+        StartDirectly(first, quest);
+        StartDirectly(second, quest);
+
+        await new QuestCompletionAction().CompleteQuestAsync(first, 1, 1).ConfigureAwait(false);
+        await new QuestCompletionAction().CompleteQuestAsync(second, 1, 1).ConfigureAwait(false);
+
+        Assert.That(second.SelectedCharacter!.QuestStatPoints, Is.EqualTo(100));
+    }
+
     private static int Kills(CharacterQuestState state) => state.RequirementStates.FirstOrDefault()?.KillCount ?? 0;
 
     private static async Task<(Player Killer, BasicModel.MonsterDefinition Monster, BasicModel.QuestDefinition Quest, List<CharacterQuestState> States)> CreateGoldPartyAsync(string[] classNames)

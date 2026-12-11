@@ -105,9 +105,24 @@ public class QuestCompletionAction
             }
         }
 
+        var claimed = player.Account?.QuestClaims?.Any(c => c.Group == activeQuest.Group && c.Number == activeQuest.Number) ?? false;
         foreach (var reward in activeQuest.Rewards)
         {
+            if (reward.OncePerAccount && claimed)
+            {
+                player.Logger.LogInformation("Reward {Reward} of quest {Quest} was already paid to this account.", reward.GetId(), activeQuest.GetId());
+                continue;
+            }
+
             await AddRewardAsync(player, reward, activeQuest).ConfigureAwait(false);
+        }
+
+        if (!claimed && player.Account?.QuestClaims is { } claims && activeQuest.Rewards.Any(r => r.OncePerAccount))
+        {
+            var claim = player.PersistenceContext.CreateNew<AccountQuestClaim>();
+            claim.Group = activeQuest.Group;
+            claim.Number = activeQuest.Number;
+            claims.Add(claim);
         }
 
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
