@@ -13,6 +13,9 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
+using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.Views.Character;
+using MUnique.OpenMU.Interfaces;
 using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
 
 /// <summary>
@@ -232,7 +235,78 @@ public class QuestUpgradeTests
         Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(900), "the normal points are not touched by the cleanup");
     }
 
+    /// <summary>
+    /// A gold party quest counts only when five different base classes are nearby.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task FiveDifferentBaseClassesCountForGoldQuestAsync()
+    {
+        var (killer, monster, quest, states) = await CreateGoldPartyAsync(new[] { "Wizard", "Knight", "Elf", "Gladiator", "Lord" }).ConfigureAwait(false);
+
+        await QuestProgressTracker.AddMonsterKillAsync(killer, monster, (_, _, _, _) => ValueTask.CompletedTask).ConfigureAwait(false);
+
+        Assert.That(states.Select(Kills), Is.EqualTo(new[] { 1, 1, 1, 1, 1 }));
+    }
+
+    /// <summary>
+    /// A class and its evolution are one base class, so four classes plus a duplicate evolution don't count.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TwoEvolutionsOfOneClassCountOnceAsync()
+    {
+        var (killer, monster, quest, states) = await CreateGoldPartyAsync(new[] { "Wizard", "Soul Master", "Elf", "Gladiator", "Lord" }).ConfigureAwait(false);
+        await QuestProgressTracker.AddMonsterKillAsync(killer, monster, (_, _, _, _) => ValueTask.CompletedTask).ConfigureAwait(false);
+
+        Assert.That(states.Select(Kills), Is.EqualTo(new[] { 0, 0, 0, 0, 0 }));
+        Mock.Get(killer.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!).Verify(
+            v => v.ShowMessageAsync(It.Is<string>(m => m.Contains("different classes")), MessageType.BlueNormal),
+            Times.AtLeastOnce);
+    }
+
     private static int Kills(CharacterQuestState state) => state.RequirementStates.FirstOrDefault()?.KillCount ?? 0;
+
+    private static async Task<(Player Killer, BasicModel.MonsterDefinition Monster, BasicModel.QuestDefinition Quest, List<CharacterQuestState> States)> CreateGoldPartyAsync(string[] classNames)
+    {
+        var (killer, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var classes = killer.GameContext.Configuration.CharacterClasses;
+        var wizard = new BasicModel.CharacterClass { Id = Guid.NewGuid(), Name = "Wizard" };
+        var soulMaster = new BasicModel.CharacterClass { Id = Guid.NewGuid(), Name = "Soul Master" };
+        wizard.NextGenerationClass = soulMaster;
+        classes.Add(wizard);
+        classes.Add(soulMaster);
+        foreach (var name in new[] { "Knight", "Elf", "Gladiator", "Lord" })
+        {
+            classes.Add(new BasicModel.CharacterClass { Id = Guid.NewGuid(), Name = name });
+        }
+
+        var party = new Party(new PartyManager(5, new NullLogger<Party>()), 5, new NullLogger<Party>());
+        var monster = new BasicModel.MonsterDefinition { Id = Guid.NewGuid() };
+        var quest = CreateKillQuest(5, monster, 5);
+        quest.RequiredDistinctClasses = 5;
+        var states = new List<CharacterQuestState>();
+        for (var i = 0; i < classNames.Length; i++)
+        {
+            var player = i == 0 ? killer : await PlayerTestHelper.CreatePlayerAsync(killer.GameContext).ConfigureAwait(false);
+            if (i > 0)
+            {
+                GiveQuestLog(player);
+            }
+
+            player.SelectedCharacter!.CharacterClass = classes.First(c => c.Name == classNames[i]);
+            player.IsAlive = true;
+            await party.AddAsync(player).ConfigureAwait(false);
+            if (i > 0)
+            {
+                await killer.AddObserverAsync(player).ConfigureAwait(false);
+            }
+
+            states.Add(StartDirectly(player, quest));
+        }
+
+        return (killer, monster, quest, states);
+    }
 
     private static BasicModel.QuestDefinition CreateQuest(short group, short number = 1) => new() { Id = Guid.NewGuid(), Group = group, Number = number };
 

@@ -105,6 +105,12 @@ public partial class QuestDefinition
     public int RequiredPartySize { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of different base classes (a class and its evolutions count once) which the nearby
+    /// party members need to have, so that kills and events count for this quest. <c>0</c> means no class is required.
+    /// </summary>
+    public int RequiredDistinctClasses { get; set; }
+
+    /// <summary>
     /// Gets or sets the qualified character class. If <c>null</c>, it's valid for all character classes.
     /// </summary>
     public virtual CharacterClass? QualifiedCharacter { get; set; }
