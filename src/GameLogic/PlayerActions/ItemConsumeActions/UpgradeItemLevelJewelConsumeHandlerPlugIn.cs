@@ -96,6 +96,8 @@ public abstract class UpgradeItemLevelJewelConsumeHandlerPlugIn<TConfig>
             item.Level = (byte)Math.Max(item.Level - 1, 0);
         }
 
+        // A lower level has a lower maximum durability.
+        item.Durability = Math.Min(item.Durability, item.GetMaximumDurabilityOfOnePiece());
         return true;
     }
 

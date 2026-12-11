@@ -45,7 +45,7 @@ public class ItemRepairAction
             return;
         }
 
-        if ((byte)item.Durability == item.GetMaximumDurabilityOfOnePiece())
+        if ((byte)item.Durability >= item.GetMaximumDurabilityOfOnePiece())
         {
             return;
         }
@@ -97,7 +97,7 @@ public class ItemRepairAction
                 continue;
             }
 
-            if ((int)item.Durability == item.GetMaximumDurabilityOfOnePiece())
+            if ((int)item.Durability >= item.GetMaximumDurabilityOfOnePiece())
             {
                 continue;
             }

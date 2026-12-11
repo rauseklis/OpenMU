@@ -20,7 +20,7 @@ public static class PlayerMoneyExtensions
     {
         lock (player.MoneyLock)
         {
-            if (player.Money < value)
+            if (value < 0 || player.Money < value)
             {
                 return false;
             }
