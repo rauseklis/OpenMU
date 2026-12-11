@@ -25,7 +25,7 @@ public static class QuestProgressTracker
         var players = await GetNearbyGroupAsync(killer).ConfigureAwait(false);
 
         // Quests which need a full party don't count kills of a smaller group; tell the killer why.
-        var tooSmallParty = killer.SelectedCharacter?.QuestStates
+        var tooSmallParty = killer.SelectedCharacter?.QuestStates?
             .Select(state => state.ActiveQuest)
             .FirstOrDefault(quest => quest is { RequiredPartySize: > 0 } && quest.RequiredPartySize > players.Count
                                      && quest.RequiredMonsterKills.Any(r => Equals(r.Monster, monster)));
