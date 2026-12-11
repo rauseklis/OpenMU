@@ -362,7 +362,7 @@ public class ItemPriceCalculator
 
         float squareRootOfBasePrice = (float)Math.Sqrt(basePrice);
         float squareRootOfSquareRoot = (float)Math.Sqrt(squareRootOfBasePrice);
-        float missingDurability = 1 - ((float)item.Durability() / item.GetMaximumDurabilityOfOnePiece());
+        float missingDurability = Math.Max(0, 1 - ((float)item.Durability() / item.GetMaximumDurabilityOfOnePiece()));
         float repairPrice = (3.0f * squareRootOfBasePrice * squareRootOfSquareRoot * missingDurability) + 1.0f;
         if (item.Durability <= 0)
         {
