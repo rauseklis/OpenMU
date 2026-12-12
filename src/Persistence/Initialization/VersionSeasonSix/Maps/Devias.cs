@@ -1,4 +1,4 @@
-﻿// <copyright file="Devias.cs" company="MUnique">
+// <copyright file="Devias.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -33,8 +33,24 @@ internal class Devias : Version095d.Maps.Devias
     /// <summary>The y coordinate of the Illusion Sorcerer.</summary>
     internal const byte IllusionSorcererY = 53;
 
+    /// <summary>How many of the Elite Yeti spawns are standard Yetis instead.</summary>
+    internal const short YetiQuantity = 100;
+
+    /// <summary>The spawn number of the standard Yetis.</summary>
+    internal const short YetiSpawnNumber = 150;
+
     /// <inheritdoc/>
     protected override string TerrainVersionPrefix => string.Empty;
+
+    /// <inheritdoc/>
+    protected override IEnumerable<MonsterSpawnArea> CreateMonsterSpawns()
+    {
+        var spawns = base.CreateMonsterSpawns().ToList();
+        var area = spawns.Where(s => s.MonsterDefinition?.Number == 20).MaxBy(s => s.Quantity)!;
+        area.Quantity -= YetiQuantity;
+        spawns.Add(this.CreateMonsterSpawn(YetiSpawnNumber, this.NpcDictionary[19], area.X1, area.X2, area.Y1, area.Y2, YetiQuantity));
+        return spawns;
+    }
 
     /// <inheritdoc/>
     protected override IEnumerable<MonsterSpawnArea> CreateNpcSpawns()

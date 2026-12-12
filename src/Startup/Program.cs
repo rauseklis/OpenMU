@@ -961,6 +961,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the 140 quests of chapter 1 to Roland the Quest Master.");
         }
 
+        if (await DeviasYetiSpawnsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added standard Yetis to Devias.");
+        }
+
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");

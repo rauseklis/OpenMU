@@ -26,34 +26,37 @@ public static class ChapterGenerator
     // the event maps and Land of Trials, which only castle owners can enter.
     private static readonly string[] LaterMaps = { "Aida", "Kanturu_I", "Icarus", "Karutan 1", "Karutan 2", "Vulcanus", "Kanturu_III", "LaCleon", "Swamp Of Calmness" };
 
-    // Stat points per quest: chain, step (0-based), points. Ordinary quests give 25 to 100, milestones more.
-    private static readonly Dictionary<(string, int), int> StatPoints = new()
+    // The kill counts of the ten quests of a map, for chapter one on the x500 server. A quest for two monsters asks for this many of each.
+    private static readonly int[] Counts = { 50, 75, 75, 100, 75, 75, 50, 150, 300, 50 };
+
+    // Stat points by the position of the quest in the chapter: the long ninth quest of a map, and the gold quest.
+    private static readonly Dictionary<int, int> StatPoints = new()
     {
-        [("story", 3)] = 25,
-        [("story", 8)] = 100,
-        [("story", 13)] = 50,
-        [("story", 19)] = 200,
-        [("hunting", 10)] = 25,
-        [("hunting", 31)] = 25,
-        [("hunting", 52)] = 25,
-        [("collection", 8)] = 25,
-        [("collection", 18)] = 50,
-        [("challenge", 6)] = 25,
-        [("challenge", 19)] = 50,
-        [("gold", 0)] = 200,
+        [8] = 25,
+        [18] = 25,
+        [28] = 25,
+        [38] = 25,
+        [48] = 50,
+        [58] = 50,
+        [78] = 50,
+        [98] = 50,
+        [118] = 50,
+        [128] = 50,
+        [138] = 200,
+        [139] = 200,
     };
 
-    // Valuables per quest, always once per account.
-    private static readonly Dictionary<(string, int), (string Key, int Amount)> Valuables = new()
+    // Valuables by the position of the quest, always once per account.
+    private static readonly Dictionary<int, (string Key, int Amount)> Valuables = new()
     {
-        [("story", 3)] = ("JewelOfBless", 1),
-        [("story", 8)] = ("JewelOfSoul", 1),
-        [("story", 13)] = ("JewelOfBless", 2),
-        [("story", 19)] = ("JewelOfChaos", 1),
-        [("hunting", 52)] = ("JewelOfBless", 1),
-        [("collection", 18)] = ("JewelOfSoul", 1),
-        [("challenge", 19)] = ("JewelOfChaos", 1),
-        [("gold", 0)] = ("JewelOfCreation", 1),
+        [8] = ("JewelOfBless", 1),
+        [28] = ("JewelOfSoul", 1),
+        [48] = ("JewelOfBless", 2),
+        [68] = ("JewelOfChaos", 1),
+        [88] = ("JewelOfBless", 1),
+        [108] = ("JewelOfSoul", 1),
+        [128] = ("JewelOfChaos", 1),
+        [139] = ("JewelOfCreation", 1),
     };
 
     /// <summary>
@@ -69,12 +72,11 @@ public static class ChapterGenerator
     {
         var maps = BuildMaps(catalog);
         var steps = maps.SelectMany(PickSteps).ToList();
-        var kinds = BuildKinds(maps.Count);
         var quests = new List<QuestSpec>();
         var perKind = new Dictionary<string, int>();
         for (var index = 0; index < steps.Count; index++)
         {
-            var kind = kinds[index];
+            var kind = KindOf(index, steps[index], maps.Count);
             var ordinal = perKind.GetValueOrDefault(kind);
             perKind[kind] = ordinal + 1;
             quests.Add(CreateQuest(chapter, index, steps.Count, kind, ordinal, steps[index], server, rules));
@@ -85,64 +87,38 @@ public static class ChapterGenerator
 
     // Every map opens with a story quest; the last maps also close with one, until the story is told.
     // The very last quest of the chapter is the gold quest.
-    private static string[] BuildKinds(int mapCount)
+    private static string KindOf(int index, MapStep step, int mapCount)
     {
-        var kinds = new List<string>();
-        for (var map = 0; map < mapCount; map++)
+        var map = index / QuestsPerMap;
+        var slot = index % QuestsPerMap;
+        var isLastMap = map == mapCount - 1;
+        if (isLastMap && slot == QuestsPerMap - 1)
         {
-            var closesWithStory = map >= mapCount - (StoryQuests - mapCount);
-            kinds.AddRange(new[] { "story", "hunting", "collection", "hunting", "challenge", "hunting", "collection", "hunting", "challenge", closesWithStory ? "story" : "hunting" });
+            return "gold";
         }
 
-        kinds[^2] = "story";
-        kinds[^1] = "gold";
-        return kinds.ToArray();
+        if (slot == 0
+            || (isLastMap && slot == QuestsPerMap - 2)
+            || (slot == QuestsPerMap - 1 && map >= mapCount - (StoryQuests - mapCount)))
+        {
+            return "story";
+        }
+
+        if (step.Monsters.Count > 1)
+        {
+            return "collection";
+        }
+
+        return slot == QuestsPerMap - 2 ? "challenge" : "hunting";
     }
 
     private static QuestSpec CreateQuest(int chapter, int index, int questCount, string kind, int ordinal, MapStep step, ServerProfile server, ChapterRules rules)
     {
-        var minutes = KillModel.TargetMinutes(chapter, index, questCount);
-        var entry = step.Map.Monsters[step.MonsterIndex];
-        var kills = new List<KillSpec>();
-        var partySize = 0;
-        var distinct = 0;
-        var total = KillModel.Kills(minutes, rules.KillsPerMinute, server, rules);
-        switch (kind)
-        {
-            case "story":
-            {
-                var isBoss = (ordinal + 1) % 5 == 0;
-                kills.Add(new KillSpec(entry.Monster.Number, isBoss ? Math.Max(rules.MinimumKills, total / 4) : total, step.Map.Name));
-                break;
-            }
+        var count = KillModel.Kills(step.Count, chapter, server, rules);
+        var kills = step.Monsters.Select(m => new KillSpec(m.Number, count, step.MapName)).ToList();
 
-            case "hunting":
-                kills.Add(new KillSpec(entry.Monster.Number, total, step.Map.Name));
-                break;
-
-            case "collection":
-            {
-                var next = step.Map.Monsters[Math.Min(step.MonsterIndex + 1, step.Map.Monsters.Count - 1)];
-                kills.Add(new KillSpec(entry.Monster.Number, Math.Max(rules.MinimumKills, total / 2), step.Map.Name));
-                if (next.Monster.Number != entry.Monster.Number)
-                {
-                    kills.Add(new KillSpec(next.Monster.Number, Math.Max(rules.MinimumKills, total - (total / 2)), step.Map.Name));
-                }
-
-                break;
-            }
-
-            case "challenge":
-                kills.Add(new KillSpec(entry.Monster.Number, KillModel.Kills(minutes * 1.5, rules.KillsPerMinute, server, rules), step.Map.Name));
-                break;
-
-            default:
-                // The prototype's gold quest: a party of five different classes kills the strongest monsters.
-                kills.Add(new KillSpec(entry.Monster.Number, Math.Max(rules.MinimumKills, total / 6), step.Map.Name));
-                partySize = 5;
-                distinct = 5;
-                break;
-        }
+        // The prototype's gold quest: a party of five different classes kills the strongest monsters.
+        var partySize = kind == "gold" ? 5 : 0;
 
         // The level of a quest is only used to scale the rewards, it doesn't limit who can take it.
         var scaleLevel = Math.Max(1.0, (index + 0.5) * 400.0 / questCount);
@@ -151,12 +127,12 @@ public static class ChapterGenerator
             new("Money", RoundTo((int)(40 * Math.Pow(scaleLevel, 1.5)), 100), null, false),
             new("Experience", RoundTo((int)(scaleLevel * scaleLevel * 8), 100), null, false),
         };
-        if (StatPoints.TryGetValue((kind, ordinal), out var points))
+        if (StatPoints.TryGetValue(index, out var points))
         {
             rewards.Add(new RewardSpec("LevelUpPoints", points, null, false));
         }
 
-        if (Valuables.TryGetValue((kind, ordinal), out var valuable))
+        if (Valuables.TryGetValue(index, out var valuable))
         {
             rewards.Add(new RewardSpec("Item", valuable.Amount, valuable.Key, true));
         }
@@ -172,7 +148,7 @@ public static class ChapterGenerator
             0,
             index > 0,
             partySize,
-            distinct,
+            partySize,
             kills,
             Array.Empty<EventSpec>(),
             rewards);
@@ -210,19 +186,66 @@ public static class ChapterGenerator
     }
 
     /// <summary>
-    /// Picks the monsters of the ten quests of a map: from the weakest to the strongest, repeating them when there are fewer than ten.
+    /// Picks the monsters and counts of the ten quests of a map, from the weakest monster to the strongest.
     /// </summary>
     private static IEnumerable<MapStep> PickSteps(MapLadder map)
     {
-        var count = map.Monsters.Count;
-        return Enumerable.Range(0, QuestsPerMap).Select(j => new MapStep(
-            map,
-            count < QuestsPerMap ? j * count / QuestsPerMap : (int)Math.Round(j * (count - 1.0) / (QuestsPerMap - 1))));
+        var monsters = map.Monsters.Select(e => e.Monster).ToList();
+        return monsters.Count >= 7 ? PickFromManyMonsters(map.Name, monsters) : PickFromFewMonsters(map.Name, monsters);
+    }
+
+    // Six quests work through the weaker monsters, the seventh asks for two of them; the last three belong to the three strongest.
+    // Few weaker monsters are asked for twice, many are paired up, so that each of them has a quest.
+    private static IEnumerable<MapStep> PickFromManyMonsters(string mapName, IReadOnlyList<MonsterInfo> monsters)
+    {
+        const int openingQuests = 6;
+        var lower = monsters.Count - 3;
+        var pairs = Math.Max(0, lower - openingQuests);
+        var repeats = Math.Max(0, openingQuests - lower);
+        var chosen = new List<MonsterInfo[]>();
+        var next = 0;
+        for (var i = 0; chosen.Count < openingQuests; i++)
+        {
+            if (chosen.Count >= openingQuests - pairs)
+            {
+                chosen.Add(new[] { monsters[next], monsters[next + 1] });
+                next += 2;
+                continue;
+            }
+
+            chosen.Add(new[] { monsters[next] });
+            if (i < repeats)
+            {
+                chosen.Add(new[] { monsters[next] });
+            }
+
+            next++;
+        }
+
+        chosen.Add(new[] { monsters[lower - 1], monsters[lower] });
+        chosen.Add(new[] { monsters[lower] });
+        chosen.Add(new[] { monsters[lower + 1] });
+        chosen.Add(new[] { monsters[lower + 2] });
+        return chosen.Select((c, slot) => new MapStep(mapName, c, Counts[slot]));
+    }
+
+    // With few monsters each one is asked for several times, every time clearly more of it.
+    private static IEnumerable<MapStep> PickFromFewMonsters(string mapName, IReadOnlyList<MonsterInfo> monsters)
+    {
+        var repeat = 0;
+        var previous = -1;
+        for (var slot = 0; slot < QuestsPerMap; slot++)
+        {
+            var index = slot * monsters.Count / QuestsPerMap;
+            repeat = index == previous ? repeat + 1 : 1;
+            previous = index;
+            yield return new MapStep(mapName, new[] { monsters[index] }, Counts[0] * repeat);
+        }
     }
 
     private sealed record LadderEntry(MonsterInfo Monster);
 
     private sealed record MapLadder(string Name, IReadOnlyList<LadderEntry> Monsters);
 
-    private sealed record MapStep(MapLadder Map, int MonsterIndex);
+    private sealed record MapStep(string MapName, IReadOnlyList<MonsterInfo> Monsters, int Count);
 }

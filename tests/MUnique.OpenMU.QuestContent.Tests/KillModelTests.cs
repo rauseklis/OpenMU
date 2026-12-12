@@ -8,59 +8,31 @@ using System.IO;
 using MUnique.OpenMU.QuestContent.Rules;
 
 /// <summary>
-/// Tests how the target time of a quest becomes a number of kills.
+/// Tests how the base kill count of a quest becomes the count of a chapter and a server.
 /// </summary>
 [TestFixture]
 public class KillModelTests
 {
     /// <summary>
-    /// The first quest of chapter one takes about ten minutes at the start, rising inside the chapter.
+    /// Chapter one on the x500 server asks for exactly the base count, the x5 server for twice as much.
     /// </summary>
     [Test]
-    public void ChapterOneStartsAroundTenMinutes()
+    public void ChapterOneUsesTheBaseCounts()
     {
-        Assert.That(KillModel.TargetMinutes(1, 0, 50), Is.InRange(5.0, 8.0));
-        Assert.That(KillModel.TargetMinutes(1, 49, 50), Is.InRange(14.0, 15.0));
+        Assert.That(KillModel.Kills(75, 1, ServerProfile.X500, ChapterRules.Default), Is.EqualTo(75));
+        Assert.That(KillModel.Kills(75, 1, ServerProfile.X5, ChapterRules.Default), Is.EqualTo(150));
     }
 
     /// <summary>
-    /// The quests of chapter fifty take about fifty minutes on average.
+    /// Later chapters ask for more, up to five times as much in chapter fifty.
     /// </summary>
     [Test]
-    public void ChapterFiftyIsAroundFiftyMinutes()
+    public void ChapterFiftyAsksForFiveTimesAsMuch()
     {
-        var average = Enumerable.Range(0, 50).Average(step => KillModel.TargetMinutes(50, step, 50));
+        var counts = Enumerable.Range(1, 50).Select(chapter => KillModel.Kills(100, chapter, ServerProfile.X500, ChapterRules.Default)).ToList();
 
-        Assert.That(average, Is.InRange(45.0, 55.0));
-    }
-
-    /// <summary>
-    /// Inside a chapter, a later quest never takes less time than an earlier one.
-    /// </summary>
-    [Test]
-    public void TargetMinutesNeverDecreaseWithinAChapter()
-    {
-        for (var chapter = 1; chapter <= 50; chapter += 7)
-        {
-            var minutes = Enumerable.Range(0, 50).Select(step => KillModel.TargetMinutes(chapter, step, 50)).ToList();
-            Assert.That(minutes, Is.Ordered, $"chapter {chapter}");
-        }
-    }
-
-    /// <summary>
-    /// The fast server needs fewer kills, but never fewer than five.
-    /// </summary>
-    [Test]
-    public void X500NeedsFewerKillsButNotZero()
-    {
-        var rules = ChapterRules.Default;
-
-        var x5 = KillModel.Kills(10, 6, ServerProfile.X5, rules);
-        var x500 = KillModel.Kills(10, 6, ServerProfile.X500, rules);
-
-        Assert.That(x500, Is.LessThan(x5));
-        Assert.That(x500, Is.GreaterThanOrEqualTo(5));
-        Assert.That(KillModel.Kills(0.1, 1, ServerProfile.X500, rules), Is.EqualTo(5));
+        Assert.That(counts, Is.Ordered);
+        Assert.That(counts[^1], Is.EqualTo(500));
     }
 
     /// <summary>

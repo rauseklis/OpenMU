@@ -28,7 +28,7 @@ public class ChapterGeneratorTests
         Assert.That(maps, Has.Count.EqualTo(14));
         Assert.That(maps.Select(m => m.Count()), Has.All.EqualTo(10));
         var counts = Chains.Select(chain => quests.Count(q => q.Chain == chain)).ToArray();
-        Assert.That(counts, Is.EqualTo(new[] { 20, 64, 28, 27, 1 }));
+        Assert.That(counts, Is.EqualTo(new[] { 20, 82, 24, 13, 1 }));
         Assert.That(quests.Select(q => q.Id).Distinct().Count(), Is.EqualTo(140));
         Assert.That(quests.Select(q => (q.Group, q.Number)).Distinct().Count(), Is.EqualTo(140));
     }
@@ -197,7 +197,80 @@ public class ChapterGeneratorTests
         }
 
         var devias = quests.Where(q => q.Kills[0].MapName == "Devias").Select(q => q.Kills[0].Monster).Distinct().Count();
-        Assert.That(devias, Is.EqualTo(6), "every Devias monster has a quest");
+        Assert.That(devias, Is.EqualTo(7), "every Devias monster has a quest");
+    }
+
+    /// <summary>
+    /// Devias follows the owner's example, with the standard Yeti between the Assassin and the Elite Yeti.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task DeviasFollowsTheOwnersExampleAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X500).ConfigureAwait(false);
+
+        var devias = quests.Take(10)
+            .Select(q => string.Join(" + ", q.Kills.Select(k => $"{k.Count} {catalog.Monsters.Single(m => m.Number == k.Monster).Name}")))
+            .ToList();
+        Assert.That(devias, Is.EqualTo(new[]
+        {
+            "50 Worm", "75 Worm", "75 Ice Monster", "100 Ice Monster", "75 Hommerd", "75 Assassin",
+            "50 Assassin + 50 Yeti", "150 Yeti", "300 Elite Yeti", "50 Ice Queen",
+        }));
+    }
+
+    /// <summary>
+    /// A quest for the same monsters as the one before it asks for clearly more of them.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ARepeatedMonsterNeedsClearlyMoreKillsAsync()
+    {
+        var quests = await GenerateAsync(ServerProfile.X500).ConfigureAwait(false);
+
+        for (var i = 1; i < quests.Count; i++)
+        {
+            if (quests[i].Kills.Select(k => k.Monster).SequenceEqual(quests[i - 1].Kills.Select(k => k.Monster)))
+            {
+                Assert.That(quests[i].Kills[0].Count - quests[i - 1].Kills[0].Count, Is.GreaterThanOrEqualTo(25), quests[i].Id);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Every monster of the quest maps is asked for at least once.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EveryMonsterOfTheQuestMapsHasAQuestAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X500).ConfigureAwait(false);
+
+        var maps = quests.SelectMany(q => q.Kills).Select(k => k.MapName).ToHashSet();
+        var asked = quests.SelectMany(q => q.Kills).Select(k => k.Monster).ToHashSet();
+        var monsters = catalog.Monsters.ToDictionary(m => m.Number);
+        var missing = catalog.Spawns
+            .Where(s => monsters.TryGetValue(s.Monster, out var m) && m.Level > 0 && m.Health > 0)
+            .GroupBy(s => s.Monster)
+            .Where(g => !asked.Contains(g.Key) && g.All(s => maps.Contains(s.MapName)))
+            .Select(g => monsters[g.Key].Name)
+            .ToList();
+        Assert.That(missing, Is.Empty);
+    }
+
+    /// <summary>
+    /// The x5 server asks for twice the kills of the x500 server.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task X5NeedsTwiceTheKillsAsync()
+    {
+        var x5 = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+        var x500 = await GenerateAsync(ServerProfile.X500).ConfigureAwait(false);
+
+        Assert.That(x5.SelectMany(q => q.Kills).Select(k => k.Count), Is.EqualTo(x500.SelectMany(q => q.Kills).Select(k => k.Count * 2)));
     }
 
     private static async Task<IReadOnlyList<QuestSpec>> GenerateAsync(ServerProfile server)

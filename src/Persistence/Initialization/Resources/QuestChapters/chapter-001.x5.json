@@ -14,7 +14,7 @@
     "Kills": [
       {
         "Monster": 24,
-        "Count": 36,
+        "Count": 100,
         "MapName": "Devias"
       }
     ],
@@ -49,7 +49,7 @@
     "Kills": [
       {
         "Monster": 24,
-        "Count": 37,
+        "Count": 150,
         "MapName": "Devias"
       }
     ],
@@ -70,12 +70,12 @@
     ]
   },
   {
-    "Id": "c001-collection-01",
+    "Id": "c001-hunting-02",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 7,
-    "Title": "Slay: Ice Monster",
+    "Title": "Hunt: Ice Monster",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -84,12 +84,7 @@
     "Kills": [
       {
         "Monster": 22,
-        "Count": 18,
-        "MapName": "Devias"
-      },
-      {
-        "Monster": 23,
-        "Count": 19,
+        "Count": 150,
         "MapName": "Devias"
       }
     ],
@@ -110,12 +105,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-02",
+    "Id": "c001-hunting-03",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 10,
-    "Title": "Hunt: Ice Monster",
+    "Title": "Hunt: Ice Monster II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -124,7 +119,7 @@
     "Kills": [
       {
         "Monster": 22,
-        "Count": 38,
+        "Count": 200,
         "MapName": "Devias"
       }
     ],
@@ -145,12 +140,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-01",
+    "Id": "c001-hunting-04",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 13,
-    "Title": "Trial: Hommerd",
+    "Title": "Hunt: Hommerd",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -159,7 +154,7 @@
     "Kills": [
       {
         "Monster": 23,
-        "Count": 57,
+        "Count": 150,
         "MapName": "Devias"
       }
     ],
@@ -180,7 +175,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-03",
+    "Id": "c001-hunting-05",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -194,7 +189,7 @@
     "Kills": [
       {
         "Monster": 21,
-        "Count": 38,
+        "Count": 150,
         "MapName": "Devias"
       }
     ],
@@ -215,7 +210,7 @@
     ]
   },
   {
-    "Id": "c001-collection-02",
+    "Id": "c001-collection-01",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
@@ -229,12 +224,12 @@
     "Kills": [
       {
         "Monster": 21,
-        "Count": 19,
+        "Count": 100,
         "MapName": "Devias"
       },
       {
-        "Monster": 20,
-        "Count": 20,
+        "Monster": 19,
+        "Count": 100,
         "MapName": "Devias"
       }
     ],
@@ -255,12 +250,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-04",
+    "Id": "c001-hunting-06",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 22,
-    "Title": "Hunt: Elite Yeti",
+    "Title": "Hunt: Yeti",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -268,8 +263,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 20,
-        "Count": 39,
+        "Monster": 19,
+        "Count": 300,
         "MapName": "Devias"
       }
     ],
@@ -290,7 +285,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-02",
+    "Id": "c001-challenge-01",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -304,7 +299,7 @@
     "Kills": [
       {
         "Monster": 20,
-        "Count": 59,
+        "Count": 600,
         "MapName": "Devias"
       }
     ],
@@ -321,11 +316,23 @@
         "Value": 4700,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-05",
+    "Id": "c001-hunting-07",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -339,7 +346,7 @@
     "Kills": [
       {
         "Monster": 25,
-        "Count": 40,
+        "Count": 100,
         "MapName": "Devias"
       }
     ],
@@ -374,7 +381,7 @@
     "Kills": [
       {
         "Monster": 14,
-        "Count": 40,
+        "Count": 100,
         "MapName": "Dungeon"
       }
     ],
@@ -395,7 +402,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-06",
+    "Id": "c001-hunting-08",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -409,7 +416,7 @@
     "Kills": [
       {
         "Monster": 12,
-        "Count": 40,
+        "Count": 150,
         "MapName": "Dungeon"
       }
     ],
@@ -430,12 +437,12 @@
     ]
   },
   {
-    "Id": "c001-collection-03",
+    "Id": "c001-hunting-09",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 37,
-    "Title": "Slay: Cyclops",
+    "Title": "Hunt: Cyclops",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -444,12 +451,7 @@
     "Kills": [
       {
         "Monster": 17,
-        "Count": 20,
-        "MapName": "Dungeon"
-      },
-      {
-        "Monster": 11,
-        "Count": 21,
+        "Count": 150,
         "MapName": "Dungeon"
       }
     ],
@@ -470,12 +472,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-07",
+    "Id": "c001-collection-02",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 40,
-    "Title": "Hunt: Skeleton Archer",
+    "Title": "Slay: Ghost",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -483,8 +485,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
+        "Monster": 11,
+        "Count": 200,
+        "MapName": "Dungeon"
+      },
+      {
         "Monster": 15,
-        "Count": 41,
+        "Count": 200,
         "MapName": "Dungeon"
       }
     ],
@@ -505,12 +512,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-03",
+    "Id": "c001-collection-03",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "collection",
     "Group": 100,
     "Number": 43,
-    "Title": "Trial: Hell Hound",
+    "Title": "Slay: Hell Hound",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -519,7 +526,12 @@
     "Kills": [
       {
         "Monster": 5,
-        "Count": 62,
+        "Count": 150,
+        "MapName": "Dungeon"
+      },
+      {
+        "Monster": 13,
+        "Count": 150,
         "MapName": "Dungeon"
       }
     ],
@@ -540,12 +552,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-08",
+    "Id": "c001-collection-04",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 46,
-    "Title": "Hunt: Hell Spider",
+    "Title": "Slay: Elite Skeleton",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -553,8 +565,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 13,
-        "Count": 42,
+        "Monster": 16,
+        "Count": 150,
+        "MapName": "Dungeon"
+      },
+      {
+        "Monster": 9,
+        "Count": 150,
         "MapName": "Dungeon"
       }
     ],
@@ -575,12 +592,12 @@
     ]
   },
   {
-    "Id": "c001-collection-04",
+    "Id": "c001-collection-05",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
     "Number": 49,
-    "Title": "Slay: Elite Skeleton",
+    "Title": "Slay: Thunder Lich",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -588,13 +605,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 16,
-        "Count": 21,
+        "Monster": 9,
+        "Count": 100,
         "MapName": "Dungeon"
       },
       {
-        "Monster": 9,
-        "Count": 21,
+        "Monster": 8,
+        "Count": 100,
         "MapName": "Dungeon"
       }
     ],
@@ -615,7 +632,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-09",
+    "Id": "c001-hunting-10",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -629,7 +646,7 @@
     "Kills": [
       {
         "Monster": 8,
-        "Count": 42,
+        "Count": 300,
         "MapName": "Dungeon"
       }
     ],
@@ -650,7 +667,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-04",
+    "Id": "c001-challenge-02",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -664,7 +681,7 @@
     "Kills": [
       {
         "Monster": 10,
-        "Count": 64,
+        "Count": 600,
         "MapName": "Dungeon"
       }
     ],
@@ -681,11 +698,17 @@
         "Value": 22400,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-10",
+    "Id": "c001-hunting-11",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -699,7 +722,7 @@
     "Kills": [
       {
         "Monster": 18,
-        "Count": 43,
+        "Count": 100,
         "MapName": "Dungeon"
       }
     ],
@@ -734,7 +757,7 @@
     "Kills": [
       {
         "Monster": 45,
-        "Count": 43,
+        "Count": 100,
         "MapName": "Atlans"
       }
     ],
@@ -755,7 +778,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-11",
+    "Id": "c001-hunting-12",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -769,7 +792,7 @@
     "Kills": [
       {
         "Monster": 45,
-        "Count": 44,
+        "Count": 150,
         "MapName": "Atlans"
       }
     ],
@@ -786,22 +809,16 @@
         "Value": 30200,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-collection-05",
+    "Id": "c001-hunting-13",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 67,
-    "Title": "Slay: Vepar",
+    "Title": "Hunt: Vepar",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -810,12 +827,7 @@
     "Kills": [
       {
         "Monster": 46,
-        "Count": 22,
-        "MapName": "Atlans"
-      },
-      {
-        "Monster": 47,
-        "Count": 22,
+        "Count": 150,
         "MapName": "Atlans"
       }
     ],
@@ -836,12 +848,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-12",
+    "Id": "c001-hunting-14",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 70,
-    "Title": "Hunt: Valkyrie",
+    "Title": "Hunt: Vepar II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -849,8 +861,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 47,
-        "Count": 44,
+        "Monster": 46,
+        "Count": 200,
         "MapName": "Atlans"
       }
     ],
@@ -871,12 +883,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-05",
+    "Id": "c001-hunting-15",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 73,
-    "Title": "Trial: Valkyrie",
+    "Title": "Hunt: Valkyrie",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -885,7 +897,7 @@
     "Kills": [
       {
         "Monster": 47,
-        "Count": 67,
+        "Count": 150,
         "MapName": "Atlans"
       }
     ],
@@ -906,7 +918,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-13",
+    "Id": "c001-hunting-16",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -920,7 +932,7 @@
     "Kills": [
       {
         "Monster": 51,
-        "Count": 45,
+        "Count": 150,
         "MapName": "Atlans"
       }
     ],
@@ -946,7 +958,7 @@
     "Chain": "collection",
     "Group": 100,
     "Number": 79,
-    "Title": "Slay: Silver Valkyrie",
+    "Title": "Slay: Great Bahamut",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -954,13 +966,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 52,
-        "Count": 22,
+        "Monster": 51,
+        "Count": 100,
         "MapName": "Atlans"
       },
       {
-        "Monster": 48,
-        "Count": 23,
+        "Monster": 52,
+        "Count": 100,
         "MapName": "Atlans"
       }
     ],
@@ -981,7 +993,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-14",
+    "Id": "c001-hunting-17",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -995,7 +1007,7 @@
     "Kills": [
       {
         "Monster": 52,
-        "Count": 46,
+        "Count": 300,
         "MapName": "Atlans"
       }
     ],
@@ -1016,7 +1028,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-06",
+    "Id": "c001-challenge-03",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -1030,7 +1042,7 @@
     "Kills": [
       {
         "Monster": 48,
-        "Count": 69,
+        "Count": 600,
         "MapName": "Atlans"
       }
     ],
@@ -1047,11 +1059,23 @@
         "Value": 53000,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-15",
+    "Id": "c001-hunting-18",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1065,7 +1089,7 @@
     "Kills": [
       {
         "Monster": 49,
-        "Count": 47,
+        "Count": 100,
         "MapName": "Atlans"
       }
     ],
@@ -1100,7 +1124,7 @@
     "Kills": [
       {
         "Monster": 36,
-        "Count": 47,
+        "Count": 100,
         "MapName": "Lost Tower"
       }
     ],
@@ -1117,23 +1141,11 @@
         "Value": 60800,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfBless",
-        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-16",
+    "Id": "c001-hunting-19",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1147,7 +1159,7 @@
     "Kills": [
       {
         "Monster": 36,
-        "Count": 47,
+        "Count": 150,
         "MapName": "Lost Tower"
       }
     ],
@@ -1168,12 +1180,12 @@
     ]
   },
   {
-    "Id": "c001-collection-07",
+    "Id": "c001-hunting-20",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 97,
-    "Title": "Slay: Poison Shadow",
+    "Title": "Hunt: Poison Shadow",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1182,12 +1194,7 @@
     "Kills": [
       {
         "Monster": 39,
-        "Count": 24,
-        "MapName": "Lost Tower"
-      },
-      {
-        "Monster": 34,
-        "Count": 24,
+        "Count": 150,
         "MapName": "Lost Tower"
       }
     ],
@@ -1208,7 +1215,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-17",
+    "Id": "c001-hunting-21",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1222,7 +1229,7 @@
     "Kills": [
       {
         "Monster": 34,
-        "Count": 48,
+        "Count": 200,
         "MapName": "Lost Tower"
       }
     ],
@@ -1243,12 +1250,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-07",
+    "Id": "c001-hunting-22",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 103,
-    "Title": "Trial: Death Cow",
+    "Title": "Hunt: Death Cow",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1257,7 +1264,7 @@
     "Kills": [
       {
         "Monster": 41,
-        "Count": 72,
+        "Count": 150,
         "MapName": "Lost Tower"
       }
     ],
@@ -1274,17 +1281,11 @@
         "Value": 77700,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-18",
+    "Id": "c001-hunting-23",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1298,7 +1299,7 @@
     "Kills": [
       {
         "Monster": 37,
-        "Count": 49,
+        "Count": 150,
         "MapName": "Lost Tower"
       }
     ],
@@ -1319,7 +1320,7 @@
     ]
   },
   {
-    "Id": "c001-collection-08",
+    "Id": "c001-collection-07",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
@@ -1333,12 +1334,12 @@
     "Kills": [
       {
         "Monster": 37,
-        "Count": 24,
+        "Count": 100,
         "MapName": "Lost Tower"
       },
       {
         "Monster": 40,
-        "Count": 25,
+        "Count": 100,
         "MapName": "Lost Tower"
       }
     ],
@@ -1359,7 +1360,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-19",
+    "Id": "c001-hunting-24",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1373,7 +1374,7 @@
     "Kills": [
       {
         "Monster": 40,
-        "Count": 49,
+        "Count": 300,
         "MapName": "Lost Tower"
       }
     ],
@@ -1394,7 +1395,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-08",
+    "Id": "c001-challenge-04",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -1408,7 +1409,7 @@
     "Kills": [
       {
         "Monster": 35,
-        "Count": 74,
+        "Count": 600,
         "MapName": "Lost Tower"
       }
     ],
@@ -1425,11 +1426,17 @@
         "Value": 96800,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-20",
+    "Id": "c001-hunting-25",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1443,7 +1450,7 @@
     "Kills": [
       {
         "Monster": 38,
-        "Count": 50,
+        "Count": 100,
         "MapName": "Lost Tower"
       }
     ],
@@ -1478,7 +1485,7 @@
     "Kills": [
       {
         "Monster": 62,
-        "Count": 12,
+        "Count": 100,
         "MapName": "Tarkan"
       }
     ],
@@ -1499,7 +1506,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-21",
+    "Id": "c001-hunting-26",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1513,7 +1520,7 @@
     "Kills": [
       {
         "Monster": 62,
-        "Count": 51,
+        "Count": 150,
         "MapName": "Tarkan"
       }
     ],
@@ -1534,12 +1541,12 @@
     ]
   },
   {
-    "Id": "c001-collection-09",
+    "Id": "c001-hunting-27",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 127,
-    "Title": "Slay: Bloody Wolf",
+    "Title": "Hunt: Bloody Wolf",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1548,12 +1555,7 @@
     "Kills": [
       {
         "Monster": 60,
-        "Count": 25,
-        "MapName": "Tarkan"
-      },
-      {
-        "Monster": 57,
-        "Count": 26,
+        "Count": 150,
         "MapName": "Tarkan"
       }
     ],
@@ -1570,22 +1572,16 @@
         "Value": 118000,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-22",
+    "Id": "c001-hunting-28",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 130,
-    "Title": "Hunt: Iron Wheel",
+    "Title": "Hunt: Bloody Wolf II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1593,8 +1589,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 57,
-        "Count": 51,
+        "Monster": 60,
+        "Count": 200,
         "MapName": "Tarkan"
       }
     ],
@@ -1615,12 +1611,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-09",
+    "Id": "c001-hunting-29",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 133,
-    "Title": "Trial: Iron Wheel",
+    "Title": "Hunt: Iron Wheel",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1629,7 +1625,7 @@
     "Kills": [
       {
         "Monster": 57,
-        "Count": 77,
+        "Count": 150,
         "MapName": "Tarkan"
       }
     ],
@@ -1650,7 +1646,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-23",
+    "Id": "c001-hunting-30",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1664,7 +1660,7 @@
     "Kills": [
       {
         "Monster": 58,
-        "Count": 52,
+        "Count": 150,
         "MapName": "Tarkan"
       }
     ],
@@ -1685,12 +1681,12 @@
     ]
   },
   {
-    "Id": "c001-collection-10",
+    "Id": "c001-collection-08",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
     "Number": 139,
-    "Title": "Slay: Beam Knight",
+    "Title": "Slay: Tantallos",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1698,13 +1694,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 61,
-        "Count": 26,
+        "Monster": 58,
+        "Count": 100,
         "MapName": "Tarkan"
       },
       {
-        "Monster": 59,
-        "Count": 26,
+        "Monster": 61,
+        "Count": 100,
         "MapName": "Tarkan"
       }
     ],
@@ -1725,7 +1721,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-24",
+    "Id": "c001-hunting-31",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1739,7 +1735,7 @@
     "Kills": [
       {
         "Monster": 61,
-        "Count": 53,
+        "Count": 300,
         "MapName": "Tarkan"
       }
     ],
@@ -1760,7 +1756,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-10",
+    "Id": "c001-challenge-05",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -1774,7 +1770,7 @@
     "Kills": [
       {
         "Monster": 59,
-        "Count": 79,
+        "Count": 600,
         "MapName": "Tarkan"
       }
     ],
@@ -1791,11 +1787,23 @@
         "Value": 153600,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 2,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-25",
+    "Id": "c001-hunting-32",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1809,7 +1817,7 @@
     "Kills": [
       {
         "Monster": 63,
-        "Count": 53,
+        "Count": 100,
         "MapName": "Tarkan"
       }
     ],
@@ -1844,7 +1852,7 @@
     "Kills": [
       {
         "Monster": 69,
-        "Count": 54,
+        "Count": 100,
         "MapName": "Icarus"
       }
     ],
@@ -1865,7 +1873,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-26",
+    "Id": "c001-hunting-33",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1879,7 +1887,7 @@
     "Kills": [
       {
         "Monster": 69,
-        "Count": 54,
+        "Count": 150,
         "MapName": "Icarus"
       }
     ],
@@ -1900,12 +1908,12 @@
     ]
   },
   {
-    "Id": "c001-collection-11",
+    "Id": "c001-hunting-34",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 157,
-    "Title": "Slay: Mega Crust",
+    "Title": "Hunt: Mega Crust",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1914,12 +1922,7 @@
     "Kills": [
       {
         "Monster": 71,
-        "Count": 27,
-        "MapName": "Icarus"
-      },
-      {
-        "Monster": 70,
-        "Count": 27,
+        "Count": 150,
         "MapName": "Icarus"
       }
     ],
@@ -1940,7 +1943,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-27",
+    "Id": "c001-hunting-35",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -1954,7 +1957,7 @@
     "Kills": [
       {
         "Monster": 70,
-        "Count": 55,
+        "Count": 200,
         "MapName": "Icarus"
       }
     ],
@@ -1975,12 +1978,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-11",
+    "Id": "c001-hunting-36",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 163,
-    "Title": "Trial: Drakan",
+    "Title": "Hunt: Drakan",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -1989,7 +1992,7 @@
     "Kills": [
       {
         "Monster": 73,
-        "Count": 82,
+        "Count": 150,
         "MapName": "Icarus"
       }
     ],
@@ -2010,7 +2013,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-28",
+    "Id": "c001-hunting-37",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2024,7 +2027,7 @@
     "Kills": [
       {
         "Monster": 74,
-        "Count": 55,
+        "Count": 150,
         "MapName": "Icarus"
       }
     ],
@@ -2045,7 +2048,7 @@
     ]
   },
   {
-    "Id": "c001-collection-12",
+    "Id": "c001-collection-09",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
@@ -2059,12 +2062,12 @@
     "Kills": [
       {
         "Monster": 74,
-        "Count": 28,
+        "Count": 100,
         "MapName": "Icarus"
       },
       {
         "Monster": 72,
-        "Count": 28,
+        "Count": 100,
         "MapName": "Icarus"
       }
     ],
@@ -2085,7 +2088,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-29",
+    "Id": "c001-hunting-38",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2099,7 +2102,7 @@
     "Kills": [
       {
         "Monster": 72,
-        "Count": 56,
+        "Count": 300,
         "MapName": "Icarus"
       }
     ],
@@ -2120,7 +2123,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-12",
+    "Id": "c001-challenge-06",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -2134,7 +2137,7 @@
     "Kills": [
       {
         "Monster": 75,
-        "Count": 85,
+        "Count": 600,
         "MapName": "Icarus"
       }
     ],
@@ -2151,11 +2154,17 @@
         "Value": 223500,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-30",
+    "Id": "c001-hunting-39",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2169,7 +2178,7 @@
     "Kills": [
       {
         "Monster": 77,
-        "Count": 57,
+        "Count": 100,
         "MapName": "Icarus"
       }
     ],
@@ -2204,7 +2213,7 @@
     "Kills": [
       {
         "Monster": 308,
-        "Count": 57,
+        "Count": 100,
         "MapName": "Aida"
       }
     ],
@@ -2225,7 +2234,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-31",
+    "Id": "c001-hunting-40",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2239,7 +2248,7 @@
     "Kills": [
       {
         "Monster": 307,
-        "Count": 58,
+        "Count": 150,
         "MapName": "Aida"
       }
     ],
@@ -2260,12 +2269,12 @@
     ]
   },
   {
-    "Id": "c001-collection-13",
+    "Id": "c001-hunting-41",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 187,
-    "Title": "Slay: Death Rider",
+    "Title": "Hunt: Death Rider",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2274,12 +2283,7 @@
     "Kills": [
       {
         "Monster": 306,
-        "Count": 29,
-        "MapName": "Aida"
-      },
-      {
-        "Monster": 305,
-        "Count": 29,
+        "Count": 150,
         "MapName": "Aida"
       }
     ],
@@ -2300,7 +2304,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-32",
+    "Id": "c001-hunting-42",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2314,7 +2318,7 @@
     "Kills": [
       {
         "Monster": 305,
-        "Count": 58,
+        "Count": 200,
         "MapName": "Aida"
       }
     ],
@@ -2331,22 +2335,16 @@
         "Value": 263300,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-challenge-13",
+    "Id": "c001-hunting-43",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 193,
-    "Title": "Trial: Witch Queen",
+    "Title": "Hunt: Witch Queen",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2355,7 +2353,7 @@
     "Kills": [
       {
         "Monster": 304,
-        "Count": 88,
+        "Count": 150,
         "MapName": "Aida"
       }
     ],
@@ -2376,12 +2374,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-33",
+    "Id": "c001-collection-10",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 196,
-    "Title": "Hunt: Hell Maine",
+    "Title": "Slay: Hell Maine",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2390,7 +2388,12 @@
     "Kills": [
       {
         "Monster": 309,
-        "Count": 59,
+        "Count": 150,
+        "MapName": "Aida"
+      },
+      {
+        "Monster": 550,
+        "Count": 150,
         "MapName": "Aida"
       }
     ],
@@ -2411,7 +2414,7 @@
     ]
   },
   {
-    "Id": "c001-collection-14",
+    "Id": "c001-collection-11",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
@@ -2425,12 +2428,12 @@
     "Kills": [
       {
         "Monster": 550,
-        "Count": 29,
+        "Count": 100,
         "MapName": "Aida"
       },
       {
         "Monster": 552,
-        "Count": 30,
+        "Count": 100,
         "MapName": "Aida"
       }
     ],
@@ -2451,7 +2454,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-34",
+    "Id": "c001-hunting-44",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2465,7 +2468,7 @@
     "Kills": [
       {
         "Monster": 552,
-        "Count": 60,
+        "Count": 300,
         "MapName": "Aida"
       }
     ],
@@ -2486,7 +2489,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-14",
+    "Id": "c001-challenge-07",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -2500,7 +2503,7 @@
     "Kills": [
       {
         "Monster": 549,
-        "Count": 90,
+        "Count": 600,
         "MapName": "Aida"
       }
     ],
@@ -2517,11 +2520,17 @@
         "Value": 306400,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-35",
+    "Id": "c001-hunting-45",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2535,7 +2544,7 @@
     "Kills": [
       {
         "Monster": 551,
-        "Count": 60,
+        "Count": 100,
         "MapName": "Aida"
       }
     ],
@@ -2570,7 +2579,7 @@
     "Kills": [
       {
         "Monster": 351,
-        "Count": 61,
+        "Count": 100,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2591,7 +2600,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-36",
+    "Id": "c001-hunting-46",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2605,7 +2614,7 @@
     "Kills": [
       {
         "Monster": 352,
-        "Count": 61,
+        "Count": 150,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2626,12 +2635,12 @@
     ]
   },
   {
-    "Id": "c001-collection-15",
+    "Id": "c001-hunting-47",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 217,
-    "Title": "Slay: Satyros",
+    "Title": "Hunt: Satyros",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2640,12 +2649,7 @@
     "Kills": [
       {
         "Monster": 353,
-        "Count": 30,
-        "MapName": "Kanturu_I"
-      },
-      {
-        "Monster": 354,
-        "Count": 31,
+        "Count": 150,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2666,12 +2670,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-37",
+    "Id": "c001-collection-12",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 220,
-    "Title": "Hunt: Kentauros",
+    "Title": "Slay: Blade Hunter",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2679,8 +2683,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
+        "Monster": 354,
+        "Count": 200,
+        "MapName": "Kanturu_I"
+      },
+      {
         "Monster": 355,
-        "Count": 62,
+        "Count": 200,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2701,12 +2710,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-15",
+    "Id": "c001-collection-13",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "collection",
     "Group": 100,
     "Number": 223,
-    "Title": "Trial: Gigantis",
+    "Title": "Slay: Gigantis",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2715,7 +2724,12 @@
     "Kills": [
       {
         "Monster": 356,
-        "Count": 93,
+        "Count": 150,
+        "MapName": "Kanturu_I"
+      },
+      {
+        "Monster": 350,
+        "Count": 150,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2736,12 +2750,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-38",
+    "Id": "c001-collection-14",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 226,
-    "Title": "Hunt: Berserker",
+    "Title": "Slay: Genocider",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2749,8 +2763,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 350,
-        "Count": 62,
+        "Monster": 357,
+        "Count": 150,
+        "MapName": "Kanturu_I"
+      },
+      {
+        "Monster": 553,
+        "Count": 150,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2771,12 +2790,12 @@
     ]
   },
   {
-    "Id": "c001-collection-16",
+    "Id": "c001-collection-15",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
     "Number": 229,
-    "Title": "Slay: Genocider",
+    "Title": "Slay: Berserker Warrior",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -2784,13 +2803,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 357,
-        "Count": 31,
+        "Monster": 553,
+        "Count": 100,
         "MapName": "Kanturu_I"
       },
       {
-        "Monster": 553,
-        "Count": 32,
+        "Monster": 554,
+        "Count": 100,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2811,7 +2830,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-39",
+    "Id": "c001-hunting-48",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2825,7 +2844,7 @@
     "Kills": [
       {
         "Monster": 554,
-        "Count": 63,
+        "Count": 300,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2846,7 +2865,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-16",
+    "Id": "c001-challenge-08",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -2860,7 +2879,7 @@
     "Kills": [
       {
         "Monster": 555,
-        "Count": 95,
+        "Count": 600,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2877,11 +2896,17 @@
         "Value": 402400,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
       }
     ]
   },
   {
-    "Id": "c001-hunting-40",
+    "Id": "c001-hunting-49",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2895,7 +2920,7 @@
     "Kills": [
       {
         "Monster": 556,
-        "Count": 64,
+        "Count": 100,
         "MapName": "Kanturu_I"
       }
     ],
@@ -2930,7 +2955,7 @@
     "Kills": [
       {
         "Monster": 441,
-        "Count": 64,
+        "Count": 100,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -2947,23 +2972,11 @@
         "Value": 423200,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 100,
-        "ItemKey": null,
-        "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfSoul",
-        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-41",
+    "Id": "c001-hunting-50",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -2977,7 +2990,7 @@
     "Kills": [
       {
         "Monster": 442,
-        "Count": 64,
+        "Count": 150,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -2998,12 +3011,12 @@
     ]
   },
   {
-    "Id": "c001-collection-17",
+    "Id": "c001-hunting-51",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 247,
-    "Title": "Slay: Thunder Napin",
+    "Title": "Hunt: Thunder Napin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3012,12 +3025,7 @@
     "Kills": [
       {
         "Monster": 447,
-        "Count": 32,
-        "MapName": "Swamp Of Calmness"
-      },
-      {
-        "Monster": 444,
-        "Count": 33,
+        "Count": 150,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3038,12 +3046,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-42",
+    "Id": "c001-collection-16",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 250,
-    "Title": "Hunt: Shadow Knight",
+    "Title": "Slay: Shadow Pawn",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3051,8 +3059,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
+        "Monster": 444,
+        "Count": 200,
+        "MapName": "Swamp Of Calmness"
+      },
+      {
         "Monster": 445,
-        "Count": 65,
+        "Count": 200,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3073,12 +3086,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-17",
+    "Id": "c001-collection-17",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "collection",
     "Group": 100,
     "Number": 253,
-    "Title": "Trial: Sapi-Tres",
+    "Title": "Slay: Sapi-Tres",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3087,7 +3100,12 @@
     "Kills": [
       {
         "Monster": 443,
-        "Count": 98,
+        "Count": 150,
+        "MapName": "Swamp Of Calmness"
+      },
+      {
+        "Monster": 446,
+        "Count": 150,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3108,12 +3126,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-43",
+    "Id": "c001-collection-18",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 256,
-    "Title": "Hunt: Shadow Look",
+    "Title": "Slay: Ghost Napin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3121,8 +3139,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 446,
-        "Count": 66,
+        "Monster": 448,
+        "Count": 150,
+        "MapName": "Swamp Of Calmness"
+      },
+      {
+        "Monster": 449,
+        "Count": 150,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3143,12 +3166,12 @@
     ]
   },
   {
-    "Id": "c001-collection-18",
+    "Id": "c001-collection-19",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
     "Number": 259,
-    "Title": "Slay: Ghost Napin",
+    "Title": "Slay: Blaze Napin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3156,13 +3179,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 448,
-        "Count": 33,
+        "Monster": 449,
+        "Count": 100,
         "MapName": "Swamp Of Calmness"
       },
       {
-        "Monster": 449,
-        "Count": 33,
+        "Monster": 557,
+        "Count": 100,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3183,7 +3206,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-44",
+    "Id": "c001-hunting-52",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -3197,7 +3220,7 @@
     "Kills": [
       {
         "Monster": 557,
-        "Count": 67,
+        "Count": 300,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3218,7 +3241,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-18",
+    "Id": "c001-challenge-09",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -3232,7 +3255,7 @@
     "Kills": [
       {
         "Monster": 558,
-        "Count": 100,
+        "Count": 600,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3249,6 +3272,12 @@
         "Value": 511500,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
       }
     ]
   },
@@ -3267,7 +3296,7 @@
     "Kills": [
       {
         "Monster": 559,
-        "Count": 16,
+        "Count": 100,
         "MapName": "Swamp Of Calmness"
       }
     ],
@@ -3302,7 +3331,7 @@
     "Kills": [
       {
         "Monster": 569,
-        "Count": 68,
+        "Count": 100,
         "MapName": "Karutan 1"
       }
     ],
@@ -3323,7 +3352,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-45",
+    "Id": "c001-hunting-53",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -3337,7 +3366,7 @@
     "Kills": [
       {
         "Monster": 569,
-        "Count": 68,
+        "Count": 200,
         "MapName": "Karutan 1"
       }
     ],
@@ -3358,12 +3387,12 @@
     ]
   },
   {
-    "Id": "c001-collection-19",
+    "Id": "c001-hunting-54",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 277,
-    "Title": "Slay: Venomous Chain Scorpion",
+    "Title": "Venomous Chain Scorpion II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3372,12 +3401,7 @@
     "Kills": [
       {
         "Monster": 569,
-        "Count": 34,
-        "MapName": "Karutan 1"
-      },
-      {
-        "Monster": 570,
-        "Count": 34,
+        "Count": 300,
         "MapName": "Karutan 1"
       }
     ],
@@ -3394,23 +3418,11 @@
         "Value": 558800,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 50,
-        "ItemKey": null,
-        "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfSoul",
-        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-hunting-46",
+    "Id": "c001-hunting-55",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -3424,7 +3436,7 @@
     "Kills": [
       {
         "Monster": 570,
-        "Count": 69,
+        "Count": 100,
         "MapName": "Karutan 1"
       }
     ],
@@ -3445,12 +3457,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-19",
+    "Id": "c001-hunting-56",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 283,
-    "Title": "Trial: Bone Scorpion",
+    "Title": "Hunt: Bone Scorpion II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3459,7 +3471,7 @@
     "Kills": [
       {
         "Monster": 570,
-        "Count": 103,
+        "Count": 200,
         "MapName": "Karutan 1"
       }
     ],
@@ -3480,7 +3492,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-47",
+    "Id": "c001-hunting-57",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -3494,7 +3506,7 @@
     "Kills": [
       {
         "Monster": 573,
-        "Count": 69,
+        "Count": 100,
         "MapName": "Karutan 1"
       }
     ],
@@ -3515,12 +3527,12 @@
     ]
   },
   {
-    "Id": "c001-collection-20",
+    "Id": "c001-hunting-58",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 289,
-    "Title": "Slay: Crypta",
+    "Title": "Hunt: Crypta II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3529,12 +3541,7 @@
     "Kills": [
       {
         "Monster": 573,
-        "Count": 35,
-        "MapName": "Karutan 1"
-      },
-      {
-        "Monster": 574,
-        "Count": 35,
+        "Count": 200,
         "MapName": "Karutan 1"
       }
     ],
@@ -3555,12 +3562,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-48",
+    "Id": "c001-hunting-59",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 292,
-    "Title": "Hunt: Crypta II",
+    "Title": "Hunt: Crypta III",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3569,7 +3576,7 @@
     "Kills": [
       {
         "Monster": 573,
-        "Count": 70,
+        "Count": 300,
         "MapName": "Karutan 1"
       }
     ],
@@ -3590,7 +3597,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-20",
+    "Id": "c001-challenge-10",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -3604,7 +3611,7 @@
     "Kills": [
       {
         "Monster": 574,
-        "Count": 105,
+        "Count": 100,
         "MapName": "Karutan 1"
       }
     ],
@@ -3627,12 +3634,6 @@
         "Value": 50,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfChaos",
-        "OncePerAccount": true
       }
     ]
   },
@@ -3651,7 +3652,7 @@
     "Kills": [
       {
         "Monster": 574,
-        "Count": 71,
+        "Count": 200,
         "MapName": "Karutan 1"
       }
     ],
@@ -3686,7 +3687,7 @@
     "Kills": [
       {
         "Monster": 480,
-        "Count": 71,
+        "Count": 100,
         "MapName": "Vulcanus"
       }
     ],
@@ -3707,7 +3708,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-49",
+    "Id": "c001-hunting-60",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -3721,7 +3722,7 @@
     "Kills": [
       {
         "Monster": 482,
-        "Count": 71,
+        "Count": 150,
         "MapName": "Vulcanus"
       }
     ],
@@ -3742,12 +3743,12 @@
     ]
   },
   {
-    "Id": "c001-collection-21",
+    "Id": "c001-hunting-61",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 307,
-    "Title": "Slay: Ash Slaughterer",
+    "Title": "Hunt: Ash Slaughterer",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3756,12 +3757,7 @@
     "Kills": [
       {
         "Monster": 484,
-        "Count": 36,
-        "MapName": "Vulcanus"
-      },
-      {
-        "Monster": 486,
-        "Count": 36,
+        "Count": 150,
         "MapName": "Vulcanus"
       }
     ],
@@ -3782,12 +3778,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-50",
+    "Id": "c001-collection-20",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 310,
-    "Title": "Hunt: Cruel Blood Assassin",
+    "Title": "Slay: Blood Assassin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3795,8 +3791,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
+        "Monster": 486,
+        "Count": 200,
+        "MapName": "Vulcanus"
+      },
+      {
         "Monster": 487,
-        "Count": 72,
+        "Count": 200,
         "MapName": "Vulcanus"
       }
     ],
@@ -3817,12 +3818,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-21",
+    "Id": "c001-collection-21",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "collection",
     "Group": 100,
     "Number": 313,
-    "Title": "Trial: Burning Lava Giant",
+    "Title": "Slay: Burning Lava Giant",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3831,7 +3832,12 @@
     "Kills": [
       {
         "Monster": 489,
-        "Count": 108,
+        "Count": 150,
+        "MapName": "Vulcanus"
+      },
+      {
+        "Monster": 490,
+        "Count": 150,
         "MapName": "Vulcanus"
       }
     ],
@@ -3852,12 +3858,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-51",
+    "Id": "c001-collection-22",
     "Chapter": 1,
-    "Chain": "hunting",
+    "Chain": "collection",
     "Group": 100,
     "Number": 316,
-    "Title": "Hunt: Ruthless Lava Giant",
+    "Title": "Slay: Resurrected Gladiator",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3865,8 +3871,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 490,
-        "Count": 73,
+        "Monster": 483,
+        "Count": 150,
+        "MapName": "Vulcanus"
+      },
+      {
+        "Monster": 485,
+        "Count": 150,
         "MapName": "Vulcanus"
       }
     ],
@@ -3887,12 +3898,12 @@
     ]
   },
   {
-    "Id": "c001-collection-22",
+    "Id": "c001-collection-23",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
     "Number": 319,
-    "Title": "Slay: Resurrected Gladiator",
+    "Title": "Slay: Ash Slaughterer",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3900,13 +3911,13 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 483,
-        "Count": 36,
+        "Monster": 485,
+        "Count": 100,
         "MapName": "Vulcanus"
       },
       {
-        "Monster": 485,
-        "Count": 37,
+        "Monster": 488,
+        "Count": 100,
         "MapName": "Vulcanus"
       }
     ],
@@ -3927,12 +3938,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-52",
+    "Id": "c001-hunting-62",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 322,
-    "Title": "Hunt: Cruel Blood Assassin II",
+    "Title": "Hunt: Cruel Blood Assassin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -3941,7 +3952,7 @@
     "Kills": [
       {
         "Monster": 488,
-        "Count": 73,
+        "Count": 300,
         "MapName": "Vulcanus"
       }
     ],
@@ -3962,7 +3973,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-22",
+    "Id": "c001-challenge-11",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -3976,7 +3987,7 @@
     "Kills": [
       {
         "Monster": 491,
-        "Count": 110,
+        "Count": 600,
         "MapName": "Vulcanus"
       }
     ],
@@ -3993,6 +4004,12 @@
         "Value": 768800,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
       }
     ]
   },
@@ -4011,7 +4028,7 @@
     "Kills": [
       {
         "Monster": 481,
-        "Count": 74,
+        "Count": 100,
         "MapName": "Vulcanus"
       }
     ],
@@ -4028,18 +4045,6 @@
         "Value": 783000,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 50,
-        "ItemKey": null,
-        "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 2,
-        "ItemKey": "JewelOfBless",
-        "OncePerAccount": true
       }
     ]
   },
@@ -4058,7 +4063,7 @@
     "Kills": [
       {
         "Monster": 571,
-        "Count": 18,
+        "Count": 100,
         "MapName": "Karutan 2"
       }
     ],
@@ -4079,7 +4084,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-53",
+    "Id": "c001-hunting-63",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -4093,7 +4098,7 @@
     "Kills": [
       {
         "Monster": 571,
-        "Count": 75,
+        "Count": 200,
         "MapName": "Karutan 2"
       }
     ],
@@ -4110,28 +4115,16 @@
         "Value": 811900,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "LevelUpPoints",
-        "Value": 25,
-        "ItemKey": null,
-        "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfBless",
-        "OncePerAccount": true
       }
     ]
   },
   {
-    "Id": "c001-collection-23",
+    "Id": "c001-hunting-64",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 337,
-    "Title": "Slay: Orcus",
+    "Title": "Hunt: Orcus II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4140,12 +4133,7 @@
     "Kills": [
       {
         "Monster": 571,
-        "Count": 37,
-        "MapName": "Karutan 2"
-      },
-      {
-        "Monster": 572,
-        "Count": 38,
+        "Count": 300,
         "MapName": "Karutan 2"
       }
     ],
@@ -4166,7 +4154,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-54",
+    "Id": "c001-hunting-65",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -4180,7 +4168,7 @@
     "Kills": [
       {
         "Monster": 572,
-        "Count": 76,
+        "Count": 100,
         "MapName": "Karutan 2"
       }
     ],
@@ -4201,12 +4189,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-23",
+    "Id": "c001-hunting-66",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 343,
-    "Title": "Trial: Gollock",
+    "Title": "Hunt: Gollock II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4215,7 +4203,7 @@
     "Kills": [
       {
         "Monster": 572,
-        "Count": 114,
+        "Count": 200,
         "MapName": "Karutan 2"
       }
     ],
@@ -4236,7 +4224,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-55",
+    "Id": "c001-hunting-67",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -4250,7 +4238,7 @@
     "Kills": [
       {
         "Monster": 575,
-        "Count": 76,
+        "Count": 100,
         "MapName": "Karutan 2"
       }
     ],
@@ -4271,12 +4259,12 @@
     ]
   },
   {
-    "Id": "c001-collection-24",
+    "Id": "c001-hunting-68",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 349,
-    "Title": "Slay: Condra",
+    "Title": "Hunt: Condra II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4285,12 +4273,7 @@
     "Kills": [
       {
         "Monster": 575,
-        "Count": 38,
-        "MapName": "Karutan 2"
-      },
-      {
-        "Monster": 576,
-        "Count": 39,
+        "Count": 200,
         "MapName": "Karutan 2"
       }
     ],
@@ -4311,12 +4294,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-56",
+    "Id": "c001-hunting-69",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 352,
-    "Title": "Hunt: Condra II",
+    "Title": "Hunt: Condra III",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4325,7 +4308,7 @@
     "Kills": [
       {
         "Monster": 575,
-        "Count": 77,
+        "Count": 300,
         "MapName": "Karutan 2"
       }
     ],
@@ -4346,7 +4329,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-24",
+    "Id": "c001-challenge-12",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -4360,7 +4343,7 @@
     "Kills": [
       {
         "Monster": 576,
-        "Count": 116,
+        "Count": 100,
         "MapName": "Karutan 2"
       }
     ],
@@ -4375,6 +4358,12 @@
       {
         "Type": "Experience",
         "Value": 917000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
         "ItemKey": null,
         "OncePerAccount": false
       }
@@ -4395,7 +4384,7 @@
     "Kills": [
       {
         "Monster": 576,
-        "Count": 78,
+        "Count": 200,
         "MapName": "Karutan 2"
       }
     ],
@@ -4430,7 +4419,7 @@
     "Kills": [
       {
         "Monster": 358,
-        "Count": 78,
+        "Count": 100,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4451,7 +4440,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-57",
+    "Id": "c001-hunting-70",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -4465,7 +4454,7 @@
     "Kills": [
       {
         "Monster": 358,
-        "Count": 78,
+        "Count": 200,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4486,12 +4475,12 @@
     ]
   },
   {
-    "Id": "c001-collection-25",
+    "Id": "c001-hunting-71",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 367,
-    "Title": "Slay: Persona",
+    "Title": "Hunt: Persona II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4500,12 +4489,7 @@
     "Kills": [
       {
         "Monster": 358,
-        "Count": 39,
-        "MapName": "Kanturu_III"
-      },
-      {
-        "Monster": 359,
-        "Count": 40,
+        "Count": 300,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4526,12 +4510,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-58",
+    "Id": "c001-hunting-72",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 370,
-    "Title": "Hunt: Persona II",
+    "Title": "Hunt: Persona III",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4540,7 +4524,7 @@
     "Kills": [
       {
         "Monster": 358,
-        "Count": 79,
+        "Count": 400,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4561,12 +4545,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-25",
+    "Id": "c001-hunting-73",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 373,
-    "Title": "Trial: Twin Tale",
+    "Title": "Hunt: Twin Tale",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4575,7 +4559,7 @@
     "Kills": [
       {
         "Monster": 359,
-        "Count": 119,
+        "Count": 100,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4596,12 +4580,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-59",
+    "Id": "c001-hunting-74",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 376,
-    "Title": "Hunt: Twin Tale",
+    "Title": "Hunt: Twin Tale II",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4610,7 +4594,7 @@
     "Kills": [
       {
         "Monster": 359,
-        "Count": 80,
+        "Count": 200,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4631,12 +4615,12 @@
     ]
   },
   {
-    "Id": "c001-collection-26",
+    "Id": "c001-hunting-75",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 379,
-    "Title": "Slay: Twin Tale",
+    "Title": "Hunt: Twin Tale III",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4645,12 +4629,7 @@
     "Kills": [
       {
         "Monster": 359,
-        "Count": 40,
-        "MapName": "Kanturu_III"
-      },
-      {
-        "Monster": 360,
-        "Count": 40,
+        "Count": 300,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4671,7 +4650,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-60",
+    "Id": "c001-hunting-76",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -4685,7 +4664,7 @@
     "Kills": [
       {
         "Monster": 360,
-        "Count": 80,
+        "Count": 100,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4706,7 +4685,7 @@
     ]
   },
   {
-    "Id": "c001-challenge-26",
+    "Id": "c001-challenge-13",
     "Chapter": 1,
     "Chain": "challenge",
     "Group": 100,
@@ -4720,7 +4699,7 @@
     "Kills": [
       {
         "Monster": 360,
-        "Count": 121,
+        "Count": 200,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4737,6 +4716,18 @@
         "Value": 1078400,
         "ItemKey": null,
         "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
       }
     ]
   },
@@ -4755,7 +4746,7 @@
     "Kills": [
       {
         "Monster": 360,
-        "Count": 81,
+        "Count": 300,
         "MapName": "Kanturu_III"
       }
     ],
@@ -4790,7 +4781,7 @@
     "Kills": [
       {
         "Monster": 454,
-        "Count": 81,
+        "Count": 100,
         "MapName": "LaCleon"
       }
     ],
@@ -4811,12 +4802,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-61",
+    "Id": "c001-hunting-77",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 394,
-    "Title": "Hunt: Ice Walker",
+    "Title": "Hunt: Giant Mammoth",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4824,8 +4815,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 454,
-        "Count": 82,
+        "Monster": 455,
+        "Count": 150,
         "MapName": "LaCleon"
       }
     ],
@@ -4846,12 +4837,12 @@
     ]
   },
   {
-    "Id": "c001-collection-27",
+    "Id": "c001-hunting-78",
     "Chapter": 1,
-    "Chain": "collection",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 397,
-    "Title": "Slay: Giant Mammoth",
+    "Title": "Hunt: Ice Giant",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4859,13 +4850,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 455,
-        "Count": 41,
-        "MapName": "LaCleon"
-      },
-      {
         "Monster": 456,
-        "Count": 41,
+        "Count": 150,
         "MapName": "LaCleon"
       }
     ],
@@ -4886,12 +4872,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-62",
+    "Id": "c001-hunting-79",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 400,
-    "Title": "Hunt: Ice Giant",
+    "Title": "Hunt: Coolutin",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4899,8 +4885,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 456,
-        "Count": 82,
+        "Monster": 457,
+        "Count": 200,
         "MapName": "LaCleon"
       }
     ],
@@ -4921,12 +4907,12 @@
     ]
   },
   {
-    "Id": "c001-challenge-27",
+    "Id": "c001-hunting-80",
     "Chapter": 1,
-    "Chain": "challenge",
+    "Chain": "hunting",
     "Group": 100,
     "Number": 403,
-    "Title": "Trial: Coolutin",
+    "Title": "Hunt: Iron Knight",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4934,8 +4920,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 457,
-        "Count": 124,
+        "Monster": 458,
+        "Count": 150,
         "MapName": "LaCleon"
       }
     ],
@@ -4956,12 +4942,12 @@
     ]
   },
   {
-    "Id": "c001-hunting-63",
+    "Id": "c001-hunting-81",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
     "Number": 406,
-    "Title": "Hunt: Iron Knight",
+    "Title": "Hunt: Dark Giant",
     "MinLevel": 20,
     "MaxLevel": 0,
     "RequiresPrevious": true,
@@ -4969,8 +4955,8 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 458,
-        "Count": 83,
+        "Monster": 563,
+        "Count": 150,
         "MapName": "LaCleon"
       }
     ],
@@ -4991,7 +4977,7 @@
     ]
   },
   {
-    "Id": "c001-collection-28",
+    "Id": "c001-collection-24",
     "Chapter": 1,
     "Chain": "collection",
     "Group": 100,
@@ -5005,12 +4991,12 @@
     "Kills": [
       {
         "Monster": 563,
-        "Count": 41,
+        "Count": 100,
         "MapName": "LaCleon"
       },
       {
         "Monster": 562,
-        "Count": 42,
+        "Count": 100,
         "MapName": "LaCleon"
       }
     ],
@@ -5031,7 +5017,7 @@
     ]
   },
   {
-    "Id": "c001-hunting-64",
+    "Id": "c001-hunting-82",
     "Chapter": 1,
     "Chain": "hunting",
     "Group": 100,
@@ -5045,7 +5031,7 @@
     "Kills": [
       {
         "Monster": 562,
-        "Count": 84,
+        "Count": 300,
         "MapName": "LaCleon"
       }
     ],
@@ -5080,7 +5066,7 @@
     "Kills": [
       {
         "Monster": 564,
-        "Count": 21,
+        "Count": 600,
         "MapName": "LaCleon"
       }
     ],
@@ -5103,12 +5089,6 @@
         "Value": 200,
         "ItemKey": null,
         "OncePerAccount": false
-      },
-      {
-        "Type": "Item",
-        "Value": 1,
-        "ItemKey": "JewelOfChaos",
-        "OncePerAccount": true
       }
     ]
   },
@@ -5127,7 +5107,7 @@
     "Kills": [
       {
         "Monster": 565,
-        "Count": 14,
+        "Count": 100,
         "MapName": "LaCleon"
       }
     ],
