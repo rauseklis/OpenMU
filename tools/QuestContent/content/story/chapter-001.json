@@ -1,0 +1,25 @@
+{
+  "ChapterTitle": "The Ashen Warlock",
+  "Beats": [
+    { "Title": "The First Omen", "Offer": "A shadow wakes in the wilds. Cull {count}x {monster} in {map} so I can read its trail." },
+    { "Title": "Ash on the Wind", "Offer": "The shadow leaves ash behind. Strike down {count}x {monster} in {map} and bring me the omens." },
+    { "Title": "A Name in Whispers", "Offer": "Rumor names him the Ashen Warlock. Slay {count}x {monster} in {map}, his scouts." },
+    { "Title": "Broken Wards", "Offer": "His magic cracked our wards. Defeat {count}x {monster} in {map} before the cracks spread." },
+    { "Title": "The First Herald", "Offer": "A herald carries his banner. Hunt {count}x {monster} in {map}; the herald lurks among them." },
+    { "Title": "Sundered Roads", "Offer": "The trade roads lie in ruin. Clear {count}x {monster} from {map} so caravans may pass." },
+    { "Title": "Whispers Below", "Offer": "Whispers rise from the deep. Put down {count}x {monster} in {map} and silence them." },
+    { "Title": "Embers in the Wastes", "Offer": "Embers burn where he walked. Extinguish {count}x {monster} in {map}." },
+    { "Title": "The Hollow Seal", "Offer": "He seeks an old seal. Cut down {count}x {monster} in {map} guarding the path to it." },
+    { "Title": "The Second Herald", "Offer": "A second herald answers his call. Fell {count}x {monster} in {map} and learn his plans." },
+    { "Title": "The Rising Horde", "Offer": "His horde is growing. Thin out {count}x {monster} in {map} before it marches." },
+    { "Title": "Scorched Gates", "Offer": "The gates of {map} burn. Drive back {count}x {monster} and let the guard return." },
+    { "Title": "The Cinder Pact", "Offer": "Beasts swore a pact with him. Break it by slaying {count}x {monster} in {map}." },
+    { "Title": "The Warlock's Hounds", "Offer": "His hounds hunt the living. Destroy {count}x {monster} in {map} and ease the fear." },
+    { "Title": "The Third Herald", "Offer": "The last herald holds a black flame. Defeat {count}x {monster} in {map} and douse it." },
+    { "Title": "The Final March", "Offer": "He gathers strength for his last march. Cut down {count}x {monster} in {map}." },
+    { "Title": "The Burning Road", "Offer": "A road of fire leads to his throne. Slay {count}x {monster} in {map} to open the way." },
+    { "Title": "Eve of Ashes", "Offer": "Dusk before the end. Defeat {count}x {monster} in {map}; I need the road to his lair clear." },
+    { "Title": "The Black Flame", "Offer": "His flame must be starved. Destroy {count}x {monster} in {map} that feed it." },
+    { "Title": "Fall of the Warlock", "Offer": "At last his lair. Strike down {count}x {monster} in {map}, his guard, and end his reign." }
+  ]
+}

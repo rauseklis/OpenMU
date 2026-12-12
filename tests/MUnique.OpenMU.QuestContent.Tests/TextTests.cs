@@ -1,0 +1,92 @@
+// <copyright file="TextTests.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.QuestContent.Tests;
+
+using System.IO;
+using MUnique.OpenMU.QuestContent.Generation;
+using MUnique.OpenMU.QuestContent.Rules;
+using MUnique.OpenMU.QuestContent.Texts;
+
+/// <summary>
+/// Tests the generated quest texts.
+/// </summary>
+[TestFixture]
+public class TextTests
+{
+    /// <summary>
+    /// Every quest has texts which fit the quest window.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EveryQuestHasTextsWithinTheLineLimitsAsync()
+    {
+        foreach (var (quest, texts) in await BuildAsync().ConfigureAwait(false))
+        {
+            Assert.That(texts.Title.Length, Is.InRange(3, 30), quest.Id);
+            AssertLines(quest.Id, "offer", texts.Offer, 4);
+            AssertLines(quest.Id, "task", texts.Task, 3);
+            AssertLines(quest.Id, "summary", texts.Summary, 3);
+            AssertLines(quest.Id, "refuse", texts.Refuse, 3);
+        }
+    }
+
+    /// <summary>
+    /// The gold quest says that five different classes are needed.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task GoldQuestTextStatesTheFiveClassRequirementAsync()
+    {
+        var gold = (await BuildAsync().ConfigureAwait(false)).Single(p => p.Quest.Chain == "gold").Texts;
+
+        var all = (gold.Offer + gold.Task).Replace(";", " ");
+        Assert.That(all, Does.Contain("five different classes"));
+    }
+
+    /// <summary>
+    /// No two quests of a chapter share a title.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TitlesAreUniqueInAChapterAsync()
+    {
+        var titles = (await BuildAsync().ConfigureAwait(false)).Select(p => p.Texts.Title).ToList();
+
+        Assert.That(titles.Distinct().Count(), Is.EqualTo(titles.Count));
+    }
+
+    /// <summary>
+    /// The story texts mention the monster and the number which the quest really asks for.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task StoryTextsNameTheRealMonsterAndCountAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var built = await BuildAsync().ConfigureAwait(false);
+
+        var (quest, texts) = built.First(p => p.Quest.Chain == "story");
+        var kill = quest.Kills[0];
+        var name = catalog.Monsters.Single(m => m.Number == kill.Monster).Name;
+        Assert.That((texts.Offer + texts.Task).Replace(";", " "), Does.Contain(name));
+        Assert.That(texts.Task.Replace(";", " "), Does.Contain(kill.Count.ToString()));
+    }
+
+    private static void AssertLines(string id, string what, string text, int maxLines)
+    {
+        var lines = text.Split(';');
+        Assert.That(lines.Length, Is.LessThanOrEqualTo(maxLines), $"{id} {what}: {text}");
+        Assert.That(lines.Select(l => l.Length), Has.All.LessThanOrEqualTo(34), $"{id} {what}: {text}");
+    }
+
+    private static async Task<List<(QuestSpec Quest, QuestTexts Texts)>> BuildAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
+        var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
+        return quests.Select(q => (q, TextBuilder.For(q, story, names))).ToList();
+    }
+}
