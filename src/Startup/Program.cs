@@ -956,6 +956,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Set up Roland the Quest Master and moved the Illusion Temple entrance to the Illusion Sorcerer.");
         }
 
+        if (await QuestChapterOneInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the 50 quests of chapter 1 to Roland the Quest Master.");
+        }
+
         if (await CastleSiegePerServerInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");

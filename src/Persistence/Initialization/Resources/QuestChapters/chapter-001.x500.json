@@ -1,0 +1,1912 @@
+[
+  {
+    "Id": "c001-story-01",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 1,
+    "Title": "Story 1",
+    "MinLevel": 1,
+    "MaxLevel": 20,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 27,
+        "Count": 18,
+        "MapName": "Noria"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-02",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 4,
+    "Title": "Story 2",
+    "MinLevel": 21,
+    "MaxLevel": 40,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 419,
+        "Count": 20,
+        "MapName": "Elvenland"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 6700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 7400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-03",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 7,
+    "Title": "Story 3",
+    "MinLevel": 41,
+    "MaxLevel": 60,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 420,
+        "Count": 21,
+        "MapName": "Elvenland"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 14400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 20400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-04",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 10,
+    "Title": "Story 4",
+    "MinLevel": 61,
+    "MaxLevel": 80,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 17,
+        "Count": 22,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 23700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 39800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-05",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 13,
+    "Title": "Story 5",
+    "MinLevel": 81,
+    "MaxLevel": 100,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 45,
+        "Count": 6,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 34400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 65500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-06",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 16,
+    "Title": "Story 6",
+    "MinLevel": 101,
+    "MaxLevel": 120,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 47,
+        "Count": 25,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 46500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 97700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-07",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 19,
+    "Title": "Story 7",
+    "MinLevel": 121,
+    "MaxLevel": 140,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 18,
+        "Count": 26,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 59600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 136200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-08",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 22,
+    "Title": "Story 8",
+    "MinLevel": 141,
+    "MaxLevel": 160,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 52,
+        "Count": 27,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 73900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 181200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-09",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 25,
+    "Title": "Story 9",
+    "MinLevel": 161,
+    "MaxLevel": 180,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 294,
+        "Count": 29,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 89100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 232600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-10",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 28,
+    "Title": "Story 10",
+    "MinLevel": 181,
+    "MaxLevel": 200,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 7,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 105200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 290300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-11",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 31,
+    "Title": "Story 11",
+    "MinLevel": 201,
+    "MaxLevel": 220,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 354,
+        "Count": 31,
+        "MapName": "Kanturu_I"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 122200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 354500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-12",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 34,
+    "Title": "Story 12",
+    "MinLevel": 221,
+    "MaxLevel": 240,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 482,
+        "Count": 32,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 140000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 425000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-13",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 37,
+    "Title": "Story 13",
+    "MinLevel": 241,
+    "MaxLevel": 260,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 356,
+        "Count": 34,
+        "MapName": "Kanturu_I"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 158600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 502000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-14",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 40,
+    "Title": "Story 14",
+    "MinLevel": 261,
+    "MaxLevel": 280,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 291,
+        "Count": 35,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 178000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 585400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 2,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-15",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 43,
+    "Title": "Story 15",
+    "MinLevel": 281,
+    "MaxLevel": 300,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 9,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 198100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 675100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-16",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 46,
+    "Title": "Story 16",
+    "MinLevel": 301,
+    "MaxLevel": 320,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 573,
+        "Count": 37,
+        "MapName": "Karutan 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 218900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 771300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-17",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 49,
+    "Title": "Story 17",
+    "MinLevel": 321,
+    "MaxLevel": 340,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 551,
+        "Count": 39,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 240300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 873800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-18",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 52,
+    "Title": "Story 18",
+    "MinLevel": 341,
+    "MaxLevel": 360,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 483,
+        "Count": 40,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 262500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 982800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-19",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 55,
+    "Title": "Story 19",
+    "MinLevel": 361,
+    "MaxLevel": 380,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 295,
+        "Count": 41,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 285300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1098200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-story-20",
+    "Chapter": 1,
+    "Chain": "story",
+    "Group": 100,
+    "Number": 58,
+    "Title": "Story 20",
+    "MinLevel": 381,
+    "MaxLevel": 400,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 295,
+        "Count": 10,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 308700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1219900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-01",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 1,
+    "Title": "Hunting 1",
+    "MinLevel": 1,
+    "MaxLevel": 28,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 0,
+        "Count": 18,
+        "MapName": "Lorencia"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-02",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 4,
+    "Title": "Hunting 2",
+    "MinLevel": 29,
+    "MaxLevel": 57,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 7,
+        "Count": 20,
+        "MapName": "Lorencia"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 11300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 14800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-03",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 7,
+    "Title": "Hunting 3",
+    "MinLevel": 58,
+    "MaxLevel": 85,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 17,
+        "Count": 22,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 24200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 40900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-04",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 10,
+    "Title": "Hunting 4",
+    "MinLevel": 86,
+    "MaxLevel": 114,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 9,
+        "Count": 24,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 40000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 80000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-05",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 13,
+    "Title": "Hunting 5",
+    "MinLevel": 115,
+    "MaxLevel": 142,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 18,
+        "Count": 26,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 58300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 132100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-06",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 16,
+    "Title": "Hunting 6",
+    "MinLevel": 143,
+    "MaxLevel": 171,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 28,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 78700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 197200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-07",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 19,
+    "Title": "Hunting 7",
+    "MinLevel": 172,
+    "MaxLevel": 200,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 351,
+        "Count": 30,
+        "MapName": "Kanturu_I"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 101500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 276800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-08",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 22,
+    "Title": "Hunting 8",
+    "MinLevel": 201,
+    "MaxLevel": 228,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 31,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 125700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 368100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-09",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 25,
+    "Title": "Hunting 9",
+    "MinLevel": 229,
+    "MaxLevel": 257,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 442,
+        "Count": 33,
+        "MapName": "Swamp Of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 151500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 472400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-10",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 28,
+    "Title": "Hunting 10",
+    "MinLevel": 258,
+    "MaxLevel": 285,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 291,
+        "Count": 35,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 178900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 589700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-11",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 31,
+    "Title": "Hunting 11",
+    "MinLevel": 286,
+    "MaxLevel": 314,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 37,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 207800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 720000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-12",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 34,
+    "Title": "Hunting 12",
+    "MinLevel": 315,
+    "MaxLevel": 342,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 551,
+        "Count": 39,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 238200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 863300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-13",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 37,
+    "Title": "Hunting 13",
+    "MinLevel": 343,
+    "MaxLevel": 371,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 488,
+        "Count": 41,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 269800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1019600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-hunting-14",
+    "Chapter": 1,
+    "Chain": "hunting",
+    "Group": 101,
+    "Number": 40,
+    "Title": "Hunting 14",
+    "MinLevel": 372,
+    "MaxLevel": 400,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 559,
+        "Count": 42,
+        "MapName": "Swamp Of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 303300,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1192000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-01",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 1,
+    "Title": "Collection 1",
+    "MinLevel": 1,
+    "MaxLevel": 50,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 4,
+        "Count": 9,
+        "MapName": "Lorencia"
+      },
+      {
+        "Monster": 420,
+        "Count": 9,
+        "MapName": "Elvenland"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 5200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-02",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 4,
+    "Title": "Collection 2",
+    "MinLevel": 51,
+    "MaxLevel": 100,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 11,
+        "Count": 11,
+        "MapName": "Dungeon"
+      },
+      {
+        "Monster": 9,
+        "Count": 11,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 26200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 45600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-03",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 7,
+    "Title": "Collection 3",
+    "MinLevel": 101,
+    "MaxLevel": 150,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 25,
+        "Count": 12,
+        "MapName": "Devias"
+      },
+      {
+        "Monster": 52,
+        "Count": 13,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 56200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 126000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-04",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 10,
+    "Title": "Collection 4",
+    "MinLevel": 151,
+    "MaxLevel": 200,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 14,
+        "MapName": "Icarus"
+      },
+      {
+        "Monster": 293,
+        "Count": 15,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 93000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 246400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-05",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 13,
+    "Title": "Collection 5",
+    "MinLevel": 201,
+    "MaxLevel": 250,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 16,
+        "MapName": "Tarkan"
+      },
+      {
+        "Monster": 356,
+        "Count": 16,
+        "MapName": "Kanturu_I"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 135500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 406800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-06",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 16,
+    "Title": "Collection 6",
+    "MinLevel": 251,
+    "MaxLevel": 300,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 454,
+        "Count": 18,
+        "MapName": "LaCleon"
+      },
+      {
+        "Monster": 77,
+        "Count": 18,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 182900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 607200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-07",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 19,
+    "Title": "Collection 7",
+    "MinLevel": 301,
+    "MaxLevel": 350,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 550,
+        "Count": 19,
+        "MapName": "Aida"
+      },
+      {
+        "Monster": 483,
+        "Count": 20,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 234900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 847600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-collection-08",
+    "Chapter": 1,
+    "Chain": "collection",
+    "Group": 102,
+    "Number": 22,
+    "Title": "Collection 8",
+    "MinLevel": 351,
+    "MaxLevel": 400,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 556,
+        "Count": 21,
+        "MapName": "Kanturu_I"
+      },
+      {
+        "Monster": 565,
+        "Count": 21,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 291100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1128000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-01",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 1,
+    "Title": "Challenge 1",
+    "MinLevel": 1,
+    "MaxLevel": 57,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 31,
+        "Count": 27,
+        "MapName": "Noria"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 6200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 6700,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-02",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 4,
+    "Title": "Challenge 2",
+    "MinLevel": 58,
+    "MaxLevel": 114,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 45,
+        "Count": 33,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 31900,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 59200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-03",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 7,
+    "Title": "Challenge 3",
+    "MinLevel": 115,
+    "MaxLevel": 171,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 40,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 68400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 163600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 25,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-04",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 10,
+    "Title": "Challenge 4",
+    "MinLevel": 172,
+    "MaxLevel": 228,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 354,
+        "Count": 45,
+        "MapName": "Kanturu_I"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 113100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 320000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-05",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 13,
+    "Title": "Challenge 5",
+    "MinLevel": 229,
+    "MaxLevel": 285,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 445,
+        "Count": 51,
+        "MapName": "Swamp Of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 164800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 528400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-06",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 16,
+    "Title": "Challenge 6",
+    "MinLevel": 286,
+    "MaxLevel": 342,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 549,
+        "Count": 57,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 222600,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 788800,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 50,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "c001-challenge-07",
+    "Chapter": 1,
+    "Chain": "challenge",
+    "Group": 103,
+    "Number": 19,
+    "Title": "Challenge 7",
+    "MinLevel": 343,
+    "MaxLevel": 400,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 295,
+        "Count": 64,
+        "MapName": "Land_of_Trials"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 286400,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1104100,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "c001-gold-01",
+    "Chapter": 1,
+    "Chain": "gold",
+    "Group": 104,
+    "Number": 1,
+    "Title": "Gold 1",
+    "MinLevel": 350,
+    "MaxLevel": 400,
+    "RequiresPrevious": false,
+    "PartySize": 5,
+    "DistinctClasses": 5,
+    "Kills": [
+      {
+        "Monster": 565,
+        "Count": 5,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 290500,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Experience",
+        "Value": 1125000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 200,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      }
+    ]
+  }
+]
