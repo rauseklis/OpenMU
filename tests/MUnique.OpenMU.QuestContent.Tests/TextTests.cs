@@ -93,6 +93,25 @@ public class TextTests
         Assert.That(entries.Select(e => (e.Group, e.Number)), Is.EqualTo(quests.Select(q => (q.Group, q.Number))));
     }
 
+    /// <summary>
+    /// The quests get the titles of their texts, so that chat messages and the quest log use the same names.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task QuestsGetTheTitlesOfTheirTextsAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
+        var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
+
+        var titled = TextExport.WithTitles(quests, story, names);
+
+        Assert.That(titled[0].Title, Is.EqualTo("The First Omen"));
+        Assert.That(titled.Select(q => q.Id), Is.EqualTo(quests.Select(q => q.Id)));
+        Assert.That(titled.Select(q => q.Rewards), Is.EqualTo(quests.Select(q => q.Rewards)));
+    }
+
     private static void AssertLines(string id, string what, string text, int maxLines)
     {
         var lines = text.Split(';');

@@ -25,6 +25,18 @@ public record TextEntry(string Id, int Group, int Number, string Title, string O
 public static class TextExport
 {
     /// <summary>
+    /// Gives every quest the title of its texts.
+    /// </summary>
+    /// <param name="quests">The quests.</param>
+    /// <param name="story">The story.</param>
+    /// <param name="monsterNames">The names of the monsters by number.</param>
+    /// <returns>The same quests with their final titles.</returns>
+    public static IReadOnlyList<QuestSpec> WithTitles(IReadOnlyList<QuestSpec> quests, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
+    {
+        return quests.Select(q => q with { Title = TextBuilder.For(q, story, monsterNames).Title }).ToList();
+    }
+
+    /// <summary>
     /// Builds the text entries of a chapter.
     /// </summary>
     /// <param name="quests">The quests.</param>
