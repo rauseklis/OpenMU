@@ -958,7 +958,7 @@ internal sealed class Program : IDisposable
 
         if (await QuestChapterOneInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
-            this._logger.Information("Added the 50 quests of chapter 1 to Roland the Quest Master.");
+            this._logger.Information("Added the 140 quests of chapter 1 to Roland the Quest Master.");
         }
 
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))

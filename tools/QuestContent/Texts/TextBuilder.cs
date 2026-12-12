@@ -36,7 +36,8 @@ public static class TextBuilder
         var step = int.Parse(quest.Id[^2..], System.Globalization.CultureInfo.InvariantCulture) - 1;
         var first = quest.Kills[0];
         var firstName = monsterNames[first.Monster];
-        var kills = string.Join(" and ", quest.Kills.Select(k => $"{k.Count}x {monsterNames[k.Monster]}"));
+        // The counts differ between the servers, which share these texts; the quest window shows them.
+        var kills = string.Join(" and ", quest.Kills.Select(k => monsterNames[k.Monster]));
         var places = string.Join(" / ", quest.Kills.Select(k => k.MapName).Distinct());
 
         string title;
@@ -52,7 +53,7 @@ public static class TextBuilder
                 break;
             case "hunting":
                 title = $"Hunt: {firstName}";
-                offer = $"The land needs a hunter. Thin out {first.Count}x {firstName} in {first.MapName} for a fair reward.";
+                offer = $"The land needs a hunter. Thin out the {firstName} in {first.MapName} for a fair reward.";
                 task = $"Defeat {kills} in {places}, then return to Roland.";
                 break;
             case "collection":
@@ -62,7 +63,7 @@ public static class TextBuilder
                 break;
             case "challenge":
                 title = $"Trial: {firstName}";
-                offer = $"A true trial awaits. Only the bold take on {first.Count}x {firstName} in {first.MapName}.";
+                offer = $"A true trial awaits. Only the bold take on the {firstName} in {first.MapName}.";
                 task = $"Defeat {kills} in {places}, then return to Roland.";
                 break;
             default:
@@ -84,7 +85,6 @@ public static class TextBuilder
     private static string Fill(string template, KillSpec kill, string monsterName)
     {
         return template
-            .Replace("{count}", kill.Count.ToString(), StringComparison.Ordinal)
             .Replace("{monster}", monsterName, StringComparison.Ordinal)
             .Replace("{map}", kill.MapName, StringComparison.Ordinal);
     }

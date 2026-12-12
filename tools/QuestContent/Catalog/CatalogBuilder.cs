@@ -27,7 +27,15 @@ public static class CatalogBuilder
 
         var monsters = configuration.Monsters
             .Where(m => m.ObjectKind == NpcObjectKind.Monster)
-            .Select(m => new MonsterInfo(m.Number, m.Designation.ToString() ?? string.Empty, (int)GetValue(m, "Level"), (int)GetValue(m, "Maximum Health")))
+            .Select(m => new MonsterInfo(
+                m.Number,
+                m.Designation.ToString() ?? string.Empty,
+                (int)GetValue(m, "Level"),
+                (int)GetValue(m, "Maximum Health"),
+                (int)((GetValue(m, "Minimum Physical Base Damage") + GetValue(m, "Maximum Physical Base Damage")) / 2),
+                (int)GetValue(m, "Base Defense"),
+                (int)GetValue(m, "Attack Rate (PvM)"),
+                (int)GetValue(m, "Defense Rate (PvM)")))
             .OrderBy(m => m.Number)
             .ToList();
 

@@ -11,7 +11,19 @@ namespace MUnique.OpenMU.QuestContent.Catalog;
 /// <param name="Name">The monster name.</param>
 /// <param name="Level">The monster level.</param>
 /// <param name="Health">The maximum health.</param>
-public record MonsterInfo(short Number, string Name, int Level, int Health);
+/// <param name="Damage">The average physical damage.</param>
+/// <param name="Defense">The defense.</param>
+/// <param name="AttackRate">The attack rate against players.</param>
+/// <param name="DefenseRate">The defense rate against players.</param>
+public record MonsterInfo(short Number, string Name, int Level, int Health, int Damage, int Defense, int AttackRate, int DefenseRate)
+{
+    /// <summary>
+    /// Gets how strong the monster is: the geometric mean of its level and its combat stats, so that no single large number decides alone.
+    /// </summary>
+    public double Strength => Math.Pow(
+        new[] { this.Level, this.Health, this.Damage, this.Defense, this.AttackRate, this.DefenseRate }.Aggregate(1.0, (product, value) => product * Math.Max(1, value)),
+        1.0 / 6);
+}
 
 /// <summary>
 /// A place where monsters of one kind spawn.

@@ -58,11 +58,11 @@ public class TextTests
     }
 
     /// <summary>
-    /// The story texts mention the monster and the number which the quest really asks for.
+    /// The story texts mention the monster which the quest really asks for.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task StoryTextsNameTheRealMonsterAndCountAsync()
+    public async Task StoryTextsNameTheRealMonsterAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var built = await BuildAsync().ConfigureAwait(false);
@@ -71,7 +71,19 @@ public class TextTests
         var kill = quest.Kills[0];
         var name = catalog.Monsters.Single(m => m.Number == kill.Monster).Name;
         Assert.That((texts.Offer + texts.Task).Replace(";", " "), Does.Contain(name));
-        Assert.That(texts.Task.Replace(";", " "), Does.Contain(kill.Count.ToString()));
+    }
+
+    /// <summary>
+    /// Both servers share the client's quest files, so the texts must not depend on the kill counts.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TextsAreTheSameForBothServersAsync()
+    {
+        var x5 = (await BuildAsync(ServerProfile.X5).ConfigureAwait(false)).Select(p => p.Texts).ToList();
+        var x500 = (await BuildAsync(ServerProfile.X500).ConfigureAwait(false)).Select(p => p.Texts).ToList();
+
+        Assert.That(x500, Is.EqualTo(x5));
     }
 
     /// <summary>
@@ -119,12 +131,13 @@ public class TextTests
         Assert.That(lines.Select(l => l.Length), Has.All.LessThanOrEqualTo(34), $"{id} {what}: {text}");
     }
 
-    private static async Task<List<(QuestSpec Quest, QuestTexts Texts)>> BuildAsync()
+    private static async Task<List<(QuestSpec Quest, QuestTexts Texts)>> BuildAsync(ServerProfile server = ServerProfile.X5)
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var quests = ChapterGenerator.Generate(1, server, catalog, ChapterRules.Default);
         var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
         var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
-        return quests.Select(q => (q, TextBuilder.For(q, story, names))).ToList();
+        var entries = TextExport.Build(quests, story, names);
+        return quests.Zip(entries, (q, e) => (q, new QuestTexts(e.Title, e.Offer, e.Task, e.Refuse, e.Summary))).ToList();
     }
 }

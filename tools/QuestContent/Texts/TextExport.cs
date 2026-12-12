@@ -24,6 +24,8 @@ public record TextEntry(string Id, int Group, int Number, string Title, string O
 /// </summary>
 public static class TextExport
 {
+    private const int MaximumTitleLength = 30;
+
     /// <summary>
     /// Gives every quest the title of its texts.
     /// </summary>
@@ -33,7 +35,7 @@ public static class TextExport
     /// <returns>The same quests with their final titles.</returns>
     public static IReadOnlyList<QuestSpec> WithTitles(IReadOnlyList<QuestSpec> quests, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
     {
-        return quests.Select(q => q with { Title = TextBuilder.For(q, story, monsterNames).Title }).ToList();
+        return quests.Zip(Build(quests, story, monsterNames), (q, e) => q with { Title = e.Title }).ToList();
     }
 
     /// <summary>
@@ -45,12 +47,39 @@ public static class TextExport
     /// <returns>One entry for each quest, in the order of the quests.</returns>
     public static IReadOnlyList<TextEntry> Build(IReadOnlyList<QuestSpec> quests, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
     {
+        var used = new Dictionary<string, int>();
         return quests
             .Select(q =>
             {
                 var t = TextBuilder.For(q, story, monsterNames);
-                return new TextEntry(q.Id, q.Group, q.Number, t.Title, t.Offer, t.Task, t.Refuse, t.Summary);
+                var repeat = used.GetValueOrDefault(t.Title) + 1;
+                used[t.Title] = repeat;
+                return new TextEntry(q.Id, q.Group, q.Number, Numbered(t.Title, repeat), t.Offer, t.Task, t.Refuse, t.Summary);
             })
             .ToList();
+    }
+
+    // A map with few monsters asks for them more than once, so later quests with the same title are numbered.
+    private static string Numbered(string title, int repeat)
+    {
+        if (repeat == 1)
+        {
+            return title;
+        }
+
+        var suffix = " " + Roman(repeat);
+        if (title.Length + suffix.Length > MaximumTitleLength)
+        {
+            title = title[(title.IndexOf(": ", StringComparison.Ordinal) + 2)..];
+        }
+
+        return title + suffix;
+    }
+
+    private static string Roman(int number)
+    {
+        var tens = new[] { string.Empty, "X", "XX", "XXX" };
+        var ones = new[] { string.Empty, "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" };
+        return tens[number / 10] + ones[number % 10];
     }
 }

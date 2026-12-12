@@ -16,19 +16,66 @@ public class ChapterGeneratorTests
     private static readonly string[] Chains = { "story", "hunting", "collection", "challenge", "gold" };
 
     /// <summary>
-    /// A chapter has fifty quests in the agreed split.
+    /// A chapter has ten quests on each of the fourteen maps.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task ChapterHasFiftyQuestsInTheAgreedSplitAsync()
+    public async Task ChapterHasTenQuestsOnEveryMapAsync()
     {
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        Assert.That(quests, Has.Count.EqualTo(50));
+        var maps = quests.GroupBy(q => q.Kills[0].MapName).ToList();
+        Assert.That(maps, Has.Count.EqualTo(14));
+        Assert.That(maps.Select(m => m.Count()), Has.All.EqualTo(10));
         var counts = Chains.Select(chain => quests.Count(q => q.Chain == chain)).ToArray();
-        Assert.That(counts, Is.EqualTo(new[] { 20, 14, 8, 7, 1 }));
-        Assert.That(quests.Select(q => q.Id).Distinct().Count(), Is.EqualTo(50));
-        Assert.That(quests.Select(q => (q.Group, q.Number)).Distinct().Count(), Is.EqualTo(50));
+        Assert.That(counts, Is.EqualTo(new[] { 20, 64, 28, 27, 1 }));
+        Assert.That(quests.Select(q => q.Id).Distinct().Count(), Is.EqualTo(140));
+        Assert.That(quests.Select(q => (q.Group, q.Number)).Distinct().Count(), Is.EqualTo(140));
+    }
+
+    /// <summary>
+    /// Every class can teleport to Devias at level 20, so the chapter starts there with the Worms.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ChapterStartsInDeviasWithTheWormsAtLevel20Async()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        Assert.That(quests[0].Kills[0].MapName, Is.EqualTo("Devias"));
+        Assert.That(catalog.Monsters.Single(m => m.Number == quests[0].Kills[0].Monster).Name, Is.EqualTo("Worm"));
+        Assert.That(quests.All(q => q.MinLevel == 20 && q.MaxLevel == 0), Is.True);
+    }
+
+    /// <summary>
+    /// The starter maps and the castle owners' map have no quests.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task StarterMapsAndLandOfTrialsHaveNoQuestsAsync()
+    {
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        var maps = quests.SelectMany(q => q.Kills).Select(k => k.MapName).Distinct().ToList();
+        Assert.That(maps, Has.None.AnyOf("Lorencia", "Noria", "Elvenland", "Land_of_Trials"));
+    }
+
+    /// <summary>
+    /// The first maps follow the order the owner gave, starting with Devias; the others follow the strength of their monsters.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task MapsFollowTheOwnersOrderThenStrengthAsync()
+    {
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        var maps = quests.Select(q => q.Kills[0].MapName).Distinct().ToList();
+        Assert.That(maps, Is.EqualTo(new[]
+        {
+            "Devias", "Dungeon", "Atlans", "Lost Tower", "Tarkan", "Icarus", "Aida", "Kanturu_I",
+            "Swamp Of Calmness", "Karutan 1", "Vulcanus", "Karutan 2", "Kanturu_III", "LaCleon",
+        }));
     }
 
     /// <summary>
@@ -41,22 +88,10 @@ public class ChapterGeneratorTests
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
         Assert.That(quests.Select(q => q.Group).Distinct().Single(), Is.EqualTo(100));
-        Assert.That(quests.Select(q => q.Number), Is.EqualTo(Enumerable.Range(0, 50).Select(i => (3 * i) + 1)));
+        Assert.That(quests.Select(q => q.Number), Is.EqualTo(Enumerable.Range(0, 140).Select(i => (3 * i) + 1)));
         Assert.That(quests[0].RequiresPrevious, Is.False);
         Assert.That(quests.Skip(1).All(q => q.RequiresPrevious), Is.True);
         Assert.That(quests[^1].Chain, Is.EqualTo("gold"));
-    }
-
-    /// <summary>
-    /// The level of the character doesn't limit a quest; only the order does.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task LevelDoesNotLimitAQuestAsync()
-    {
-        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
-
-        Assert.That(quests.All(q => q.MinLevel == 1 && q.MaxLevel == 0), Is.True);
     }
 
     /// <summary>
@@ -71,7 +106,9 @@ public class ChapterGeneratorTests
         var points = quests.SelectMany(q => q.Rewards).Where(r => r.Type == "LevelUpPoints").Select(r => r.Value).ToList();
         Assert.That(points, Has.Count.InRange(10, 12));
         Assert.That(points, Has.All.InRange(25, 300));
-        Assert.That(points.Sum(), Is.LessThanOrEqualTo(800));
+        Assert.That(points.Sum(), Is.EqualTo(800));
+        var rewardedMaps = quests.Where(q => q.Rewards.Any(r => r.Type == "LevelUpPoints")).Select(q => q.Kills[0].MapName).Distinct().Count();
+        Assert.That(rewardedMaps, Is.GreaterThanOrEqualTo(8));
     }
 
     /// <summary>
@@ -141,63 +178,26 @@ public class ChapterGeneratorTests
     }
 
     /// <summary>
-    /// The sequence walks through the maps one after the other, and inside a map from the weakest monster up to the strongest.
+    /// The sequence finishes a map before the next one, and inside a map it goes from the weakest monster up to the strongest.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task EveryMapIsWalkedFromItsWeakestMonsterUpAsync()
+    public async Task EveryMapIsWalkedFromItsWeakestMonsterToItsStrongestAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        var steps = quests.Where(q => q.Chain != "gold")
-            .Select(q => q.Kills[0])
-            .Select(k => (k.MapName, Level: catalog.Monsters.Single(m => m.Number == k.Monster).Level))
-            .ToList();
-        var finishedMaps = new HashSet<string>();
-        for (var i = 1; i < steps.Count; i++)
+        var names = quests.Select(q => q.Kills[0].MapName).ToList();
+        Assert.That(names.Where((name, i) => i == 0 || name != names[i - 1]).Count(), Is.EqualTo(names.Distinct().Count()));
+        foreach (var map in quests.GroupBy(q => q.Kills[0].MapName))
         {
-            if (steps[i].MapName != steps[i - 1].MapName)
-            {
-                Assert.That(finishedMaps.Contains(steps[i].MapName), Is.False, $"{steps[i].MapName} is left and entered again");
-                finishedMaps.Add(steps[i - 1].MapName);
-            }
-            else
-            {
-                Assert.That(steps[i].Level, Is.GreaterThan(steps[i - 1].Level), $"{steps[i].MapName} goes back to weaker monsters");
-            }
+            var strengths = map.Select(q => catalog.Monsters.Single(m => m.Number == q.Kills[0].Monster).Strength).ToList();
+            Assert.That(strengths, Is.Ordered, map.Key);
+            Assert.That(strengths[^1], Is.GreaterThan(strengths[0]), map.Key);
         }
-    }
 
-    /// <summary>
-    /// Devias starts with the Worms, the weakest monsters of the map.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task DeviasStartsWithTheWormsAsync()
-    {
-        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
-
-        var first = quests.First(q => q.Kills[0].MapName == "Devias");
-        Assert.That(catalog.Monsters.Single(m => m.Number == first.Kills[0].Monster).Name, Is.EqualTo("Worm"));
-    }
-
-    /// <summary>
-    /// A map with several quests ends with a stronger monster than it starts with.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task EveryMapWorksUpToStrongerMonstersAsync()
-    {
-        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
-
-        foreach (var map in quests.Where(q => q.Chain != "gold").GroupBy(q => q.Kills[0].MapName).Where(g => g.Count() > 1))
-        {
-            var levels = map.Select(q => catalog.Monsters.Single(m => m.Number == q.Kills[0].Monster).Level).ToList();
-            Assert.That(levels[^1], Is.GreaterThan(levels[0]), map.Key);
-        }
+        var devias = quests.Where(q => q.Kills[0].MapName == "Devias").Select(q => q.Kills[0].Monster).Distinct().Count();
+        Assert.That(devias, Is.EqualTo(6), "every Devias monster has a quest");
     }
 
     private static async Task<IReadOnlyList<QuestSpec>> GenerateAsync(ServerProfile server)

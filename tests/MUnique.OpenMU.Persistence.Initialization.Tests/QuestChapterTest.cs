@@ -11,7 +11,7 @@ using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
-/// Tests the update which adds the 50 quests of chapter one to Roland.
+/// Tests the update which adds the 140 quests of chapter one to Roland.
 /// </summary>
 [TestFixture]
 internal class QuestChapterTest
@@ -19,11 +19,11 @@ internal class QuestChapterTest
     private const short RolandNumber = 385;
 
     /// <summary>
-    /// Applying the update twice still gives exactly fifty quests.
+    /// Applying the update twice still gives exactly 140 quests.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task AppliesFiftyQuestsOnceAsync()
+    public async Task AppliesTheWholeChapterOnceAsync()
     {
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         var update = new QuestChapterOneUpdatePlugIn();
@@ -31,7 +31,7 @@ internal class QuestChapterTest
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
 
-        Assert.That(ChapterQuests(configuration), Has.Count.EqualTo(50));
+        Assert.That(ChapterQuests(configuration), Has.Count.EqualTo(140));
     }
 
     /// <summary>
@@ -47,9 +47,9 @@ internal class QuestChapterTest
         var quests = ChapterQuests(configuration);
         Assert.That(quests.All(q => q.LimitedToResets && q.MinimumResets == 0 && q.MaximumResets == 0), Is.True);
         Assert.That(quests.Select(q => q.Group).Distinct(), Is.EqualTo(new short[] { 100 }));
-        Assert.That(quests.All(q => q.MinimumCharacterLevel == 1 && q.MaximumCharacterLevel == 0), Is.True);
+        Assert.That(quests.All(q => q.MinimumCharacterLevel == 20 && q.MaximumCharacterLevel == 0), Is.True);
         Assert.That(quests.All(q => q.StartingNumber == q.Number - 1 && q.RefuseNumber == q.Number + 1), Is.True);
-        Assert.That(quests.Count(q => q.RequiresPreviousQuest), Is.EqualTo(49));
+        Assert.That(quests.Count(q => q.RequiresPreviousQuest), Is.EqualTo(139));
     }
 
     /// <summary>
