@@ -74,6 +74,25 @@ public class TextTests
         Assert.That(texts.Task.Replace(";", " "), Does.Contain(kill.Count.ToString()));
     }
 
+    /// <summary>
+    /// The text export has one entry for each quest, in the order of the chapter.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TextExportCoversEveryQuestAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
+        var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
+
+        var entries = TextExport.Build(quests, story, names);
+
+        Assert.That(entries.Select(e => e.Id), Is.EqualTo(quests.Select(q => q.Id)));
+        Assert.That(entries.All(e => e.Title.Length > 0 && e.Offer.Length > 0 && e.Task.Length > 0), Is.True);
+        Assert.That(entries.Select(e => (e.Group, e.Number)), Is.EqualTo(quests.Select(q => (q.Group, q.Number))));
+    }
+
     private static void AssertLines(string id, string what, string text, int maxLines)
     {
         var lines = text.Split(';');

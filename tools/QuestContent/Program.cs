@@ -10,6 +10,7 @@ using MUnique.OpenMU.QuestContent.Catalog;
 using MUnique.OpenMU.QuestContent.Checking;
 using MUnique.OpenMU.QuestContent.Generation;
 using MUnique.OpenMU.QuestContent.Rules;
+using MUnique.OpenMU.QuestContent.Texts;
 
 /// <summary>
 /// Entry point of the quest content tool.
@@ -54,6 +55,14 @@ public static class Program
                 var path = Path.Combine(outDir, $"chapter-{chapter:000}.{server.ToString().ToLowerInvariant()}.json");
                 await File.WriteAllTextAsync(path, JsonSerializer.Serialize(quests, Options)).ConfigureAwait(false);
                 Console.WriteLine($"{path}: {quests.Count} quests");
+            }
+
+            var storyPath = Path.Combine(AppContext.BaseDirectory, "content", "story", $"chapter-{chapter:000}.json");
+            if (File.Exists(storyPath))
+            {
+                var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
+                var entries = TextExport.Build(ChapterGenerator.Generate(chapter, ServerProfile.X5, catalog, rules), StoryFile.Load(storyPath), names);
+                await File.WriteAllTextAsync(Path.Combine(outDir, $"chapter-{chapter:000}.texts.json"), JsonSerializer.Serialize(entries, Options)).ConfigureAwait(false);
             }
 
             return 0;
