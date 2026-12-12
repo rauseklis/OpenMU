@@ -42,9 +42,16 @@ public class QuestSelectAction
             return;
         }
 
-        if (!player.MeetsRequirementsOf(quest) || !questState.HasFinishedRequiredQuest(quest))
+        if (!player.MeetsRequirementsOf(quest))
         {
             player.Logger.LogDebug("Failed, the character doesn't meet the requirements of quest {Group}/{Number}.", quest.Group, quest.Number);
+            return;
+        }
+
+        if (!questState.HasFinishedRequiredQuest(quest))
+        {
+            player.Logger.LogDebug("Failed, the quest before quest {Group}/{Number} isn't finished.", quest.Group, quest.Number);
+            await player.ShowBlueMessageAsync("Finish the quests before this one first.").ConfigureAwait(false);
             return;
         }
 

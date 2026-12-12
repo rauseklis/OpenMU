@@ -108,8 +108,19 @@ public static class PlayerQuestExtensions
             : player.OpenedNpc?.Definition.Quests
                   .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
               ?? Enumerable.Empty<QuestDefinition>();
+        if (player.UsesSeparateQuestLists())
+        {
+            // The quest master shows every quest which is still ahead in the order of the chain, also the ones which can't be
+            // accepted yet: they have to be done one by one, so only the next one can be started.
+            return player.GetAvailableQuestsOfOpenedNpc()
+                .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
+                .OrderBy(quest => quest.Group)
+                .ThenBy(quest => quest.Number)
+                .Take(MaximumQuestListLength)
+                .ToList();
+        }
+
         var startable = player.GetAvailableQuestsOfOpenedNpc()
-            .Where(quest => player.GetQuestState(quest.Group)?.ActiveQuest is null || !player.UsesSeparateQuestLists())
             .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
             .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest));
 

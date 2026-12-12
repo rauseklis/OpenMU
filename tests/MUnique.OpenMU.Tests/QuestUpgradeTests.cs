@@ -90,6 +90,66 @@ public class QuestUpgradeTests
     }
 
     /// <summary>
+    /// The quest master lists the whole chain in order, also the quests which are not open yet, but only the next one can be started.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task QuestMasterListsTheWholeChainButOnlyTheNextCanBeStartedAsync()
+    {
+        var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        npc.Number = PlayerQuestExtensions.QuestMasterNpcNumber;
+        var first = CreateQuest(100, 1);
+        var second = CreateQuest(100, 4);
+        second.RequiresPreviousQuest = true;
+        var third = CreateQuest(100, 7);
+        third.RequiresPreviousQuest = true;
+        npc.Quests.Add(third);
+        npc.Quests.Add(first);
+        npc.Quests.Add(second);
+        first.QuestGiver = npc;
+        second.QuestGiver = npc;
+        third.QuestGiver = npc;
+        var action = new QuestStartAction();
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, second, third }));
+
+        await action.StartQuestAsync(player, 100, 4).ConfigureAwait(false);
+        Assert.That(player.SelectedCharacter!.QuestStates.FirstOrDefault()?.ActiveQuest, Is.Null);
+
+        await action.StartQuestAsync(player, 100, 1).ConfigureAwait(false);
+        var state = player.SelectedCharacter!.QuestStates.Single();
+        Assert.That(state.ActiveQuest, Is.SameAs(first));
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, second, third }));
+
+        state.ActiveQuest = null;
+        state.LastFinishedQuest = first;
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { second, third }));
+
+        await action.StartQuestAsync(player, 100, 7).ConfigureAwait(false);
+        Assert.That(state.ActiveQuest, Is.Null);
+        await action.StartQuestAsync(player, 100, 4).ConfigureAwait(false);
+        Assert.That(state.ActiveQuest, Is.SameAs(second));
+    }
+
+    /// <summary>
+    /// The level of the character doesn't matter for a quest without a level range, only the order does.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task QuestWithoutLevelRangeIsOpenToEveryLevelAsync()
+    {
+        var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        npc.Number = PlayerQuestExtensions.QuestMasterNpcNumber;
+        var quest = CreateQuest(100, 1);
+        quest.MinimumCharacterLevel = 1;
+        quest.MaximumCharacterLevel = 0;
+        npc.Quests.Add(quest);
+        player.Attributes![Stats.Level] = 400;
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { quest }));
+    }
+
+    /// <summary>
     /// Stat points from a quest are added at once and remembered, so that a reset can give them back.
     /// </summary>
     /// <returns>The task.</returns>

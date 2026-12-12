@@ -35,7 +35,7 @@ internal class QuestChapterTest
     }
 
     /// <summary>
-    /// The quests are only for characters without resets, and every chain keeps its order.
+    /// The quests are only for characters without resets, and form one sequence in one group.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -46,9 +46,10 @@ internal class QuestChapterTest
 
         var quests = ChapterQuests(configuration);
         Assert.That(quests.All(q => q.LimitedToResets && q.MinimumResets == 0 && q.MaximumResets == 0), Is.True);
-        Assert.That(quests.Select(q => q.Group).Distinct().Order(), Is.EqualTo(new short[] { 100, 101, 102, 103, 104 }));
+        Assert.That(quests.Select(q => q.Group).Distinct(), Is.EqualTo(new short[] { 100 }));
+        Assert.That(quests.All(q => q.MinimumCharacterLevel == 1 && q.MaximumCharacterLevel == 0), Is.True);
         Assert.That(quests.All(q => q.StartingNumber == q.Number - 1 && q.RefuseNumber == q.Number + 1), Is.True);
-        Assert.That(quests.Where(q => q.Group == 100).Count(q => q.RequiresPreviousQuest), Is.EqualTo(19));
+        Assert.That(quests.Count(q => q.RequiresPreviousQuest), Is.EqualTo(49));
     }
 
     /// <summary>
@@ -61,7 +62,7 @@ internal class QuestChapterTest
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
 
-        var gold = ChapterQuests(configuration).Single(q => q.Group == 104);
+        var gold = ChapterQuests(configuration).OrderBy(q => q.Number).Last();
         Assert.That(gold.RequiredPartySize, Is.EqualTo(5));
         Assert.That(gold.RequiredDistinctClasses, Is.EqualTo(5));
         Assert.That(gold.RequiredMonsterKills, Is.Not.Empty);
@@ -107,7 +108,7 @@ internal class QuestChapterTest
 
     private static List<QuestDefinition> ChapterQuests(GameConfiguration configuration)
     {
-        return configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group >= 100 && q.Group <= 104).ToList();
+        return configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group == 100).ToList();
     }
 
     private static async Task<(InMemoryPersistenceContextProvider Provider, GameConfiguration Configuration)> CreateAsync()

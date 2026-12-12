@@ -32,24 +32,31 @@ public class ChapterGeneratorTests
     }
 
     /// <summary>
-    /// The level windows of each chain follow each other from level 1 to level 400 without gaps.
+    /// The whole chapter is one sequence in one quest group, done one quest after the other.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task LevelWindowsCoverOneToFourHundredAsync()
+    public async Task ChapterIsOneSequenceInOneGroupAsync()
     {
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        foreach (var chain in Chains.Where(c => c != "gold"))
-        {
-            var windows = quests.Where(q => q.Chain == chain).OrderBy(q => q.Number).ToList();
-            Assert.That(windows[0].MinLevel, Is.EqualTo(1), chain);
-            Assert.That(windows[^1].MaxLevel, Is.EqualTo(400), chain);
-            for (var i = 1; i < windows.Count; i++)
-            {
-                Assert.That(windows[i].MinLevel, Is.EqualTo(windows[i - 1].MaxLevel + 1), $"{chain} {i}");
-            }
-        }
+        Assert.That(quests.Select(q => q.Group).Distinct().Single(), Is.EqualTo(100));
+        Assert.That(quests.Select(q => q.Number), Is.EqualTo(Enumerable.Range(0, 50).Select(i => (3 * i) + 1)));
+        Assert.That(quests[0].RequiresPrevious, Is.False);
+        Assert.That(quests.Skip(1).All(q => q.RequiresPrevious), Is.True);
+        Assert.That(quests[^1].Chain, Is.EqualTo("gold"));
+    }
+
+    /// <summary>
+    /// The level of the character doesn't limit a quest; only the order does.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task LevelDoesNotLimitAQuestAsync()
+    {
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        Assert.That(quests.All(q => q.MinLevel == 1 && q.MaxLevel == 0), Is.True);
     }
 
     /// <summary>
@@ -134,7 +141,7 @@ public class ChapterGeneratorTests
     }
 
     /// <summary>
-    /// Quests walk through the maps one after the other, and inside a map start with its weakest monsters and work up to the strongest.
+    /// The sequence walks through the maps one after the other, and inside a map from the weakest monster up to the strongest.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -143,55 +150,53 @@ public class ChapterGeneratorTests
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        foreach (var chain in new[] { "hunting", "story", "collection" })
+        var steps = quests.Where(q => q.Chain != "gold")
+            .Select(q => q.Kills[0])
+            .Select(k => (k.MapName, Level: catalog.Monsters.Single(m => m.Number == k.Monster).Level))
+            .ToList();
+        var finishedMaps = new HashSet<string>();
+        for (var i = 1; i < steps.Count; i++)
         {
-            var ordered = quests.Where(q => q.Chain == chain)
-                .OrderBy(q => q.Number)
-                .Where(q => chain != "story" || q.Number / 3 % 5 != 4)
-                .Select(q => q.Kills[0])
-                .Select(k => (k.MapName, Level: catalog.Monsters.Single(m => m.Number == k.Monster).Level))
-                .ToList();
-            var finishedMaps = new HashSet<string>();
-            for (var i = 0; i < ordered.Count; i++)
+            if (steps[i].MapName != steps[i - 1].MapName)
             {
-                var (map, level) = ordered[i];
-                if (i > 0 && ordered[i - 1].MapName != map)
-                {
-                    Assert.That(finishedMaps.Contains(map), Is.False, $"{chain}: {map} is left and entered again");
-                    finishedMaps.Add(ordered[i - 1].MapName);
-                }
-                else if (i > 0)
-                {
-                    Assert.That(level, Is.GreaterThanOrEqualTo(ordered[i - 1].Level), $"{chain}: {map} goes back to weaker monsters");
-                }
+                Assert.That(finishedMaps.Contains(steps[i].MapName), Is.False, $"{steps[i].MapName} is left and entered again");
+                finishedMaps.Add(steps[i - 1].MapName);
+            }
+            else
+            {
+                Assert.That(steps[i].Level, Is.GreaterThan(steps[i - 1].Level), $"{steps[i].MapName} goes back to weaker monsters");
             }
         }
     }
 
     /// <summary>
-    /// The first quest on a map uses the weakest monster that lives there.
+    /// Devias starts with the Worms, the weakest monsters of the map.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task FirstQuestOnAMapUsesItsWeakestMonsterAsync()
+    public async Task DeviasStartsWithTheWormsAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        var all = quests.Where(q => q.Chain != "gold").SelectMany(q => q.Kills).ToList();
-        foreach (var map in all.Select(k => k.MapName).Distinct())
+        var first = quests.First(q => q.Kills[0].MapName == "Devias");
+        Assert.That(catalog.Monsters.Single(m => m.Number == first.Kills[0].Monster).Name, Is.EqualTo("Worm"));
+    }
+
+    /// <summary>
+    /// A map with several quests ends with a stronger monster than it starts with.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task EveryMapWorksUpToStrongerMonstersAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        foreach (var map in quests.Where(q => q.Chain != "gold").GroupBy(q => q.Kills[0].MapName).Where(g => g.Count() > 1))
         {
-            var weakestOnMap = catalog.Spawns.Where(s => s.MapName == map)
-                .Select(s => catalog.Monsters.Single(m => m.Number == s.Monster))
-                .Where(m => m.Level > 0 && m.Health > 0)
-                .Min(m => m.Level);
-            var firstUsed = quests.Where(q => q.Chain == "hunting").OrderBy(q => q.Number)
-                .SelectMany(q => q.Kills).FirstOrDefault(k => k.MapName == map);
-            if (firstUsed != null)
-            {
-                var level = catalog.Monsters.Single(m => m.Number == firstUsed.Monster).Level;
-                Assert.That(level, Is.LessThanOrEqualTo(weakestOnMap + 15), $"{map} starts too high");
-            }
+            var levels = map.Select(q => catalog.Monsters.Single(m => m.Number == q.Kills[0].Monster).Level).ToList();
+            Assert.That(levels[^1], Is.GreaterThan(levels[0]), map.Key);
         }
     }
 

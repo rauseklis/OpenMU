@@ -33,7 +33,7 @@ public static class TextBuilder
     /// <returns>The texts.</returns>
     public static QuestTexts For(QuestSpec quest, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
     {
-        var step = (quest.Number - 1) / 3;
+        var step = int.Parse(quest.Id[^2..], System.Globalization.CultureInfo.InvariantCulture) - 1;
         var first = quest.Kills[0];
         var firstName = monsterNames[first.Monster];
         var kills = string.Join(" and ", quest.Kills.Select(k => $"{k.Count}x {monsterNames[k.Monster]}"));
@@ -51,17 +51,17 @@ public static class TextBuilder
                 task = $"Defeat {kills} in {places}, then return to Roland.";
                 break;
             case "hunting":
-                title = $"Hunt {step + 1}: {firstName}";
+                title = $"Hunt: {firstName}";
                 offer = $"The land needs a hunter. Thin out {first.Count}x {firstName} in {first.MapName} for a fair reward.";
                 task = $"Defeat {kills} in {places}, then return to Roland.";
                 break;
             case "collection":
-                title = $"Gatherer {step + 1}";
+                title = $"Slay: {firstName}";
                 offer = $"I need proof of strength. Hunt in {places} and bring me word of your triumph.";
                 task = $"Defeat {kills}, then return to Roland.";
                 break;
             case "challenge":
-                title = $"Trial {step + 1}: {firstName}";
+                title = $"Trial: {firstName}";
                 offer = $"A true trial awaits. Only the bold take on {first.Count}x {firstName} in {first.MapName}.";
                 task = $"Defeat {kills} in {places}, then return to Roland.";
                 break;

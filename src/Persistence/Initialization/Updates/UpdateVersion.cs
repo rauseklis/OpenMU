@@ -1002,4 +1002,9 @@ public enum UpdateVersion
     /// The version of the <see cref="QuestChapterOneUpdatePlugIn"/>.
     /// </summary>
     QuestChapterOne = 211,
+
+    /// <summary>
+    /// The version of the <see cref="ElfSoldierQuestsRemovedUpdatePlugIn"/>.
+    /// </summary>
+    ElfSoldierQuestsRemoved = 212,
 }

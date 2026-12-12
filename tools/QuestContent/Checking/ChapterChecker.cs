@@ -50,7 +50,7 @@ public static class ChapterChecker
 
         foreach (var quest in quests)
         {
-            if (quest.MinLevel < 1 || quest.MaxLevel > 400 || quest.MinLevel > quest.MaxLevel)
+            if (quest.MinLevel < 1 || quest.MaxLevel > 400 || (quest.MaxLevel != 0 && quest.MinLevel > quest.MaxLevel))
             {
                 problems.Add(new CheckProblem(quest.Id, $"invalid level window {quest.MinLevel}-{quest.MaxLevel}"));
             }

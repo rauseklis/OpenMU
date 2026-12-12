@@ -61,6 +61,7 @@ public class QuestStartAction
         if (!HasFinishedPreviousStep(player, questState, quest) || !questState.HasFinishedRequiredQuest(quest))
         {
             player.Logger.LogWarning("Failed, the previous quest of the chain hasn't been finished: group {Group}, number {Number}.", quest.Group, quest.Number);
+            await player.ShowBlueMessageAsync("Finish the quests before this one first.").ConfigureAwait(false);
             return;
         }
 

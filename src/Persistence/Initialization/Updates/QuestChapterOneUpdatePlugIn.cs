@@ -70,8 +70,8 @@ public class QuestChapterOneUpdatePlugIn : UpdatePlugInBase
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         var roland = gameConfiguration.Monsters.FirstOrDefault(m => m.Number == RolandNumber);
-        var firstGroup = FirstGroup + ((Chapter - 1) * 5);
-        if (roland is null || roland.Quests.Any(q => q.Group >= firstGroup && q.Group < firstGroup + 5))
+        var firstGroup = FirstGroup + (Chapter - 1);
+        if (roland is null || roland.Quests.Any(q => q.Group == firstGroup))
         {
             return ValueTask.CompletedTask;
         }
