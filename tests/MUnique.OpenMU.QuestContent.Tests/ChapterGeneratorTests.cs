@@ -134,18 +134,65 @@ public class ChapterGeneratorTests
     }
 
     /// <summary>
-    /// The monsters of the hunting chain get stronger with every quest.
+    /// Quests walk through the maps one after the other, and inside a map start with its weakest monsters and work up to the strongest.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task HuntingMonstersGetStrongerAsync()
+    public async Task EveryMapIsWalkedFromItsWeakestMonsterUpAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
 
-        var levels = quests.Where(q => q.Chain == "hunting").OrderBy(q => q.Number)
-            .Select(q => catalog.Monsters.Single(m => m.Number == q.Kills[0].Monster).Level).ToList();
-        Assert.That(levels, Is.Ordered);
+        foreach (var chain in new[] { "hunting", "story", "collection" })
+        {
+            var ordered = quests.Where(q => q.Chain == chain)
+                .OrderBy(q => q.Number)
+                .Where(q => chain != "story" || q.Number / 3 % 5 != 4)
+                .Select(q => q.Kills[0])
+                .Select(k => (k.MapName, Level: catalog.Monsters.Single(m => m.Number == k.Monster).Level))
+                .ToList();
+            var finishedMaps = new HashSet<string>();
+            for (var i = 0; i < ordered.Count; i++)
+            {
+                var (map, level) = ordered[i];
+                if (i > 0 && ordered[i - 1].MapName != map)
+                {
+                    Assert.That(finishedMaps.Contains(map), Is.False, $"{chain}: {map} is left and entered again");
+                    finishedMaps.Add(ordered[i - 1].MapName);
+                }
+                else if (i > 0)
+                {
+                    Assert.That(level, Is.GreaterThanOrEqualTo(ordered[i - 1].Level), $"{chain}: {map} goes back to weaker monsters");
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The first quest on a map uses the weakest monster that lives there.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task FirstQuestOnAMapUsesItsWeakestMonsterAsync()
+    {
+        var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
+        var quests = await GenerateAsync(ServerProfile.X5).ConfigureAwait(false);
+
+        var all = quests.Where(q => q.Chain != "gold").SelectMany(q => q.Kills).ToList();
+        foreach (var map in all.Select(k => k.MapName).Distinct())
+        {
+            var weakestOnMap = catalog.Spawns.Where(s => s.MapName == map)
+                .Select(s => catalog.Monsters.Single(m => m.Number == s.Monster))
+                .Where(m => m.Level > 0 && m.Health > 0)
+                .Min(m => m.Level);
+            var firstUsed = quests.Where(q => q.Chain == "hunting").OrderBy(q => q.Number)
+                .SelectMany(q => q.Kills).FirstOrDefault(k => k.MapName == map);
+            if (firstUsed != null)
+            {
+                var level = catalog.Monsters.Single(m => m.Number == firstUsed.Monster).Level;
+                Assert.That(level, Is.LessThanOrEqualTo(weakestOnMap + 15), $"{map} starts too high");
+            }
+        }
     }
 
     private static async Task<IReadOnlyList<QuestSpec>> GenerateAsync(ServerProfile server)

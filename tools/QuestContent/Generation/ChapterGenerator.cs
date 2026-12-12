@@ -97,7 +97,7 @@ public static class ChapterGenerator
             case "hunting":
             {
                 var isBoss = chain == "story" && (step + 1) % 5 == 0;
-                var entry = isBoss ? PickBoss(ladder, progress) : PickAt(ladder, progress);
+                var entry = isBoss ? PickBoss(ladder, progress) : PickFromMapStart(ladder, progress, step == 0 ? null : (step - 0.5) / count);
                 var total = KillModel.Kills(minutes, rules.KillsPerMinute, server, rules);
                 kills.Add(new KillSpec(entry.Monster.Number, isBoss ? Math.Max(rules.MinimumKills, total / 4) : total, entry.MapName));
                 break;
@@ -106,8 +106,8 @@ public static class ChapterGenerator
             case "collection":
             {
                 var total = KillModel.Kills(minutes, rules.KillsPerMinute, server, rules);
-                var first = PickAt(ladder, progress);
-                var second = PickAt(ladder, Math.Min(1.0, progress + (0.5 / count)));
+                var first = PickFromMapStart(ladder, progress, step == 0 ? null : (step - 0.5) / count);
+                var second = PickFromMapStart(ladder, Math.Min(1.0, progress + (0.5 / count)), progress);
                 kills.Add(new KillSpec(first.Monster.Number, Math.Max(rules.MinimumKills, total / 2), first.MapName));
                 if (second.Monster.Number != first.Monster.Number)
                 {
@@ -179,12 +179,28 @@ public static class ChapterGenerator
             .GroupBy(s => s.Monster)
             .Select(g => g.OrderByDescending(s => s.Quantity).ThenBy(s => s.Map).First())
             .Select(s => new LadderEntry(monsters[s.Monster], s.MapName))
-            .OrderBy(e => e.Monster.Level)
-            .ThenBy(e => e.Monster.Number)
+            .GroupBy(e => e.MapName)
+            .OrderBy(g => g.Min(e => e.Monster.Level))
+            .ThenBy(g => g.Key, StringComparer.Ordinal)
+            .SelectMany(g => g.OrderBy(e => e.Monster.Level).ThenBy(e => e.Monster.Number))
             .ToList();
     }
 
     private static LadderEntry PickAt(IReadOnlyList<LadderEntry> ladder, double progress) => ladder[(int)Math.Round(progress * (ladder.Count - 1))];
+
+    /// <summary>
+    /// Picks the monster at the progress, but the first quest on a map always uses the weakest monster of that map.
+    /// </summary>
+    private static LadderEntry PickFromMapStart(IReadOnlyList<LadderEntry> ladder, double progress, double? previousProgress)
+    {
+        var entry = PickAt(ladder, progress);
+        if (previousProgress is double previous && PickAt(ladder, previous).MapName == entry.MapName)
+        {
+            return entry;
+        }
+
+        return ladder.First(e => e.MapName == entry.MapName);
+    }
 
     private static LadderEntry PickTough(IReadOnlyList<LadderEntry> ladder, double progress)
     {

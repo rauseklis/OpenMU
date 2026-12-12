@@ -13,9 +13,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 27,
+        "Monster": 3,
         "Count": 18,
-        "MapName": "Noria"
+        "MapName": "Lorencia"
       }
     ],
     "Events": [],
@@ -48,9 +48,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 419,
+        "Monster": 26,
         "Count": 20,
-        "MapName": "Elvenland"
+        "MapName": "Noria"
       }
     ],
     "Events": [],
@@ -83,7 +83,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 420,
+        "Monster": 418,
         "Count": 21,
         "MapName": "Elvenland"
       }
@@ -118,7 +118,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 17,
+        "Monster": 14,
         "Count": 22,
         "MapName": "Dungeon"
       }
@@ -165,9 +165,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 45,
+        "Monster": 18,
         "Count": 6,
-        "MapName": "Atlans"
+        "MapName": "Dungeon"
       }
     ],
     "Events": [],
@@ -200,9 +200,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 47,
+        "Monster": 24,
         "Count": 25,
-        "MapName": "Atlans"
+        "MapName": "Devias"
       }
     ],
     "Events": [],
@@ -235,9 +235,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 18,
+        "Monster": 45,
         "Count": 26,
-        "MapName": "Dungeon"
+        "MapName": "Atlans"
       }
     ],
     "Events": [],
@@ -270,9 +270,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 52,
+        "Monster": 36,
         "Count": 27,
-        "MapName": "Atlans"
+        "MapName": "Lost Tower"
       }
     ],
     "Events": [],
@@ -305,9 +305,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 294,
+        "Monster": 308,
         "Count": 29,
-        "MapName": "Land_of_Trials"
+        "MapName": "Aida"
       }
     ],
     "Events": [],
@@ -352,9 +352,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 61,
+        "Monster": 551,
         "Count": 7,
-        "MapName": "Tarkan"
+        "MapName": "Aida"
       }
     ],
     "Events": [],
@@ -387,9 +387,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 354,
+        "Monster": 69,
         "Count": 31,
-        "MapName": "Kanturu_I"
+        "MapName": "Icarus"
       }
     ],
     "Events": [],
@@ -422,9 +422,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 482,
+        "Monster": 294,
         "Count": 32,
-        "MapName": "Vulcanus"
+        "MapName": "Land_of_Trials"
       }
     ],
     "Events": [],
@@ -457,7 +457,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 356,
+        "Monster": 351,
         "Count": 34,
         "MapName": "Kanturu_I"
       }
@@ -492,9 +492,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 291,
+        "Monster": 554,
         "Count": 35,
-        "MapName": "Land_of_Trials"
+        "MapName": "Kanturu_I"
       }
     ],
     "Events": [],
@@ -539,9 +539,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 77,
+        "Monster": 481,
         "Count": 9,
-        "MapName": "Icarus"
+        "MapName": "Vulcanus"
       }
     ],
     "Events": [],
@@ -574,9 +574,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 573,
+        "Monster": 491,
         "Count": 37,
-        "MapName": "Karutan 1"
+        "MapName": "Vulcanus"
       }
     ],
     "Events": [],
@@ -609,9 +609,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 551,
+        "Monster": 441,
         "Count": 39,
-        "MapName": "Aida"
+        "MapName": "Swamp Of Calmness"
       }
     ],
     "Events": [],
@@ -644,9 +644,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 483,
+        "Monster": 569,
         "Count": 40,
-        "MapName": "Vulcanus"
+        "MapName": "Karutan 1"
       }
     ],
     "Events": [],
@@ -679,9 +679,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 295,
+        "Monster": 454,
         "Count": 41,
-        "MapName": "Land_of_Trials"
+        "MapName": "LaCleon"
       }
     ],
     "Events": [],
@@ -714,9 +714,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 295,
+        "Monster": 565,
         "Count": 10,
-        "MapName": "Land_of_Trials"
+        "MapName": "LaCleon"
       }
     ],
     "Events": [],
@@ -753,7 +753,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 1,
-    "Title": "Hunt 1: Bull Fighter",
+    "Title": "Hunt 1: Spider",
     "MinLevel": 1,
     "MaxLevel": 28,
     "RequiresPrevious": false,
@@ -761,7 +761,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 0,
+        "Monster": 3,
         "Count": 18,
         "MapName": "Lorencia"
       }
@@ -788,7 +788,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 4,
-    "Title": "Hunt 2: Giant",
+    "Title": "Hunt 2: Strange Rabbit",
     "MinLevel": 29,
     "MaxLevel": 57,
     "RequiresPrevious": true,
@@ -796,9 +796,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 7,
+        "Monster": 418,
         "Count": 20,
-        "MapName": "Lorencia"
+        "MapName": "Elvenland"
       }
     ],
     "Events": [],
@@ -823,7 +823,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 7,
-    "Title": "Hunt 3: Cyclops",
+    "Title": "Hunt 3: Skeleton Warrior",
     "MinLevel": 58,
     "MaxLevel": 85,
     "RequiresPrevious": true,
@@ -831,7 +831,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 17,
+        "Monster": 14,
         "Count": 22,
         "MapName": "Dungeon"
       }
@@ -864,7 +864,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 10,
-    "Title": "Hunt 4: Thunder Lich",
+    "Title": "Hunt 4: Worm",
     "MinLevel": 86,
     "MaxLevel": 114,
     "RequiresPrevious": true,
@@ -872,9 +872,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 9,
+        "Monster": 24,
         "Count": 24,
-        "MapName": "Dungeon"
+        "MapName": "Devias"
       }
     ],
     "Events": [],
@@ -899,7 +899,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 13,
-    "Title": "Hunt 5: Gorgon",
+    "Title": "Hunt 5: Bahamut",
     "MinLevel": 115,
     "MaxLevel": 142,
     "RequiresPrevious": true,
@@ -907,9 +907,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 18,
+        "Monster": 45,
         "Count": 26,
-        "MapName": "Dungeon"
+        "MapName": "Atlans"
       }
     ],
     "Events": [],
@@ -969,7 +969,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 19,
-    "Title": "Hunt 7: Splinter Wolf",
+    "Title": "Hunt 7: Mutant",
     "MinLevel": 172,
     "MaxLevel": 200,
     "RequiresPrevious": true,
@@ -977,9 +977,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 351,
+        "Monster": 62,
         "Count": 30,
-        "MapName": "Kanturu_I"
+        "MapName": "Tarkan"
       }
     ],
     "Events": [],
@@ -1004,7 +1004,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 22,
-    "Title": "Hunt 8: Zaikan",
+    "Title": "Hunt 8: Alquamos",
     "MinLevel": 201,
     "MaxLevel": 228,
     "RequiresPrevious": true,
@@ -1012,9 +1012,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 59,
+        "Monster": 69,
         "Count": 31,
-        "MapName": "Tarkan"
+        "MapName": "Icarus"
       }
     ],
     "Events": [],
@@ -1045,7 +1045,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 25,
-    "Title": "Hunt 9: Sapi-Duo",
+    "Title": "Hunt 9: Axe Warrior",
     "MinLevel": 229,
     "MaxLevel": 257,
     "RequiresPrevious": true,
@@ -1053,9 +1053,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 442,
+        "Monster": 294,
         "Count": 33,
-        "MapName": "Swamp Of Calmness"
+        "MapName": "Land_of_Trials"
       }
     ],
     "Events": [],
@@ -1080,7 +1080,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 28,
-    "Title": "Hunt 10: Fire Golem",
+    "Title": "Hunt 10: Splinter Wolf",
     "MinLevel": 258,
     "MaxLevel": 285,
     "RequiresPrevious": true,
@@ -1088,9 +1088,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 291,
+        "Monster": 351,
         "Count": 35,
-        "MapName": "Land_of_Trials"
+        "MapName": "Kanturu_I"
       }
     ],
     "Events": [],
@@ -1115,7 +1115,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 31,
-    "Title": "Hunt 11: Dark Phoenix",
+    "Title": "Hunt 11: Zombie Fighter",
     "MinLevel": 286,
     "MaxLevel": 314,
     "RequiresPrevious": true,
@@ -1123,9 +1123,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 77,
+        "Monster": 480,
         "Count": 37,
-        "MapName": "Icarus"
+        "MapName": "Vulcanus"
       }
     ],
     "Events": [],
@@ -1150,7 +1150,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 34,
-    "Title": "Hunt 12: Bloody Golem",
+    "Title": "Hunt 12: Sapi-Unus",
     "MinLevel": 315,
     "MaxLevel": 342,
     "RequiresPrevious": true,
@@ -1158,9 +1158,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 551,
+        "Monster": 441,
         "Count": 39,
-        "MapName": "Aida"
+        "MapName": "Swamp Of Calmness"
       }
     ],
     "Events": [],
@@ -1197,7 +1197,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 37,
-    "Title": "Hunt 13: Cruel Blood Assassin",
+    "Title": "Hunt 13: Ice Walker",
     "MinLevel": 343,
     "MaxLevel": 371,
     "RequiresPrevious": true,
@@ -1205,9 +1205,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 488,
+        "Monster": 454,
         "Count": 41,
-        "MapName": "Vulcanus"
+        "MapName": "LaCleon"
       }
     ],
     "Events": [],
@@ -1232,7 +1232,7 @@
     "Chain": "hunting",
     "Group": 101,
     "Number": 40,
-    "Title": "Hunt 14: Shadow Master",
+    "Title": "Hunt 14: Orcus",
     "MinLevel": 372,
     "MaxLevel": 400,
     "RequiresPrevious": true,
@@ -1240,9 +1240,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 559,
+        "Monster": 571,
         "Count": 42,
-        "MapName": "Swamp Of Calmness"
+        "MapName": "Karutan 2"
       }
     ],
     "Events": [],
@@ -1275,12 +1275,12 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 4,
+        "Monster": 26,
         "Count": 9,
-        "MapName": "Lorencia"
+        "MapName": "Noria"
       },
       {
-        "Monster": 420,
+        "Monster": 418,
         "Count": 9,
         "MapName": "Elvenland"
       }
@@ -1315,14 +1315,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 11,
+        "Monster": 14,
         "Count": 11,
         "MapName": "Dungeon"
       },
       {
-        "Monster": 9,
+        "Monster": 24,
         "Count": 11,
-        "MapName": "Dungeon"
+        "MapName": "Devias"
       }
     ],
     "Events": [],
@@ -1355,14 +1355,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 25,
+        "Monster": 45,
         "Count": 12,
-        "MapName": "Devias"
+        "MapName": "Atlans"
       },
       {
-        "Monster": 52,
+        "Monster": 36,
         "Count": 13,
-        "MapName": "Atlans"
+        "MapName": "Lost Tower"
       }
     ],
     "Events": [],
@@ -1395,14 +1395,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 71,
+        "Monster": 308,
         "Count": 14,
-        "MapName": "Icarus"
+        "MapName": "Aida"
       },
       {
-        "Monster": 293,
+        "Monster": 62,
         "Count": 15,
-        "MapName": "Land_of_Trials"
+        "MapName": "Tarkan"
       }
     ],
     "Events": [],
@@ -1441,12 +1441,12 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 63,
+        "Monster": 69,
         "Count": 16,
-        "MapName": "Tarkan"
+        "MapName": "Icarus"
       },
       {
-        "Monster": 356,
+        "Monster": 351,
         "Count": 16,
         "MapName": "Kanturu_I"
       }
@@ -1481,14 +1481,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 454,
+        "Monster": 351,
         "Count": 18,
-        "MapName": "LaCleon"
+        "MapName": "Kanturu_I"
       },
       {
-        "Monster": 77,
+        "Monster": 480,
         "Count": 18,
-        "MapName": "Icarus"
+        "MapName": "Vulcanus"
       }
     ],
     "Events": [],
@@ -1521,14 +1521,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 550,
+        "Monster": 441,
         "Count": 19,
-        "MapName": "Aida"
+        "MapName": "Swamp Of Calmness"
       },
       {
-        "Monster": 483,
+        "Monster": 569,
         "Count": 20,
-        "MapName": "Vulcanus"
+        "MapName": "Karutan 1"
       }
     ],
     "Events": [],
@@ -1573,14 +1573,14 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 556,
-        "Count": 21,
-        "MapName": "Kanturu_I"
-      },
-      {
-        "Monster": 565,
+        "Monster": 454,
         "Count": 21,
         "MapName": "LaCleon"
+      },
+      {
+        "Monster": 359,
+        "Count": 21,
+        "MapName": "Kanturu_III"
       }
     ],
     "Events": [],
@@ -1605,7 +1605,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 1,
-    "Title": "Trial 1: Agon",
+    "Title": "Trial 1: Stone Golem",
     "MinLevel": 1,
     "MaxLevel": 57,
     "RequiresPrevious": false,
@@ -1613,7 +1613,7 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 31,
+        "Monster": 32,
         "Count": 27,
         "MapName": "Noria"
       }
@@ -1640,7 +1640,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 4,
-    "Title": "Trial 2: Bahamut",
+    "Title": "Trial 2: Gorgon",
     "MinLevel": 58,
     "MaxLevel": 114,
     "RequiresPrevious": true,
@@ -1648,9 +1648,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 45,
+        "Monster": 18,
         "Count": 33,
-        "MapName": "Atlans"
+        "MapName": "Dungeon"
       }
     ],
     "Events": [],
@@ -1675,7 +1675,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 7,
-    "Title": "Trial 3: Mutant",
+    "Title": "Trial 3: Hydra",
     "MinLevel": 115,
     "MaxLevel": 171,
     "RequiresPrevious": true,
@@ -1683,9 +1683,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 62,
+        "Monster": 49,
         "Count": 40,
-        "MapName": "Tarkan"
+        "MapName": "Atlans"
       }
     ],
     "Events": [],
@@ -1716,7 +1716,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 10,
-    "Title": "Trial 4: Blade Hunter",
+    "Title": "Trial 4: Death Beam Knight",
     "MinLevel": 172,
     "MaxLevel": 228,
     "RequiresPrevious": true,
@@ -1724,9 +1724,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 354,
+        "Monster": 63,
         "Count": 45,
-        "MapName": "Kanturu_I"
+        "MapName": "Tarkan"
       }
     ],
     "Events": [],
@@ -1751,7 +1751,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 13,
-    "Title": "Trial 5: Shadow Knight",
+    "Title": "Trial 5: Berserker Warrior",
     "MinLevel": 229,
     "MaxLevel": 285,
     "RequiresPrevious": true,
@@ -1759,9 +1759,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 445,
+        "Monster": 553,
         "Count": 51,
-        "MapName": "Swamp Of Calmness"
+        "MapName": "Kanturu_I"
       }
     ],
     "Events": [],
@@ -1786,7 +1786,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 16,
-    "Title": "Trial 6: Bloody Orc",
+    "Title": "Trial 6: Ruthless Lava Giant",
     "MinLevel": 286,
     "MaxLevel": 342,
     "RequiresPrevious": true,
@@ -1794,9 +1794,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 549,
+        "Monster": 491,
         "Count": 57,
-        "MapName": "Aida"
+        "MapName": "Vulcanus"
       }
     ],
     "Events": [],
@@ -1833,7 +1833,7 @@
     "Chain": "challenge",
     "Group": 103,
     "Number": 19,
-    "Title": "Trial 7: Erohim",
+    "Title": "Trial 7: Dark Iron Knight",
     "MinLevel": 343,
     "MaxLevel": 400,
     "RequiresPrevious": true,
@@ -1841,9 +1841,9 @@
     "DistinctClasses": 0,
     "Kills": [
       {
-        "Monster": 295,
+        "Monster": 565,
         "Count": 64,
-        "MapName": "Land_of_Trials"
+        "MapName": "LaCleon"
       }
     ],
     "Events": [],

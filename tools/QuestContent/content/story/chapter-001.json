@@ -18,7 +18,7 @@
     { "Title": "The Third Herald", "Offer": "The last herald holds a black flame. Defeat {count}x {monster} in {map} and douse it." },
     { "Title": "The Final March", "Offer": "He gathers strength for his last march. Cut down {count}x {monster} in {map}." },
     { "Title": "The Burning Road", "Offer": "A road of fire leads to his throne. Slay {count}x {monster} in {map} to open the way." },
-    { "Title": "Eve of Ashes", "Offer": "Dusk before the end. Defeat {count}x {monster} in {map}; I need the road to his lair clear." },
+    { "Title": "Eve of Ashes", "Offer": "Dusk before the end. Defeat {count}x {monster} in {map}; clear his road." },
     { "Title": "The Black Flame", "Offer": "His flame must be starved. Destroy {count}x {monster} in {map} that feed it." },
     { "Title": "Fall of the Warlock", "Offer": "At last his lair. Strike down {count}x {monster} in {map}, his guard, and end his reign." }
   ]
