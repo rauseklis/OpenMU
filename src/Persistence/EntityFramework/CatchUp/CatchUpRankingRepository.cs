@@ -33,7 +33,11 @@ public sealed class CatchUpRankingRepository : ICatchUpRankingRepository
     public async Task<IReadOnlyList<Guid>> GetRankedCharacterIdsAsync(byte serverId, IReadOnlyCollection<string> excludedLoginNames, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(excludedLoginNames);
-        var excluded = excludedLoginNames.ToArray();
+
+        // Lower-cased to match the plug-in, which compares the excluded login names case-insensitively
+        // (CatchUpExperiencePlugIn.IsExcluded uses OrdinalIgnoreCase). Without this an excluded account
+        // typed in another case would keep its slot in the ranking and push the others one place down.
+        var excluded = excludedLoginNames.Select(name => name.ToLowerInvariant()).ToArray();
         await using var context = this._contextFactory();
         return await context.Database.SqlQuery<Guid>($"""
             SELECT c."Id" AS "Value"
@@ -44,7 +48,7 @@ public sealed class CatchUpRankingRepository : ICatchUpRankingRepository
             LEFT JOIN data."StatAttribute" ml ON ml."CharacterId" = c."Id" AND ml."DefinitionId" = {MasterLevelId}
             WHERE a."IsTemplate" = false AND a."IsBot" = false AND a."State" = 0 AND c."CharacterStatus" = 0
               AND c."GameServerId" = {(short)serverId}
-              AND NOT (a."LoginName" = ANY({excluded}))
+              AND NOT (lower(a."LoginName") = ANY({excluded}))
             ORDER BY COALESCE(rs."Value", 0) DESC, COALESCE(ml."Value", 0) DESC, COALESCE(lv."Value", 1) DESC,
                      c."Experience" DESC, c."Name"
             """).ToListAsync(cancellationToken).ConfigureAwait(false);
