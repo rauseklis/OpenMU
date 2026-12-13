@@ -1,4 +1,4 @@
-// <copyright file="TextBuilder.cs" company="MUnique">
+﻿// <copyright file="TextBuilder.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -18,62 +18,37 @@ using MUnique.OpenMU.QuestContent.Generation;
 public record QuestTexts(string Title, string Offer, string Task, string Refuse, string Summary);
 
 /// <summary>
-/// Builds the texts of the quests from templates and the story of the chapter.
+/// Builds the texts of the quests from templates and the story.
 /// </summary>
 public static class TextBuilder
 {
     private const int LineLength = 34;
+    private const int BonusGroup = 101;
 
     /// <summary>
     /// Builds the texts of a quest.
     /// </summary>
     /// <param name="quest">The quest.</param>
-    /// <param name="story">The story of the chapter.</param>
+    /// <param name="story">The story.</param>
     /// <param name="monsterNames">The names of the monsters by number.</param>
     /// <returns>The texts.</returns>
     public static QuestTexts For(QuestSpec quest, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
     {
-        var step = int.Parse(quest.Id[^2..], System.Globalization.CultureInfo.InvariantCulture) - 1;
-        var first = quest.Kills[0];
-        var firstName = monsterNames[first.Monster];
-        // The counts differ between the servers, which share these texts; the quest window shows them.
-        var kills = string.Join(" and ", quest.Kills.Select(k => monsterNames[k.Monster]));
-        var places = string.Join(" / ", quest.Kills.Select(k => k.MapName).Distinct());
+        var slot = int.Parse(quest.Id[^2..], System.Globalization.CultureInfo.InvariantCulture) - 1;
+        var block = int.Parse(quest.Id.AsSpan(1, 2), System.Globalization.CultureInfo.InvariantCulture);
+        var kill = quest.Kills[0];
+        var name = monsterNames[kill.Monster];
+        var isBonus = quest.Group == BonusGroup;
 
-        string title;
-        string offer;
-        string task;
-        switch (quest.Chain)
-        {
-            case "story":
-                var beat = story.Beats[step];
-                title = beat.Title;
-                offer = Fill(beat.Offer, first, firstName);
-                task = $"Defeat {kills} in {places}, then return to Roland.";
-                break;
-            case "hunting":
-                title = $"Hunt: {firstName}";
-                offer = $"The land needs a hunter. Thin out the {firstName} in {first.MapName} for a fair reward.";
-                task = $"Defeat {kills} in {places}, then return to Roland.";
-                break;
-            case "collection":
-                title = $"Slay: {firstName}";
-                offer = $"I need proof of strength. Hunt in {places} and bring me word of your triumph.";
-                task = $"Defeat {kills}, then return to Roland.";
-                break;
-            case "challenge":
-                title = $"Trial: {firstName}";
-                offer = $"A true trial awaits. Only the bold take on the {firstName} in {first.MapName}.";
-                task = $"Defeat {kills} in {places}, then return to Roland.";
-                break;
-            default:
-                title = $"Gold Party: {firstName}";
-                offer = $"Five heroes of five different classes must stand as one. Defeat {kills} in {places} together.";
-                task = $"Bring a party of five different classes. Defeat {kills} in {places}.";
-                break;
-        }
-
-        var summary = $"Return to Roland after defeating {kills}.";
+        // The counts depend on the reset of the player, so no text names them; the quest window shows them.
+        var title = isBonus ? $"Bonus: {name}" : name;
+        var offer = slot is 0 or 9 && !isBonus
+            ? Fill(story.Beats[((block * 2) + (slot / 9)) % story.Beats.Count].Offer, kill, name)
+            : isBonus
+                ? $"A bonus hunt. {name} rules {kill.MapName}; strike him down if you dare."
+                : $"The land needs a hunter. Thin out the {name} in {kill.MapName} for a fair reward.";
+        var task = $"Defeat {name} in {kill.MapName}, then return to Roland.";
+        var summary = $"Return to Roland after defeating {name}.";
         return new QuestTexts(
             title,
             Wrap(offer),

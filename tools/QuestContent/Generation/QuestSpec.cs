@@ -1,4 +1,4 @@
-// <copyright file="QuestSpec.cs" company="MUnique">
+﻿// <copyright file="QuestSpec.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -23,7 +23,7 @@ public record EventSpec(string EventType, int Level, int Count);
 /// <summary>
 /// A reward.
 /// </summary>
-/// <param name="Type">The reward type: Money, Experience, LevelUpPoints or Item.</param>
+/// <param name="Type">The reward type: Money, LevelUpPoints, Levels or Item.</param>
 /// <param name="Value">The value; for an item the amount.</param>
 /// <param name="ItemKey">The key of the item, for item rewards.</param>
 /// <param name="OncePerAccount">Whether it is paid once per account.</param>
@@ -32,14 +32,15 @@ public record RewardSpec(string Type, int Value, string? ItemKey, bool OncePerAc
 /// <summary>
 /// One generated quest.
 /// </summary>
-/// <param name="Id">The unique id, like <c>c001-story-01</c>.</param>
-/// <param name="Chapter">The chapter, which is the number of resets plus one.</param>
-/// <param name="Chain">The chain: story, hunting, collection, challenge or gold.</param>
-/// <param name="Group">The quest group of the chain.</param>
+/// <param name="Id">The unique id, like <c>b00-01</c>.</param>
+/// <param name="Group">The quest group: 100 for the chain, 101 for the Kalima bonus boss.</param>
 /// <param name="Number">The quest number inside the group; the start number is <c>Number - 1</c>, the refuse number <c>Number + 1</c>.</param>
+/// <param name="Map">The name of the map of the quest's block.</param>
 /// <param name="Title">The title.</param>
 /// <param name="MinLevel">The minimum character level.</param>
 /// <param name="MaxLevel">The maximum character level.</param>
+/// <param name="MinimumResets">The first reset which offers the quest.</param>
+/// <param name="MaximumResets">The last reset which offers the quest.</param>
 /// <param name="RequiresPrevious">Whether the previous quest of the chain has to be finished.</param>
 /// <param name="PartySize">The needed party size, 0 for none.</param>
 /// <param name="DistinctClasses">The needed number of different base classes, 0 for none.</param>
@@ -48,13 +49,14 @@ public record RewardSpec(string Type, int Value, string? ItemKey, bool OncePerAc
 /// <param name="Rewards">The rewards.</param>
 public record QuestSpec(
     string Id,
-    int Chapter,
-    string Chain,
     int Group,
     int Number,
+    string Map,
     string Title,
     int MinLevel,
     int MaxLevel,
+    int MinimumResets,
+    int MaximumResets,
     bool RequiresPrevious,
     int PartySize,
     int DistinctClasses,

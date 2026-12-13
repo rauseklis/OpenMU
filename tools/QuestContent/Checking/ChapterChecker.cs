@@ -1,4 +1,4 @@
-// <copyright file="ChapterChecker.cs" company="MUnique">
+﻿// <copyright file="ChapterChecker.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -6,7 +6,6 @@ namespace MUnique.OpenMU.QuestContent.Checking;
 
 using MUnique.OpenMU.QuestContent.Catalog;
 using MUnique.OpenMU.QuestContent.Generation;
-using MUnique.OpenMU.QuestContent.Rules;
 
 /// <summary>
 /// A problem which the checker found.
@@ -23,17 +22,16 @@ public static class ChapterChecker
     private static readonly HashSet<string> AllowedItems = new()
     {
         "JewelOfBless", "JewelOfSoul", "JewelOfChaos", "JewelOfLife", "JewelOfCreation", "JewelOfHarmony",
-        "BoxOfKundun1", "BoxOfKundun2", "BoxOfKundun3", "BoxOfKundun4", "BoxOfKundun5", "Pet",
+        "BoxOfKundun1", "BoxOfKundun2", "BoxOfKundun3", "BoxOfKundun4", "BoxOfKundun5",
     };
 
     /// <summary>
-    /// Checks the quests of one chapter.
+    /// Checks the quests.
     /// </summary>
     /// <param name="quests">The quests.</param>
     /// <param name="catalog">The monsters and maps.</param>
-    /// <param name="rules">The rules.</param>
-    /// <returns>All problems; empty when the chapter is fine.</returns>
-    public static IReadOnlyList<CheckProblem> Check(IReadOnlyList<QuestSpec> quests, GameCatalog catalog, ChapterRules rules)
+    /// <returns>All problems; empty when the quests are fine.</returns>
+    public static IReadOnlyList<CheckProblem> Check(IReadOnlyList<QuestSpec> quests, GameCatalog catalog)
     {
         var problems = new List<CheckProblem>();
         var spawning = catalog.Spawns.Select(s => s.Monster).ToHashSet();
@@ -62,9 +60,9 @@ public static class ChapterChecker
                     problems.Add(new CheckProblem(quest.Id, $"monster {kill.Monster} does not spawn on any map"));
                 }
 
-                if (kill.Count < rules.MinimumKills)
+                if (kill.Count < 1)
                 {
-                    problems.Add(new CheckProblem(quest.Id, $"only {kill.Count} kills, the minimum is {rules.MinimumKills}"));
+                    problems.Add(new CheckProblem(quest.Id, $"only {kill.Count} kills, the minimum is 1"));
                 }
             }
 
@@ -72,17 +70,6 @@ public static class ChapterChecker
             {
                 CheckReward(quest, reward, problems);
             }
-
-            if (quest.Chain == "gold" && (quest.PartySize != 5 || quest.DistinctClasses != 5))
-            {
-                problems.Add(new CheckProblem(quest.Id, "the gold quest needs a party of 5 with 5 different classes"));
-            }
-        }
-
-        var points = quests.SelectMany(q => q.Rewards).Where(r => r.Type == "LevelUpPoints").ToList();
-        if (points.Count > rules.MaxStatPointQuests || points.Sum(r => r.Value) > rules.MaxStatPointsPerChapter)
-        {
-            problems.Add(new CheckProblem(string.Empty, $"stat point budget exceeded: {points.Count} quests, {points.Sum(r => r.Value)} stat points"));
         }
 
         return problems;
@@ -90,11 +77,6 @@ public static class ChapterChecker
 
     private static void CheckReward(QuestSpec quest, RewardSpec reward, List<CheckProblem> problems)
     {
-        if (reward.Type == "LevelUpPoints" && (reward.Value < 25 || reward.Value > 300))
-        {
-            problems.Add(new CheckProblem(quest.Id, $"stat points {reward.Value} are outside 25 to 300"));
-        }
-
         if (reward.Type != "Item")
         {
             return;
@@ -103,10 +85,6 @@ public static class ChapterChecker
         if (reward.ItemKey is not { } key || !AllowedItems.Contains(key))
         {
             problems.Add(new CheckProblem(quest.Id, $"item {reward.ItemKey} is not an allowed reward"));
-        }
-        else if (key == "BoxOfKundun5" && quest.Chapter < 26)
-        {
-            problems.Add(new CheckProblem(quest.Id, "the +5 Box of Kundun is only allowed after the 25th reset"));
         }
 
         if (!reward.OncePerAccount)

@@ -1,4 +1,4 @@
-// <copyright file="TextExport.cs" company="MUnique">
+﻿// <copyright file="TextExport.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -47,13 +47,14 @@ public static class TextExport
     /// <returns>One entry for each quest, in the order of the quests.</returns>
     public static IReadOnlyList<TextEntry> Build(IReadOnlyList<QuestSpec> quests, StoryFile story, IReadOnlyDictionary<short, string> monsterNames)
     {
-        var used = new Dictionary<string, int>();
+        var used = new Dictionary<(string Map, int MinimumResets, string Title), int>();
         return quests
             .Select(q =>
             {
                 var t = TextBuilder.For(q, story, monsterNames);
-                var repeat = used.GetValueOrDefault(t.Title) + 1;
-                used[t.Title] = repeat;
+                var key = (q.Map, q.MinimumResets, t.Title);
+                var repeat = used.GetValueOrDefault(key) + 1;
+                used[key] = repeat;
                 return new TextEntry(q.Id, q.Group, q.Number, Numbered(t.Title, repeat), t.Offer, t.Task, t.Refuse, t.Summary);
             })
             .ToList();
@@ -70,7 +71,7 @@ public static class TextExport
         var suffix = " " + Roman(repeat);
         if (title.Length + suffix.Length > MaximumTitleLength)
         {
-            title = title[(title.IndexOf(": ", StringComparison.Ordinal) + 2)..];
+            title = title[..(MaximumTitleLength - suffix.Length)];
         }
 
         return title + suffix;

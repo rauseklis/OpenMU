@@ -1,4 +1,4 @@
-// <copyright file="TextTests.cs" company="MUnique">
+﻿// <copyright file="TextTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -6,7 +6,6 @@ namespace MUnique.OpenMU.QuestContent.Tests;
 
 using System.IO;
 using MUnique.OpenMU.QuestContent.Generation;
-using MUnique.OpenMU.QuestContent.Rules;
 using MUnique.OpenMU.QuestContent.Texts;
 
 /// <summary>
@@ -33,28 +32,16 @@ public class TextTests
     }
 
     /// <summary>
-    /// The gold quest says that five different classes are needed.
+    /// No two quests of one block share a title.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task GoldQuestTextStatesTheFiveClassRequirementAsync()
+    public async Task TitlesAreUniqueInABlockAsync()
     {
-        var gold = (await BuildAsync().ConfigureAwait(false)).Single(p => p.Quest.Chain == "gold").Texts;
-
-        var all = (gold.Offer + gold.Task).Replace(";", " ");
-        Assert.That(all, Does.Contain("five different classes"));
-    }
-
-    /// <summary>
-    /// No two quests of a chapter share a title.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task TitlesAreUniqueInAChapterAsync()
-    {
-        var titles = (await BuildAsync().ConfigureAwait(false)).Select(p => p.Texts.Title).ToList();
-
-        Assert.That(titles.Distinct().Count(), Is.EqualTo(titles.Count));
+        foreach (var block in (await BuildAsync().ConfigureAwait(false)).GroupBy(p => p.Quest.Id[..3]))
+        {
+            Assert.That(block.Select(p => p.Texts.Title).Distinct().Count(), Is.EqualTo(10), block.Key);
+        }
     }
 
     /// <summary>
@@ -67,23 +54,10 @@ public class TextTests
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
         var built = await BuildAsync().ConfigureAwait(false);
 
-        var (quest, texts) = built.First(p => p.Quest.Chain == "story");
+        var (quest, texts) = built.First(p => p.Quest.Id.EndsWith("-10", StringComparison.Ordinal));
         var kill = quest.Kills[0];
         var name = catalog.Monsters.Single(m => m.Number == kill.Monster).Name;
         Assert.That((texts.Offer + texts.Task).Replace(";", " "), Does.Contain(name));
-    }
-
-    /// <summary>
-    /// Both servers share the client's quest files, so the texts must not depend on the kill counts.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task TextsAreTheSameForBothServersAsync()
-    {
-        var x5 = (await BuildAsync(ServerProfile.X5).ConfigureAwait(false)).Select(p => p.Texts).ToList();
-        var x500 = (await BuildAsync(ServerProfile.X500).ConfigureAwait(false)).Select(p => p.Texts).ToList();
-
-        Assert.That(x500, Is.EqualTo(x5));
     }
 
     /// <summary>
@@ -94,7 +68,7 @@ public class TextTests
     public async Task TextExportCoversEveryQuestAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var quests = QuestSetGenerator.Generate(catalog);
         var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
         var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
 
@@ -113,13 +87,13 @@ public class TextTests
     public async Task QuestsGetTheTitlesOfTheirTextsAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = ChapterGenerator.Generate(1, ServerProfile.X5, catalog, ChapterRules.Default);
+        var quests = QuestSetGenerator.Generate(catalog);
         var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
         var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
 
         var titled = TextExport.WithTitles(quests, story, names);
 
-        Assert.That(titled[0].Title, Is.EqualTo("The First Omen"));
+        Assert.That(titled[0].Title, Is.EqualTo("Worm"));
         Assert.That(titled.Select(q => q.Id), Is.EqualTo(quests.Select(q => q.Id)));
         Assert.That(titled.Select(q => q.Rewards), Is.EqualTo(quests.Select(q => q.Rewards)));
     }
@@ -131,10 +105,10 @@ public class TextTests
         Assert.That(lines.Select(l => l.Length), Has.All.LessThanOrEqualTo(34), $"{id} {what}: {text}");
     }
 
-    private static async Task<List<(QuestSpec Quest, QuestTexts Texts)>> BuildAsync(ServerProfile server = ServerProfile.X5)
+    private static async Task<List<(QuestSpec Quest, QuestTexts Texts)>> BuildAsync()
     {
         var catalog = await TestData.GetCatalogAsync().ConfigureAwait(false);
-        var quests = ChapterGenerator.Generate(1, server, catalog, ChapterRules.Default);
+        var quests = QuestSetGenerator.Generate(catalog);
         var story = StoryFile.Load(Path.Combine(AppContext.BaseDirectory, "content", "story", "chapter-001.json"));
         var names = catalog.Monsters.ToDictionary(m => m.Number, m => m.Name);
         var entries = TextExport.Build(quests, story, names);
