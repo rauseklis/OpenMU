@@ -49,7 +49,7 @@ public static class QuestMarkerExtensions
                 .Where(player.MeetsRequirementsOf)
                 .Where(q => player.GetQuestState(q.Group)?.ActiveQuest is null)
                 .Where(q => !player.GetQuestState(q.Group).IsDoneForGood(q))
-                .Any(q => player.GetQuestState(q.Group).HasFinishedRequiredQuest(q));
+                .Any(q => player.GetQuestState(q.Group).HasFinishedRequiredQuest(q, player.GetResets()));
             if (available)
             {
                 result[(ushort)npc.Number] = Available;

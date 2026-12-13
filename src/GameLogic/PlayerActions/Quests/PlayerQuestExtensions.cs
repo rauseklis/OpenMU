@@ -39,8 +39,9 @@ public static class PlayerQuestExtensions
     /// </summary>
     /// <param name="state">The quest state of the group of the quest.</param>
     /// <param name="quest">The quest.</param>
+    /// <param name="resets">The resets of the character; quests which aren't open at them are skipped.</param>
     /// <returns><c>true</c>, if the quest doesn't require a previous one, or the previous one is finished.</returns>
-    public static bool HasFinishedRequiredQuest(this CharacterQuestState? state, QuestDefinition quest)
+    public static bool HasFinishedRequiredQuest(this CharacterQuestState? state, QuestDefinition quest, int resets)
     {
         if (!quest.RequiresPreviousQuest)
         {
@@ -55,7 +56,7 @@ public static class PlayerQuestExtensions
         // The quest before this one in the same group, whatever its number is; each quest of a chain has
         // its own numbers for the offer, the task and the refusal.
         var previousNumber = quest.QuestGiver?.Quests
-            .Where(q => q.Group == quest.Group && q.Number < quest.Number)
+            .Where(q => q.Group == quest.Group && q.Number < quest.Number && q.IsOpenAtReset(resets))
             .Where(q => q.QualifiedCharacter is null || quest.QualifiedCharacter is null || Equals(q.QualifiedCharacter, quest.QualifiedCharacter))
             .Select(q => (int)q.Number)
             .DefaultIfEmpty(quest.Number - 1)
@@ -129,14 +130,20 @@ public static class PlayerQuestExtensions
                 .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
                 .OrderBy(quest => quest.Group)
                 .ThenBy(quest => quest.Number);
-            return running.Union(ahead)
+            // The board can only select the first quest and a bonus in the second place, so the quest of the chain comes
+            // first and the bonus second, whichever of them is running.
+            var quests = running.Union(ahead).ToList();
+            var chain = quests.Where(quest => quest.Group != QuestScaling.BonusGroup).ToList();
+            return chain.Take(1)
+                .Concat(quests.Where(quest => quest.Group == QuestScaling.BonusGroup))
+                .Concat(chain.Skip(1))
                 .Take(MaximumQuestListLength)
                 .ToList();
         }
 
         var startable = player.GetAvailableQuestsOfOpenedNpc()
             .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
-            .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest));
+            .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest, player.GetResets()));
 
         return running.Union(startable)
             .Take(MaximumQuestListLength)

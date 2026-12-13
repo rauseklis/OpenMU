@@ -48,7 +48,7 @@ public class QuestSelectAction
             return;
         }
 
-        if (!questState.HasFinishedRequiredQuest(quest))
+        if (!questState.HasFinishedRequiredQuest(quest, player.GetResets()))
         {
             player.Logger.LogDebug("Failed, the quest before quest {Group}/{Number} isn't finished.", quest.Group, quest.Number);
             await player.ShowBlueMessageAsync("Finish the quests before this one first.").ConfigureAwait(false);

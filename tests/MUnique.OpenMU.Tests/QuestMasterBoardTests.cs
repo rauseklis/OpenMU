@@ -8,6 +8,7 @@ using Moq;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views.Quest;
@@ -91,6 +92,59 @@ public class QuestMasterBoardTests
         await new QuestSelectAction().SelectQuestAsync(player, 100, 0).ConfigureAwait(false);
 
         Mock.Get(player.ViewPlugIns.GetPlugIn<IQuestProgressPlugIn>()!).Verify(v => v.ShowQuestPreviewAsync(quest), Times.Once);
+    }
+
+    /// <summary>
+    /// A quest of a block which this reset doesn't offer doesn't block the next one.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task AClosedQuestDoesNotBlockTheChainAsync()
+    {
+        var (player, questStates, npc) = await CreatePlayerAtNpcAsync(QuestMaster).ConfigureAwait(false);
+        var (first, closed, last) = (CreateChained(0, npc), CreateChained(1, npc), CreateChained(2, npc));
+        closed.LimitedToResets = true;
+        closed.MaximumResets = 0;
+        player.Attributes![Stats.Resets] = 1;
+        questStates.Add(new BasicModel.CharacterQuestState { Group = 100, LastFinishedQuest = first });
+
+        await new QuestStartAction().StartQuestAsync(player, 100, last.StartingNumber).ConfigureAwait(false);
+
+        Assert.That(questStates[0].ActiveQuest, Is.EqualTo(last));
+    }
+
+    /// <summary>
+    /// The board can only select the first quest of its list and the bonus in the second place, so the quest of the
+    /// chain always comes first and the bonus always second, whichever of them is running.
+    /// </summary>
+    /// <param name="running">The running quest: none, the chain quest or the bonus.</param>
+    /// <returns>The task.</returns>
+    [TestCase("none")]
+    [TestCase("chain")]
+    [TestCase("bonus")]
+    public async Task TheChainComesFirstAndTheBonusSecondAsync(string running)
+    {
+        var (player, questStates, npc) = await CreatePlayerAtNpcAsync(QuestMaster).ConfigureAwait(false);
+        var (first, second) = (CreateChained(0, npc), CreateChained(1, npc));
+        var bonus = CreateChained(2, npc);
+        bonus.Group = 101;
+        bonus.RequiresPreviousQuest = false;
+        if (running != "none")
+        {
+            var quest = running == "chain" ? first : bonus;
+            questStates.Add(new BasicModel.CharacterQuestState { Group = quest.Group, ActiveQuest = quest });
+        }
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, bonus, second }));
+    }
+
+    private static BasicModel.QuestDefinition CreateChained(int index, BasicModel.MonsterDefinition npc)
+    {
+        var quest = CreateQuest((short)(3 * index));
+        quest.RequiresPreviousQuest = index > 0;
+        quest.QuestGiver = npc;
+        npc.Quests.Add(quest);
+        return quest;
     }
 
     private static BasicModel.QuestDefinition CreateQuest(short startingNumber) =>
