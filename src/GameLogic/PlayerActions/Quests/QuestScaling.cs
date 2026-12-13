@@ -1,0 +1,124 @@
+// <copyright file="QuestScaling.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
+
+using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameLogic.Attributes;
+
+/// <summary>
+/// The quest master offers a set of quests in each reset. How many monsters a quest asks for and how many stat points
+/// it pays follow from its place in the set of the player's reset, so that the same quest grows with every reset.
+/// </summary>
+public static class QuestScaling
+{
+    /// <summary>
+    /// The quest group of the quests which are done one after the other.
+    /// </summary>
+    public const short ChainGroup = 100;
+
+    /// <summary>
+    /// The quest group of the bonus boss quests, which don't block the chain.
+    /// </summary>
+    public const short BonusGroup = 101;
+
+    /// <summary>
+    /// The reset from which on the sets don't change anymore.
+    /// </summary>
+    private const int MaximumScaledResets = 50;
+
+    private const int FirstKills = 50;
+    private const int LastKillsWithoutResets = 5000;
+    private const int LastKillsPerReset = 900;
+    private const int StatPointsPerSet = 500;
+
+    /// <summary>
+    /// Determines whether the quest is offered to a character with this number of resets.
+    /// </summary>
+    /// <param name="quest">The quest.</param>
+    /// <param name="resets">The number of resets.</param>
+    /// <returns><c>true</c>, if the number of resets is in the range of the quest.</returns>
+    public static bool IsOpenAtReset(this QuestDefinition quest, int resets)
+    {
+        if (quest.Group is ChainGroup or BonusGroup)
+        {
+            resets = Math.Min(resets, MaximumScaledResets);
+        }
+
+        return quest.MinimumResets <= resets
+               && (quest.MaximumResets == default && !quest.LimitedToResets || quest.MaximumResets >= resets);
+    }
+
+    /// <summary>
+    /// Gets the number of monsters which the player has to kill for this requirement.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The quest.</param>
+    /// <param name="requirement">The requirement of the quest.</param>
+    /// <returns>The number of kills.</returns>
+    public static int GetRequiredKills(this Player player, QuestDefinition quest, QuestMonsterKillRequirement requirement)
+    {
+        if (!IsScaled(quest))
+        {
+            return requirement.MinimumNumber;
+        }
+
+        var resets = Math.Min(player.GetResets(), MaximumScaledResets);
+        var last = LastKillsWithoutResets + (LastKillsPerReset * resets);
+        var (index, count) = GetPlaceInSet(quest, resets);
+        if (index < 0 || count < 2)
+        {
+            // A quest outside of the set of this reset asks for the most, so that it's never a shortcut.
+            return last;
+        }
+
+        var kills = FirstKills * Math.Pow((double)last / FirstKills, (double)index / (count - 1));
+        return (int)Math.Round(kills / 5, MidpointRounding.AwayFromZero) * 5;
+    }
+
+    /// <summary>
+    /// Gets the value of a reward of the quest for this player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The quest.</param>
+    /// <param name="reward">The reward of the quest.</param>
+    /// <returns>The value of the reward.</returns>
+    public static int GetRewardValue(this Player player, QuestDefinition quest, QuestReward reward)
+    {
+        if (reward.RewardType != QuestRewardType.LevelUpPoints || !IsScaled(quest))
+        {
+            return reward.Value;
+        }
+
+        var (index, count) = GetPlaceInSet(quest, Math.Min(player.GetResets(), MaximumScaledResets));
+        return index < 0 ? 0 : (StatPointsPerSet * (index + 1) / count) - (StatPointsPerSet * index / count);
+    }
+
+    /// <summary>
+    /// Gets the number of resets of the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The number of resets.</returns>
+    public static int GetResets(this Player player) => (int)(player.Attributes?[Stats.Resets] ?? 0);
+
+    private static bool IsScaled(QuestDefinition quest)
+        => quest.Group == ChainGroup && quest.QuestGiver?.Number == PlayerQuestExtensions.QuestMasterNpcNumber;
+
+    private static (int Index, int Count) GetPlaceInSet(QuestDefinition quest, int resets)
+    {
+        var index = -1;
+        var count = 0;
+        foreach (var other in quest.QuestGiver!.Quests.Where(q => q.Group == ChainGroup && q.IsOpenAtReset(resets)).OrderBy(q => q.Number))
+        {
+            if (other.Number == quest.Number)
+            {
+                index = count;
+            }
+
+            count++;
+        }
+
+        return (index, count);
+    }
+}

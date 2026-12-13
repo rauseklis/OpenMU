@@ -5,7 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
 using MUnique.OpenMU.DataModel.Configuration.Quests;
-using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
 /// Quest related extension methods.
@@ -30,11 +29,9 @@ public static class PlayerQuestExtensions
     /// <returns><c>true</c>, if the level and resets are in the range of the quest.</returns>
     public static bool MeetsRequirementsOf(this Player player, QuestDefinition quest)
     {
-        var resets = (int)(player.Attributes?[Stats.Resets] ?? 0);
         return quest.MinimumCharacterLevel <= player.Level
                && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
-               && quest.MinimumResets <= resets
-               && (quest.MaximumResets == default && !quest.LimitedToResets || quest.MaximumResets >= resets);
+               && quest.IsOpenAtReset(player.GetResets());
     }
 
     /// <summary>

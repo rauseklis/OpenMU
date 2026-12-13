@@ -53,12 +53,13 @@ public class QuestCompletionAction
         foreach (var requiredKills in activeQuest.RequiredMonsterKills)
         {
             var currentKillCount = questState!.RequirementStates.FirstOrDefault(r => object.Equals(r.Requirement, requiredKills))?.KillCount ?? 0;
-            if (currentKillCount >= requiredKills.MinimumNumber)
+            var requiredCount = player.GetRequiredKills(activeQuest, requiredKills);
+            if (currentKillCount >= requiredCount)
             {
                 continue;
             }
 
-            player.Logger.LogDebug("Failed, required kills of monster {0}: {1}/{2};", requiredKills.Monster?.Designation, currentKillCount, requiredKills.MinimumNumber);
+            player.Logger.LogDebug("Failed, required kills of monster {0}: {1}/{2};", requiredKills.Monster?.Designation, currentKillCount, requiredCount);
             return;
         }
 
@@ -213,11 +214,12 @@ public class QuestCompletionAction
 
                 break;
             case QuestRewardType.LevelUpPoints:
-                player.SelectedCharacter!.LevelUpPoints += reward.Value;
-                player.SelectedCharacter.QuestStatPoints += reward.Value;
+                var statPoints = player.GetRewardValue(quest, reward);
+                player.SelectedCharacter!.LevelUpPoints += statPoints;
+                player.SelectedCharacter.QuestStatPoints += statPoints;
 
                 // The message which tells the client about the points can only carry one byte at once.
-                for (var remaining = reward.Value; remaining > 0; remaining -= byte.MaxValue)
+                for (var remaining = statPoints; remaining > 0; remaining -= byte.MaxValue)
                 {
                     var points = Math.Min(remaining, byte.MaxValue);
                     await player.InvokeViewPlugInAsync<ILegacyQuestRewardPlugIn>(p => p.ShowAsync(player, QuestRewardType.LevelUpPoints, points, null)).ConfigureAwait(false);

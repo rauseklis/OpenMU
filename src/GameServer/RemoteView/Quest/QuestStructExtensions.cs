@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.Network;
 using MUnique.OpenMU.Network.Packets;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
@@ -116,7 +117,7 @@ public static class QuestStructExtensions
             int i = 0;
             foreach (var requiredKill in activeQuest.RequiredMonsterKills)
             {
-                requiredKill.AssignTo(message.GetQuestCondition(i), questState);
+                requiredKill.AssignTo(message.GetQuestCondition(i), questState, player.GetRequiredKills(activeQuest, requiredKill));
                 i++;
             }
         }
@@ -128,7 +129,7 @@ public static class QuestStructExtensions
         int r = 0;
         foreach (var reward in activeQuest.Rewards)
         {
-            reward.AssignTo(message.GetQuestReward(r), itemSerializer);
+            reward.AssignTo(message.GetQuestReward(r), itemSerializer, player.GetRewardValue(activeQuest, reward));
             r++;
         }
 
@@ -174,7 +175,7 @@ public static class QuestStructExtensions
 
         foreach (var requiredKill in activeQuest.RequiredMonsterKills.Take(MaximumEntries - conditions))
         {
-            requiredKill.AssignTo(message.GetQuestConditionExtended(conditions++), questState);
+            requiredKill.AssignTo(message.GetQuestConditionExtended(conditions++), questState, player.GetRequiredKills(activeQuest, requiredKill));
         }
 
         foreach (var requiredEvent in activeQuest.RequiredEvents.Take(MaximumEntries - conditions))
@@ -187,7 +188,7 @@ public static class QuestStructExtensions
         var rewards = 0;
         foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None).Take(MaximumEntries))
         {
-            reward.AssignTo(message.GetQuestRewardExtended(rewards++), itemSerializer);
+            reward.AssignTo(message.GetQuestRewardExtended(rewards++), itemSerializer, player.GetRewardValue(activeQuest, reward));
         }
 
         message.RewardCount = (byte)rewards;
@@ -242,26 +243,26 @@ public static class QuestStructExtensions
         player.ItemSerializer.SerializeItem(condition.RequiredItemData, temporaryItem);
     }
 
-    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionRef condition, CharacterQuestState? questState)
+    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionRef condition, CharacterQuestState? questState, int requiredCount)
     {
         condition.Type = ConditionType.MonsterKills;
-        condition.RequiredCount = (uint)killRequirement.MinimumNumber;
+        condition.RequiredCount = (uint)requiredCount;
         condition.RequirementId = (ushort)killRequirement.Monster!.Number;
         condition.CurrentCount = (uint)(questState?.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
     }
 
-    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionExtendedRef condition, CharacterQuestState? questState)
+    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionExtendedRef condition, CharacterQuestState? questState, int requiredCount)
     {
         condition.SetType(ConditionTypeExtended.MonsterKills);
-        condition.RequiredCount = (uint)killRequirement.MinimumNumber;
+        condition.RequiredCount = (uint)requiredCount;
         condition.RequirementId = (ushort)killRequirement.Monster!.Number;
         condition.CurrentCount = (uint)(questState?.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
     }
 
-    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardRef rewardStruct, IItemSerializer itemSerializer)
+    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardRef rewardStruct, IItemSerializer itemSerializer, int value)
     {
         rewardStruct.Type = questReward.RewardType.Convert();
-        rewardStruct.RewardCount = (uint)questReward.Value;
+        rewardStruct.RewardCount = (uint)value;
         if (questReward.RewardType == QuestRewardType.Item && questReward.ItemReward is { } itemReward)
         {
             rewardStruct.RewardId = itemReward.Definition!.GetItemType();
@@ -269,10 +270,10 @@ public static class QuestStructExtensions
         }
     }
 
-    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardExtendedRef rewardStruct, IItemSerializer itemSerializer)
+    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardExtendedRef rewardStruct, IItemSerializer itemSerializer, int value)
     {
         rewardStruct.Type = questReward.RewardType.Convert();
-        rewardStruct.RewardCount = (uint)questReward.Value;
+        rewardStruct.RewardCount = (uint)value;
         if (questReward.RewardType == QuestRewardType.Item && questReward.ItemReward is { } itemReward)
         {
             rewardStruct.RewardId = itemReward.Definition!.GetItemType();
