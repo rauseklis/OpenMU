@@ -83,6 +83,11 @@ public static class MagicEffectTooltip
     /// </summary>
     public static IReadOnlyList<MagicEffectTooltipLine> Build(MagicEffect effect, IAttributeSystem recipient)
     {
+        if (effect is PlugIns.CatchUpMagicEffect catchUp)
+        {
+            return [Format("Catch-up EXP", catchUp.Multiplier - 1, true)];
+        }
+
         var powerUps = effect.PowerUpElements.ToArray();
         if (powerUps.Any(power => power.Target == Stats.BerserkerManaMultiplier))
         {
