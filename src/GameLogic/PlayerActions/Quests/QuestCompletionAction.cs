@@ -106,7 +106,8 @@ public class QuestCompletionAction
             }
         }
 
-        var claimed = player.Account?.QuestClaims?.Any(c => c.Group == activeQuest.Group && c.Number == activeQuest.Number) ?? false;
+        var claimResets = activeQuest.Group is QuestScaling.ChainGroup or QuestScaling.BonusGroup ? player.GetResets() : 0;
+        var claimed = player.Account?.QuestClaims?.Any(c => c.Group == activeQuest.Group && c.Number == activeQuest.Number && c.Resets == claimResets) ?? false;
         foreach (var reward in activeQuest.Rewards)
         {
             if (reward.OncePerAccount && claimed)
@@ -123,6 +124,7 @@ public class QuestCompletionAction
             var claim = player.PersistenceContext.CreateNew<AccountQuestClaim>();
             claim.Group = activeQuest.Group;
             claim.Number = activeQuest.Number;
+            claim.Resets = claimResets;
             claims.Add(claim);
         }
 

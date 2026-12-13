@@ -355,6 +355,35 @@ public class QuestUpgradeTests
     }
 
     /// <summary>
+    /// The valuables of the quest master's sets are paid once per account in each reset.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ValuablesOfTheSetsArePaidOncePerAccountAndResetAsync()
+    {
+        var (first, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
+        var quest = CreateQuest(100);
+        quest.Rewards.Add(new BasicModel.QuestReward { Id = Guid.NewGuid(), RewardType = QuestRewardType.LevelUpPoints, Value = 100, OncePerAccount = true });
+        var characters = new List<Player> { first };
+        foreach (var resets in new[] { 0, 1 })
+        {
+            var other = await PlayerTestHelper.CreatePlayerAsync(first.GameContext).ConfigureAwait(false);
+            GiveQuestLog(other);
+            other.Account = first.Account;
+            other.Attributes![Stats.Resets] = resets;
+            characters.Add(other);
+        }
+
+        foreach (var character in characters)
+        {
+            StartDirectly(character, quest);
+            await new QuestCompletionAction().CompleteQuestAsync(character, 100, 1).ConfigureAwait(false);
+        }
+
+        Assert.That(characters.Select(c => c.SelectedCharacter!.QuestStatPoints), Is.EqualTo(new[] { 100, 0, 100 }), "reset 0, reset 0 again, reset 1");
+    }
+
+    /// <summary>
     /// A different account gets the valuable of the same quest.
     /// </summary>
     /// <returns>The task.</returns>
