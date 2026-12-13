@@ -233,6 +233,7 @@ public class ResetCharacterActionTest
         player.Attributes![Stats.Level] = 400;
         player.Money = 1_000;
         player.SelectedCharacter!.LevelUpPoints = 100;
+        player.SelectedCharacter.QuestStatPoints = 120;
         player.Attributes[Stats.BaseStrength] = 28 + 500;
         var requiredItem = new ItemDefinition { Name = "Jewel of Creation", Group = 14, Number = 22, Width = 1, Height = 1 };
         var configuration = this.CreateConfiguration(requiredItem);
@@ -245,6 +246,26 @@ public class ResetCharacterActionTest
 
         Assert.That((int)player.Attributes[Stats.BaseStrength], Is.EqualTo(28));
         Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(100 + 800 + 500));
+    }
+
+    /// <summary>
+    /// Verifies that the stat points from quests stay when the points of the resets replace the others.
+    /// </summary>
+    [Test]
+    public async Task QuestStatPointsStayWhenPointsAreReplacedAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.Attributes![Stats.Level] = 400;
+        player.Money = 1_000;
+        player.SelectedCharacter!.QuestStatPoints = 120;
+        var requiredItem = new ItemDefinition { Name = "Jewel of Creation", Group = 14, Number = 22, Width = 1, Height = 1 };
+        player.GameContext.FeaturePlugIns.AddPlugIn(new ResetFeaturePlugIn { Configuration = this.CreateConfiguration(requiredItem) }, true);
+        await AddRequiredItemsAsync(player, requiredItem, 2).ConfigureAwait(false);
+
+        await new ResetCharacterAction(player, await PrepareAtNpcAsync(player).ConfigureAwait(false)).ResetCharacterAsync().ConfigureAwait(false);
+
+        Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(800 + 120));
+        Assert.That(player.SelectedCharacter.QuestStatPoints, Is.EqualTo(120));
     }
 
     /// <summary>

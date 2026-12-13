@@ -7,8 +7,9 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 
 /// <summary>
-/// Closes the chapter of a character after a reset: running quests which are limited to a range of resets and
-/// which the character doesn't meet anymore are removed with their progress, and the quest stat points are gone.
+/// Starts the quests of a character anew after a reset: the quest master offers a new set, so the progress of the old one
+/// is removed. Running quests which are limited to a range of resets and which the character doesn't meet anymore are
+/// removed too. The stat points which the quests gave stay.
 /// </summary>
 public static class QuestResetCleanup
 {
@@ -24,12 +25,19 @@ public static class QuestResetCleanup
             return;
         }
 
-        foreach (var state in (character.QuestStates ?? Enumerable.Empty<CharacterQuestState>()).Where(s => s.ActiveQuest is { LimitedToResets: true } quest && !player.MeetsRequirementsOf(quest)).ToList())
+        foreach (var state in (character.QuestStates ?? Enumerable.Empty<CharacterQuestState>()).ToList())
         {
-            await state.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
+            if (state.Group is QuestScaling.ChainGroup or QuestScaling.BonusGroup)
+            {
+                await state.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
+                state.LastFinishedQuest = null;
+            }
+            else if (state.ActiveQuest is { LimitedToResets: true } quest && !player.MeetsRequirementsOf(quest))
+            {
+                await state.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
+            }
         }
 
-        character.QuestStatPoints = 0;
         await player.UpdateQuestMarkersAsync(true).ConfigureAwait(false);
     }
 }

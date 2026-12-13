@@ -269,29 +269,34 @@ public class QuestUpgradeTests
     }
 
     /// <summary>
-    /// A reset closes the chapter: its running quest, the kills of it and the quest stat points are gone.
+    /// A reset starts the sets anew: the quests of the quest master and their progress are gone, the stat points stay.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task ResetCleanupRemovesClosedQuestsAndQuestStatPointsAsync()
+    public async Task ResetCleanupClearsTheQuestSetsAndKeepsTheStatPointsAsync()
     {
         var (player, _) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
-        var chapter = CreateQuest(100);
+        var chapter = CreateQuest(100, 4);
         chapter.LimitedToResets = true;
-        var oldStyle = CreateQuest(101);
+        var oldStyle = CreateQuest(0);
         var chapterState = StartDirectly(player, chapter);
+        chapterState.LastFinishedQuest = CreateQuest(100);
         chapterState.RequirementStates.Add(new BasicModel.QuestMonsterKillRequirementState { Id = Guid.NewGuid(), KillCount = 7 });
+        var bonusState = StartDirectly(player, CreateQuest(101));
+        bonusState.LastFinishedQuest = CreateQuest(101);
         var oldState = StartDirectly(player, oldStyle);
+        oldState.LastFinishedQuest = oldStyle;
         player.SelectedCharacter!.QuestStatPoints = 120;
         player.SelectedCharacter.LevelUpPoints = 900;
         player.Attributes![Stats.Resets] = 1;
 
         await QuestResetCleanup.ApplyAsync(player).ConfigureAwait(false);
 
-        Assert.That(chapterState.ActiveQuest, Is.Null);
+        Assert.That(new[] { chapterState.ActiveQuest, chapterState.LastFinishedQuest, bonusState.ActiveQuest, bonusState.LastFinishedQuest }, Is.All.Null);
         Assert.That(chapterState.RequirementStates, Is.Empty);
-        Assert.That(oldState.ActiveQuest, Is.EqualTo(oldStyle), "quests without a reset window keep running");
-        Assert.That(player.SelectedCharacter.QuestStatPoints, Is.EqualTo(0));
+        Assert.That(oldState.ActiveQuest, Is.EqualTo(oldStyle), "the quests of other groups keep running");
+        Assert.That(oldState.LastFinishedQuest, Is.EqualTo(oldStyle));
+        Assert.That(player.SelectedCharacter.QuestStatPoints, Is.EqualTo(120));
         Assert.That(player.SelectedCharacter.LevelUpPoints, Is.EqualTo(900), "the normal points are not touched by the cleanup");
     }
 

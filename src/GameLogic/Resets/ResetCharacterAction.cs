@@ -408,17 +408,16 @@ public class ResetCharacterAction
             }
         }
 
+        var character = this._player.SelectedCharacter!;
         if (configuration.ReplacePointsPerReset)
         {
-            // The points from quests disappear with the reset; only the points of the resets are given.
-            this._player.SelectedCharacter!.LevelUpPoints = resetProgression.TotalPointsAfterReset;
+            // The points of the resets replace the old ones; the points from quests stay on top of them.
+            character.LevelUpPoints = resetProgression.TotalPointsAfterReset + character.QuestStatPoints;
         }
         else
         {
             // The stats went back to their start values, so the points which were spent on them are given back as well.
-            // The points which came from quests are not given back.
-            var character = this._player.SelectedCharacter!;
-            character.LevelUpPoints = Math.Max(0, character.LevelUpPoints + resetProgression.PointsForReset + investedPoints - character.QuestStatPoints);
+            character.LevelUpPoints = Math.Max(0, character.LevelUpPoints + resetProgression.PointsForReset + investedPoints);
         }
     }
 
