@@ -66,7 +66,7 @@ public class ShowAvailableQuestsPlugIn : IShowAvailableQuestsPlugIn
             {
                 var block = packet[i];
                 var quest = totalQuests[i];
-                block.Number = (ushort)quest.StartingNumber;
+                block.Number = (ushort)this._player.GetQuestListNumber(quest);
                 block.Group = (ushort)quest.Group;
             }
 

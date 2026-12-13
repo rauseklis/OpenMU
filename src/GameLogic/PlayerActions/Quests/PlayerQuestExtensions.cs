@@ -94,6 +94,25 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
+    /// Gets the number under which the quest is sent in a quest list. The quest master's board learns the state of
+    /// a quest from it: the starting number for an open quest, one more while it runs and two more when it can be
+    /// handed in. Selecting any of these numbers selects the quest.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The listed quest.</param>
+    /// <returns>The number for the list.</returns>
+    public static short GetQuestListNumber(this Player player, QuestDefinition quest)
+    {
+        if (!player.UsesSeparateQuestLists() || !Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+        {
+            return quest.StartingNumber;
+        }
+
+        var offset = player.IsReadyToComplete(quest) ? 2 : 1;
+        return (short)(quest.StartingNumber + offset);
+    }
+
+    /// <summary>
     /// Gets the quest list which the opened NPC shows to the player: the running quests first, then the available ones
     /// which can be started, cut to <see cref="MaximumQuestListLength"/>.
     /// </summary>
@@ -102,20 +121,18 @@ public static class PlayerQuestExtensions
     public static IReadOnlyList<QuestDefinition> GetQuestListOfOpenedNpc(this Player player)
     {
         // A running quest stays listed even when the player doesn't meet its requirements anymore, e.g. after a reset.
-        // At the quest master it is only listed under "Complete a quest" once it is finished.
-        var running = player.UsesSeparateQuestLists()
-            ? Enumerable.Empty<QuestDefinition>()
-            : player.OpenedNpc?.Definition.Quests
-                  .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
-              ?? Enumerable.Empty<QuestDefinition>();
+        var running = player.OpenedNpc?.Definition.Quests
+                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+                      ?? Enumerable.Empty<QuestDefinition>();
         if (player.UsesSeparateQuestLists())
         {
             // The quest master shows every quest which is still ahead in the order of the chain, also the ones which can't be
             // accepted yet: they have to be done one by one, so only the next one can be started.
-            return player.GetAvailableQuestsOfOpenedNpc()
+            var ahead = player.GetAvailableQuestsOfOpenedNpc()
                 .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
                 .OrderBy(quest => quest.Group)
-                .ThenBy(quest => quest.Number)
+                .ThenBy(quest => quest.Number);
+            return running.Union(ahead)
                 .Take(MaximumQuestListLength)
                 .ToList();
         }

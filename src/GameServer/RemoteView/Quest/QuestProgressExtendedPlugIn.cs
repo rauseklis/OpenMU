@@ -33,7 +33,19 @@ public class QuestProgressExtendedPlugIn : IQuestProgressPlugIn
     }
 
     /// <inheritdoc/>
-    public async ValueTask ShowQuestProgressAsync(QuestDefinition quest, bool wasProgressionRequested)
+    public ValueTask ShowQuestProgressAsync(QuestDefinition quest, bool wasProgressionRequested)
+    {
+        var questState = this._player.SelectedCharacter?.QuestStates.FirstOrDefault(q => q.Group == quest.Group);
+        return this.SendAsync(quest, message => message.AssignActiveQuestData(questState, this._player));
+    }
+
+    /// <inheritdoc/>
+    public ValueTask ShowQuestPreviewAsync(QuestDefinition quest)
+    {
+        return this.SendAsync(quest, message => message.AssignQuestPreview(quest, this._player));
+    }
+
+    private async ValueTask SendAsync(QuestDefinition quest, Action<QuestStateExtendedRef> assign)
     {
         var connection = this._player.Connection;
         if (connection is null)
@@ -50,11 +62,9 @@ public class QuestProgressExtendedPlugIn : IQuestProgressPlugIn
                 QuestGroup = (ushort)quest.Group,
             };
 
-            var questState = this._player.SelectedCharacter?.QuestStates.FirstOrDefault(q => q.Group == quest.Group);
-
             // to write the quest state into the message, we can use the same logic as for the QuestState. The messages are equal in their content.
             QuestStateExtendedRef progress = span;
-            progress.AssignActiveQuestData(questState, this._player);
+            assign(progress);
 
             return size;
         }

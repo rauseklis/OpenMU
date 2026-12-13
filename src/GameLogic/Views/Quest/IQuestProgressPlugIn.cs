@@ -20,4 +20,10 @@ public interface IQuestProgressPlugIn : IViewPlugIn
     /// <param name="quest">The quest.</param>
     /// <param name="wasProgressionRequested">If set to <c>true</c>, the client previously requested to increase the progress of the quest. Otherwise, <c>false</c>, e.g. after a specific request or entering the game.</param>
     ValueTask ShowQuestProgressAsync(QuestDefinition quest, bool wasProgressionRequested);
+
+    /// <summary>
+    /// Shows the requirements and rewards of a quest which hasn't been started yet, under its starting number.
+    /// </summary>
+    /// <param name="quest">The quest.</param>
+    ValueTask ShowQuestPreviewAsync(QuestDefinition quest);
 }

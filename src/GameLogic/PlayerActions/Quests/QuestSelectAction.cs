@@ -57,6 +57,11 @@ public class QuestSelectAction
 
         if (quest.StartingNumber == number && quest.Number != number)
         {
+            if (player.UsesSeparateQuestLists())
+            {
+                await player.InvokeViewPlugInAsync<IQuestProgressPlugIn>(p => p.ShowQuestPreviewAsync(quest)).ConfigureAwait(false);
+            }
+
             await player.InvokeViewPlugInAsync<IQuestStepInfoPlugIn>(p => p.ShowQuestStepInfoAsync(quest.Group, quest.StartingNumber)).ConfigureAwait(false);
         }
     }

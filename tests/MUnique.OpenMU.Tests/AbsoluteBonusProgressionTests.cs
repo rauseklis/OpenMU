@@ -169,7 +169,7 @@ public class AbsoluteBonusProgressionTests
         var notSpawning = reviewed.Where(pair => !this._configuration.Maps.Single(map => map.Number == pair.Item1).MonsterSpawns.Any(spawn => spawn.MonsterDefinition?.Number == pair.Item2)).ToArray();
         Assert.That(reviewed.Except(outsideBand).Except(notSpawning).Except(actual), Is.Empty, "Every reviewed monster inside its level band that spawns on the map is still a source.");
         Assert.That(outsideBand, Is.EquivalentTo(new[] { (7, 45, 6) }), "Only Bahamut (level 43) leaves the Gold Medal band 45-59.");
-        Assert.That(notSpawning, Is.EquivalentTo(new[] { (2, 19, 7) }), "Yeti is in the reviewed list but has no spawn in Devias.");
+        Assert.That(notSpawning, Is.Empty, "Every reviewed monster spawns on its map.");
     }
 
     [Test]
