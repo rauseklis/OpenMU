@@ -11,7 +11,7 @@ using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
-/// Tests the update which adds the 140 quests of chapter one to Roland.
+/// Tests the update which adds the quests of all resets to Roland.
 /// </summary>
 [TestFixture]
 internal class QuestChapterTest
@@ -19,11 +19,11 @@ internal class QuestChapterTest
     private const short RolandNumber = 385;
 
     /// <summary>
-    /// Applying the update twice still gives exactly 140 quests.
+    /// Applying the update twice still gives exactly 230 quests, seven of them bonus bosses.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task AppliesTheWholeChapterOnceAsync()
+    public async Task AppliesAllQuestsOnceAsync()
     {
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         var update = new QuestChapterOneUpdatePlugIn();
@@ -31,84 +31,55 @@ internal class QuestChapterTest
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
 
-        Assert.That(ChapterQuests(configuration), Has.Count.EqualTo(140));
+        var quests = ChapterQuests(configuration);
+        Assert.That(quests, Has.Count.EqualTo(230));
+        Assert.That(quests.Count(q => q.Group == 101), Is.EqualTo(7));
     }
 
     /// <summary>
-    /// The quests are only for characters without resets, and form one sequence in one group.
+    /// Every quest is limited to its resets and waits for the server to work out its kills.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task ChapterQuestsAreLimitedToZeroResetsAsync()
+    public async Task QuestsHaveResetWindowsAsync()
     {
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
 
         var quests = ChapterQuests(configuration);
-        Assert.That(quests.All(q => q.LimitedToResets && q.MinimumResets == 0 && q.MaximumResets == 0), Is.True);
-        Assert.That(quests.Select(q => q.Group).Distinct(), Is.EqualTo(new short[] { 100 }));
+        Assert.That(quests.All(q => q.LimitedToResets), Is.True);
+        Assert.That(quests.Count(q => q.MinimumResets <= 0 && q.MaximumResets >= 0), Is.EqualTo(60));
+        Assert.That(quests.Count(q => q.MinimumResets <= 50 && q.MaximumResets >= 50), Is.EqualTo(140));
         Assert.That(quests.All(q => q.MinimumCharacterLevel == 20 && q.MaximumCharacterLevel == 0), Is.True);
         Assert.That(quests.All(q => q.StartingNumber == q.Number - 1 && q.RefuseNumber == q.Number + 1), Is.True);
-        Assert.That(quests.Count(q => q.RequiresPreviousQuest), Is.EqualTo(139));
+        Assert.That(quests.Count(q => q.RequiresPreviousQuest), Is.EqualTo(222));
+        Assert.That(quests.SelectMany(q => q.RequiredMonsterKills).Select(k => k.MinimumNumber), Has.All.EqualTo(1));
     }
 
     /// <summary>
-    /// The gold quest needs a party of five with five different classes.
+    /// The items are jewels and boxes of Kundun, paid once per account; the tenth Devias quest gives a box +1.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task GoldQuestHasPartyAndClassRequirementAsync()
+    public async Task ItemRewardsAreJewelsAndBoxesAsync()
     {
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
 
-        var gold = ChapterQuests(configuration).OrderBy(q => q.Number).Last();
-        Assert.That(gold.RequiredPartySize, Is.EqualTo(5));
-        Assert.That(gold.RequiredDistinctClasses, Is.EqualTo(5));
-        Assert.That(gold.RequiredMonsterKills, Is.Not.Empty);
-    }
-
-    /// <summary>
-    /// Valuables are real jewels and are paid once per account; stat points and zen are not.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task ValuablesAreJewelsPaidOncePerAccountAsync()
-    {
-        var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
-        await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
-
-        var rewards = ChapterQuests(configuration).SelectMany(q => q.Rewards).ToList();
+        var quests = ChapterQuests(configuration).OrderBy(q => q.Number).ToList();
+        var rewards = quests.SelectMany(q => q.Rewards).ToList();
         var items = rewards.Where(r => r.RewardType == QuestRewardType.Item).ToList();
-        Assert.That(items, Is.Not.Empty);
-        Assert.That(items.All(r => r.OncePerAccount && r.ItemReward?.Definition?.Name.ToString()?.Contains("Jewel", StringComparison.Ordinal) == true), Is.True);
+        Assert.That(items.All(r => r.OncePerAccount), Is.True);
+        Assert.That(items.Where(r => r.ItemReward!.Definition!.Group != 14 || r.ItemReward.Definition.Number != 11).Select(r => r.ItemReward!.Definition!.Name.ToString()), Has.All.Contain("Jewel"));
+        var box = quests[9].Rewards.Single(r => r.RewardType == QuestRewardType.Item).ItemReward!;
+        Assert.That((box.Definition!.Group, box.Definition.Number, box.Level), Is.EqualTo(((byte)14, (short)11, (byte)8)));
         Assert.That(rewards.Where(r => r.RewardType != QuestRewardType.Item).Any(r => r.OncePerAccount), Is.False);
-        Assert.That(rewards.Count(r => r.RewardType == QuestRewardType.LevelUpPoints), Is.InRange(10, 12));
-    }
-
-    /// <summary>
-    /// A fast server (500x) gets the same quests with fewer kills.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task FastServerNeedsFewerKillsAsync()
-    {
-        var (slowProvider, slowConfiguration) = await CreateAsync().ConfigureAwait(false);
-        var (fastProvider, fastConfiguration) = await CreateAsync().ConfigureAwait(false);
-        slowConfiguration.ExperienceRate = 5;
-        fastConfiguration.ExperienceRate = 500;
-
-        await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(slowProvider.CreateNewContext(), slowConfiguration).ConfigureAwait(false);
-        await new QuestChapterOneUpdatePlugIn().ApplyUpdateAsync(fastProvider.CreateNewContext(), fastConfiguration).ConfigureAwait(false);
-
-        var slow = ChapterQuests(slowConfiguration).Sum(q => q.RequiredMonsterKills.Sum(k => k.MinimumNumber));
-        var fast = ChapterQuests(fastConfiguration).Sum(q => q.RequiredMonsterKills.Sum(k => k.MinimumNumber));
-        Assert.That(fast, Is.LessThan(slow));
+        Assert.That(quests[2].Rewards.Single(r => r.RewardType == QuestRewardType.Levels).Value, Is.EqualTo(10));
     }
 
     private static List<QuestDefinition> ChapterQuests(GameConfiguration configuration)
     {
-        return configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group == 100).ToList();
+        return configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group is 100 or 101).ToList();
     }
 
     private static async Task<(InMemoryPersistenceContextProvider Provider, GameConfiguration Configuration)> CreateAsync()

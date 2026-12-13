@@ -6,7 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Updates;
 
 using MUnique.OpenMU.DataModel.Configuration;
 
-/// <summary>Adds the quests of chapter one to Roland once before loading the world.</summary>
+/// <summary>Adds the quests of Roland once before loading the world.</summary>
 public static class QuestChapterOneInstaller
 {
     /// <summary>Installs the configuration update once, preserving subsequent administrator edits.</summary>
