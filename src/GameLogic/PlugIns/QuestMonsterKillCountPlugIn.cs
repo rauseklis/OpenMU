@@ -41,7 +41,8 @@ public class QuestMonsterKillCountPlugIn : IAttackableGotKilledPlugIn, ISupportC
             monster.Definition,
             async (member, quest, requirement, count) =>
             {
-                if (requirement.MinimumNumber >= count
+                var requiredCount = member.GetRequiredKills(quest, requirement);
+                if (requiredCount >= count
                     && configuration.Message.GetTranslation(member.Culture) is { Length: > 0 } translation)
                 {
                     var message = string.Format(
@@ -49,7 +50,7 @@ public class QuestMonsterKillCountPlugIn : IAttackableGotKilledPlugIn, ISupportC
                         quest.Name.GetTranslation(member.Culture),
                         monster.Definition.Designation.GetTranslation(member.Culture),
                         count,
-                        requirement.MinimumNumber);
+                        requiredCount);
 
                     await member.ShowBlueMessageAsync(message).ConfigureAwait(false);
                 }

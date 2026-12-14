@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.Network;
 using MUnique.OpenMU.Network.Packets;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
@@ -77,13 +78,27 @@ public static class QuestStructExtensions
     /// <param name="player">The player.</param>
     internal static void AssignActiveQuestData(this QuestStateRef message, CharacterQuestState? questState, RemotePlayer player)
     {
-        var activeQuest = questState?.ActiveQuest;
-        if (activeQuest is null)
+        if (questState?.ActiveQuest is { } activeQuest)
         {
-            return;
+            message.QuestNumber = (ushort)activeQuest.Number;
+            message.AssignQuestContent(activeQuest, questState, player);
         }
+    }
 
-        message.QuestNumber = (ushort)activeQuest.Number;
+    /// <summary>
+    /// Writes a quest which hasn't been started yet, under its starting number.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <param name="quest">The quest.</param>
+    /// <param name="player">The player.</param>
+    internal static void AssignQuestPreview(this QuestStateRef message, QuestDefinition quest, RemotePlayer player)
+    {
+        message.QuestNumber = (ushort)quest.StartingNumber;
+        message.AssignQuestContent(quest, null, player);
+    }
+
+    private static void AssignQuestContent(this QuestStateRef message, QuestDefinition activeQuest, CharacterQuestState? questState, RemotePlayer player)
+    {
 
         var itemSerializer = player.ItemSerializer;
         if (activeQuest.RequiredItems.Any())
@@ -102,7 +117,7 @@ public static class QuestStructExtensions
             int i = 0;
             foreach (var requiredKill in activeQuest.RequiredMonsterKills)
             {
-                requiredKill.AssignTo(message.GetQuestCondition(i), questState!);
+                requiredKill.AssignTo(message.GetQuestCondition(i), questState, player.GetRequiredKills(activeQuest, requiredKill));
                 i++;
             }
         }
@@ -112,9 +127,9 @@ public static class QuestStructExtensions
         }
 
         int r = 0;
-        foreach (var reward in activeQuest.Rewards)
+        foreach (var reward in activeQuest.Rewards.Where(r => player.IsPaid(activeQuest, r)))
         {
-            reward.AssignTo(message.GetQuestReward(r), itemSerializer);
+            reward.AssignTo(message.GetQuestReward(r), itemSerializer, player.GetRewardValue(activeQuest, reward));
             r++;
         }
 
@@ -129,13 +144,31 @@ public static class QuestStructExtensions
     /// <param name="player">The player.</param>
     internal static void AssignActiveQuestData(this QuestStateExtendedRef message, CharacterQuestState? questState, RemotePlayer player)
     {
-        var activeQuest = questState?.ActiveQuest;
-        if (activeQuest is null)
+        if (questState?.ActiveQuest is { } activeQuest)
         {
-            return;
+            message.QuestNumber = (ushort)activeQuest.Number;
+            message.AssignQuestContent(activeQuest, questState, player);
         }
+    }
 
-        message.QuestNumber = (ushort)activeQuest.Number;
+    /// <summary>
+    /// Writes a quest which hasn't been started yet, under its starting number.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <param name="quest">The quest.</param>
+    /// <param name="player">The player.</param>
+    internal static void AssignQuestPreview(this QuestStateExtendedRef message, QuestDefinition quest, RemotePlayer player)
+    {
+        message.QuestNumber = (ushort)quest.StartingNumber;
+        message.AssignQuestContent(quest, null, player);
+    }
+
+    // Stat points are shared out in whole numbers, so some quests pay none; those aren't listed as a reward.
+    private static bool IsPaid(this RemotePlayer player, QuestDefinition quest, QuestReward reward)
+        => reward.RewardType != QuestRewardType.LevelUpPoints || player.GetRewardValue(quest, reward) > 0;
+
+    private static void AssignQuestContent(this QuestStateExtendedRef message, QuestDefinition activeQuest, CharacterQuestState? questState, RemotePlayer player)
+    {
 
         var itemSerializer = player.ItemSerializer;
         var conditions = 0;
@@ -146,20 +179,20 @@ public static class QuestStructExtensions
 
         foreach (var requiredKill in activeQuest.RequiredMonsterKills.Take(MaximumEntries - conditions))
         {
-            requiredKill.AssignTo(message.GetQuestConditionExtended(conditions++), questState!);
+            requiredKill.AssignTo(message.GetQuestConditionExtended(conditions++), questState, player.GetRequiredKills(activeQuest, requiredKill));
         }
 
         foreach (var requiredEvent in activeQuest.RequiredEvents.Take(MaximumEntries - conditions))
         {
-            requiredEvent.AssignTo(message.GetQuestConditionExtended(conditions++), questState!);
+            requiredEvent.AssignTo(message.GetQuestConditionExtended(conditions++), questState);
         }
 
         message.ConditionCount = (byte)conditions;
 
         var rewards = 0;
-        foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None).Take(MaximumEntries))
+        foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None && player.IsPaid(activeQuest, r)).Take(MaximumEntries))
         {
-            reward.AssignTo(message.GetQuestRewardExtended(rewards++), itemSerializer);
+            reward.AssignTo(message.GetQuestRewardExtended(rewards++), itemSerializer, player.GetRewardValue(activeQuest, reward));
         }
 
         message.RewardCount = (byte)rewards;
@@ -174,7 +207,7 @@ public static class QuestStructExtensions
         condition.Type = (ConditionType)(byte)type;
     }
 
-    private static void AssignTo(this QuestEventRequirement eventRequirement, QuestConditionExtendedRef condition, CharacterQuestState questState)
+    private static void AssignTo(this QuestEventRequirement eventRequirement, QuestConditionExtendedRef condition, CharacterQuestState? questState)
     {
         condition.SetType(eventRequirement.EventType switch
         {
@@ -189,7 +222,7 @@ public static class QuestStructExtensions
         });
         condition.RequirementId = eventRequirement.EventLevel;
         condition.RequiredCount = (uint)eventRequirement.MinimumNumber;
-        condition.CurrentCount = (uint)(questState.EventStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(eventRequirement))?.Count ?? 0);
+        condition.CurrentCount = (uint)(questState?.EventStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(eventRequirement))?.Count ?? 0);
     }
 
     private static void AssignTo(this QuestItemRequirement itemRequirement, QuestConditionRef condition, RemotePlayer player)
@@ -214,26 +247,26 @@ public static class QuestStructExtensions
         player.ItemSerializer.SerializeItem(condition.RequiredItemData, temporaryItem);
     }
 
-    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionRef condition, CharacterQuestState questState)
+    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionRef condition, CharacterQuestState? questState, int requiredCount)
     {
         condition.Type = ConditionType.MonsterKills;
-        condition.RequiredCount = (uint)killRequirement.MinimumNumber;
+        condition.RequiredCount = (uint)requiredCount;
         condition.RequirementId = (ushort)killRequirement.Monster!.Number;
-        condition.CurrentCount = (uint)(questState.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
+        condition.CurrentCount = (uint)(questState?.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
     }
 
-    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionExtendedRef condition, CharacterQuestState questState)
+    private static void AssignTo(this QuestMonsterKillRequirement killRequirement, QuestConditionExtendedRef condition, CharacterQuestState? questState, int requiredCount)
     {
         condition.SetType(ConditionTypeExtended.MonsterKills);
-        condition.RequiredCount = (uint)killRequirement.MinimumNumber;
+        condition.RequiredCount = (uint)requiredCount;
         condition.RequirementId = (ushort)killRequirement.Monster!.Number;
-        condition.CurrentCount = (uint)(questState.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
+        condition.CurrentCount = (uint)(questState?.RequirementStates.FirstOrDefault(s => s.Requirement != null && s.Requirement.Equals(killRequirement))?.KillCount ?? 0);
     }
 
-    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardRef rewardStruct, IItemSerializer itemSerializer)
+    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardRef rewardStruct, IItemSerializer itemSerializer, int value)
     {
         rewardStruct.Type = questReward.RewardType.Convert();
-        rewardStruct.RewardCount = (uint)questReward.Value;
+        rewardStruct.RewardCount = (uint)value;
         if (questReward.RewardType == QuestRewardType.Item && questReward.ItemReward is { } itemReward)
         {
             rewardStruct.RewardId = itemReward.Definition!.GetItemType();
@@ -241,10 +274,10 @@ public static class QuestStructExtensions
         }
     }
 
-    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardExtendedRef rewardStruct, IItemSerializer itemSerializer)
+    private static void AssignTo(this QuestReward questReward, Network.Packets.ServerToClient.QuestRewardExtendedRef rewardStruct, IItemSerializer itemSerializer, int value)
     {
         rewardStruct.Type = questReward.RewardType.Convert();
-        rewardStruct.RewardCount = (uint)questReward.Value;
+        rewardStruct.RewardCount = (uint)value;
         if (questReward.RewardType == QuestRewardType.Item && questReward.ItemReward is { } itemReward)
         {
             rewardStruct.RewardId = itemReward.Definition!.GetItemType();

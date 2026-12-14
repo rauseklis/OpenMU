@@ -49,7 +49,7 @@ public static class QuestMarkerExtensions
                 .Where(player.MeetsRequirementsOf)
                 .Where(q => player.GetQuestState(q.Group)?.ActiveQuest is null)
                 .Where(q => !player.GetQuestState(q.Group).IsDoneForGood(q))
-                .Any(q => player.GetQuestState(q.Group).HasFinishedRequiredQuest(q));
+                .Any(q => player.GetQuestState(q.Group).HasFinishedRequiredQuest(q, player.GetResets()));
             if (available)
             {
                 result[(ushort)npc.Number] = Available;
@@ -110,7 +110,7 @@ public static class QuestMarkerExtensions
             }
         }
 
-        return quest.RequiredMonsterKills.All(r => (state.RequirementStates.FirstOrDefault(s => Equals(s.Requirement, r))?.KillCount ?? 0) >= r.MinimumNumber)
+        return quest.RequiredMonsterKills.All(r => (state.RequirementStates.FirstOrDefault(s => Equals(s.Requirement, r))?.KillCount ?? 0) >= player.GetRequiredKills(quest, r))
                && quest.RequiredEvents.All(r => (state.EventStates.FirstOrDefault(s => Equals(s.Requirement, r))?.Count ?? 0) >= r.MinimumNumber)
                && (!quest.RequiresClientAction || state.ClientActionPerformed);
     }

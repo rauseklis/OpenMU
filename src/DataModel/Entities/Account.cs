@@ -169,6 +169,12 @@ public class Account
     [MemberOfAggregate]
     public virtual ICollection<StatAttribute> Attributes { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the quests whose once-per-account rewards were already paid to a character of this account.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<AccountQuestClaim> QuestClaims { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

@@ -5,7 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
 using MUnique.OpenMU.DataModel.Configuration.Quests;
-using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
 /// Quest related extension methods.
@@ -30,20 +29,28 @@ public static class PlayerQuestExtensions
     /// <returns><c>true</c>, if the level and resets are in the range of the quest.</returns>
     public static bool MeetsRequirementsOf(this Player player, QuestDefinition quest)
     {
-        var resets = (int)(player.Attributes?[Stats.Resets] ?? 0);
-        return quest.MinimumCharacterLevel <= player.Level
+        return !IsRetired(quest)
+               && quest.MinimumCharacterLevel <= player.Level
                && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
-               && quest.MinimumResets <= resets
-               && (quest.MaximumResets == default || quest.MaximumResets >= resets);
+               && quest.IsOpenAtReset(player.GetResets());
     }
+
+    /// <summary>
+    /// The quest master only offers the quests of the sets. The single quests which it had before stay in the
+    /// data, but aren't offered anymore.
+    /// </summary>
+    private static bool IsRetired(QuestDefinition quest)
+        => quest.QuestGiver?.Number == QuestMasterNpcNumber
+           && quest.Group is not (QuestScaling.ChainGroup or QuestScaling.BonusGroup);
 
     /// <summary>
     /// Determines whether the quest which has to be finished before this one has been finished.
     /// </summary>
     /// <param name="state">The quest state of the group of the quest.</param>
     /// <param name="quest">The quest.</param>
+    /// <param name="resets">The resets of the character; quests which aren't open at them are skipped.</param>
     /// <returns><c>true</c>, if the quest doesn't require a previous one, or the previous one is finished.</returns>
-    public static bool HasFinishedRequiredQuest(this CharacterQuestState? state, QuestDefinition quest)
+    public static bool HasFinishedRequiredQuest(this CharacterQuestState? state, QuestDefinition quest, int resets)
     {
         if (!quest.RequiresPreviousQuest)
         {
@@ -58,7 +65,7 @@ public static class PlayerQuestExtensions
         // The quest before this one in the same group, whatever its number is; each quest of a chain has
         // its own numbers for the offer, the task and the refusal.
         var previousNumber = quest.QuestGiver?.Quests
-            .Where(q => q.Group == quest.Group && q.Number < quest.Number)
+            .Where(q => q.Group == quest.Group && q.Number < quest.Number && q.IsOpenAtReset(resets))
             .Where(q => q.QualifiedCharacter is null || quest.QualifiedCharacter is null || Equals(q.QualifiedCharacter, quest.QualifiedCharacter))
             .Select(q => (int)q.Number)
             .DefaultIfEmpty(quest.Number - 1)
@@ -94,6 +101,25 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
+    /// Gets the number under which the quest is sent in a quest list. The quest master's board learns the state of
+    /// a quest from it: the starting number for an open quest, one more while it runs and two more when it can be
+    /// handed in. Selecting any of these numbers selects the quest.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The listed quest.</param>
+    /// <returns>The number for the list.</returns>
+    public static short GetQuestListNumber(this Player player, QuestDefinition quest)
+    {
+        if (!player.UsesSeparateQuestLists() || !Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+        {
+            return quest.StartingNumber;
+        }
+
+        var offset = player.IsReadyToComplete(quest) ? 2 : 1;
+        return (short)(quest.StartingNumber + offset);
+    }
+
+    /// <summary>
     /// Gets the quest list which the opened NPC shows to the player: the running quests first, then the available ones
     /// which can be started, cut to <see cref="MaximumQuestListLength"/>.
     /// </summary>
@@ -102,16 +128,31 @@ public static class PlayerQuestExtensions
     public static IReadOnlyList<QuestDefinition> GetQuestListOfOpenedNpc(this Player player)
     {
         // A running quest stays listed even when the player doesn't meet its requirements anymore, e.g. after a reset.
-        // At the quest master it is only listed under "Complete a quest" once it is finished.
-        var running = player.UsesSeparateQuestLists()
-            ? Enumerable.Empty<QuestDefinition>()
-            : player.OpenedNpc?.Definition.Quests
-                  .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
-              ?? Enumerable.Empty<QuestDefinition>();
+        var running = player.OpenedNpc?.Definition.Quests
+                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest) && !IsRetired(quest))
+                      ?? Enumerable.Empty<QuestDefinition>();
+        if (player.UsesSeparateQuestLists())
+        {
+            // The quest master shows every quest which is still ahead in the order of the chain, also the ones which can't be
+            // accepted yet: they have to be done one by one, so only the next one can be started.
+            var ahead = player.GetAvailableQuestsOfOpenedNpc()
+                .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
+                .OrderBy(quest => quest.Group)
+                .ThenBy(quest => quest.Number);
+            // The board can only select the first quest and a bonus in the second place, so the quest of the chain comes
+            // first and the bonus second, whichever of them is running.
+            var quests = running.Union(ahead).ToList();
+            var chain = quests.Where(quest => quest.Group != QuestScaling.BonusGroup).ToList();
+            return chain.Take(1)
+                .Concat(quests.Where(quest => quest.Group == QuestScaling.BonusGroup))
+                .Concat(chain.Skip(1))
+                .Take(MaximumQuestListLength)
+                .ToList();
+        }
+
         var startable = player.GetAvailableQuestsOfOpenedNpc()
-            .Where(quest => player.GetQuestState(quest.Group)?.ActiveQuest is null || !player.UsesSeparateQuestLists())
             .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
-            .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest));
+            .Where(quest => player.GetQuestState(quest.Group).HasFinishedRequiredQuest(quest, player.GetResets()));
 
         return running.Union(startable)
             .Take(MaximumQuestListLength)

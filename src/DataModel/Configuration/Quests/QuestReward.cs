@@ -28,6 +28,12 @@ public partial class QuestReward
     public int Value { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether this reward is a valuable which is paid only once per account.
+    /// A second character of the same account doesn't get it again for the same quest.
+    /// </summary>
+    public bool OncePerAccount { get; set; }
+
+    /// <summary>
     /// Gets or sets the item reward.
     /// The <see cref="Value"/> contains how often the item is rewarded.
     /// </summary>

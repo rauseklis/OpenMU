@@ -86,6 +86,13 @@ public partial class QuestDefinition
     public int MaximumResets { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether <see cref="MinimumResets"/> and <see cref="MaximumResets"/> are both
+    /// enforced as an exact range, so that a <see cref="MaximumResets"/> of <c>0</c> means "no resets" instead of
+    /// "no maximum". The quests of a chapter use this; a reset closes them.
+    /// </summary>
+    public bool LimitedToResets { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the quest with the previous <see cref="Number"/> of the same
     /// <see cref="Group"/> has to be finished before this one can be started.
     /// </summary>
@@ -96,6 +103,12 @@ public partial class QuestDefinition
     /// so that kills and events count for this quest. <c>0</c> means no party is needed; <c>5</c> is a gold party.
     /// </summary>
     public int RequiredPartySize { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of different base classes (a class and its evolutions count once) which the nearby
+    /// party members need to have, so that kills and events count for this quest. <c>0</c> means no class is required.
+    /// </summary>
+    public int RequiredDistinctClasses { get; set; }
 
     /// <summary>
     /// Gets or sets the qualified character class. If <c>null</c>, it's valid for all character classes.

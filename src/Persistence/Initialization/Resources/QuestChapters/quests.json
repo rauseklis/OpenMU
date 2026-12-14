@@ -1,0 +1,8618 @@
+[
+  {
+    "Id": "b00-01",
+    "Group": 100,
+    "Number": 1,
+    "Map": "Devias",
+    "Title": "Worm",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 24,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-02",
+    "Group": 100,
+    "Number": 4,
+    "Map": "Devias",
+    "Title": "Ice Monster",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 22,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-03",
+    "Group": 100,
+    "Number": 7,
+    "Map": "Devias",
+    "Title": "Hommerd",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 23,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-04",
+    "Group": 100,
+    "Number": 10,
+    "Map": "Devias",
+    "Title": "Assassin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 21,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-05",
+    "Group": 100,
+    "Number": 13,
+    "Map": "Devias",
+    "Title": "Yeti",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 19,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b00-06",
+    "Group": 100,
+    "Number": 16,
+    "Map": "Devias",
+    "Title": "Yeti II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 19,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-07",
+    "Group": 100,
+    "Number": 19,
+    "Map": "Devias",
+    "Title": "Elite Yeti",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 20,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-08",
+    "Group": 100,
+    "Number": 22,
+    "Map": "Devias",
+    "Title": "Elite Yeti II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 20,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-09",
+    "Group": 100,
+    "Number": 25,
+    "Map": "Devias",
+    "Title": "Ice Queen",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 25,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b00-10",
+    "Group": 100,
+    "Number": 28,
+    "Map": "Devias",
+    "Title": "Ice Queen II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 25,
+        "Count": 1,
+        "MapName": "Devias"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 100000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun1",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b01-01",
+    "Group": 100,
+    "Number": 31,
+    "Map": "Dungeon",
+    "Title": "Cyclops",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 17,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-02",
+    "Group": 100,
+    "Number": 34,
+    "Map": "Dungeon",
+    "Title": "Ghost",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 11,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-03",
+    "Group": 100,
+    "Number": 37,
+    "Map": "Dungeon",
+    "Title": "Skeleton Archer",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 15,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-04",
+    "Group": 100,
+    "Number": 40,
+    "Map": "Dungeon",
+    "Title": "Hell Hound",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 5,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-05",
+    "Group": 100,
+    "Number": 43,
+    "Map": "Dungeon",
+    "Title": "Hell Spider",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 13,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b01-06",
+    "Group": 100,
+    "Number": 46,
+    "Map": "Dungeon",
+    "Title": "Elite Skeleton",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 16,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-07",
+    "Group": 100,
+    "Number": 49,
+    "Map": "Dungeon",
+    "Title": "Thunder Lich",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 9,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-08",
+    "Group": 100,
+    "Number": 52,
+    "Map": "Dungeon",
+    "Title": "Poison Bull",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 8,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-09",
+    "Group": 100,
+    "Number": 55,
+    "Map": "Dungeon",
+    "Title": "Dark Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 10,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b01-10",
+    "Group": 100,
+    "Number": 58,
+    "Map": "Dungeon",
+    "Title": "Gorgon",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 18,
+        "Count": 1,
+        "MapName": "Dungeon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun1",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b02-01",
+    "Group": 100,
+    "Number": 61,
+    "Map": "Atlans",
+    "Title": "Bahamut",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 45,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-02",
+    "Group": 100,
+    "Number": 64,
+    "Map": "Atlans",
+    "Title": "Vepar",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 46,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-03",
+    "Group": 100,
+    "Number": 67,
+    "Map": "Atlans",
+    "Title": "Valkyrie",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 47,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-04",
+    "Group": 100,
+    "Number": 70,
+    "Map": "Atlans",
+    "Title": "Valkyrie II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 47,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-05",
+    "Group": 100,
+    "Number": 73,
+    "Map": "Atlans",
+    "Title": "Great Bahamut",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 51,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b02-06",
+    "Group": 100,
+    "Number": 76,
+    "Map": "Atlans",
+    "Title": "Great Bahamut II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 51,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-07",
+    "Group": 100,
+    "Number": 79,
+    "Map": "Atlans",
+    "Title": "Silver Valkyrie",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 52,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-08",
+    "Group": 100,
+    "Number": 82,
+    "Map": "Atlans",
+    "Title": "Silver Valkyrie II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 52,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-09",
+    "Group": 100,
+    "Number": 85,
+    "Map": "Atlans",
+    "Title": "Lizard King",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 48,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b02-10",
+    "Group": 100,
+    "Number": 88,
+    "Map": "Atlans",
+    "Title": "Lizard King II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 48,
+        "Count": 1,
+        "MapName": "Atlans"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 250000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun2",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b03-01",
+    "Group": 100,
+    "Number": 91,
+    "Map": "Lost Tower",
+    "Title": "Shadow",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 36,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-02",
+    "Group": 100,
+    "Number": 94,
+    "Map": "Lost Tower",
+    "Title": "Poison Shadow",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 39,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-03",
+    "Group": 100,
+    "Number": 97,
+    "Map": "Lost Tower",
+    "Title": "Cursed Wizard",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 34,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-04",
+    "Group": 100,
+    "Number": 100,
+    "Map": "Lost Tower",
+    "Title": "Death Cow",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 41,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-05",
+    "Group": 100,
+    "Number": 103,
+    "Map": "Lost Tower",
+    "Title": "Devil",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 37,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b03-06",
+    "Group": 100,
+    "Number": 106,
+    "Map": "Lost Tower",
+    "Title": "Devil II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 37,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-07",
+    "Group": 100,
+    "Number": 109,
+    "Map": "Lost Tower",
+    "Title": "Death Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 40,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-08",
+    "Group": 100,
+    "Number": 112,
+    "Map": "Lost Tower",
+    "Title": "Death Knight II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 40,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-09",
+    "Group": 100,
+    "Number": 115,
+    "Map": "Lost Tower",
+    "Title": "Death Gorgon",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 35,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b03-10",
+    "Group": 100,
+    "Number": 118,
+    "Map": "Lost Tower",
+    "Title": "Death Gorgon II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 35,
+        "Count": 1,
+        "MapName": "Lost Tower"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun2",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b04-01",
+    "Group": 100,
+    "Number": 121,
+    "Map": "Kalima 1",
+    "Title": "Aegis 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 147,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-02",
+    "Group": 100,
+    "Number": 124,
+    "Map": "Kalima 1",
+    "Title": "Rogue Centurion 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 148,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-03",
+    "Group": 100,
+    "Number": 127,
+    "Map": "Kalima 1",
+    "Title": "Blood Soldier 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-04",
+    "Group": 100,
+    "Number": 130,
+    "Map": "Kalima 1",
+    "Title": "Death Angel 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 144,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-05",
+    "Group": 100,
+    "Number": 133,
+    "Map": "Kalima 1",
+    "Title": "Necron 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 149,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b04-06",
+    "Group": 100,
+    "Number": 136,
+    "Map": "Kalima 1",
+    "Title": "Death Centurion 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-07",
+    "Group": 100,
+    "Number": 139,
+    "Map": "Kalima 1",
+    "Title": "Schriker 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-08",
+    "Group": 100,
+    "Number": 142,
+    "Map": "Kalima 1",
+    "Title": "Death Centurion 1 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-09",
+    "Group": 100,
+    "Number": 145,
+    "Map": "Kalima 1",
+    "Title": "Schriker 1 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b04-10",
+    "Group": 101,
+    "Number": 148,
+    "Map": "Kalima 1",
+    "Title": "Bonus: Illusion of Kundun 1",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 161,
+        "Count": 1,
+        "MapName": "Kalima 1"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 150000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun1",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b05-01",
+    "Group": 100,
+    "Number": 151,
+    "Map": "Tarkan",
+    "Title": "Mutant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-02",
+    "Group": 100,
+    "Number": 154,
+    "Map": "Tarkan",
+    "Title": "Mutant II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-03",
+    "Group": 100,
+    "Number": 157,
+    "Map": "Tarkan",
+    "Title": "Mutant III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-04",
+    "Group": 100,
+    "Number": 160,
+    "Map": "Tarkan",
+    "Title": "Mutant IV",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-05",
+    "Group": 100,
+    "Number": 163,
+    "Map": "Tarkan",
+    "Title": "Bloody Wolf",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b05-06",
+    "Group": 100,
+    "Number": 166,
+    "Map": "Tarkan",
+    "Title": "Bloody Wolf II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-07",
+    "Group": 100,
+    "Number": 169,
+    "Map": "Tarkan",
+    "Title": "Bloody Wolf III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-08",
+    "Group": 100,
+    "Number": 172,
+    "Map": "Tarkan",
+    "Title": "Iron Wheel",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-09",
+    "Group": 100,
+    "Number": 175,
+    "Map": "Tarkan",
+    "Title": "Iron Wheel II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b05-10",
+    "Group": 100,
+    "Number": 178,
+    "Map": "Tarkan",
+    "Title": "Iron Wheel III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 0,
+    "MaximumResets": 0,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b06-01",
+    "Group": 100,
+    "Number": 181,
+    "Map": "Kalima 2",
+    "Title": "Aegis 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 177,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-02",
+    "Group": 100,
+    "Number": 184,
+    "Map": "Kalima 2",
+    "Title": "Rogue Centurion 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 178,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-03",
+    "Group": 100,
+    "Number": 187,
+    "Map": "Kalima 2",
+    "Title": "Blood Soldier 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 176,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-04",
+    "Group": 100,
+    "Number": 190,
+    "Map": "Kalima 2",
+    "Title": "Death Angel 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 174,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-05",
+    "Group": 100,
+    "Number": 193,
+    "Map": "Kalima 2",
+    "Title": "Necron 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 179,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b06-06",
+    "Group": 100,
+    "Number": 196,
+    "Map": "Kalima 2",
+    "Title": "Death Centurion 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 175,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-07",
+    "Group": 100,
+    "Number": 199,
+    "Map": "Kalima 2",
+    "Title": "Schriker 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 180,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-08",
+    "Group": 100,
+    "Number": 202,
+    "Map": "Kalima 2",
+    "Title": "Death Centurion 2 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 175,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-09",
+    "Group": 100,
+    "Number": 205,
+    "Map": "Kalima 2",
+    "Title": "Schriker 2 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 180,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b06-10",
+    "Group": 101,
+    "Number": 208,
+    "Map": "Kalima 2",
+    "Title": "Bonus: Illusion of Kundun 2",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 1,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 181,
+        "Count": 1,
+        "MapName": "Kalima 2"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 300000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun2",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b07-01",
+    "Group": 100,
+    "Number": 211,
+    "Map": "Tarkan",
+    "Title": "Mutant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-02",
+    "Group": 100,
+    "Number": 214,
+    "Map": "Tarkan",
+    "Title": "Mutant II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-03",
+    "Group": 100,
+    "Number": 217,
+    "Map": "Tarkan",
+    "Title": "Bloody Wolf",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Levels",
+        "Value": 10,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-04",
+    "Group": 100,
+    "Number": 220,
+    "Map": "Tarkan",
+    "Title": "Bloody Wolf II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-05",
+    "Group": 100,
+    "Number": 223,
+    "Map": "Tarkan",
+    "Title": "Iron Wheel",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b07-06",
+    "Group": 100,
+    "Number": 226,
+    "Map": "Tarkan",
+    "Title": "Iron Wheel II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-07",
+    "Group": 100,
+    "Number": 229,
+    "Map": "Tarkan",
+    "Title": "Tantallos",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-08",
+    "Group": 100,
+    "Number": 232,
+    "Map": "Tarkan",
+    "Title": "Tantallos II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-09",
+    "Group": 100,
+    "Number": 235,
+    "Map": "Tarkan",
+    "Title": "Beam Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b07-10",
+    "Group": 100,
+    "Number": 238,
+    "Map": "Tarkan",
+    "Title": "Beam Knight II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 1,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 1,
+        "MapName": "Tarkan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b08-01",
+    "Group": 100,
+    "Number": 241,
+    "Map": "Kalima 3",
+    "Title": "Aegis 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 185,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-02",
+    "Group": 100,
+    "Number": 244,
+    "Map": "Kalima 3",
+    "Title": "Rogue Centurion 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 186,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-03",
+    "Group": 100,
+    "Number": 247,
+    "Map": "Kalima 3",
+    "Title": "Blood Soldier 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 184,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-04",
+    "Group": 100,
+    "Number": 250,
+    "Map": "Kalima 3",
+    "Title": "Death Angel 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 182,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-05",
+    "Group": 100,
+    "Number": 253,
+    "Map": "Kalima 3",
+    "Title": "Necron 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 187,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b08-06",
+    "Group": 100,
+    "Number": 256,
+    "Map": "Kalima 3",
+    "Title": "Death Centurion 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 183,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-07",
+    "Group": 100,
+    "Number": 259,
+    "Map": "Kalima 3",
+    "Title": "Schriker 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 188,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-08",
+    "Group": 100,
+    "Number": 262,
+    "Map": "Kalima 3",
+    "Title": "Death Centurion 3 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 183,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-09",
+    "Group": 100,
+    "Number": 265,
+    "Map": "Kalima 3",
+    "Title": "Schriker 3 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 188,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b08-10",
+    "Group": 101,
+    "Number": 268,
+    "Map": "Kalima 3",
+    "Title": "Bonus: Illusion of Kundun 3",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 2,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 189,
+        "Count": 1,
+        "MapName": "Kalima 3"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b09-01",
+    "Group": 100,
+    "Number": 271,
+    "Map": "Kalima 4",
+    "Title": "Aegis 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 193,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-02",
+    "Group": 100,
+    "Number": 274,
+    "Map": "Kalima 4",
+    "Title": "Rogue Centurion 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 194,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-03",
+    "Group": 100,
+    "Number": 277,
+    "Map": "Kalima 4",
+    "Title": "Blood Soldier 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 192,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-04",
+    "Group": 100,
+    "Number": 280,
+    "Map": "Kalima 4",
+    "Title": "Death Angel 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 190,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-05",
+    "Group": 100,
+    "Number": 283,
+    "Map": "Kalima 4",
+    "Title": "Necron 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 195,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b09-06",
+    "Group": 100,
+    "Number": 286,
+    "Map": "Kalima 4",
+    "Title": "Death Centurion 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 191,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-07",
+    "Group": 100,
+    "Number": 289,
+    "Map": "Kalima 4",
+    "Title": "Schriker 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 196,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-08",
+    "Group": 100,
+    "Number": 292,
+    "Map": "Kalima 4",
+    "Title": "Death Centurion 4 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 191,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-09",
+    "Group": 100,
+    "Number": 295,
+    "Map": "Kalima 4",
+    "Title": "Schriker 4 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 196,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b09-10",
+    "Group": 101,
+    "Number": 298,
+    "Map": "Kalima 4",
+    "Title": "Bonus: Illusion of Kundun 4",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 3,
+    "MaximumResets": 3,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 197,
+        "Count": 1,
+        "MapName": "Kalima 4"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b10-01",
+    "Group": 100,
+    "Number": 301,
+    "Map": "Icarus",
+    "Title": "Alquamos",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-02",
+    "Group": 100,
+    "Number": 304,
+    "Map": "Icarus",
+    "Title": "Alquamos II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-03",
+    "Group": 100,
+    "Number": 307,
+    "Map": "Icarus",
+    "Title": "Alquamos III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-04",
+    "Group": 100,
+    "Number": 310,
+    "Map": "Icarus",
+    "Title": "Mega Crust",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-05",
+    "Group": 100,
+    "Number": 313,
+    "Map": "Icarus",
+    "Title": "Mega Crust II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b10-06",
+    "Group": 100,
+    "Number": 316,
+    "Map": "Icarus",
+    "Title": "Queen Rainer",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-07",
+    "Group": 100,
+    "Number": 319,
+    "Map": "Icarus",
+    "Title": "Queen Rainer II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-08",
+    "Group": 100,
+    "Number": 322,
+    "Map": "Icarus",
+    "Title": "Queen Rainer III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-09",
+    "Group": 100,
+    "Number": 325,
+    "Map": "Icarus",
+    "Title": "Drakan",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b10-10",
+    "Group": 100,
+    "Number": 328,
+    "Map": "Icarus",
+    "Title": "Drakan II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 2,
+    "MaximumResets": 3,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b11-01",
+    "Group": 100,
+    "Number": 331,
+    "Map": "Kalima 5",
+    "Title": "Aegis 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 263,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-02",
+    "Group": 100,
+    "Number": 334,
+    "Map": "Kalima 5",
+    "Title": "Rogue Centurion 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 264,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-03",
+    "Group": 100,
+    "Number": 337,
+    "Map": "Kalima 5",
+    "Title": "Blood Soldier 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 262,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-04",
+    "Group": 100,
+    "Number": 340,
+    "Map": "Kalima 5",
+    "Title": "Death Angel 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 260,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-05",
+    "Group": 100,
+    "Number": 343,
+    "Map": "Kalima 5",
+    "Title": "Necron 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 265,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b11-06",
+    "Group": 100,
+    "Number": 346,
+    "Map": "Kalima 5",
+    "Title": "Death Centurion 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 261,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-07",
+    "Group": 100,
+    "Number": 349,
+    "Map": "Kalima 5",
+    "Title": "Schriker 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 266,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-08",
+    "Group": 100,
+    "Number": 352,
+    "Map": "Kalima 5",
+    "Title": "Death Centurion 5 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 261,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-09",
+    "Group": 100,
+    "Number": 355,
+    "Map": "Kalima 5",
+    "Title": "Schriker 5 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 266,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b11-10",
+    "Group": 101,
+    "Number": 358,
+    "Map": "Kalima 5",
+    "Title": "Bonus: Illusion of Kundun 5",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 4,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 267,
+        "Count": 1,
+        "MapName": "Kalima 5"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b12-01",
+    "Group": 100,
+    "Number": 361,
+    "Map": "Icarus",
+    "Title": "Alquamos",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-02",
+    "Group": 100,
+    "Number": 364,
+    "Map": "Icarus",
+    "Title": "Mega Crust",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-03",
+    "Group": 100,
+    "Number": 367,
+    "Map": "Icarus",
+    "Title": "Queen Rainer",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-04",
+    "Group": 100,
+    "Number": 370,
+    "Map": "Icarus",
+    "Title": "Drakan",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-05",
+    "Group": 100,
+    "Number": 373,
+    "Map": "Icarus",
+    "Title": "Alpha Crust",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfBless",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfSoul",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b12-06",
+    "Group": 100,
+    "Number": 376,
+    "Map": "Icarus",
+    "Title": "Alpha Crust II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-07",
+    "Group": 100,
+    "Number": 379,
+    "Map": "Icarus",
+    "Title": "Phantom Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-08",
+    "Group": 100,
+    "Number": 382,
+    "Map": "Icarus",
+    "Title": "Phantom Knight II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-09",
+    "Group": 100,
+    "Number": 385,
+    "Map": "Icarus",
+    "Title": "Great Drakan",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b12-10",
+    "Group": 100,
+    "Number": 388,
+    "Map": "Icarus",
+    "Title": "Great Drakan II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 4,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 1,
+        "MapName": "Icarus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 900000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun3",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b13-01",
+    "Group": 100,
+    "Number": 391,
+    "Map": "Kalima 6",
+    "Title": "Aegis 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 271,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-02",
+    "Group": 100,
+    "Number": 394,
+    "Map": "Kalima 6",
+    "Title": "Rogue Centurion 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 272,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-03",
+    "Group": 100,
+    "Number": 397,
+    "Map": "Kalima 6",
+    "Title": "Blood Soldier 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 270,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-04",
+    "Group": 100,
+    "Number": 400,
+    "Map": "Kalima 6",
+    "Title": "Death Angel 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 268,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-05",
+    "Group": 100,
+    "Number": 403,
+    "Map": "Kalima 6",
+    "Title": "Necron 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 273,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b13-06",
+    "Group": 100,
+    "Number": 406,
+    "Map": "Kalima 6",
+    "Title": "Death Centurion 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 269,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-07",
+    "Group": 100,
+    "Number": 409,
+    "Map": "Kalima 6",
+    "Title": "Schriker 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 274,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-08",
+    "Group": 100,
+    "Number": 412,
+    "Map": "Kalima 6",
+    "Title": "Death Centurion 6 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 269,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-09",
+    "Group": 100,
+    "Number": 415,
+    "Map": "Kalima 6",
+    "Title": "Schriker 6 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 274,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b13-10",
+    "Group": 101,
+    "Number": 418,
+    "Map": "Kalima 6",
+    "Title": "Bonus: Illusion of Kundun 6",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 338,
+        "Count": 1,
+        "MapName": "Kalima 6"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b14-01",
+    "Group": 100,
+    "Number": 421,
+    "Map": "Aida",
+    "Title": "Death Tree",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-02",
+    "Group": 100,
+    "Number": 424,
+    "Map": "Aida",
+    "Title": "Death Tree II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-03",
+    "Group": 100,
+    "Number": 427,
+    "Map": "Aida",
+    "Title": "Forest Orc",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-04",
+    "Group": 100,
+    "Number": 430,
+    "Map": "Aida",
+    "Title": "Forest Orc II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-05",
+    "Group": 100,
+    "Number": 433,
+    "Map": "Aida",
+    "Title": "Death Rider",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b14-06",
+    "Group": 100,
+    "Number": 436,
+    "Map": "Aida",
+    "Title": "Death Rider II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-07",
+    "Group": 100,
+    "Number": 439,
+    "Map": "Aida",
+    "Title": "Blue Golem",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 305,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-08",
+    "Group": 100,
+    "Number": 442,
+    "Map": "Aida",
+    "Title": "Blue Golem II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 305,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-09",
+    "Group": 100,
+    "Number": 445,
+    "Map": "Aida",
+    "Title": "Witch Queen",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 304,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b14-10",
+    "Group": 100,
+    "Number": 448,
+    "Map": "Aida",
+    "Title": "Witch Queen II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 5,
+    "MaximumResets": 5,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 304,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b15-01",
+    "Group": 100,
+    "Number": 451,
+    "Map": "Kalima 7",
+    "Title": "Aegis 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 331,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-02",
+    "Group": 100,
+    "Number": 454,
+    "Map": "Kalima 7",
+    "Title": "Rogue Centurion 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 332,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-03",
+    "Group": 100,
+    "Number": 457,
+    "Map": "Kalima 7",
+    "Title": "Blood Soldier 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 333,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-04",
+    "Group": 100,
+    "Number": 460,
+    "Map": "Kalima 7",
+    "Title": "Death Angel 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 334,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-05",
+    "Group": 100,
+    "Number": 463,
+    "Map": "Kalima 7",
+    "Title": "Necron 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 335,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b15-06",
+    "Group": 100,
+    "Number": 466,
+    "Map": "Kalima 7",
+    "Title": "Death Centurion 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 336,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-07",
+    "Group": 100,
+    "Number": 469,
+    "Map": "Kalima 7",
+    "Title": "Schriker 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 337,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-08",
+    "Group": 100,
+    "Number": 472,
+    "Map": "Kalima 7",
+    "Title": "Death Centurion 7 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 336,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-09",
+    "Group": 100,
+    "Number": 475,
+    "Map": "Kalima 7",
+    "Title": "Schriker 7 II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 337,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b15-10",
+    "Group": 101,
+    "Number": 478,
+    "Map": "Kalima 7",
+    "Title": "Bonus: Illusion of Kundun 7",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": false,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 275,
+        "Count": 1,
+        "MapName": "Kalima 7"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun5",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b16-01",
+    "Group": 100,
+    "Number": 481,
+    "Map": "Aida",
+    "Title": "Death Tree",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-02",
+    "Group": 100,
+    "Number": 484,
+    "Map": "Aida",
+    "Title": "Forest Orc",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-03",
+    "Group": 100,
+    "Number": 487,
+    "Map": "Aida",
+    "Title": "Death Rider",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-04",
+    "Group": 100,
+    "Number": 490,
+    "Map": "Aida",
+    "Title": "Blue Golem",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 305,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-05",
+    "Group": 100,
+    "Number": 493,
+    "Map": "Aida",
+    "Title": "Witch Queen",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 304,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b16-06",
+    "Group": 100,
+    "Number": 496,
+    "Map": "Aida",
+    "Title": "Bloody Orc",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 549,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-07",
+    "Group": 100,
+    "Number": 499,
+    "Map": "Aida",
+    "Title": "Bloody Death Rider",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 550,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-08",
+    "Group": 100,
+    "Number": 502,
+    "Map": "Aida",
+    "Title": "Bloody Golem",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 551,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-09",
+    "Group": 100,
+    "Number": 505,
+    "Map": "Aida",
+    "Title": "Bloody Witch Queen",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 552,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b16-10",
+    "Group": 100,
+    "Number": 508,
+    "Map": "Aida",
+    "Title": "Bloody Witch Queen II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 6,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 552,
+        "Count": 1,
+        "MapName": "Aida"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1200000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b17-01",
+    "Group": 100,
+    "Number": 511,
+    "Map": "Kanturu",
+    "Title": "Satyros",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 353,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-02",
+    "Group": 100,
+    "Number": 514,
+    "Map": "Kanturu",
+    "Title": "Blade Hunter",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 354,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-03",
+    "Group": 100,
+    "Number": 517,
+    "Map": "Kanturu",
+    "Title": "Kentauros",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 355,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-04",
+    "Group": 100,
+    "Number": 520,
+    "Map": "Kanturu",
+    "Title": "Gigantis",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 356,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-05",
+    "Group": 100,
+    "Number": 523,
+    "Map": "Kanturu",
+    "Title": "Berserker",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 350,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b17-06",
+    "Group": 100,
+    "Number": 526,
+    "Map": "Kanturu",
+    "Title": "Genocider",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 357,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-07",
+    "Group": 100,
+    "Number": 529,
+    "Map": "Kanturu",
+    "Title": "Berserker Warrior",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 553,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-08",
+    "Group": 100,
+    "Number": 532,
+    "Map": "Kanturu",
+    "Title": "Kentauros Warrior",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 554,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-09",
+    "Group": 100,
+    "Number": 535,
+    "Map": "Kanturu",
+    "Title": "Gigantis Warrior",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 555,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b17-10",
+    "Group": 100,
+    "Number": 538,
+    "Map": "Kanturu",
+    "Title": "Genocider Warrior",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 7,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 556,
+        "Count": 1,
+        "MapName": "Kanturu"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 1600000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b18-01",
+    "Group": 100,
+    "Number": 541,
+    "Map": "Kanturu Relics",
+    "Title": "Twin Tale",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 359,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-02",
+    "Group": 100,
+    "Number": 544,
+    "Map": "Kanturu Relics",
+    "Title": "Twin Tale II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 359,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-03",
+    "Group": 100,
+    "Number": 547,
+    "Map": "Kanturu Relics",
+    "Title": "Twin Tale III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 359,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-04",
+    "Group": 100,
+    "Number": 550,
+    "Map": "Kanturu Relics",
+    "Title": "Twin Tale IV",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 359,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-05",
+    "Group": 100,
+    "Number": 553,
+    "Map": "Kanturu Relics",
+    "Title": "Persona",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 358,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfLife",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b18-06",
+    "Group": 100,
+    "Number": 556,
+    "Map": "Kanturu Relics",
+    "Title": "Persona II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 358,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-07",
+    "Group": 100,
+    "Number": 559,
+    "Map": "Kanturu Relics",
+    "Title": "Persona III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 358,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-08",
+    "Group": 100,
+    "Number": 562,
+    "Map": "Kanturu Relics",
+    "Title": "Dreadfear",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 360,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-09",
+    "Group": 100,
+    "Number": 565,
+    "Map": "Kanturu Relics",
+    "Title": "Dreadfear II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 360,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b18-10",
+    "Group": 100,
+    "Number": 568,
+    "Map": "Kanturu Relics",
+    "Title": "Dreadfear III",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 8,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 360,
+        "Count": 1,
+        "MapName": "Kanturu Relics"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun4",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b19-01",
+    "Group": 100,
+    "Number": 571,
+    "Map": "Karutan",
+    "Title": "Venomous Chain Scorpion",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 569,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-02",
+    "Group": 100,
+    "Number": 574,
+    "Map": "Karutan",
+    "Title": "Bone Scorpion",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 570,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-03",
+    "Group": 100,
+    "Number": 577,
+    "Map": "Karutan",
+    "Title": "Orcus",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 571,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-04",
+    "Group": 100,
+    "Number": 580,
+    "Map": "Karutan",
+    "Title": "Gollock",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 572,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-05",
+    "Group": 100,
+    "Number": 583,
+    "Map": "Karutan",
+    "Title": "Crypta",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 573,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b19-06",
+    "Group": 100,
+    "Number": 586,
+    "Map": "Karutan",
+    "Title": "Crypos",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 574,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-07",
+    "Group": 100,
+    "Number": 589,
+    "Map": "Karutan",
+    "Title": "Condra",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 575,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-08",
+    "Group": 100,
+    "Number": 592,
+    "Map": "Karutan",
+    "Title": "Condra II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 575,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-09",
+    "Group": 100,
+    "Number": 595,
+    "Map": "Karutan",
+    "Title": "Narcondra",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 576,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b19-10",
+    "Group": 100,
+    "Number": 598,
+    "Map": "Karutan",
+    "Title": "Narcondra II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 9,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 576,
+        "Count": 1,
+        "MapName": "Karutan"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 2500000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun5",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b20-01",
+    "Group": 100,
+    "Number": 601,
+    "Map": "Swamp of Calmness",
+    "Title": "Thunder Napin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 447,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-02",
+    "Group": 100,
+    "Number": 604,
+    "Map": "Swamp of Calmness",
+    "Title": "Shadow Pawn",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 444,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-03",
+    "Group": 100,
+    "Number": 607,
+    "Map": "Swamp of Calmness",
+    "Title": "Shadow Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 445,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-04",
+    "Group": 100,
+    "Number": 610,
+    "Map": "Swamp of Calmness",
+    "Title": "Sapi-Tres",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 443,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-05",
+    "Group": 100,
+    "Number": 613,
+    "Map": "Swamp of Calmness",
+    "Title": "Shadow Look",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 446,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b20-06",
+    "Group": 100,
+    "Number": 616,
+    "Map": "Swamp of Calmness",
+    "Title": "Ghost Napin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 448,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-07",
+    "Group": 100,
+    "Number": 619,
+    "Map": "Swamp of Calmness",
+    "Title": "Blaze Napin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 449,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-08",
+    "Group": 100,
+    "Number": 622,
+    "Map": "Swamp of Calmness",
+    "Title": "Sapi Queen",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 557,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-09",
+    "Group": 100,
+    "Number": 625,
+    "Map": "Swamp of Calmness",
+    "Title": "Ice Napin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 558,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b20-10",
+    "Group": 100,
+    "Number": 628,
+    "Map": "Swamp of Calmness",
+    "Title": "Shadow Master",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 10,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 559,
+        "Count": 1,
+        "MapName": "Swamp of Calmness"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 3000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun5",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b21-01",
+    "Group": 100,
+    "Number": 631,
+    "Map": "Vulcanus",
+    "Title": "Ash Slaughterer",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 484,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-02",
+    "Group": 100,
+    "Number": 634,
+    "Map": "Vulcanus",
+    "Title": "Blood Assassin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 486,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-03",
+    "Group": 100,
+    "Number": 637,
+    "Map": "Vulcanus",
+    "Title": "Cruel Blood Assassin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 487,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-04",
+    "Group": 100,
+    "Number": 640,
+    "Map": "Vulcanus",
+    "Title": "Burning Lava Giant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 489,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-05",
+    "Group": 100,
+    "Number": 643,
+    "Map": "Vulcanus",
+    "Title": "Ruthless Lava Giant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 490,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b21-06",
+    "Group": 100,
+    "Number": 646,
+    "Map": "Vulcanus",
+    "Title": "Zombie Fighter",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 481,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-07",
+    "Group": 100,
+    "Number": 649,
+    "Map": "Vulcanus",
+    "Title": "Resurrected Gladiator",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 483,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-08",
+    "Group": 100,
+    "Number": 652,
+    "Map": "Vulcanus",
+    "Title": "Ash Slaughterer II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 485,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-09",
+    "Group": 100,
+    "Number": 655,
+    "Map": "Vulcanus",
+    "Title": "Cruel Blood Assassin II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 488,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b21-10",
+    "Group": 100,
+    "Number": 658,
+    "Map": "Vulcanus",
+    "Title": "Ruthless Lava Giant II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 491,
+        "Count": 1,
+        "MapName": "Vulcanus"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 4000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun5",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b22-01",
+    "Group": 100,
+    "Number": 661,
+    "Map": "LaCleon",
+    "Title": "Ice Walker",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 454,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-02",
+    "Group": 100,
+    "Number": 664,
+    "Map": "LaCleon",
+    "Title": "Giant Mammoth",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 455,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-03",
+    "Group": 100,
+    "Number": 667,
+    "Map": "LaCleon",
+    "Title": "Ice Giant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 456,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-04",
+    "Group": 100,
+    "Number": 670,
+    "Map": "LaCleon",
+    "Title": "Coolutin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 457,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-05",
+    "Group": 100,
+    "Number": 673,
+    "Map": "LaCleon",
+    "Title": "Dark Mammoth",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 562,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfCreation",
+        "OncePerAccount": true
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "JewelOfChaos",
+        "OncePerAccount": true
+      }
+    ]
+  },
+  {
+    "Id": "b22-06",
+    "Group": 100,
+    "Number": 676,
+    "Map": "LaCleon",
+    "Title": "Iron Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 458,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-07",
+    "Group": 100,
+    "Number": 679,
+    "Map": "LaCleon",
+    "Title": "Dark Giant",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 563,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-08",
+    "Group": 100,
+    "Number": 682,
+    "Map": "LaCleon",
+    "Title": "Dark Coolutin",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 564,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-09",
+    "Group": 100,
+    "Number": 685,
+    "Map": "LaCleon",
+    "Title": "Dark Iron Knight",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 565,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      }
+    ]
+  },
+  {
+    "Id": "b22-10",
+    "Group": 100,
+    "Number": 688,
+    "Map": "LaCleon",
+    "Title": "Dark Iron Knight II",
+    "MinLevel": 20,
+    "MaxLevel": 0,
+    "MinimumResets": 20,
+    "MaximumResets": 50,
+    "RequiresPrevious": true,
+    "PartySize": 0,
+    "DistinctClasses": 0,
+    "Kills": [
+      {
+        "Monster": 565,
+        "Count": 1,
+        "MapName": "LaCleon"
+      }
+    ],
+    "Events": [],
+    "Rewards": [
+      {
+        "Type": "Money",
+        "Value": 5000000,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "LevelUpPoints",
+        "Value": 0,
+        "ItemKey": null,
+        "OncePerAccount": false
+      },
+      {
+        "Type": "Item",
+        "Value": 1,
+        "ItemKey": "BoxOfKundun5",
+        "OncePerAccount": true
+      }
+    ]
+  }
+]

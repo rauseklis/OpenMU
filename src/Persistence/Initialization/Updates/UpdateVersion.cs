@@ -1,4 +1,4 @@
-﻿// <copyright file="UpdateVersion.cs" company="MUnique">
+// <copyright file="UpdateVersion.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -997,4 +997,19 @@ public enum UpdateVersion
     /// The version of the <see cref="RolandQuestMasterUpdatePlugIn"/>.
     /// </summary>
     RolandQuestMaster = 209,
+
+    /// <summary>
+    /// The version of the <see cref="QuestChapterOneUpdatePlugIn"/>.
+    /// </summary>
+    QuestChapterOne = 211,
+
+    /// <summary>
+    /// The version of the <see cref="ElfSoldierQuestsRemovedUpdatePlugIn"/>.
+    /// </summary>
+    ElfSoldierQuestsRemoved = 212,
+
+    /// <summary>
+    /// The version of the <see cref="DeviasYetiSpawnsUpdatePlugIn"/>.
+    /// </summary>
+    DeviasYetiSpawns = 213,
 }

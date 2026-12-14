@@ -110,6 +110,27 @@ public partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIdent
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="QuestClaims" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("questClaims")]
+    public ICollection<AccountQuestClaim> RawQuestClaims { get; } = new List<AccountQuestClaim>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.AccountQuestClaim> QuestClaims
+    {
+        get => base.QuestClaims ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.AccountQuestClaim, AccountQuestClaim>(this.RawQuestClaims);
+        protected set
+        {
+            this.QuestClaims.Clear();
+            foreach (var item in value)
+            {
+                this.QuestClaims.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="Vault" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("vault")]

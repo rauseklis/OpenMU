@@ -34,9 +34,19 @@ public static class QuestProgressTracker
             await killer.ShowBlueMessageAsync($"{tooSmallParty.Name}: needs a party of {tooSmallParty.RequiredPartySize} nearby (now {players.Count}). This kill does not count.").ConfigureAwait(false);
         }
 
+        var tooFewClasses = killer.SelectedCharacter?.QuestStates?
+            .Select(state => state.ActiveQuest)
+            .FirstOrDefault(quest => quest is { RequiredDistinctClasses: > 0 } && quest.RequiredPartySize <= players.Count
+                                     && quest.RequiredDistinctClasses > players.CountDistinctBaseClasses()
+                                     && quest.RequiredMonsterKills.Any(r => Equals(r.Monster, monster)));
+        if (tooFewClasses is not null)
+        {
+            await killer.ShowBlueMessageAsync($"{tooFewClasses.Name}: needs {tooFewClasses.RequiredDistinctClasses} different classes nearby (now {players.CountDistinctBaseClasses()}). This kill does not count.").ConfigureAwait(false);
+        }
+
         foreach (var player in players)
         {
-            var questStates = GetCountingQuests(player, players.Count)
+            var questStates = GetCountingQuests(player, players)
                 .Where(state => player == killer || state.ActiveQuest!.RequiredPartySize > 0);
             foreach (var questState in questStates)
             {
@@ -76,8 +86,8 @@ public static class QuestProgressTracker
     {
         foreach (var player in completers)
         {
-            var partySize = 1 + completers.Count(other => other != player && player.Party is { } party && other.Party == party);
-            foreach (var questState in GetCountingQuests(player, partySize))
+            var group = completers.Where(other => other == player || (player.Party is { } party && other.Party == party)).ToList();
+            foreach (var questState in GetCountingQuests(player, group))
             {
                 var quest = questState.ActiveQuest!;
                 var requirements = quest.RequiredEvents
@@ -110,10 +120,12 @@ public static class QuestProgressTracker
         }
     }
 
-    private static List<CharacterQuestState> GetCountingQuests(Player player, int partySize)
+    private static List<CharacterQuestState> GetCountingQuests(Player player, IReadOnlyList<Player> group)
     {
+        var classes = -1;
         return player.SelectedCharacter?.QuestStates?
-                   .Where(state => state.ActiveQuest is { } quest && quest.RequiredPartySize <= partySize)
+                   .Where(state => state.ActiveQuest is { } quest && quest.RequiredPartySize <= group.Count
+                                   && (quest.RequiredDistinctClasses <= 0 || quest.RequiredDistinctClasses <= (classes = classes < 0 ? group.CountDistinctBaseClasses() : classes)))
                    .ToList()
                ?? [];
     }
