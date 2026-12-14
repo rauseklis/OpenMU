@@ -1,4 +1,4 @@
-// <copyright file="QuestScaling.cs" company="MUnique">
+﻿// <copyright file="QuestScaling.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -31,7 +31,7 @@ public static class QuestScaling
     private const int FirstKills = 50;
     private const int LastKillsWithoutResets = 5000;
     private const int LastKillsPerReset = 900;
-    private const int StatPointsPerSet = 500;
+    private const int StatPointsOfAllSets = 5000;
 
     /// <summary>
     /// Determines whether the quest is offered to a character with this number of resets.
@@ -91,8 +91,18 @@ public static class QuestScaling
             return reward.Value;
         }
 
-        var (index, count) = GetPlaceInSet(quest, Math.Min(player.GetResets(), MaximumScaledResets));
-        return index < 0 ? 0 : (StatPointsPerSet * (index + 1) / count) - (StatPointsPerSet * index / count);
+        var resets = Math.Min(player.GetResets(), MaximumScaledResets);
+        var (index, count) = GetPlaceInSet(quest, resets);
+        if (index < 0)
+        {
+            return 0;
+        }
+
+        // The sets of all resets share the points; each quest gets its part of the share of its set.
+        var ofSet = (StatPointsOfAllSets * (resets + 1) / (MaximumScaledResets + 1)) - (StatPointsOfAllSets * resets / (MaximumScaledResets + 1));
+        var ofQuest = (ofSet * (index + 1) / count) - (ofSet * index / count);
+        var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
+        return Math.Clamp(remaining, 0, ofQuest);
     }
 
     /// <summary>

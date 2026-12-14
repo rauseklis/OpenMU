@@ -127,7 +127,7 @@ public static class QuestStructExtensions
         }
 
         int r = 0;
-        foreach (var reward in activeQuest.Rewards)
+        foreach (var reward in activeQuest.Rewards.Where(r => player.IsPaid(activeQuest, r)))
         {
             reward.AssignTo(message.GetQuestReward(r), itemSerializer, player.GetRewardValue(activeQuest, reward));
             r++;
@@ -163,6 +163,10 @@ public static class QuestStructExtensions
         message.AssignQuestContent(quest, null, player);
     }
 
+    // Stat points are shared out in whole numbers, so some quests pay none; those aren't listed as a reward.
+    private static bool IsPaid(this RemotePlayer player, QuestDefinition quest, QuestReward reward)
+        => reward.RewardType != QuestRewardType.LevelUpPoints || player.GetRewardValue(quest, reward) > 0;
+
     private static void AssignQuestContent(this QuestStateExtendedRef message, QuestDefinition activeQuest, CharacterQuestState? questState, RemotePlayer player)
     {
 
@@ -186,7 +190,7 @@ public static class QuestStructExtensions
         message.ConditionCount = (byte)conditions;
 
         var rewards = 0;
-        foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None).Take(MaximumEntries))
+        foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None && player.IsPaid(activeQuest, r)).Take(MaximumEntries))
         {
             reward.AssignTo(message.GetQuestRewardExtended(rewards++), itemSerializer, player.GetRewardValue(activeQuest, reward));
         }

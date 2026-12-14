@@ -29,10 +29,19 @@ public static class PlayerQuestExtensions
     /// <returns><c>true</c>, if the level and resets are in the range of the quest.</returns>
     public static bool MeetsRequirementsOf(this Player player, QuestDefinition quest)
     {
-        return quest.MinimumCharacterLevel <= player.Level
+        return !IsRetired(quest)
+               && quest.MinimumCharacterLevel <= player.Level
                && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
                && quest.IsOpenAtReset(player.GetResets());
     }
+
+    /// <summary>
+    /// The quest master only offers the quests of the sets. The single quests which it had before stay in the
+    /// data, but aren't offered anymore.
+    /// </summary>
+    private static bool IsRetired(QuestDefinition quest)
+        => quest.QuestGiver?.Number == QuestMasterNpcNumber
+           && quest.Group is not (QuestScaling.ChainGroup or QuestScaling.BonusGroup);
 
     /// <summary>
     /// Determines whether the quest which has to be finished before this one has been finished.
@@ -120,7 +129,7 @@ public static class PlayerQuestExtensions
     {
         // A running quest stays listed even when the player doesn't meet its requirements anymore, e.g. after a reset.
         var running = player.OpenedNpc?.Definition.Quests
-                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
+                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest) && !IsRetired(quest))
                       ?? Enumerable.Empty<QuestDefinition>();
         if (player.UsesSeparateQuestLists())
         {

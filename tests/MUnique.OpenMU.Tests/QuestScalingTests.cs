@@ -1,4 +1,4 @@
-// <copyright file="QuestScalingTests.cs" company="MUnique">
+﻿// <copyright file="QuestScalingTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -43,20 +43,44 @@ public class QuestScalingTests
     }
 
     /// <summary>
-    /// The quests of a set pay exactly 500 stat points together, spread evenly.
+    /// The sets of all resets pay exactly 5000 stat points together, each set its share, spread evenly.
     /// </summary>
     /// <param name="count">The number of quests of the set.</param>
     /// <returns>The task.</returns>
     [TestCase(59)]
     [TestCase(139)]
-    public async Task StatPointsOfASetAreExactlyFiveHundredAsync(int count)
+    public async Task StatPointsOfAllSetsAreExactlyFiveThousandAsync(int count)
     {
-        var (player, quests) = await CreateSetAsync(0, count).ConfigureAwait(false);
+        var total = 0;
+        for (var resets = 0; resets <= 50; resets++)
+        {
+            var (player, quests) = await CreateSetAsync(resets, count).ConfigureAwait(false);
+            var points = quests.Select(q => player.GetRewardValue(q, q.Rewards.First())).ToList();
 
-        var points = quests.Select(q => player.GetRewardValue(q, q.Rewards.First())).ToList();
+            Assert.That(points.Sum(), Is.InRange(98, 99), $"reset {resets}");
+            Assert.That(points.Max() - points.Min(), Is.LessThanOrEqualTo(1));
+            total += points.Sum();
+        }
 
-        Assert.That(points.Sum(), Is.EqualTo(500));
-        Assert.That(points.Max() - points.Min(), Is.LessThanOrEqualTo(1));
+        Assert.That(total, Is.EqualTo(5000));
+    }
+
+    /// <summary>
+    /// A character never gets more than 5000 quest stat points, also when it does a set again beyond the last reset.
+    /// </summary>
+    /// <param name="earned">The points which the character already has from quests.</param>
+    /// <param name="expected">The points which the quest still pays.</param>
+    /// <returns>The task.</returns>
+    [TestCase(0, 99)]
+    [TestCase(4990, 10)]
+    [TestCase(5000, 0)]
+    [TestCase(6000, 0)]
+    public async Task QuestStatPointsStopAtFiveThousandAsync(int earned, int expected)
+    {
+        var (player, quests) = await CreateSetAsync(60, 1).ConfigureAwait(false);
+        player.SelectedCharacter!.QuestStatPoints = earned;
+
+        Assert.That(player.GetRewardValue(quests[0], quests[0].Rewards.First()), Is.EqualTo(expected));
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-// <copyright file="QuestMasterBoardTests.cs" company="MUnique">
+﻿// <copyright file="QuestMasterBoardTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -136,6 +136,28 @@ public class QuestMasterBoardTests
         }
 
         Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, bonus, second }));
+    }
+
+    /// <summary>
+    /// The quests which the quest master had before the sets are neither listed nor startable, also when one is running.
+    /// </summary>
+    /// <param name="running">Whether the old quest has been accepted before.</param>
+    /// <returns>The task.</returns>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task OldQuestsOfTheMasterAreNotOfferedAsync(bool running)
+    {
+        var (player, questStates, npc) = await CreatePlayerAtNpcAsync(QuestMaster).ConfigureAwait(false);
+        var old = CreateChained(0, npc);
+        old.Group = 30;
+        var first = CreateChained(0, npc);
+        if (running)
+        {
+            questStates.Add(new BasicModel.CharacterQuestState { Group = 30, ActiveQuest = old });
+        }
+
+        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first }));
+        Assert.That(player.MeetsRequirementsOf(old), Is.False);
     }
 
     private static BasicModel.QuestDefinition CreateChained(int index, BasicModel.MonsterDefinition npc)
