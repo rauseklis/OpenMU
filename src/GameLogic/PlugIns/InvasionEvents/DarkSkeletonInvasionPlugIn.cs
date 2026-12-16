@@ -393,7 +393,7 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
         return points;
     }
 
-    private bool[,]? BuildForbiddenMask(ushort mapId)
+    internal bool[,]? BuildForbiddenMask(ushort mapId)
     {
         var zones = this.Configuration?.ForbiddenSpawnZones;
         if (zones is null || zones.Count == 0 || zones.All(z => z.MapId != mapId))
@@ -410,10 +410,11 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
                 continue;
             }
 
-            var minX = Math.Min(zone.X1, zone.X2);
-            var maxX = Math.Max(zone.X1, zone.X2);
-            var minY = Math.Min(zone.Y1, zone.Y2);
-            var maxY = Math.Max(zone.Y1, zone.Y2);
+            // Ints on purpose: a zone may end at 255, and a byte counter would wrap around and loop forever.
+            int minX = Math.Min(zone.X1, zone.X2);
+            int maxX = Math.Max(zone.X1, zone.X2);
+            int minY = Math.Min(zone.Y1, zone.Y2);
+            int maxY = Math.Max(zone.Y1, zone.Y2);
             for (var x = minX; x <= maxX; x++)
             {
                 for (var y = minY; y <= maxY; y++)

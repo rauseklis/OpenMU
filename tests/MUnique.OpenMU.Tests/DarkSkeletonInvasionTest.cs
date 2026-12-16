@@ -116,6 +116,27 @@ public class DarkSkeletonInvasionTest
     }
 
     /// <summary>
+    /// A forbidden zone may end at the last tile of the map (255). The mask has to be built anyway:
+    /// with byte counters the loops never ended and each event start left a thread spinning forever.
+    /// </summary>
+    [Test]
+    public void ForbiddenZoneUpToTheMapEdgeIsBuilt()
+    {
+        var plugIn = new DarkSkeletonInvasionPlugIn { Configuration = DarkSkeletonInvasionConfiguration.Default };
+
+        var build = Task.Run(() => plugIn.BuildForbiddenMask(InvasionMaps.Devias));
+
+        Assert.That(build.Wait(TimeSpan.FromSeconds(5)), Is.True, "Building the mask didn't finish.");
+        var mask = build.Result!;
+        foreach (var (x, y) in new[] { (184, 139), (255, 139), (184, 255), (255, 255), (0, 0) })
+        {
+            Assert.That(mask[x, y], Is.True, $"{x}, {y} is inside a zone.");
+        }
+
+        Assert.That(mask[128, 128], Is.False);
+    }
+
+    /// <summary>
     /// The event runs only on the configured game servers (by default servers 0 and 1).
     /// </summary>
     [Test]
