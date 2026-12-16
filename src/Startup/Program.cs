@@ -966,6 +966,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added standard Yetis to Devias.");
         }
 
+        if (await OriginalMonsterSpawnsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Set the monster spawns of the normal maps and Blood Castle 1 to 7 to the original Season 6 ones.");
+        }
+
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");

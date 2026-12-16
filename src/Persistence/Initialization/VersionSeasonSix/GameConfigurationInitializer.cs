@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 using System.Reflection;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
@@ -101,6 +102,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new Quests(this.Context, this.GameConfiguration).Initialize();
         this.InitializeDevilSquareRewards();
         new BloodCastleInitializer(this.Context, this.GameConfiguration).Initialize();
+        OriginalMonsterSpawns.ApplyAsync(this.Context, this.GameConfiguration).AsTask().GetAwaiter().GetResult();
         new BloodCastleCompletionRewards(this.Context, this.GameConfiguration).Initialize();
         new ChaosCastleInitializer(this.Context, this.GameConfiguration).Initialize();
         new ChaosCastleBoxRewards(this.Context, this.GameConfiguration).Initialize();

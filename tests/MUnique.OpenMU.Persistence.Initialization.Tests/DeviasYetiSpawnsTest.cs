@@ -1,4 +1,4 @@
-// <copyright file="DeviasYetiSpawnsTest.cs" company="MUnique">
+﻿// <copyright file="DeviasYetiSpawnsTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -20,18 +20,6 @@ internal class DeviasYetiSpawnsTest
     private const short EliteYetiNumber = 20;
 
     /// <summary>
-    /// A new installation has 100 Yetis and 135 Elite Yetis in Devias.
-    /// </summary>
-    /// <returns>The task.</returns>
-    [Test]
-    public async Task NewInstallationHasYetisInDeviasAsync()
-    {
-        var (_, configuration) = await CreateAsync().ConfigureAwait(false);
-
-        AssertYetis(configuration);
-    }
-
-    /// <summary>
     /// The update gives an existing database the same Yetis, also when it is applied twice.
     /// </summary>
     /// <returns>The task.</returns>
@@ -40,13 +28,20 @@ internal class DeviasYetiSpawnsTest
     {
         var (provider, configuration) = await CreateAsync().ConfigureAwait(false);
         var devias = Devias(configuration);
+
+        // A new installation has the original spawns, so the state before this update is set up here.
+        foreach (var spawn in devias.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == EliteYetiNumber).Skip(1).ToList())
+        {
+            devias.MonsterSpawns.Remove(spawn);
+        }
+
         foreach (var spawn in devias.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == YetiNumber).ToList())
         {
             devias.MonsterSpawns.Remove(spawn);
         }
 
         var biggest = devias.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == EliteYetiNumber).MaxBy(s => s.Quantity)!;
-        biggest.Quantity = 200;
+        biggest.Quantity = 235;
         var update = new DeviasYetiSpawnsUpdatePlugIn();
 
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
