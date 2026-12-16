@@ -1012,4 +1012,9 @@ public enum UpdateVersion
     /// The version of the <see cref="DeviasYetiSpawnsUpdatePlugIn"/>.
     /// </summary>
     DeviasYetiSpawns = 213,
+
+    /// <summary>
+    /// The version of the <see cref="OriginalMonsterSpawnsUpdatePlugIn"/>.
+    /// </summary>
+    OriginalMonsterSpawns = 214,
 }
