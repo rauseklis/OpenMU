@@ -1017,4 +1017,9 @@ public enum UpdateVersion
     /// The version of the <see cref="OriginalMonsterSpawnsUpdatePlugIn"/>.
     /// </summary>
     OriginalMonsterSpawns = 214,
+
+    /// <summary>
+    /// The version of the <see cref="HuntingSpotsUpdatePlugIn"/>.
+    /// </summary>
+    HuntingSpots = 215,
 }
