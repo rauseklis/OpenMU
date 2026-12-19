@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -54,7 +55,7 @@ internal class OriginalMonsterSpawnsTest
         var (_, configuration) = await CreateAsync().ConfigureAwait(false);
 
         var monsters = Map(configuration, mapNumber).MonsterSpawns
-            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster)
+            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster && !HuntingSpots.IsSpot(mapNumber, s))
             .Sum(s => (int)s.Quantity);
 
         Assert.That(monsters, Is.EqualTo(expected));
