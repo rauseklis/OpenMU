@@ -11,21 +11,21 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The game master command "/start [1|5|10|20]", which starts a battleground with the signed up players.
+/// Base of the game master commands "/start1v1", "/start5v5", "/start10v10" and "/start20v20", which start
+/// a battleground with the signed up players. They have their own names, because other events have start commands too.
 /// </summary>
-[PlugIn]
-[Display(Name = nameof(StartBattlegroundChatCommandPlugIn), Description = "Starts the Altar of Spirits battleground.")]
-[Guid("5B0B7F3A-1E0D-4C8B-9A57-0D9B1C3E6A33")]
-[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
-public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
+public abstract class StartBattlegroundChatCommandPlugInBase : IChatCommandPlugIn
 {
-    private const string Command = "/start";
-
     /// <inheritdoc />
-    public string Key => Command;
+    public abstract string Key { get; }
 
     /// <inheritdoc />
     public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.GameMaster;
+
+    /// <summary>
+    /// Gets the format of the match which this command starts.
+    /// </summary>
+    protected abstract AltarOfSpiritsFormat Format { get; }
 
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)
@@ -37,19 +37,11 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
-        var argument = command.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1).FirstOrDefault() ?? "1";
-        AltarOfSpiritsFormat? format = argument switch
-        {
-            "1" => AltarOfSpiritsFormat.OneVsOne,
-            "5" => AltarOfSpiritsFormat.FiveVsFive,
-            "10" => AltarOfSpiritsFormat.TenVsTen,
-            "20" => AltarOfSpiritsFormat.TwentyVsTwenty,
-            _ => null,
-        };
+        var format = this.Format;
         var arena = gameContext.Configuration.Maps.FirstOrDefault(m => m.Number == BattlegroundDefinition.ArenaMapNumber);
-        if (format is null || arena is null)
+        if (arena is null)
         {
-            await player.ShowBlueMessageAsync("Usage: /start 1, 5, 10 or 20 (players per team).").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("The arena map was not found.").ConfigureAwait(false);
             return;
         }
 
@@ -135,6 +127,78 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
         match.SkipCurrentWait();
         await player.ShowBlueMessageAsync($"Battleground started with {players.Count} players. It begins in 30 seconds.").ConfigureAwait(false);
     }
+}
+
+/// <summary>
+/// The game master command "/start1v1".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StartBattleground1Vs1ChatCommandPlugIn), Description = "Starts the Altar of Spirits battleground 1v1.")]
+[Guid("5B0B7F3A-1E0D-4C8B-9A57-0D9B1C3E6A33")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StartBattleground1Vs1ChatCommandPlugIn : StartBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/start1v1";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.OneVsOne;
+}
+
+/// <summary>
+/// The game master command "/start5v5".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StartBattleground5Vs5ChatCommandPlugIn), Description = "Starts the Altar of Spirits battleground 5v5.")]
+[Guid("C4D81E27-6A93-4B5F-8E10-2F7A9B3D5C61")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StartBattleground5Vs5ChatCommandPlugIn : StartBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/start5v5";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.FiveVsFive;
+}
+
+/// <summary>
+/// The game master command "/start10v10".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StartBattleground10Vs10ChatCommandPlugIn), Description = "Starts the Altar of Spirits battleground 10v10.")]
+[Guid("E92B4A6D-3C75-4F18-A0D2-8B1E6C4F7A92")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StartBattleground10Vs10ChatCommandPlugIn : StartBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/start10v10";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.TenVsTen;
+}
+
+/// <summary>
+/// The game master command "/start20v20".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StartBattleground20Vs20ChatCommandPlugIn), Description = "Starts the Altar of Spirits battleground 20v20.")]
+[Guid("1F6C8E3A-9D42-4B07-B5A8-4E2D7F9C0B13")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StartBattleground20Vs20ChatCommandPlugIn : StartBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/start20v20";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.TwentyVsTwenty;
 }
 
 /// <summary>
