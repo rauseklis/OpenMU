@@ -129,6 +129,14 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     public virtual bool AllowPlayerKilling { get; }
 
     /// <summary>
+    /// Determines whether a participant may attack another one. Team events override this.
+    /// </summary>
+    /// <param name="attacker">The attacking player.</param>
+    /// <param name="target">The target player.</param>
+    /// <returns><c>true</c>, if the attack is allowed.</returns>
+    public virtual bool IsPlayerAttackAllowed(Player attacker, Player target) => this.AllowPlayerKilling;
+
+    /// <summary>
     /// Gets the remaining time of the event, in case it has been finished by the player earlier than the timeout.
     /// </summary>
     protected virtual TimeSpan RemainingTime => TimeSpan.Zero;

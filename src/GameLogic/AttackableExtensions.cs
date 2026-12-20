@@ -68,7 +68,8 @@ public static class AttackableExtensions
         return attackingPlayer is not null
                && targetPlayer is not null
                && !ReferenceEquals(attackingPlayer, targetPlayer)
-               && targetPlayer.CurrentMiniGame is { AllowPlayerKilling: false };
+               && targetPlayer.CurrentMiniGame is { } miniGame
+               && !miniGame.IsPlayerAttackAllowed(attackingPlayer, targetPlayer);
     }
 
     /// <summary>
