@@ -1,0 +1,416 @@
+// <copyright file="BattlegroundContext.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.MiniGames.Battlegrounds;
+
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Threading;
+using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Pathfinding;
+
+/// <summary>
+/// The "Altar of Spirits" battleground on the arena map: two teams fight for altars. The points are
+/// counted by <see cref="AltarOfSpiritsMatch"/>.
+/// </summary>
+public sealed class BattlegroundContext : MiniGameContext
+{
+    private const short StatueNumber = 380;
+    private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
+    private const float BossBaseHealth = 9000;
+    private const float BossDefenseFactor = 0.05f;
+    private const int AltarRadius = 3;
+    private const int BaseRadius = 5;
+    private const int CaptureSeconds = 3;
+    private const float BaseHealPortion = 0.35f;
+
+    private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
+    private static readonly Point AzureBase = new(62, 146);
+    private static readonly Point VioletBase = new(62, 174);
+    private static readonly Point BossPosition = new(62, 160); // the middle of the arena
+
+    // All on the field of the soccer arena, which is walkable from x 55 to 69 and y 142 to 178.
+    private static readonly Point[] AltarPositions = [new(57, 160), new(67, 160), new(57, 153), new(67, 167), new(67, 153), new(57, 167)];
+
+    private readonly IGameContext _context;
+    private readonly ConcurrentDictionary<Player, BattlegroundTeam> _teams = new();
+    private readonly (BattlegroundTeam? Team, int Seconds)[] _captures;
+    private readonly object _bossLock = new();
+    private readonly Dictionary<BattlegroundTeam, long> _bossDamage = new();
+    private Monster? _boss;
+    private int _bossSpawns;
+    private TimeSpan _nextBossAt = BossInterval;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BattlegroundContext"/> class.
+    /// </summary>
+    /// <param name="key">The key of this context.</param>
+    /// <param name="definition">The definition of the battleground.</param>
+    /// <param name="gameContext">The game context.</param>
+    /// <param name="mapInitializer">The map initializer.</param>
+    public BattlegroundContext(MiniGameMapKey key, BattlegroundDefinition definition, IGameContext gameContext, IMapInitializer mapInitializer)
+        : base(key, definition, gameContext, mapInitializer)
+    {
+        this._context = gameContext;
+        this.Match = new AltarOfSpiritsMatch(definition.Format);
+        this._captures = new (BattlegroundTeam?, int)[definition.Format.AltarCount];
+    }
+
+    /// <summary>
+    /// Gets the scoring of the match.
+    /// </summary>
+    public AltarOfSpiritsMatch Match { get; }
+
+    /// <inheritdoc />
+    public override bool AllowPlayerKilling => true;
+
+    /// <inheritdoc />
+    protected override int MinimumPlayerCount => 2;
+
+    /// <summary>
+    /// Gets the team of a player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The team, or <c>null</c> if the player is in no team.</returns>
+    public BattlegroundTeam? GetTeam(Player player) => this._teams.TryGetValue(player, out var team) ? team : null;
+
+    /// <inheritdoc />
+    public override bool IsPlayerAttackAllowed(Player attacker, Player target)
+        => this.IsEventRunning
+           && this.GetTeam(attacker) is { } attackerTeam
+           && this.GetTeam(target) is { } targetTeam
+           && attackerTeam != targetTeam;
+
+    /// <inheritdoc />
+    public override ExitGate? GetSpawnGate(Player player)
+    {
+        if (this.GetTeam(player) is not { } team)
+        {
+            return null;
+        }
+
+        var position = team == BattlegroundTeam.Azure ? AzureBase : VioletBase;
+        return new ExitGate
+        {
+            Map = this.Map.Definition,
+            X1 = (byte)(position.X - 2),
+            X2 = (byte)(position.X + 2),
+            Y1 = (byte)(position.Y - 1),
+            Y2 = (byte)(position.Y + 1),
+        };
+    }
+
+    /// <summary>
+    /// Ends the match now, for example by a game master.
+    /// </summary>
+    public void Stop() => this.FinishEvent();
+
+    /// <inheritdoc />
+    protected override async ValueTask OnGameStartAsync(ICollection<Player> players)
+    {
+        if (players.Count < this.MinimumPlayerCount)
+        {
+            this.FinishEvent();
+            return;
+        }
+
+        var shuffled = players.OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
+        for (var i = 0; i < shuffled.Count; i++)
+        {
+            var player = shuffled[i];
+            var team = (BattlegroundTeam)(i % 2);
+            this._teams[player] = team;
+            await player.MoveAsync(team == BattlegroundTeam.Azure ? AzureBase : VioletBase).ConfigureAwait(false);
+            await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
+        }
+
+        for (var i = 0; i < this.Match.Format.AltarCount; i++)
+        {
+            await this.SpawnStatueAsync(AltarPositions[i]).ConfigureAwait(false);
+        }
+
+        await base.OnGameStartAsync(players).ConfigureAwait(false);
+        await this.AnnounceAsync($"Altar of Spirits started! First to {this.Match.Format.WinningScore} points wins.").ConfigureAwait(false);
+        _ = Task.Run(() => this.RunMatchAsync(this.GameEndedToken), this.GameEndedToken);
+    }
+
+    /// <inheritdoc />
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Catching all Exceptions.")]
+    protected override async void OnPlayerDied(object? sender, DeathInformation e)
+    {
+        base.OnPlayerDied(sender, e);
+        try
+        {
+            if (sender is Player dead
+                && this.GetTeam(dead) is { } deadTeam
+                && dead.CurrentMap?.GetObject(e.KillerId) is Player killer
+                && this.GetTeam(killer) is { } killerTeam
+                && killerTeam != deadTeam
+                && this.Match.RegisterKill(killerTeam) is var points and > 0)
+            {
+                await this.AnnounceAsync($"{killerTeam} +{points}: {killer.Name} killed {dead.Name}. {this.ScoreText()}").ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "Unexpected error while counting a battleground kill.");
+        }
+    }
+
+    /// <inheritdoc />
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Catching all Exceptions.")]
+    protected override async void OnMonsterDied(object? sender, DeathInformation e)
+    {
+        base.OnMonsterDied(sender, e);
+        try
+        {
+            if (sender is not Monster monster || !ReferenceEquals(monster, this._boss))
+            {
+                return;
+            }
+
+            this._boss = null;
+            this._nextBossAt = this.Match.Elapsed + BossInterval;
+
+            // The points go to the team which did more damage to the boss; on a tie to the team of the killer.
+            BattlegroundTeam? team = null;
+            lock (this._bossLock)
+            {
+                this._bossDamage.TryGetValue(BattlegroundTeam.Azure, out var azure);
+                this._bossDamage.TryGetValue(BattlegroundTeam.Violet, out var violet);
+                if (azure != violet)
+                {
+                    team = azure > violet ? BattlegroundTeam.Azure : BattlegroundTeam.Violet;
+                }
+            }
+
+            if (team is null && monster.CurrentMap?.GetObject(e.KillerId) is Player killer)
+            {
+                team = this.GetTeam(killer);
+            }
+
+            if (team is { } winner && this.Match.RegisterBossKill(winner) is var points and > 0)
+            {
+                await this.AnnounceAsync($"{winner} did the most damage to the boss: +{points}. {this.ScoreText()}").ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "Unexpected error while counting a battleground boss kill.");
+        }
+    }
+
+    /// <inheritdoc />
+    protected override async ValueTask OnObjectRemovedFromMapAsync((GameMap Map, ILocateable Object) args)
+    {
+        if (args.Object is Player player)
+        {
+            this._teams.TryRemove(player, out _);
+        }
+
+        await base.OnObjectRemovedFromMapAsync(args).ConfigureAwait(false);
+
+        // Without opponents there is no match anymore.
+        if (args.Object is Player && this.IsEventRunning && this._teams.Values.Distinct().Count() < 2)
+        {
+            this.FinishEvent();
+        }
+    }
+
+    /// <inheritdoc />
+    protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
+    {
+        this.Match.FinishNow();
+        var result = this.Match.Winner is { } winner ? $"{winner} team wins!" : "It's a draw.";
+        await this.AnnounceAsync($"{result} {this.ScoreText()}").ConfigureAwait(false);
+        await base.GameEndedAsync(finishers).ConfigureAwait(false);
+    }
+
+    private static bool IsNear(Player player, Point position, int radius)
+        => Math.Abs(player.Position.X - position.X) <= radius && Math.Abs(player.Position.Y - position.Y) <= radius;
+
+    private static void Heal(Player player)
+    {
+        if (player.Attributes is not { } attributes)
+        {
+            return;
+        }
+
+        attributes[Stats.CurrentHealth] = Math.Min(attributes[Stats.MaximumHealth], attributes[Stats.CurrentHealth] + (attributes[Stats.MaximumHealth] * BaseHealPortion));
+        attributes[Stats.CurrentShield] = Math.Min(attributes[Stats.MaximumShield], attributes[Stats.CurrentShield] + (attributes[Stats.MaximumShield] * BaseHealPortion));
+        attributes[Stats.CurrentMana] = Math.Min(attributes[Stats.MaximumMana], attributes[Stats.CurrentMana] + (attributes[Stats.MaximumMana] * BaseHealPortion));
+    }
+
+    private string ScoreText()
+        => $"Azure {this.Match.GetScore(BattlegroundTeam.Azure)} : {this.Match.GetScore(BattlegroundTeam.Violet)} Violet";
+
+    private ValueTask AnnounceAsync(string message)
+        => this.ForEachPlayerAsync(player => player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).AsTask());
+
+    private async Task RunMatchAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var clock = Stopwatch.StartNew();
+            var seconds = 0;
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+            while (await timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false))
+            {
+                seconds++;
+                await this.UpdateAltarsAsync().ConfigureAwait(false);
+                this.Match.Advance(clock.Elapsed);
+
+                if (seconds % 3 == 0)
+                {
+                    foreach (var (player, team) in this._teams)
+                    {
+                        if (player.IsAlive && IsNear(player, team == BattlegroundTeam.Azure ? AzureBase : VioletBase, BaseRadius))
+                        {
+                            Heal(player);
+                        }
+                    }
+                }
+
+                if (this._boss is null && this.Match.Elapsed >= this._nextBossAt)
+                {
+                    await this.SpawnBossAsync().ConfigureAwait(false);
+                }
+
+                if (seconds % 15 == 0)
+                {
+                    await this.AnnounceAsync(this.ScoreText()).ConfigureAwait(false);
+                }
+
+                if (this.Match.IsFinished)
+                {
+                    this.FinishEvent();
+                    return;
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The match ended.
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogError(ex, "Unexpected error in the battleground match loop.");
+        }
+    }
+
+    private async ValueTask UpdateAltarsAsync()
+    {
+        for (var i = 0; i < this._captures.Length; i++)
+        {
+            var present = this._teams
+                .Where(entry => entry.Key.IsAlive && IsNear(entry.Key, AltarPositions[i], AltarRadius))
+                .Select(entry => entry.Value)
+                .Distinct()
+                .ToList();
+
+            // Contested or empty altars keep their owner.
+            if (present.Count != 1 || this.Match.GetAltarOwner(i) == present[0])
+            {
+                this._captures[i] = default;
+                continue;
+            }
+
+            var seconds = this._captures[i].Team == present[0] ? this._captures[i].Seconds + 1 : 1;
+            this._captures[i] = (present[0], seconds);
+            if (seconds >= CaptureSeconds)
+            {
+                this.Match.SetAltarOwner(i, present[0]);
+                this._captures[i] = default;
+                await this.AnnounceAsync($"{present[0]} captured altar {i + 1}!").ConfigureAwait(false);
+            }
+        }
+    }
+
+    private async ValueTask SpawnStatueAsync(Point position)
+    {
+        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == StatueNumber) is not { } definition)
+        {
+            return;
+        }
+
+        var statue = new NonPlayerCharacter(CreateArea(definition, position), definition, this.Map);
+        statue.Initialize();
+        await this.Map.AddAsync(statue).ConfigureAwait(false);
+        statue.OnSpawn();
+    }
+
+    /// <summary>
+    /// Adds the damage a player did to the boss to the damage of his team.
+    /// </summary>
+    /// <param name="target">The attacked object.</param>
+    /// <param name="attacker">The attacking player.</param>
+    /// <param name="damage">The damage.</param>
+    public void RecordBossDamage(IAttackable target, Player attacker, uint damage)
+    {
+        if (!ReferenceEquals(target, this._boss) || this.GetTeam(attacker) is not { } team)
+        {
+            return;
+        }
+
+        lock (this._bossLock)
+        {
+            this._bossDamage[team] = this._bossDamage.GetValueOrDefault(team) + damage;
+        }
+    }
+
+    private async ValueTask SpawnBossAsync()
+    {
+        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == BossNumber) is not { } definition)
+        {
+            return;
+        }
+
+        var intelligence = new StationaryBossIntelligence();
+
+        // Each time the boss comes back, it has twice the health of the time before.
+        var area = CreateArea(definition, BossPosition);
+        this._bossSpawns++;
+        area.MaximumHealthOverride = (int)Math.Min(int.MaxValue / 2f, BossBaseHealth * (1 << Math.Min(this._bossSpawns - 1, 10)));
+        lock (this._bossLock)
+        {
+            this._bossDamage.Clear();
+        }
+
+        var boss = new Monster(area, definition, this.Map, this._context.DropGenerator, intelligence, this._context.PlugInManager, this._context.PathFinderPool);
+        intelligence.Npc = boss;
+        boss.Initialize();
+
+        // The statue of the definition has a very high defense, which would make the fight impossible.
+        boss.Attributes.AddElement(new ConstantElement(BossDefenseFactor, AggregateType.Multiplicate), Stats.DefenseBase);
+        this._boss = boss;
+        await this.Map.AddAsync(boss).ConfigureAwait(false);
+        boss.OnSpawn();
+        await this.AnnounceAsync($"A boss appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The boss stands still and neither walks nor attacks; it only has to be killed.
+    /// </summary>
+    private sealed class StationaryBossIntelligence : PassiveMonsterIntelligence
+    {
+        /// <inheritdoc />
+        protected override ValueTask TickWithoutTargetAsync() => ValueTask.CompletedTask;
+    }
+
+    private static MonsterSpawnArea CreateArea(MonsterDefinition definition, Point position) => new()
+    {
+        MonsterDefinition = definition,
+        SpawnTrigger = SpawnTrigger.ManuallyForEvent,
+        Quantity = 1,
+        X1 = position.X,
+        X2 = position.X,
+        Y1 = position.Y,
+        Y2 = position.Y,
+    };
+}
