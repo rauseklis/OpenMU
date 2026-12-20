@@ -31,6 +31,7 @@ public class GuildBattleSoccerChatCommandPlugIn : ChatCommandPlugInBase<GuildWar
     /// <inheritdoc />
     protected override async ValueTask DoHandleCommandAsync(Player guildMaster, GuildWarChatCommandArgs arguments)
     {
-        await this._action.RequestBattleSoccerAsync(guildMaster, arguments.GuildName).ConfigureAwait(false);
+        // Guild battle soccer is switched off on this server.
+        await guildMaster.ShowBlueMessageAsync("Guild battle soccer is disabled.").ConfigureAwait(false);
     }
 }
