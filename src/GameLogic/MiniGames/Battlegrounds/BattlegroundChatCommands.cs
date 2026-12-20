@@ -202,32 +202,105 @@ public sealed class StartBattleground20Vs20ChatCommandPlugIn : StartBattleground
 }
 
 /// <summary>
-/// The game master command "/stop", which ends the running battleground.
+/// Base of the game master commands "/stop1v1", "/stop5v5", "/stop10v10" and "/stop20v20", which end the
+/// running battleground of that format.
 /// </summary>
-[PlugIn]
-[Display(Name = nameof(StopBattlegroundChatCommandPlugIn), Description = "Stops the Altar of Spirits battleground.")]
-[Guid("A8F2C6D4-7B19-4E63-8F05-3C4D2B1E9A44")]
-[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
-public sealed class StopBattlegroundChatCommandPlugIn : IChatCommandPlugIn
+public abstract class StopBattlegroundChatCommandPlugInBase : IChatCommandPlugIn
 {
-    private const string Command = "/stop";
-
     /// <inheritdoc />
-    public string Key => Command;
+    public abstract string Key { get; }
 
     /// <inheritdoc />
     public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.GameMaster;
 
+    /// <summary>
+    /// Gets the format of the match which this command stops.
+    /// </summary>
+    protected abstract AltarOfSpiritsFormat Format { get; }
+
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)
     {
-        if (BattlegroundSignup.Of(player.GameContext).CurrentMatch is not { IsDisposed: false, IsDisposing: false } match)
+        if (BattlegroundSignup.Of(player.GameContext).CurrentMatch is not { IsDisposed: false, IsDisposing: false } match
+            || match.Match.Format != this.Format)
         {
-            await player.ShowBlueMessageAsync("No battleground is running.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync($"No {this.Key[5..]} battleground is running.").ConfigureAwait(false);
             return;
         }
 
         match.Stop();
         await player.ShowBlueMessageAsync("The battleground is being stopped.").ConfigureAwait(false);
     }
+}
+
+/// <summary>
+/// The game master command "/stop1v1".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StopBattleground1Vs1ChatCommandPlugIn), Description = "Stops the Altar of Spirits battleground 1v1.")]
+[Guid("A8F2C6D4-7B19-4E63-8F05-3C4D2B1E9A44")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StopBattleground1Vs1ChatCommandPlugIn : StopBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/stop1v1";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.OneVsOne;
+}
+
+/// <summary>
+/// The game master command "/stop5v5".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StopBattleground5Vs5ChatCommandPlugIn), Description = "Stops the Altar of Spirits battleground 5v5.")]
+[Guid("3D7E9A15-B2C4-4F68-9E01-5A8C6B2D4F73")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StopBattleground5Vs5ChatCommandPlugIn : StopBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/stop5v5";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.FiveVsFive;
+}
+
+/// <summary>
+/// The game master command "/stop10v10".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StopBattleground10Vs10ChatCommandPlugIn), Description = "Stops the Altar of Spirits battleground 10v10.")]
+[Guid("7A1C5E93-D8B6-4A24-8F37-9C0E2B4D6A85")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StopBattleground10Vs10ChatCommandPlugIn : StopBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/stop10v10";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.TenVsTen;
+}
+
+/// <summary>
+/// The game master command "/stop20v20".
+/// </summary>
+[PlugIn]
+[Display(Name = nameof(StopBattleground20Vs20ChatCommandPlugIn), Description = "Stops the Altar of Spirits battleground 20v20.")]
+[Guid("B5E3D7F1-2A98-4C60-A1B4-6D8F0C2E4A97")]
+[ChatCommandHelp(Command, CharacterStatus.GameMaster)]
+public sealed class StopBattleground20Vs20ChatCommandPlugIn : StopBattlegroundChatCommandPlugInBase
+{
+    private const string Command = "/stop20v20";
+
+    /// <inheritdoc />
+    public override string Key => Command;
+
+    /// <inheritdoc />
+    protected override AltarOfSpiritsFormat Format => AltarOfSpiritsFormat.TwentyVsTwenty;
 }
