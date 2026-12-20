@@ -21,9 +21,9 @@ using MUnique.OpenMU.PlugIns;
 public sealed class BattlegroundNpcSpawnPlugIn : IPeriodicTaskPlugIn
 {
     /// <summary>
-    /// The number of the NPC (Elite Skill Soldier), which is not used otherwise.
+    /// The number of the NPC (Little Santa Red). Its model shows in the client; the Santa Village ones are told apart by the map.
     /// </summary>
-    public const short NpcNumber = 372;
+    public const short NpcNumber = 470;
 
     /// <summary>
     /// The number of the map with the NPC (Devias).
@@ -83,6 +83,7 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
     public async ValueTask PlayerTalksToNpcAsync(Player player, NonPlayerCharacter npc, NpcTalkEventArgs eventArgs)
     {
         if (npc.Definition.Number != BattlegroundNpcSpawnPlugIn.NpcNumber
+            || npc.CurrentMap.Definition.Number != BattlegroundNpcSpawnPlugIn.NpcMapNumber
             || player.GameContext is not IGameServerContext { Id: 0 })
         {
             return;
