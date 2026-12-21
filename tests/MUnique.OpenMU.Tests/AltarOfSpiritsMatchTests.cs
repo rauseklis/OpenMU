@@ -136,17 +136,17 @@ public class AltarOfSpiritsMatchTests
         match.RegisterKill(BattlegroundTeam.Blue);
         match.RegisterKill(BattlegroundTeam.Red);
 
-        match.Advance(TimeSpan.FromMinutes(14));
+        match.Advance(AltarOfSpiritsMatch.MatchDuration - TimeSpan.FromMinutes(1));
         Assert.That(match.IsFinished, Is.False);
 
-        match.Advance(TimeSpan.FromMinutes(16));
+        match.Advance(AltarOfSpiritsMatch.MatchDuration + TimeSpan.FromMinutes(1));
         Assert.That(match.IsFinished, Is.True);
         Assert.That(match.Elapsed, Is.EqualTo(AltarOfSpiritsMatch.MatchDuration));
         Assert.That(match.Winner, Is.EqualTo(BattlegroundTeam.Blue));
     }
 
     /// <summary>
-    /// Tests that the same points after 15 minutes are a draw.
+    /// Tests that the same points at the end of the match are a draw.
     /// </summary>
     [Test]
     public void EqualPointsAreADraw()
@@ -155,7 +155,7 @@ public class AltarOfSpiritsMatchTests
         match.RegisterKill(BattlegroundTeam.Blue);
         match.RegisterKill(BattlegroundTeam.Red);
 
-        match.Advance(TimeSpan.FromMinutes(15));
+        match.Advance(AltarOfSpiritsMatch.MatchDuration);
 
         Assert.That(match.IsFinished, Is.True);
         Assert.That(match.Winner, Is.Null);
@@ -168,7 +168,7 @@ public class AltarOfSpiritsMatchTests
     public void AltarCannotChangeAfterTheEnd()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        match.Advance(TimeSpan.FromMinutes(15));
+        match.Advance(AltarOfSpiritsMatch.MatchDuration);
 
         match.SetAltarOwner(0, BattlegroundTeam.Blue);
 

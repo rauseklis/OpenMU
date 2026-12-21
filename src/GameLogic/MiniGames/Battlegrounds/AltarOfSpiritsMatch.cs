@@ -18,8 +18,8 @@ namespace MUnique.OpenMU.GameLogic.MiniGames.Battlegrounds;
 ///   * An altar gives 10 points every 3 seconds to the team which owns it.
 ///   * A kill of an enemy character gives 20 points.
 ///   * Boss kills give 50 points, each next boss 50 more, at most 250 points.
-///   * After 7:30 minutes ("Burning Time") altars give 20 and kills give 30 points.
-///   * The first team to reach the winning score wins at once. After 15 minutes the team with
+///   * After 5 minutes ("Burning Time") altars give 20 and kills give 30 points.
+///   * The first team to reach the winning score wins at once. After 10 minutes the team with
 ///     more points wins; with the same points it is a draw.
 /// </remarks>
 public sealed class AltarOfSpiritsMatch
@@ -27,12 +27,12 @@ public sealed class AltarOfSpiritsMatch
     /// <summary>
     /// The time limit of a match.
     /// </summary>
-    public static readonly TimeSpan MatchDuration = TimeSpan.FromMinutes(15);
+    public static readonly TimeSpan MatchDuration = TimeSpan.FromMinutes(10);
 
     /// <summary>
     /// The time after which the burning time starts.
     /// </summary>
-    public static readonly TimeSpan BurningTimeStart = TimeSpan.FromSeconds(450);
+    public static readonly TimeSpan BurningTimeStart = TimeSpan.FromMinutes(5);
 
     /// <summary>
     /// The interval in which owned altars give points.
