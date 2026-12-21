@@ -13,6 +13,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.JewelBank;
@@ -28,6 +29,7 @@ public sealed class BattlegroundContext : MiniGameContext
 {
     // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
     private static readonly short[] StatueNumbers = [205, 206, 207];
+    private const short DeviasMapNumber = 2; // where players go when the event is over or they leave it
     private const short BossNumber = 380; // "Stone Statue" (Illusion Temple model): stands still, no attack. The client shows it as attackable only while this event runs.
     private const float BossBaseHealth = 10000; // doubles each next spawn: 10k, 20k, 40k, 80k ...
     private const float BossDefenseFactor = 0.05f;
@@ -108,6 +110,12 @@ public sealed class BattlegroundContext : MiniGameContext
     /// <inheritdoc />
     public override ExitGate? GetSpawnGate(Player player)
     {
+        if (!player.IsConnected)
+        {
+            // Logging out during the event: the character is saved in Devias, not on the event field.
+            return this.GetDeviasGate();
+        }
+
         if (this.GetTeam(player) is not { } team)
         {
             return null;
@@ -503,6 +511,21 @@ public sealed class BattlegroundContext : MiniGameContext
     /// Tells every player in the event that the arena PvP event is on or off, so their client lets
     /// them attack other players on the arena map without holding Ctrl while it runs.
     /// </summary>
+    /// <inheritdoc />
+    protected override async ValueTask MovePlayerOutAsync(Player player)
+    {
+        if (this.GetDeviasGate() is { } gate)
+        {
+            await player.WarpToAsync(gate).ConfigureAwait(false);
+            return;
+        }
+
+        await base.MovePlayerOutAsync(player).ConfigureAwait(false);
+    }
+
+    private ExitGate? GetDeviasGate()
+        => this._context.Configuration.Maps.FirstOrDefault(m => m.Number == DeviasMapNumber)?.GetSafezoneGate();
+
     private async ValueTask SetArenaPvpClientStateAsync(bool enabled)
     {
         foreach (var player in this._teams.Keys)
