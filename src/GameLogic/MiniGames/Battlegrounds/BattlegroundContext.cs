@@ -11,6 +11,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.JewelBank;
+using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.JewelBank;
@@ -29,7 +30,7 @@ public sealed class BattlegroundContext : MiniGameContext
     private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
     private const float BossBaseHealth = 9000;
     private const float BossDefenseFactor = 0.05f;
-    private const int AltarRadius = 3;
+    private const int AltarRadius = 1; // must stand on the altar (the statue blocks its own tile, so a neighbour tile counts)
     private const int BaseRadius = 5;
     private const int CaptureSeconds = 3;
     private const float BaseHealPortion = 0.35f;
@@ -37,6 +38,9 @@ public sealed class BattlegroundContext : MiniGameContext
     private const int RespawnSeconds = 10;
 
     private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
+
+    // A fixed facing for the altar statues, so they are not turned at a random angle each time.
+    private static readonly Direction StatueDirection = Direction.South;
 
     // The fenced starting areas of the teams, measured by walking them in the game: a band x 55 to 69 and two rows
     // (north y 142-143, south y 178-179). Players are spread over x 56 to 68, so nobody stands on the fence.
@@ -50,6 +54,8 @@ public sealed class BattlegroundContext : MiniGameContext
     private readonly IGameContext _context;
     private readonly ConcurrentDictionary<Player, BattlegroundTeam> _teams = new();
     private readonly (BattlegroundTeam? Team, int Seconds)[] _captures;
+    private readonly NonPlayerCharacter?[] _statues;
+    private readonly CrywolfEffectDisplay?[] _altarEffects;
     private readonly object _bossLock = new();
     private readonly Dictionary<BattlegroundTeam, long> _bossDamage = new();
     private Monster? _boss;
@@ -69,6 +75,8 @@ public sealed class BattlegroundContext : MiniGameContext
         this._context = gameContext;
         this.Match = new AltarOfSpiritsMatch(definition.Format);
         this._captures = new (BattlegroundTeam?, int)[definition.Format.AltarCount];
+        this._statues = new NonPlayerCharacter?[definition.Format.AltarCount];
+        this._altarEffects = new CrywolfEffectDisplay?[definition.Format.AltarCount];
     }
 
     /// <summary>
@@ -182,6 +190,12 @@ public sealed class BattlegroundContext : MiniGameContext
             {
                 var player = members[i];
                 this._teams[player] = team;
+                if (player.Party is { } party)
+                {
+                    // No parties during the event: party members can't hit each other.
+                    await party.KickMySelfAsync(player).ConfigureAwait(false);
+                }
+
                 await player.MoveAsync(places[i % places.Count]).ConfigureAwait(false);
                 await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
             }
@@ -189,7 +203,7 @@ public sealed class BattlegroundContext : MiniGameContext
 
         for (var i = 0; i < this.Match.Format.AltarCount; i++)
         {
-            await this.SpawnStatueAsync(AltarPositions[i], StatueNumbers[i]).ConfigureAwait(false);
+            await this.SpawnStatueAsync(i, AltarPositions[i], StatueNumbers[i]).ConfigureAwait(false);
         }
 
         await base.OnGameStartAsync(players).ConfigureAwait(false);
@@ -435,35 +449,64 @@ public sealed class BattlegroundContext : MiniGameContext
                 .Distinct()
                 .ToList();
 
+            var owner = this.Match.GetAltarOwner(i);
+            BattlegroundTeam? capturing = null;
+
             // Contested or empty altars keep their owner.
-            if (present.Count != 1 || this.Match.GetAltarOwner(i) == present[0])
+            if (present.Count != 1 || owner == present[0])
             {
                 this._captures[i] = default;
-                continue;
+            }
+            else
+            {
+                capturing = present[0];
+                var seconds = this._captures[i].Team == present[0] ? this._captures[i].Seconds + 1 : 1;
+                this._captures[i] = (present[0], seconds);
+                if (seconds >= CaptureSeconds)
+                {
+                    this.Match.SetAltarOwner(i, present[0]);
+                    owner = present[0];
+                    capturing = null;
+                    this._captures[i] = default;
+                    await this.AnnounceAsync($"{present[0]} captured altar {i + 1}!").ConfigureAwait(false);
+                }
             }
 
-            var seconds = this._captures[i].Team == present[0] ? this._captures[i].Seconds + 1 : 1;
-            this._captures[i] = (present[0], seconds);
-            if (seconds >= CaptureSeconds)
-            {
-                this.Match.SetAltarOwner(i, present[0]);
-                this._captures[i] = default;
-                await this.AnnounceAsync($"{present[0]} captured altar {i + 1}!").ConfigureAwait(false);
-            }
+            await this.UpdateAltarEffectAsync(i, owner, capturing).ConfigureAwait(false);
         }
     }
 
-    private async ValueTask SpawnStatueAsync(Point position, short statueNumber)
+    /// <summary>
+    /// Shows a flame on the altar statue: a steady flame while a team owns it, a flickering one while a
+    /// team is standing on it and capturing it, and none while it is free. It reuses the Crywolf altar
+    /// effect, so no new client model is needed.
+    /// </summary>
+    private async ValueTask UpdateAltarEffectAsync(int altarIndex, BattlegroundTeam? owner, BattlegroundTeam? capturing)
+    {
+        if (this._altarEffects[altarIndex] is not { } display)
+        {
+            return;
+        }
+
+        display.Effect = owner is not null
+            ? CrywolfEffect.AltarContracted
+            : capturing is not null ? CrywolfEffect.AltarAttempt : null;
+        await display.UpdateAsync().ConfigureAwait(false);
+    }
+
+    private async ValueTask SpawnStatueAsync(int altarIndex, Point position, short statueNumber)
     {
         if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == statueNumber) is not { } definition)
         {
             return;
         }
 
-        var statue = new NonPlayerCharacter(CreateArea(definition, position), definition, this.Map);
+        var statue = new NonPlayerCharacter(CreateArea(definition, position, StatueDirection), definition, this.Map);
         statue.Initialize();
         await this.Map.AddAsync(statue).ConfigureAwait(false);
         statue.OnSpawn();
+        this._statues[altarIndex] = statue;
+        this._altarEffects[altarIndex] = new CrywolfEffectDisplay(statue);
     }
 
     /// <summary>
@@ -524,11 +567,12 @@ public sealed class BattlegroundContext : MiniGameContext
         protected override ValueTask TickWithoutTargetAsync() => ValueTask.CompletedTask;
     }
 
-    private static MonsterSpawnArea CreateArea(MonsterDefinition definition, Point position) => new()
+    private static MonsterSpawnArea CreateArea(MonsterDefinition definition, Point position, Direction direction = Direction.Undefined) => new()
     {
         MonsterDefinition = definition,
         SpawnTrigger = SpawnTrigger.ManuallyForEvent,
         Quantity = 1,
+        Direction = direction,
         X1 = position.X,
         X2 = position.X,
         Y1 = position.Y,

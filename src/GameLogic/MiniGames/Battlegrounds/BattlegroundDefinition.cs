@@ -34,6 +34,7 @@ public sealed class BattlegroundDefinition : MiniGameDefinition
         this.Name = "Arena PvP Event";
         this.Description = "Arena PvP Event";
         this.Type = MiniGameType.Undefined;
+        this.AllowParty = false; // no parties during the event: party members can't hit each other.
         this.MapCreationPolicy = MiniGameMapCreationPolicy.Shared;
         this.EnterDuration = TimeSpan.FromSeconds(30);
 

@@ -81,6 +81,8 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
 {
     private static readonly TimeSpan ClickCooldown = TimeSpan.FromSeconds(3);
 
+    private const int MinimumLevel = 200;
+
     private readonly ConditionalWeakTable<Player, StrongBox<long>> _lastClicks = new();
 
     /// <inheritdoc />
@@ -94,6 +96,12 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
         }
 
         eventArgs.HasBeenHandled = true;
+
+        if (player.Level < MinimumLevel)
+        {
+            await player.ShowBlueMessageAsync($"You need level {MinimumLevel} to join the Arena PvP event.").ConfigureAwait(false);
+            return;
+        }
 
         // A second click right after the first one would take the sign-up back at once.
         var now = Environment.TickCount64;
