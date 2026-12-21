@@ -102,6 +102,7 @@ public abstract class StartBattlegroundChatCommandPlugInBase : IChatCommandPlugI
         }
 
         signup.CurrentMatch = match;
+        var entered = new List<Player>();
         foreach (var participant in players)
         {
             if (await match.TryEnterAsync(participant).ConfigureAwait(false) != PlayerActions.MiniGames.EnterResult.Success)
@@ -120,12 +121,24 @@ public abstract class StartBattlegroundChatCommandPlugInBase : IChatCommandPlugI
                 await new CloseStoreAction().CloseStoreAsync(participant).ConfigureAwait(false);
             }
 
+            entered.Add(participant);
             await participant.WarpToAsync(definition.Entrance!).ConfigureAwait(false);
         }
 
-        // No need to wait the whole entering time, everybody is already there.
-        match.SkipCurrentWait();
-        await player.ShowBlueMessageAsync($"Battleground started with {players.Count} players. It begins in 30 seconds.").ConfigureAwait(false);
+        // A warping player counts as not alive until his client has loaded the map, so skipping the
+        // entering time at once would count nobody. Wait for the arrival (at most 20 seconds) first.
+        for (var i = 0; i < 80 && entered.Any(p => !p.IsAlive && p.PlayerState.CurrentState != PlayerState.Disconnected); i++)
+        {
+            await Task.Delay(250).ConfigureAwait(false);
+        }
+
+        if (entered.All(p => p.IsAlive))
+        {
+            // No need to wait the whole entering time, everybody is already there.
+            match.SkipCurrentWait();
+        }
+
+        await player.ShowBlueMessageAsync($"Battleground started with {entered.Count} players. It begins in 30 seconds.").ConfigureAwait(false);
     }
 }
 
