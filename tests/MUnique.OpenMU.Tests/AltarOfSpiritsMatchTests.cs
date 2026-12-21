@@ -176,14 +176,12 @@ public class AltarOfSpiritsMatchTests
     }
 
     /// <summary>
-    /// Tests that all formats have the expected team sizes.
+    /// Tests that the event allows as many players per team as there are free starting places on one side.
     /// </summary>
     [Test]
-    public void FormatsHaveTheExpectedTeamSizes()
+    public void TheFormatAllowsAsManyPlayersAsThereArePlaces()
     {
-        Assert.That(AltarOfSpiritsFormat.OneVsOne.TeamSize, Is.EqualTo(1));
-        Assert.That(AltarOfSpiritsFormat.FiveVsFive.TeamSize, Is.EqualTo(5));
-        Assert.That(AltarOfSpiritsFormat.TenVsTen.TeamSize, Is.EqualTo(10));
-        Assert.That(AltarOfSpiritsFormat.TwentyVsTwenty.TeamSize, Is.EqualTo(20));
+        Assert.That(AltarOfSpiritsFormat.Standard.TeamSize, Is.EqualTo(AltarOfSpiritsFormat.PlacesPerSide));
+        Assert.That(AltarOfSpiritsFormat.PlacesPerSide, Is.EqualTo(39));
     }
 }

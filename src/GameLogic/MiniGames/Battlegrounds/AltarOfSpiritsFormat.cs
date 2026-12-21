@@ -7,30 +7,19 @@ namespace MUnique.OpenMU.GameLogic.MiniGames.Battlegrounds;
 /// <summary>
 /// The settings of one match format of the "Altar of Spirits" battleground.
 /// </summary>
-/// <param name="TeamSize">The number of players per team (1 for tests, 5, 10 or 20).</param>
+/// <param name="TeamSize">The maximum number of players per team (the free starting places of one side).</param>
 /// <param name="WinningScore">The score which wins the match at once.</param>
 /// <param name="AltarCount">The number of altars in the arena.</param>
 public sealed record AltarOfSpiritsFormat(int TeamSize, int WinningScore, int AltarCount)
 {
     /// <summary>
-    /// Gets the test format: one player per team, to try the whole logic on the small arena.
+    /// Gets the number of free places on one side of the arena (see <see cref="BattlegroundContext"/>).
     /// </summary>
-    /// <remarks>The score and altar count are our own test values, not from the original game.</remarks>
-    public static AltarOfSpiritsFormat OneVsOne { get; } = new(1, 1200, 3);
+    public const int PlacesPerSide = 39;
 
     /// <summary>
-    /// Gets the 5 vs 5 format.
+    /// Gets the format of the event: as many players per team as there are free places on one side.
     /// </summary>
-    /// <remarks>The original game has a winning score per format, but its numbers are unknown. These are placeholders.</remarks>
-    public static AltarOfSpiritsFormat FiveVsFive { get; } = new(5, 2000, 3);
-
-    /// <summary>
-    /// Gets the 10 vs 10 format. The score is a placeholder, see <see cref="FiveVsFive"/>.
-    /// </summary>
-    public static AltarOfSpiritsFormat TenVsTen { get; } = new(10, 3000, 3);
-
-    /// <summary>
-    /// Gets the 20 vs 20 format. The score is a placeholder, see <see cref="FiveVsFive"/>.
-    /// </summary>
-    public static AltarOfSpiritsFormat TwentyVsTwenty { get; } = new(20, 4000, 3);
+    /// <remarks>The winning score is our own placeholder, not from the original game.</remarks>
+    public static AltarOfSpiritsFormat Standard { get; } = new(PlacesPerSide, 2000, 3);
 }

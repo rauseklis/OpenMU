@@ -13,7 +13,7 @@ using MUnique.OpenMU.PlugIns;
 /// Counts the damage which the teams do to the boss of the Altar of Spirits.
 /// </summary>
 [PlugIn]
-[Display(Name = nameof(BattlegroundBossDamagePlugIn), Description = "Counts the damage of the teams to the Altar of Spirits boss.")]
+[Display(Name = nameof(BattlegroundBossDamagePlugIn), Description = "Counts the damage of the teams to the Arena PvP event boss.")]
 [Guid("D3A7B5E1-4C28-4F90-9E16-7A2B8C0D5F47")]
 public sealed class BattlegroundBossDamagePlugIn : IAttackableGotHitPlugIn
 {

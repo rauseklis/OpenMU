@@ -31,6 +31,8 @@ public sealed class BattlegroundContext : MiniGameContext
     private const int CaptureSeconds = 3;
     private const float BaseHealPortion = 0.35f;
 
+    private const int RespawnSeconds = 10;
+
     private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
 
     // The fenced starting areas of the teams, measured by walking them in the game: a band x 55 to 69 and two rows
@@ -103,11 +105,52 @@ public sealed class BattlegroundContext : MiniGameContext
         return new ExitGate
         {
             Map = this.Map.Definition,
-            X1 = 56,
-            X2 = 68,
+            X1 = 55,
+            X2 = 69,
             Y1 = (byte)y,
             Y2 = (byte)(y + 1),
         };
+    }
+
+    /// <inheritdoc />
+    public override TimeSpan RespawnDelay => TimeSpan.FromSeconds(RespawnSeconds);
+
+    /// <summary>
+    /// Gets the strength of a player for the fair split into teams: resets first, then the level plus master level.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The strength.</returns>
+    private static long GetStrength(Player player)
+    {
+        var attributes = player.Attributes;
+        return (long)((attributes?[Stats.Resets] ?? 0) * 10000) + (long)(attributes?[Stats.TotalLevel] ?? 0);
+    }
+
+    /// <summary>
+    /// Gets the places of the fenced starting area of a team, measured in the game: a band x 55 to 69 with two rows,
+    /// and three more rows of three places in the middle (39 places).
+    /// </summary>
+    /// <param name="team">The team.</param>
+    /// <returns>The places.</returns>
+    private static IEnumerable<Point> StartPlaces(BattlegroundTeam team)
+    {
+        var bandY = team == BattlegroundTeam.Red ? 142 : 178;
+        for (var y = bandY; y <= bandY + 1; y++)
+        {
+            for (var x = 55; x <= 69; x++)
+            {
+                yield return new Point((byte)x, (byte)y);
+            }
+        }
+
+        var notchStart = team == BattlegroundTeam.Red ? 139 : 180;
+        for (var y = notchStart; y < notchStart + 3; y++)
+        {
+            for (var x = 61; x <= 63; x++)
+            {
+                yield return new Point((byte)x, (byte)y);
+            }
+        }
     }
 
     /// <summary>
@@ -124,15 +167,19 @@ public sealed class BattlegroundContext : MiniGameContext
             return;
         }
 
-        var shuffled = players.OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
-        for (var i = 0; i < shuffled.Count; i++)
+        // Fair teams: by resets first, then by level (with master level).
+        var (red, blue) = BattlegroundTeamSplitter.Split(players, GetStrength, Random.Shared);
+        foreach (var (team, members) in new[] { (BattlegroundTeam.Red, red), (BattlegroundTeam.Blue, blue) })
         {
-            var player = shuffled[i];
-            var team = (BattlegroundTeam)(i % 2);
-            this._teams[player] = team;
-            var y = team == BattlegroundTeam.Red ? 142 : 178;
-            await player.MoveAsync(new Point((byte)Rand.NextInt(56, 69), (byte)Rand.NextInt(y, y + 2))).ConfigureAwait(false);
-            await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
+            // Everybody gets an own place of the fenced starting area (39 places per side).
+            var places = StartPlaces(team).OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
+            for (var i = 0; i < members.Count; i++)
+            {
+                var player = members[i];
+                this._teams[player] = team;
+                await player.MoveAsync(places[i % places.Count]).ConfigureAwait(false);
+                await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
+            }
         }
 
         for (var i = 0; i < this.Match.Format.AltarCount; i++)
@@ -141,7 +188,8 @@ public sealed class BattlegroundContext : MiniGameContext
         }
 
         await base.OnGameStartAsync(players).ConfigureAwait(false);
-        await this.AnnounceAsync($"Altar of Spirits started! First to {this.Match.Format.WinningScore} points wins.").ConfigureAwait(false);
+        await this.AnnounceAsync($"Arena PvP event started! First to {this.Match.Format.WinningScore} points wins.").ConfigureAwait(false);
+        await this._context.SendGlobalNotificationAsync($"[Arena] PvP event has begun with {this._teams.Count} players. First team to {this.Match.Format.WinningScore} points wins!").ConfigureAwait(false);
         _ = Task.Run(() => this.RunMatchAsync(this.GameEndedToken), this.GameEndedToken);
     }
 
@@ -152,6 +200,11 @@ public sealed class BattlegroundContext : MiniGameContext
         base.OnPlayerDied(sender, e);
         try
         {
+            if (sender is Player respawning && this.GetTeam(respawning) is not null)
+            {
+                await respawning.ShowBlueMessageAsync($"You respawn at your base in {RespawnSeconds} seconds.").ConfigureAwait(false);
+            }
+
             if (sender is Player dead
                 && this.GetTeam(dead) is { } deadTeam
                 && dead.CurrentMap?.GetObject(e.KillerId) is Player killer
@@ -234,6 +287,7 @@ public sealed class BattlegroundContext : MiniGameContext
         this.Match.FinishNow();
         var result = this.Match.Winner is { } winner ? $"{winner} team wins!" : "It's a draw.";
         await this.AnnounceAsync($"{result} {this.ScoreText()}").ConfigureAwait(false);
+        await this._context.SendGlobalNotificationAsync($"[Arena] PvP event is over. {result} {this.ScoreText()}").ConfigureAwait(false);
         await base.GameEndedAsync(finishers).ConfigureAwait(false);
     }
 

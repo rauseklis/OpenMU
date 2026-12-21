@@ -107,8 +107,8 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
         lastClick.Value = now;
         var (isSignedUp, count) = BattlegroundSignup.Of(player.GameContext).Toggle(player);
         var message = isSignedUp
-            ? $"You signed up for Altar of Spirits. Signed up: {count}."
-            : $"You left the Altar of Spirits list. Signed up: {count}.";
+            ? $"You signed up for the Arena PvP event. Signed up: {count}."
+            : $"You left the Arena PvP event list. Signed up: {count}.";
         await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
     }
 }

@@ -31,8 +31,8 @@ public sealed class BattlegroundDefinition : MiniGameDefinition
     public BattlegroundDefinition(GameMapDefinition arena, AltarOfSpiritsFormat format)
     {
         this.Format = format;
-        this.Name = "Altar of Spirits";
-        this.Description = "Altar of Spirits";
+        this.Name = "Arena PvP Event";
+        this.Description = "Arena PvP Event";
         this.Type = MiniGameType.Undefined;
         this.MapCreationPolicy = MiniGameMapCreationPolicy.Shared;
         this.EnterDuration = TimeSpan.FromSeconds(30);
