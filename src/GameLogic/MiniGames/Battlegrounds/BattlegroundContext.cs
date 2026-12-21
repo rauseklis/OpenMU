@@ -13,6 +13,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.JewelBank;
 using MUnique.OpenMU.Persistence.JewelBank;
@@ -28,7 +29,7 @@ public sealed class BattlegroundContext : MiniGameContext
     // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
     private static readonly short[] StatueNumbers = [205, 206, 207];
     private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
-    private const float BossBaseHealth = 9000;
+    private const float BossBaseHealth = 10000; // doubles each next spawn: 10k, 20k, 40k, 80k ...
     private const float BossDefenseFactor = 0.05f;
     private const int AltarRadius = 1; // must stand on the altar (the statue blocks its own tile, so a neighbour tile counts)
     private const int BaseRadius = 5;
@@ -201,6 +202,9 @@ public sealed class BattlegroundContext : MiniGameContext
             }
         }
 
+        // Tell the clients the arena PvP event is on, so they can attack without holding Ctrl.
+        await this.SetArenaPvpClientStateAsync(true).ConfigureAwait(false);
+
         for (var i = 0; i < this.Match.Format.AltarCount; i++)
         {
             await this.SpawnStatueAsync(i, AltarPositions[i], StatueNumbers[i]).ConfigureAwait(false);
@@ -304,6 +308,7 @@ public sealed class BattlegroundContext : MiniGameContext
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         this.Match.FinishNow();
+        await this.SetArenaPvpClientStateAsync(false).ConfigureAwait(false);
         var winner = this.Match.Winner;
         var result = winner is { } w ? $"{w} team wins!" : "It's a draw.";
         await this.AnnounceAsync($"{result} {this.ScoreText()}").ConfigureAwait(false);
@@ -492,6 +497,25 @@ public sealed class BattlegroundContext : MiniGameContext
             ? CrywolfEffect.AltarContracted
             : capturing is not null ? CrywolfEffect.AltarAttempt : null;
         await display.UpdateAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Tells every player in the event that the arena PvP event is on or off, so their client lets
+    /// them attack other players on the arena map without holding Ctrl while it runs.
+    /// </summary>
+    private async ValueTask SetArenaPvpClientStateAsync(bool enabled)
+    {
+        foreach (var player in this._teams.Keys)
+        {
+            try
+            {
+                await player.InvokeViewPlugInAsync<IMapEventStateUpdatePlugIn>(p => p.UpdateStateAsync(enabled, MapEventType.ArenaPvp)).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "Could not tell {Player} about the arena PvP event state.", player);
+            }
+        }
     }
 
     private async ValueTask SpawnStatueAsync(int altarIndex, Point position, short statueNumber)
