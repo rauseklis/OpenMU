@@ -609,6 +609,16 @@ public sealed class BattlegroundContext : MiniGameContext
         this._boss = boss;
         await this.Map.AddAsync(boss).ConfigureAwait(false);
         boss.OnSpawn();
+
+        // The statue stands on the middle altar: while it is there, that altar belongs to nobody.
+        var statueAltar = Array.FindIndex(AltarPositions, p => p.X == BossPosition.X && p.Y == BossPosition.Y);
+        if (statueAltar >= 0)
+        {
+            this.Match.SetAltarOwner(statueAltar, null);
+            this._captures[statueAltar] = default;
+            await this.UpdateAltarEffectAsync(statueAltar, null, null).ConfigureAwait(false);
+        }
+
         await this.AnnounceAsync($"A statue appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
     }
 
