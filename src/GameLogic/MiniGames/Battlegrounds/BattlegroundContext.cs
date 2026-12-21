@@ -28,7 +28,7 @@ public sealed class BattlegroundContext : MiniGameContext
 {
     // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
     private static readonly short[] StatueNumbers = [205, 206, 207];
-    private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
+    private const short BossNumber = 380; // "Stone Statue" (Illusion Temple model): stands still, no attack. The client shows it as attackable only while this event runs.
     private const float BossBaseHealth = 10000; // doubles each next spawn: 10k, 20k, 40k, 80k ...
     private const float BossDefenseFactor = 0.05f;
     private const int AltarRadius = 1; // must stand on the altar (the statue blocks its own tile, so a neighbour tile counts)
@@ -278,7 +278,7 @@ public sealed class BattlegroundContext : MiniGameContext
 
             if (team is { } winner && this.Match.RegisterBossKill(winner) is var points and > 0)
             {
-                await this.AnnounceAsync($"{winner} did the most damage to the boss: +{points}. {this.ScoreText()}").ConfigureAwait(false);
+                await this.AnnounceAsync($"{winner} did the most damage to the statue: +{points}. {this.ScoreText()}").ConfigureAwait(false);
             }
         }
         catch (Exception ex)
@@ -562,7 +562,7 @@ public sealed class BattlegroundContext : MiniGameContext
         var intelligence = new StationaryBossIntelligence();
 
         // Each time the boss comes back, it has twice the health of the time before.
-        var area = CreateArea(definition, BossPosition);
+        var area = CreateArea(definition, BossPosition, StatueDirection);
         this._bossSpawns++;
         area.MaximumHealthOverride = (int)Math.Min(int.MaxValue / 2f, BossBaseHealth * (1 << Math.Min(this._bossSpawns - 1, 10)));
         lock (this._bossLock)
@@ -579,7 +579,7 @@ public sealed class BattlegroundContext : MiniGameContext
         this._boss = boss;
         await this.Map.AddAsync(boss).ConfigureAwait(false);
         boss.OnSpawn();
-        await this.AnnounceAsync($"A boss appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
+        await this.AnnounceAsync($"A statue appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
     }
 
     /// <summary>
