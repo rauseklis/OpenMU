@@ -24,6 +24,12 @@ public class MapEventStateUpdatePlugIn : IMapEventStateUpdatePlugIn
     /// </summary>
     public const byte DarkSkeletonEventNumber = 10;
 
+    /// <summary>
+    /// The event number of the Arena PvP event in the map event state packet. A custom value of this
+    /// project: the client uses it to allow attacking other players without Ctrl on the arena map.
+    /// </summary>
+    public const byte ArenaPvpEventNumber = 11;
+
     private readonly RemotePlayer _player;
 
     /// <summary>
@@ -45,6 +51,7 @@ public class MapEventStateUpdatePlugIn : IMapEventStateUpdatePlugIn
             MapEventType.RedDragonInvasion => MapEventState.Events.RedDragon,
             MapEventType.GoldenDragonInvasion => MapEventState.Events.GoldenDragon,
             MapEventType.DarkSkeletonInvasion => (MapEventState.Events)DarkSkeletonEventNumber,
+            MapEventType.ArenaPvp => (MapEventState.Events)ArenaPvpEventNumber,
             _ => throw new ArgumentException($"Unknown map's event type {eventType}"),
         };
     }

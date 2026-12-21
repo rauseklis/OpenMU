@@ -25,6 +25,12 @@ public enum MapEventType
     /// The Dark Skeleton invasion: the client darkens the map.
     /// </summary>
     DarkSkeletonInvasion,
+
+    /// <summary>
+    /// The Arena PvP event: while it is enabled, the client lets the player attack others on the
+    /// arena map without holding Ctrl.
+    /// </summary>
+    ArenaPvp,
 }
 
 /// <summary>
