@@ -277,21 +277,21 @@ public sealed class AltarOfSpiritsMatch
 
     private BattlegroundTeam? LeadingTeam()
     {
-        var azure = this._scores[(int)BattlegroundTeam.Blue];
-        var violet = this._scores[(int)BattlegroundTeam.Red];
-        if (azure == violet)
+        var blue = this._scores[(int)BattlegroundTeam.Blue];
+        var red = this._scores[(int)BattlegroundTeam.Red];
+        if (blue == red)
         {
             return null;
         }
 
-        return azure > violet ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
+        return blue > red ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
     }
 
     private void CheckWinningScore()
     {
-        var azure = this._scores[(int)BattlegroundTeam.Blue];
-        var violet = this._scores[(int)BattlegroundTeam.Red];
-        if (Math.Max(azure, violet) >= this.Format.WinningScore && azure != violet)
+        var blue = this._scores[(int)BattlegroundTeam.Blue];
+        var red = this._scores[(int)BattlegroundTeam.Red];
+        if (Math.Max(blue, red) >= this.Format.WinningScore && blue != red)
         {
             this.Finish(this.LeadingTeam());
         }

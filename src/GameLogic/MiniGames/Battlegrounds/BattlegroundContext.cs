@@ -10,8 +10,11 @@ using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.Views.JewelBank;
+using MUnique.OpenMU.Persistence.JewelBank;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Pathfinding;
 
@@ -101,14 +104,16 @@ public sealed class BattlegroundContext : MiniGameContext
             return null;
         }
 
-        var y = team == BattlegroundTeam.Red ? 142 : 178;
+        // A random free place of the team, so that a respawn does not always land on the same tile.
+        var places = StartPlaces(team);
+        var place = places[Rand.NextInt(0, places.Count)];
         return new ExitGate
         {
             Map = this.Map.Definition,
-            X1 = 55,
-            X2 = 69,
-            Y1 = (byte)y,
-            Y2 = (byte)(y + 1),
+            X1 = place.X,
+            X2 = place.X,
+            Y1 = place.Y,
+            Y2 = place.Y,
         };
     }
 
@@ -127,20 +132,18 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     /// <summary>
-    /// Gets the places of the fenced starting area of a team, measured in the game: a band x 55 to 69 with two rows,
-    /// and three more rows of three places in the middle (39 places).
+    /// Gets the free places of a team's starting area, measured in the game: the band row next to the middle
+    /// notch (x 55 to 69) and the three rows of the notch (x 61 to 63) - 15 + 9 = 24 places per side.
     /// </summary>
     /// <param name="team">The team.</param>
     /// <returns>The places.</returns>
-    private static IEnumerable<Point> StartPlaces(BattlegroundTeam team)
+    private static IReadOnlyList<Point> StartPlaces(BattlegroundTeam team)
     {
-        var bandY = team == BattlegroundTeam.Red ? 142 : 178;
-        for (var y = bandY; y <= bandY + 1; y++)
+        var places = new List<Point>();
+        var rowY = team == BattlegroundTeam.Red ? 142 : 179;
+        for (var x = 55; x <= 69; x++)
         {
-            for (var x = 55; x <= 69; x++)
-            {
-                yield return new Point((byte)x, (byte)y);
-            }
+            places.Add(new Point((byte)x, (byte)rowY));
         }
 
         var notchStart = team == BattlegroundTeam.Red ? 139 : 180;
@@ -148,9 +151,11 @@ public sealed class BattlegroundContext : MiniGameContext
         {
             for (var x = 61; x <= 63; x++)
             {
-                yield return new Point((byte)x, (byte)y);
+                places.Add(new Point((byte)x, (byte)y));
             }
         }
+
+        return places;
     }
 
     /// <summary>
@@ -171,7 +176,7 @@ public sealed class BattlegroundContext : MiniGameContext
         var (red, blue) = BattlegroundTeamSplitter.Split(players, GetStrength, Random.Shared);
         foreach (var (team, members) in new[] { (BattlegroundTeam.Red, red), (BattlegroundTeam.Blue, blue) })
         {
-            // Everybody gets an own place of the fenced starting area (39 places per side).
+            // Everybody gets an own place of the starting area (24 places per side).
             var places = StartPlaces(team).OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
             for (var i = 0; i < members.Count; i++)
             {
@@ -240,11 +245,11 @@ public sealed class BattlegroundContext : MiniGameContext
             BattlegroundTeam? team = null;
             lock (this._bossLock)
             {
-                this._bossDamage.TryGetValue(BattlegroundTeam.Blue, out var azure);
-                this._bossDamage.TryGetValue(BattlegroundTeam.Red, out var violet);
-                if (azure != violet)
+                this._bossDamage.TryGetValue(BattlegroundTeam.Blue, out var blueDamage);
+                this._bossDamage.TryGetValue(BattlegroundTeam.Red, out var redDamage);
+                if (blueDamage != redDamage)
                 {
-                    team = azure > violet ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
+                    team = blueDamage > redDamage ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
                 }
             }
 
@@ -285,10 +290,67 @@ public sealed class BattlegroundContext : MiniGameContext
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         this.Match.FinishNow();
-        var result = this.Match.Winner is { } winner ? $"{winner} team wins!" : "It's a draw.";
+        var winner = this.Match.Winner;
+        var result = winner is { } w ? $"{w} team wins!" : "It's a draw.";
         await this.AnnounceAsync($"{result} {this.ScoreText()}").ConfigureAwait(false);
         await this._context.SendGlobalNotificationAsync($"[Arena] PvP event is over. {result} {this.ScoreText()}").ConfigureAwait(false);
+
+        if (winner is { } winningTeam)
+        {
+            await this.GiveWinnerRewardAsync(winningTeam).ConfigureAwait(false);
+        }
+
         await base.GameEndedAsync(finishers).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Gives every player of the winning team who is still here one of each jewel, straight into the Jewel Bank.
+    /// </summary>
+    /// <param name="winningTeam">The winning team.</param>
+    private async ValueTask GiveWinnerRewardAsync(BattlegroundTeam winningTeam)
+    {
+        // The ten jewels and refining stones (kind codes 1 to JewelCount).
+        var jewels = JewelBankKinds.All.Where(kind => kind.Code >= 1 && kind.Code <= JewelBankKinds.JewelCount).ToList();
+        foreach (var (player, team) in this._teams)
+        {
+            if (team != winningTeam)
+            {
+                continue;
+            }
+
+            try
+            {
+                if (JewelBankService.GetIdentity(player) is not { } who
+                    || JewelBankService.Create(player) is not { } service)
+                {
+                    await player.ShowBlueMessageAsync("You won, but the reward could not be given.").ConfigureAwait(false);
+                    continue;
+                }
+
+                var given = 0;
+                foreach (var kind in jewels)
+                {
+                    if (await service.CreditPickupAsync(who.AccountId, who.CharacterId, kind.Code, 1).ConfigureAwait(false) is { } newCount)
+                    {
+                        given++;
+                        try
+                        {
+                            await player.InvokeViewPlugInAsync<IJewelBankPickupPlugIn>(p => p.JewelBankPickupAsync(kind.Code, 1, (ulong)newCount)).ConfigureAwait(false);
+                        }
+                        catch (Exception ex)
+                        {
+                            this.Logger.LogWarning(ex, "Arena PvP reward of {Player} is in the Jewel Bank, but the client could not be notified.", player);
+                        }
+                    }
+                }
+
+                await player.ShowBlueMessageAsync($"You won! {given} jewels went into your Jewel Bank.").ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, "The Arena PvP reward of {Player} could not be put into the Jewel Bank.", player);
+            }
+        }
     }
 
     private static bool IsNear(Player player, Point position, int radius)
