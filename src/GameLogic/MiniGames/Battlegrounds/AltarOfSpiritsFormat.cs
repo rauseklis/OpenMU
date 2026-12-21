@@ -27,5 +27,5 @@ public sealed record AltarOfSpiritsFormat(int TeamSize, int WinningScore, int Al
     /// Gets the format of the event: up to 20 players per team.
     /// </summary>
     /// <remarks>The winning score is our own placeholder, not from the original game.</remarks>
-    public static AltarOfSpiritsFormat Standard { get; } = new(MaxTeamSize, 3000, 3);
+    public static AltarOfSpiritsFormat Standard { get; } = new(MaxTeamSize, 5000, 5);
 }

@@ -28,7 +28,7 @@ using MUnique.OpenMU.Pathfinding;
 public sealed class BattlegroundContext : MiniGameContext
 {
     // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
-    private static readonly short[] StatueNumbers = [205, 206, 207];
+    private static readonly short[] StatueNumbers = [205, 206, 207, 208, 209];
     private const short DeviasMapNumber = 2; // where players go when the event is over or they leave it
     private const short BossNumber = 380; // "Stone Statue" (Illusion Temple model): stands still, no attack. The client shows it as attackable only while this event runs.
     private const float BossBaseHealth = 10000; // doubles each next spawn: 10k, 20k, 40k, 80k ...
@@ -51,8 +51,10 @@ public sealed class BattlegroundContext : MiniGameContext
     private static readonly Point BlueBase = new(62, 179);
     private static readonly Point BossPosition = new(62, 161); // the middle altar: the boss appears where it stands
 
-    // Measured in the game: two corner altars and the middle one (the boss appears on the middle altar).
-    private static readonly Point[] AltarPositions = [new(68, 153), new(57, 168), new(62, 161)];
+    // Five altars: the middle one (the statue appears there) and one on each of the four corners of the field,
+    // mirrored left to right and top to bottom. The first three were measured in the game, the other two are the
+    // opposite sides of them (all tiles are walkable).
+    private static readonly Point[] AltarPositions = [new(68, 153), new(57, 168), new(62, 161), new(57, 153), new(68, 168)];
 
     private readonly IGameContext _context;
     private readonly ConcurrentDictionary<Player, BattlegroundTeam> _teams = new();
