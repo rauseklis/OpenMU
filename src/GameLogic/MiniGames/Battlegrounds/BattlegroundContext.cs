@@ -458,6 +458,13 @@ public sealed class BattlegroundContext : MiniGameContext
     {
         for (var i = 0; i < this._captures.Length; i++)
         {
+            if (this._boss is not null)
+            {
+                // The altars can't be taken while the statue stands.
+                this._captures[i] = default;
+                continue;
+            }
+
             var present = this._teams
                 .Where(entry => entry.Key.IsAlive && IsNear(entry.Key, AltarPositions[i], AltarRadius))
                 .Select(entry => entry.Value)
@@ -610,16 +617,16 @@ public sealed class BattlegroundContext : MiniGameContext
         await this.Map.AddAsync(boss).ConfigureAwait(false);
         boss.OnSpawn();
 
-        // The statue stands on the middle altar: while it is there, that altar belongs to nobody.
-        var statueAltar = Array.FindIndex(AltarPositions, p => p.X == BossPosition.X && p.Y == BossPosition.Y);
-        if (statueAltar >= 0)
+        // While the statue stands, all altars are off: they belong to nobody and can't be taken.
+        // When it is destroyed, the teams have to take the altars again.
+        for (var i = 0; i < this._captures.Length; i++)
         {
-            this.Match.SetAltarOwner(statueAltar, null);
-            this._captures[statueAltar] = default;
-            await this.UpdateAltarEffectAsync(statueAltar, null, null).ConfigureAwait(false);
+            this.Match.SetAltarOwner(i, null);
+            this._captures[i] = default;
+            await this.UpdateAltarEffectAsync(i, null, null).ConfigureAwait(false);
         }
 
-        await this.AnnounceAsync($"A statue appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
+        await this.AnnounceAsync($"A statue appeared! Health: {area.MaximumHealthOverride}. The altars are off until it is destroyed.").ConfigureAwait(false);
     }
 
     /// <summary>
