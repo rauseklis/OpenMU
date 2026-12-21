@@ -747,9 +747,15 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
 
         foreach (var player in players)
         {
-            await player.WarpToSafezoneAsync().ConfigureAwait(false);
+            await this.MovePlayerOutAsync(player).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// Moves a player out of the game when it is over. By default it goes to the safezone of the event map.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    protected virtual ValueTask MovePlayerOutAsync(Player player) => player.WarpToSafezoneAsync();
 
     private async ValueTask<bool> AreEquippedItemsAllowedAsync(Player player)
     {

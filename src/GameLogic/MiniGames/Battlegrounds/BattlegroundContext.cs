@@ -13,6 +13,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.JewelBank;
@@ -28,7 +29,8 @@ public sealed class BattlegroundContext : MiniGameContext
 {
     // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
     private static readonly short[] StatueNumbers = [205, 206, 207];
-    private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
+    private const short DeviasMapNumber = 2; // where players go when the event is over or they leave it
+    private const short BossNumber = 380; // "Stone Statue" (Illusion Temple model): stands still, no attack. The client shows it as attackable only while this event runs.
     private const float BossBaseHealth = 10000; // doubles each next spawn: 10k, 20k, 40k, 80k ...
     private const float BossDefenseFactor = 0.05f;
     private const int AltarRadius = 1; // must stand on the altar (the statue blocks its own tile, so a neighbour tile counts)
@@ -108,6 +110,12 @@ public sealed class BattlegroundContext : MiniGameContext
     /// <inheritdoc />
     public override ExitGate? GetSpawnGate(Player player)
     {
+        if (!player.IsConnected)
+        {
+            // Logging out during the event: the character is saved in Devias, not on the event field.
+            return this.GetDeviasGate();
+        }
+
         if (this.GetTeam(player) is not { } team)
         {
             return null;
@@ -278,7 +286,7 @@ public sealed class BattlegroundContext : MiniGameContext
 
             if (team is { } winner && this.Match.RegisterBossKill(winner) is var points and > 0)
             {
-                await this.AnnounceAsync($"{winner} did the most damage to the boss: +{points}. {this.ScoreText()}").ConfigureAwait(false);
+                await this.AnnounceAsync($"{winner} did the most damage to the statue: +{points}. {this.ScoreText()}").ConfigureAwait(false);
             }
         }
         catch (Exception ex)
@@ -482,9 +490,9 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     /// <summary>
-    /// Shows a flame on the altar statue: a steady flame while a team owns it, a flickering one while a
-    /// team is standing on it and capturing it, and none while it is free. It reuses the Crywolf altar
-    /// effect, so no new client model is needed.
+    /// Colours the spot on the ground at the altar: red while the red team owns it, blue while the blue team owns it,
+    /// yellow while a team is standing on it and capturing it, and nothing while it is free. It reuses the
+    /// Crywolf altar effects (the client draws the spot on the arena map while the event runs).
     /// </summary>
     private async ValueTask UpdateAltarEffectAsync(int altarIndex, BattlegroundTeam? owner, BattlegroundTeam? capturing)
     {
@@ -493,11 +501,31 @@ public sealed class BattlegroundContext : MiniGameContext
             return;
         }
 
-        display.Effect = owner is not null
-            ? CrywolfEffect.AltarContracted
-            : capturing is not null ? CrywolfEffect.AltarAttempt : null;
+        display.Effect = capturing is not null
+            ? CrywolfEffect.AltarAttempt
+            : owner switch
+            {
+                BattlegroundTeam.Red => CrywolfEffect.AltarDisabled,
+                BattlegroundTeam.Blue => CrywolfEffect.AltarEnabled,
+                _ => null,
+            };
         await display.UpdateAsync().ConfigureAwait(false);
     }
+
+    /// <inheritdoc />
+    protected override async ValueTask MovePlayerOutAsync(Player player)
+    {
+        if (this.GetDeviasGate() is { } gate)
+        {
+            await player.WarpToAsync(gate).ConfigureAwait(false);
+            return;
+        }
+
+        await base.MovePlayerOutAsync(player).ConfigureAwait(false);
+    }
+
+    private ExitGate? GetDeviasGate()
+        => this._context.Configuration.Maps.FirstOrDefault(m => m.Number == DeviasMapNumber)?.GetSafezoneGate();
 
     /// <summary>
     /// Tells every player in the event that the arena PvP event is on or off, so their client lets
@@ -562,7 +590,7 @@ public sealed class BattlegroundContext : MiniGameContext
         var intelligence = new StationaryBossIntelligence();
 
         // Each time the boss comes back, it has twice the health of the time before.
-        var area = CreateArea(definition, BossPosition);
+        var area = CreateArea(definition, BossPosition, StatueDirection);
         this._bossSpawns++;
         area.MaximumHealthOverride = (int)Math.Min(int.MaxValue / 2f, BossBaseHealth * (1 << Math.Min(this._bossSpawns - 1, 10)));
         lock (this._bossLock)
@@ -579,7 +607,7 @@ public sealed class BattlegroundContext : MiniGameContext
         this._boss = boss;
         await this.Map.AddAsync(boss).ConfigureAwait(false);
         boss.OnSpawn();
-        await this.AnnounceAsync($"A boss appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
+        await this.AnnounceAsync($"A statue appeared! Health: {area.MaximumHealthOverride}").ConfigureAwait(false);
     }
 
     /// <summary>
