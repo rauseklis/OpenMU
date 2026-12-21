@@ -21,7 +21,8 @@ using MUnique.OpenMU.Pathfinding;
 /// </summary>
 public sealed class BattlegroundContext : MiniGameContext
 {
-    private const short StatueNumber = 380;
+    // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
+    private static readonly short[] StatueNumbers = [205, 206, 207];
     private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
     private const float BossBaseHealth = 9000;
     private const float BossDefenseFactor = 0.05f;
@@ -136,7 +137,7 @@ public sealed class BattlegroundContext : MiniGameContext
 
         for (var i = 0; i < this.Match.Format.AltarCount; i++)
         {
-            await this.SpawnStatueAsync(AltarPositions[i]).ConfigureAwait(false);
+            await this.SpawnStatueAsync(AltarPositions[i], StatueNumbers[i]).ConfigureAwait(false);
         }
 
         await base.OnGameStartAsync(players).ConfigureAwait(false);
@@ -336,9 +337,9 @@ public sealed class BattlegroundContext : MiniGameContext
         }
     }
 
-    private async ValueTask SpawnStatueAsync(Point position)
+    private async ValueTask SpawnStatueAsync(Point position, short statueNumber)
     {
-        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == StatueNumber) is not { } definition)
+        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == statueNumber) is not { } definition)
         {
             return;
         }
