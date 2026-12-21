@@ -490,9 +490,9 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     /// <summary>
-    /// Shows a flame on the altar statue: a steady flame while a team owns it, a flickering one while a
-    /// team is standing on it and capturing it, and none while it is free. It reuses the Crywolf altar
-    /// effect, so no new client model is needed.
+    /// Colours the spot on the ground at the altar: red while the red team owns it, blue while the blue team owns it,
+    /// yellow while a team is standing on it and capturing it, and nothing while it is free. It reuses the
+    /// Crywolf altar effects (the client draws the spot on the arena map while the event runs).
     /// </summary>
     private async ValueTask UpdateAltarEffectAsync(int altarIndex, BattlegroundTeam? owner, BattlegroundTeam? capturing)
     {
@@ -501,16 +501,17 @@ public sealed class BattlegroundContext : MiniGameContext
             return;
         }
 
-        display.Effect = owner is not null
-            ? CrywolfEffect.AltarContracted
-            : capturing is not null ? CrywolfEffect.AltarAttempt : null;
+        display.Effect = capturing is not null
+            ? CrywolfEffect.AltarAttempt
+            : owner switch
+            {
+                BattlegroundTeam.Red => CrywolfEffect.AltarDisabled,
+                BattlegroundTeam.Blue => CrywolfEffect.AltarEnabled,
+                _ => null,
+            };
         await display.UpdateAsync().ConfigureAwait(false);
     }
 
-    /// <summary>
-    /// Tells every player in the event that the arena PvP event is on or off, so their client lets
-    /// them attack other players on the arena map without holding Ctrl while it runs.
-    /// </summary>
     /// <inheritdoc />
     protected override async ValueTask MovePlayerOutAsync(Player player)
     {
@@ -526,6 +527,10 @@ public sealed class BattlegroundContext : MiniGameContext
     private ExitGate? GetDeviasGate()
         => this._context.Configuration.Maps.FirstOrDefault(m => m.Number == DeviasMapNumber)?.GetSafezoneGate();
 
+    /// <summary>
+    /// Tells every player in the event that the arena PvP event is on or off, so their client lets
+    /// them attack other players on the arena map without holding Ctrl while it runs.
+    /// </summary>
     private async ValueTask SetArenaPvpClientStateAsync(bool enabled)
     {
         foreach (var player in this._teams.Keys)
