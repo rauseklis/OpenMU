@@ -16,21 +16,21 @@ public sealed record AltarOfSpiritsFormat(int TeamSize, int WinningScore, int Al
     /// Gets the test format: one player per team, to try the whole logic on the small arena.
     /// </summary>
     /// <remarks>The score and altar count are our own test values, not from the original game.</remarks>
-    public static AltarOfSpiritsFormat OneVsOne { get; } = new(1, 1200, 2);
+    public static AltarOfSpiritsFormat OneVsOne { get; } = new(1, 1200, 3);
 
     /// <summary>
     /// Gets the 5 vs 5 format.
     /// </summary>
     /// <remarks>The original game has a winning score per format, but its numbers are unknown. These are placeholders.</remarks>
-    public static AltarOfSpiritsFormat FiveVsFive { get; } = new(5, 2000, 2);
+    public static AltarOfSpiritsFormat FiveVsFive { get; } = new(5, 2000, 3);
 
     /// <summary>
     /// Gets the 10 vs 10 format. The score is a placeholder, see <see cref="FiveVsFive"/>.
     /// </summary>
-    public static AltarOfSpiritsFormat TenVsTen { get; } = new(10, 3000, 4);
+    public static AltarOfSpiritsFormat TenVsTen { get; } = new(10, 3000, 3);
 
     /// <summary>
     /// Gets the 20 vs 20 format. The score is a placeholder, see <see cref="FiveVsFive"/>.
     /// </summary>
-    public static AltarOfSpiritsFormat TwentyVsTwenty { get; } = new(20, 4000, 6);
+    public static AltarOfSpiritsFormat TwentyVsTwenty { get; } = new(20, 4000, 3);
 }

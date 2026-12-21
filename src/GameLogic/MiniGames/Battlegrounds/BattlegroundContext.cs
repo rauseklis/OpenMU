@@ -31,12 +31,15 @@ public sealed class BattlegroundContext : MiniGameContext
     private const float BaseHealPortion = 0.35f;
 
     private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
-    private static readonly Point AzureBase = new(62, 146);
-    private static readonly Point VioletBase = new(62, 174);
-    private static readonly Point BossPosition = new(62, 160); // the middle of the arena
 
-    // All on the field of the soccer arena, which is walkable from x 55 to 69 and y 142 to 178.
-    private static readonly Point[] AltarPositions = [new(57, 160), new(67, 160), new(57, 153), new(67, 167), new(67, 153), new(57, 167)];
+    // The fenced starting areas of the teams, measured by walking them in the game: a band x 55 to 69 and two rows
+    // (north y 142-143, south y 178-179). Players are spread over x 56 to 68, so nobody stands on the fence.
+    private static readonly Point RedBase = new(62, 142);
+    private static readonly Point BlueBase = new(62, 179);
+    private static readonly Point BossPosition = new(62, 161); // the middle altar: the boss appears where it stands
+
+    // Measured in the game: two corner altars and the middle one (the boss appears on the middle altar).
+    private static readonly Point[] AltarPositions = [new(68, 153), new(57, 168), new(62, 161)];
 
     private readonly IGameContext _context;
     private readonly ConcurrentDictionary<Player, BattlegroundTeam> _teams = new();
@@ -95,14 +98,14 @@ public sealed class BattlegroundContext : MiniGameContext
             return null;
         }
 
-        var position = team == BattlegroundTeam.Azure ? AzureBase : VioletBase;
+        var y = team == BattlegroundTeam.Red ? 142 : 178;
         return new ExitGate
         {
             Map = this.Map.Definition,
-            X1 = (byte)(position.X - 2),
-            X2 = (byte)(position.X + 2),
-            Y1 = (byte)(position.Y - 1),
-            Y2 = (byte)(position.Y + 1),
+            X1 = 56,
+            X2 = 68,
+            Y1 = (byte)y,
+            Y2 = (byte)(y + 1),
         };
     }
 
@@ -126,7 +129,8 @@ public sealed class BattlegroundContext : MiniGameContext
             var player = shuffled[i];
             var team = (BattlegroundTeam)(i % 2);
             this._teams[player] = team;
-            await player.MoveAsync(team == BattlegroundTeam.Azure ? AzureBase : VioletBase).ConfigureAwait(false);
+            var y = team == BattlegroundTeam.Red ? 142 : 178;
+            await player.MoveAsync(new Point((byte)Rand.NextInt(56, 69), (byte)Rand.NextInt(y, y + 2))).ConfigureAwait(false);
             await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
         }
 
@@ -182,11 +186,11 @@ public sealed class BattlegroundContext : MiniGameContext
             BattlegroundTeam? team = null;
             lock (this._bossLock)
             {
-                this._bossDamage.TryGetValue(BattlegroundTeam.Azure, out var azure);
-                this._bossDamage.TryGetValue(BattlegroundTeam.Violet, out var violet);
+                this._bossDamage.TryGetValue(BattlegroundTeam.Blue, out var azure);
+                this._bossDamage.TryGetValue(BattlegroundTeam.Red, out var violet);
                 if (azure != violet)
                 {
-                    team = azure > violet ? BattlegroundTeam.Azure : BattlegroundTeam.Violet;
+                    team = azure > violet ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
                 }
             }
 
@@ -248,7 +252,7 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     private string ScoreText()
-        => $"Azure {this.Match.GetScore(BattlegroundTeam.Azure)} : {this.Match.GetScore(BattlegroundTeam.Violet)} Violet";
+        => $"Red {this.Match.GetScore(BattlegroundTeam.Red)} : {this.Match.GetScore(BattlegroundTeam.Blue)} Blue";
 
     private ValueTask AnnounceAsync(string message)
         => this.ForEachPlayerAsync(player => player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).AsTask());
@@ -264,13 +268,13 @@ public sealed class BattlegroundContext : MiniGameContext
             {
                 seconds++;
                 await this.UpdateAltarsAsync().ConfigureAwait(false);
-                this.Match.Advance(clock.Elapsed);
+                this.Match.Advance(clock.Elapsed, this._boss is null);
 
                 if (seconds % 3 == 0)
                 {
                     foreach (var (player, team) in this._teams)
                     {
-                        if (player.IsAlive && IsNear(player, team == BattlegroundTeam.Azure ? AzureBase : VioletBase, BaseRadius))
+                        if (player.IsAlive && IsNear(player, team == BattlegroundTeam.Red ? RedBase : BlueBase, BaseRadius))
                         {
                             Heal(player);
                         }

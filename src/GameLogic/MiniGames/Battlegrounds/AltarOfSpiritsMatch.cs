@@ -218,7 +218,8 @@ public sealed class AltarOfSpiritsMatch
     /// call are used for all ticks since the last call.
     /// </summary>
     /// <param name="elapsed">The time since the battle started.</param>
-    public void Advance(TimeSpan elapsed)
+    /// <param name="altarsScore">If <c>false</c>, the altars give no points (while the boss is alive).</param>
+    public void Advance(TimeSpan elapsed, bool altarsScore = true)
     {
         lock (this._lock)
         {
@@ -236,7 +237,7 @@ public sealed class AltarOfSpiritsMatch
                 var points = this.CurrentAltarPoints();
                 foreach (var owner in this._altarOwners)
                 {
-                    if (owner is { } team)
+                    if (altarsScore && owner is { } team)
                     {
                         this.AddPoints(team, points);
                     }
@@ -276,20 +277,20 @@ public sealed class AltarOfSpiritsMatch
 
     private BattlegroundTeam? LeadingTeam()
     {
-        var azure = this._scores[(int)BattlegroundTeam.Azure];
-        var violet = this._scores[(int)BattlegroundTeam.Violet];
+        var azure = this._scores[(int)BattlegroundTeam.Blue];
+        var violet = this._scores[(int)BattlegroundTeam.Red];
         if (azure == violet)
         {
             return null;
         }
 
-        return azure > violet ? BattlegroundTeam.Azure : BattlegroundTeam.Violet;
+        return azure > violet ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
     }
 
     private void CheckWinningScore()
     {
-        var azure = this._scores[(int)BattlegroundTeam.Azure];
-        var violet = this._scores[(int)BattlegroundTeam.Violet];
+        var azure = this._scores[(int)BattlegroundTeam.Blue];
+        var violet = this._scores[(int)BattlegroundTeam.Red];
         if (Math.Max(azure, violet) >= this.Format.WinningScore && azure != violet)
         {
             this.Finish(this.LeadingTeam());

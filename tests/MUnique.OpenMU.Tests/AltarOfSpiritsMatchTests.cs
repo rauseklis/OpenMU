@@ -21,17 +21,17 @@ public class AltarOfSpiritsMatchTests
     public void AltarGivesPointsEveryThreeSeconds()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        match.SetAltarOwner(0, BattlegroundTeam.Azure);
+        match.SetAltarOwner(0, BattlegroundTeam.Blue);
 
         match.Advance(TimeSpan.FromSeconds(2));
-        Assert.That(match.GetScore(BattlegroundTeam.Azure), Is.EqualTo(0));
+        Assert.That(match.GetScore(BattlegroundTeam.Blue), Is.EqualTo(0));
 
         match.Advance(TimeSpan.FromSeconds(3));
-        Assert.That(match.GetScore(BattlegroundTeam.Azure), Is.EqualTo(10));
+        Assert.That(match.GetScore(BattlegroundTeam.Blue), Is.EqualTo(10));
 
         match.Advance(TimeSpan.FromSeconds(9));
-        Assert.That(match.GetScore(BattlegroundTeam.Azure), Is.EqualTo(30));
-        Assert.That(match.GetScore(BattlegroundTeam.Violet), Is.EqualTo(0));
+        Assert.That(match.GetScore(BattlegroundTeam.Blue), Is.EqualTo(30));
+        Assert.That(match.GetScore(BattlegroundTeam.Red), Is.EqualTo(0));
     }
 
     /// <summary>
@@ -41,14 +41,14 @@ public class AltarOfSpiritsMatchTests
     public void EveryOwnedAltarCounts()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        match.SetAltarOwner(0, BattlegroundTeam.Azure);
-        match.SetAltarOwner(1, BattlegroundTeam.Azure);
+        match.SetAltarOwner(0, BattlegroundTeam.Blue);
+        match.SetAltarOwner(1, BattlegroundTeam.Blue);
         match.SetAltarOwner(2, null);
 
         match.Advance(TimeSpan.FromSeconds(3));
 
-        Assert.That(match.GetScore(BattlegroundTeam.Azure), Is.EqualTo(20));
-        Assert.That(match.GetScore(BattlegroundTeam.Violet), Is.EqualTo(0));
+        Assert.That(match.GetScore(BattlegroundTeam.Blue), Is.EqualTo(20));
+        Assert.That(match.GetScore(BattlegroundTeam.Red), Is.EqualTo(0));
     }
 
     /// <summary>
@@ -58,12 +58,12 @@ public class AltarOfSpiritsMatchTests
     public void KillGivesMorePointsInBurningTime()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        Assert.That(match.RegisterKill(BattlegroundTeam.Violet), Is.EqualTo(20));
+        Assert.That(match.RegisterKill(BattlegroundTeam.Red), Is.EqualTo(20));
 
         match.Advance(TimeSpan.FromSeconds(450));
         Assert.That(match.IsBurningTime, Is.True);
-        Assert.That(match.RegisterKill(BattlegroundTeam.Violet), Is.EqualTo(30));
-        Assert.That(match.GetScore(BattlegroundTeam.Violet), Is.EqualTo(50));
+        Assert.That(match.RegisterKill(BattlegroundTeam.Red), Is.EqualTo(30));
+        Assert.That(match.GetScore(BattlegroundTeam.Red), Is.EqualTo(50));
     }
 
     /// <summary>
@@ -74,11 +74,11 @@ public class AltarOfSpiritsMatchTests
     {
         var match = new AltarOfSpiritsMatch(new AltarOfSpiritsFormat(1, 100000, 1));
         match.Advance(TimeSpan.FromSeconds(450));
-        match.SetAltarOwner(0, BattlegroundTeam.Azure);
+        match.SetAltarOwner(0, BattlegroundTeam.Blue);
 
         match.Advance(TimeSpan.FromSeconds(453));
 
-        Assert.That(match.GetScore(BattlegroundTeam.Azure), Is.EqualTo(20));
+        Assert.That(match.GetScore(BattlegroundTeam.Blue), Is.EqualTo(20));
     }
 
     /// <summary>
@@ -88,7 +88,7 @@ public class AltarOfSpiritsMatchTests
     public void BossKillsGiveMorePointsEachTime()
     {
         var match = new AltarOfSpiritsMatch(new AltarOfSpiritsFormat(1, 100000, 1));
-        var points = Enumerable.Range(0, 6).Select(_ => match.RegisterBossKill(BattlegroundTeam.Azure)).ToList();
+        var points = Enumerable.Range(0, 6).Select(_ => match.RegisterBossKill(BattlegroundTeam.Blue)).ToList();
 
         Assert.That(points, Is.EqualTo(new[] { 50, 100, 150, 200, 250, 250 }));
     }
@@ -103,11 +103,11 @@ public class AltarOfSpiritsMatchTests
         for (var i = 0; i < 5; i++)
         {
             Assert.That(match.IsFinished, Is.False);
-            match.RegisterKill(BattlegroundTeam.Violet);
+            match.RegisterKill(BattlegroundTeam.Red);
         }
 
         Assert.That(match.IsFinished, Is.True);
-        Assert.That(match.Winner, Is.EqualTo(BattlegroundTeam.Violet));
+        Assert.That(match.Winner, Is.EqualTo(BattlegroundTeam.Red));
     }
 
     /// <summary>
@@ -117,12 +117,12 @@ public class AltarOfSpiritsMatchTests
     public void NothingCountsAfterTheEnd()
     {
         var match = new AltarOfSpiritsMatch(new AltarOfSpiritsFormat(1, 20, 1));
-        match.RegisterKill(BattlegroundTeam.Azure);
+        match.RegisterKill(BattlegroundTeam.Blue);
 
         Assert.That(match.IsFinished, Is.True);
-        Assert.That(match.RegisterKill(BattlegroundTeam.Violet), Is.EqualTo(0));
-        Assert.That(match.RegisterBossKill(BattlegroundTeam.Violet), Is.EqualTo(0));
-        Assert.That(match.GetScore(BattlegroundTeam.Violet), Is.EqualTo(0));
+        Assert.That(match.RegisterKill(BattlegroundTeam.Red), Is.EqualTo(0));
+        Assert.That(match.RegisterBossKill(BattlegroundTeam.Red), Is.EqualTo(0));
+        Assert.That(match.GetScore(BattlegroundTeam.Red), Is.EqualTo(0));
     }
 
     /// <summary>
@@ -132,9 +132,9 @@ public class AltarOfSpiritsMatchTests
     public void TeamWithMorePointsWinsAfterFifteenMinutes()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        match.RegisterKill(BattlegroundTeam.Azure);
-        match.RegisterKill(BattlegroundTeam.Azure);
-        match.RegisterKill(BattlegroundTeam.Violet);
+        match.RegisterKill(BattlegroundTeam.Blue);
+        match.RegisterKill(BattlegroundTeam.Blue);
+        match.RegisterKill(BattlegroundTeam.Red);
 
         match.Advance(TimeSpan.FromMinutes(14));
         Assert.That(match.IsFinished, Is.False);
@@ -142,7 +142,7 @@ public class AltarOfSpiritsMatchTests
         match.Advance(TimeSpan.FromMinutes(16));
         Assert.That(match.IsFinished, Is.True);
         Assert.That(match.Elapsed, Is.EqualTo(AltarOfSpiritsMatch.MatchDuration));
-        Assert.That(match.Winner, Is.EqualTo(BattlegroundTeam.Azure));
+        Assert.That(match.Winner, Is.EqualTo(BattlegroundTeam.Blue));
     }
 
     /// <summary>
@@ -152,8 +152,8 @@ public class AltarOfSpiritsMatchTests
     public void EqualPointsAreADraw()
     {
         var match = new AltarOfSpiritsMatch(TestFormat);
-        match.RegisterKill(BattlegroundTeam.Azure);
-        match.RegisterKill(BattlegroundTeam.Violet);
+        match.RegisterKill(BattlegroundTeam.Blue);
+        match.RegisterKill(BattlegroundTeam.Red);
 
         match.Advance(TimeSpan.FromMinutes(15));
 
@@ -170,7 +170,7 @@ public class AltarOfSpiritsMatchTests
         var match = new AltarOfSpiritsMatch(TestFormat);
         match.Advance(TimeSpan.FromMinutes(15));
 
-        match.SetAltarOwner(0, BattlegroundTeam.Azure);
+        match.SetAltarOwner(0, BattlegroundTeam.Blue);
 
         Assert.That(match.GetAltarOwner(0), Is.Null);
     }
