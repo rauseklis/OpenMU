@@ -747,7 +747,21 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
 
         foreach (var player in players)
         {
-            await this.MovePlayerOutAsync(player).ConfigureAwait(false);
+            if (!player.IsConnected)
+            {
+                // Already logged out: its character is saved, and there is nobody to move.
+                continue;
+            }
+
+            try
+            {
+                await this.MovePlayerOutAsync(player).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                // One player which can't be moved must not leave all the others in the game.
+                this.Logger.LogWarning(ex, "{context}: Could not move {player} out of the game.", this, player);
+            }
         }
     }
 
