@@ -79,6 +79,10 @@ public sealed class BattlegroundNpcSpawnPlugIn : IPeriodicTaskPlugIn
 [Guid("0E3A6D52-8C7A-4C0F-B6B1-2A9E4F7D1C22")]
 public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
 {
+    private static readonly TimeSpan ClickCooldown = TimeSpan.FromSeconds(3);
+
+    private readonly ConditionalWeakTable<Player, StrongBox<long>> _lastClicks = new();
+
     /// <inheritdoc />
     public async ValueTask PlayerTalksToNpcAsync(Player player, NonPlayerCharacter npc, NpcTalkEventArgs eventArgs)
     {
@@ -90,10 +94,21 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
         }
 
         eventArgs.HasBeenHandled = true;
+
+        // A second click right after the first one would take the sign-up back at once.
+        var now = Environment.TickCount64;
+        var lastClick = this._lastClicks.GetOrCreateValue(player);
+        if (now - lastClick.Value < ClickCooldown.TotalMilliseconds)
+        {
+            await player.ShowBlueMessageAsync("Please wait 3 seconds before clicking again.").ConfigureAwait(false);
+            return;
+        }
+
+        lastClick.Value = now;
         var (isSignedUp, count) = BattlegroundSignup.Of(player.GameContext).Toggle(player);
         var message = isSignedUp
-            ? $"You signed up for Altar of Spirits. Signed up: {count}."
-            : $"You left the Altar of Spirits list. Signed up: {count}.";
+            ? $"You signed up for the Arena PvP event. Signed up: {count}."
+            : $"You left the Arena PvP event list. Signed up: {count}.";
         await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
     }
 }

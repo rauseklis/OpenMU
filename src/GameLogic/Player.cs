@@ -1798,7 +1798,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         {
             try
             {
-                await Task.Delay(3000, cancellationToken).ConfigureAwait(false);
+                await Task.Delay(this.CurrentMiniGame?.RespawnDelay ?? TimeSpan.FromSeconds(3), cancellationToken).ConfigureAwait(false);
 
                 if (cancellationToken.IsCancellationRequested || this.CurrentMap is null)
                 {

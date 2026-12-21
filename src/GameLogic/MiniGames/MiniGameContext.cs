@@ -129,6 +129,11 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     public virtual bool AllowPlayerKilling { get; }
 
     /// <summary>
+    /// Gets the time a dead player has to wait until he respawns. Events can change it.
+    /// </summary>
+    public virtual TimeSpan RespawnDelay => TimeSpan.FromSeconds(3);
+
+    /// <summary>
     /// Determines whether a participant may attack another one. Team events override this.
     /// </summary>
     /// <param name="attacker">The attacking player.</param>

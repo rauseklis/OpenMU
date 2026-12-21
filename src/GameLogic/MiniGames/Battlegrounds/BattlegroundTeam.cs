@@ -10,12 +10,12 @@ namespace MUnique.OpenMU.GameLogic.MiniGames.Battlegrounds;
 public enum BattlegroundTeam
 {
     /// <summary>
-    /// The azure team (base A).
+    /// The blue team (south side of the arena).
     /// </summary>
-    Azure,
+    Blue,
 
     /// <summary>
-    /// The violet team (base V).
+    /// The red team (north side of the arena).
     /// </summary>
-    Violet,
+    Red,
 }

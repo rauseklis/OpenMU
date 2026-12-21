@@ -10,8 +10,11 @@ using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.JewelBank;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.Views.JewelBank;
+using MUnique.OpenMU.Persistence.JewelBank;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Pathfinding;
 
@@ -21,7 +24,8 @@ using MUnique.OpenMU.Pathfinding;
 /// </summary>
 public sealed class BattlegroundContext : MiniGameContext
 {
-    private const short StatueNumber = 380;
+    // The Wolf Altars of Crywolf (205-209), one for each altar, to compare how they look in the client.
+    private static readonly short[] StatueNumbers = [205, 206, 207];
     private const short BossNumber = 526; // "Statue" of the Imperial Guardian: stands still, no attack.
     private const float BossBaseHealth = 9000;
     private const float BossDefenseFactor = 0.05f;
@@ -30,13 +34,18 @@ public sealed class BattlegroundContext : MiniGameContext
     private const int CaptureSeconds = 3;
     private const float BaseHealPortion = 0.35f;
 
-    private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
-    private static readonly Point AzureBase = new(62, 146);
-    private static readonly Point VioletBase = new(62, 174);
-    private static readonly Point BossPosition = new(62, 160); // the middle of the arena
+    private const int RespawnSeconds = 10;
 
-    // All on the field of the soccer arena, which is walkable from x 55 to 69 and y 142 to 178.
-    private static readonly Point[] AltarPositions = [new(57, 160), new(67, 160), new(57, 153), new(67, 167), new(67, 153), new(57, 167)];
+    private static readonly TimeSpan BossInterval = TimeSpan.FromMinutes(1);
+
+    // The fenced starting areas of the teams, measured by walking them in the game: a band x 55 to 69 and two rows
+    // (north y 142-143, south y 178-179). Players are spread over x 56 to 68, so nobody stands on the fence.
+    private static readonly Point RedBase = new(62, 142);
+    private static readonly Point BlueBase = new(62, 179);
+    private static readonly Point BossPosition = new(62, 161); // the middle altar: the boss appears where it stands
+
+    // Measured in the game: two corner altars and the middle one (the boss appears on the middle altar).
+    private static readonly Point[] AltarPositions = [new(68, 153), new(57, 168), new(62, 161)];
 
     private readonly IGameContext _context;
     private readonly ConcurrentDictionary<Player, BattlegroundTeam> _teams = new();
@@ -95,15 +104,58 @@ public sealed class BattlegroundContext : MiniGameContext
             return null;
         }
 
-        var position = team == BattlegroundTeam.Azure ? AzureBase : VioletBase;
+        // A random free place of the team, so that a respawn does not always land on the same tile.
+        var places = StartPlaces(team);
+        var place = places[Rand.NextInt(0, places.Count)];
         return new ExitGate
         {
             Map = this.Map.Definition,
-            X1 = (byte)(position.X - 2),
-            X2 = (byte)(position.X + 2),
-            Y1 = (byte)(position.Y - 1),
-            Y2 = (byte)(position.Y + 1),
+            X1 = place.X,
+            X2 = place.X,
+            Y1 = place.Y,
+            Y2 = place.Y,
         };
+    }
+
+    /// <inheritdoc />
+    public override TimeSpan RespawnDelay => TimeSpan.FromSeconds(RespawnSeconds);
+
+    /// <summary>
+    /// Gets the strength of a player for the fair split into teams: resets first, then the level plus master level.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The strength.</returns>
+    private static long GetStrength(Player player)
+    {
+        var attributes = player.Attributes;
+        return (long)((attributes?[Stats.Resets] ?? 0) * 10000) + (long)(attributes?[Stats.TotalLevel] ?? 0);
+    }
+
+    /// <summary>
+    /// Gets the free places of a team's starting area, measured in the game: the band row next to the middle
+    /// notch (x 55 to 69) and the three rows of the notch (x 61 to 63) - 15 + 9 = 24 places per side.
+    /// </summary>
+    /// <param name="team">The team.</param>
+    /// <returns>The places.</returns>
+    private static IReadOnlyList<Point> StartPlaces(BattlegroundTeam team)
+    {
+        var places = new List<Point>();
+        var rowY = team == BattlegroundTeam.Red ? 142 : 179;
+        for (var x = 55; x <= 69; x++)
+        {
+            places.Add(new Point((byte)x, (byte)rowY));
+        }
+
+        var notchStart = team == BattlegroundTeam.Red ? 139 : 180;
+        for (var y = notchStart; y < notchStart + 3; y++)
+        {
+            for (var x = 61; x <= 63; x++)
+            {
+                places.Add(new Point((byte)x, (byte)y));
+            }
+        }
+
+        return places;
     }
 
     /// <summary>
@@ -120,23 +172,29 @@ public sealed class BattlegroundContext : MiniGameContext
             return;
         }
 
-        var shuffled = players.OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
-        for (var i = 0; i < shuffled.Count; i++)
+        // Fair teams: by resets first, then by level (with master level).
+        var (red, blue) = BattlegroundTeamSplitter.Split(players, GetStrength, Random.Shared);
+        foreach (var (team, members) in new[] { (BattlegroundTeam.Red, red), (BattlegroundTeam.Blue, blue) })
         {
-            var player = shuffled[i];
-            var team = (BattlegroundTeam)(i % 2);
-            this._teams[player] = team;
-            await player.MoveAsync(team == BattlegroundTeam.Azure ? AzureBase : VioletBase).ConfigureAwait(false);
-            await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
+            // Everybody gets an own place of the starting area (24 places per side).
+            var places = StartPlaces(team).OrderBy(_ => Rand.NextInt(0, int.MaxValue)).ToList();
+            for (var i = 0; i < members.Count; i++)
+            {
+                var player = members[i];
+                this._teams[player] = team;
+                await player.MoveAsync(places[i % places.Count]).ConfigureAwait(false);
+                await player.ShowBlueMessageAsync($"Your team: {team}").ConfigureAwait(false);
+            }
         }
 
         for (var i = 0; i < this.Match.Format.AltarCount; i++)
         {
-            await this.SpawnStatueAsync(AltarPositions[i]).ConfigureAwait(false);
+            await this.SpawnStatueAsync(AltarPositions[i], StatueNumbers[i]).ConfigureAwait(false);
         }
 
         await base.OnGameStartAsync(players).ConfigureAwait(false);
-        await this.AnnounceAsync($"Altar of Spirits started! First to {this.Match.Format.WinningScore} points wins.").ConfigureAwait(false);
+        await this.AnnounceAsync($"Arena PvP event started! First to {this.Match.Format.WinningScore} points wins.").ConfigureAwait(false);
+        await this._context.SendGlobalNotificationAsync($"[Arena] PvP event has begun with {this._teams.Count} players. First team to {this.Match.Format.WinningScore} points wins!").ConfigureAwait(false);
         _ = Task.Run(() => this.RunMatchAsync(this.GameEndedToken), this.GameEndedToken);
     }
 
@@ -147,6 +205,11 @@ public sealed class BattlegroundContext : MiniGameContext
         base.OnPlayerDied(sender, e);
         try
         {
+            if (sender is Player respawning && this.GetTeam(respawning) is not null)
+            {
+                await respawning.ShowBlueMessageAsync($"You respawn at your base in {RespawnSeconds} seconds.").ConfigureAwait(false);
+            }
+
             if (sender is Player dead
                 && this.GetTeam(dead) is { } deadTeam
                 && dead.CurrentMap?.GetObject(e.KillerId) is Player killer
@@ -182,11 +245,11 @@ public sealed class BattlegroundContext : MiniGameContext
             BattlegroundTeam? team = null;
             lock (this._bossLock)
             {
-                this._bossDamage.TryGetValue(BattlegroundTeam.Azure, out var azure);
-                this._bossDamage.TryGetValue(BattlegroundTeam.Violet, out var violet);
-                if (azure != violet)
+                this._bossDamage.TryGetValue(BattlegroundTeam.Blue, out var blueDamage);
+                this._bossDamage.TryGetValue(BattlegroundTeam.Red, out var redDamage);
+                if (blueDamage != redDamage)
                 {
-                    team = azure > violet ? BattlegroundTeam.Azure : BattlegroundTeam.Violet;
+                    team = blueDamage > redDamage ? BattlegroundTeam.Blue : BattlegroundTeam.Red;
                 }
             }
 
@@ -227,9 +290,67 @@ public sealed class BattlegroundContext : MiniGameContext
     protected override async ValueTask GameEndedAsync(ICollection<Player> finishers)
     {
         this.Match.FinishNow();
-        var result = this.Match.Winner is { } winner ? $"{winner} team wins!" : "It's a draw.";
+        var winner = this.Match.Winner;
+        var result = winner is { } w ? $"{w} team wins!" : "It's a draw.";
         await this.AnnounceAsync($"{result} {this.ScoreText()}").ConfigureAwait(false);
+        await this._context.SendGlobalNotificationAsync($"[Arena] PvP event is over. {result} {this.ScoreText()}").ConfigureAwait(false);
+
+        if (winner is { } winningTeam)
+        {
+            await this.GiveWinnerRewardAsync(winningTeam).ConfigureAwait(false);
+        }
+
         await base.GameEndedAsync(finishers).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Gives every player of the winning team who is still here one of each jewel, straight into the Jewel Bank.
+    /// </summary>
+    /// <param name="winningTeam">The winning team.</param>
+    private async ValueTask GiveWinnerRewardAsync(BattlegroundTeam winningTeam)
+    {
+        // The ten jewels and refining stones (kind codes 1 to JewelCount).
+        var jewels = JewelBankKinds.All.Where(kind => kind.Code >= 1 && kind.Code <= JewelBankKinds.JewelCount).ToList();
+        foreach (var (player, team) in this._teams)
+        {
+            if (team != winningTeam)
+            {
+                continue;
+            }
+
+            try
+            {
+                if (JewelBankService.GetIdentity(player) is not { } who
+                    || JewelBankService.Create(player) is not { } service)
+                {
+                    await player.ShowBlueMessageAsync("You won, but the reward could not be given.").ConfigureAwait(false);
+                    continue;
+                }
+
+                var given = 0;
+                foreach (var kind in jewels)
+                {
+                    if (await service.CreditPickupAsync(who.AccountId, who.CharacterId, kind.Code, 1).ConfigureAwait(false) is { } newCount)
+                    {
+                        given++;
+                        try
+                        {
+                            await player.InvokeViewPlugInAsync<IJewelBankPickupPlugIn>(p => p.JewelBankPickupAsync(kind.Code, 1, (ulong)newCount)).ConfigureAwait(false);
+                        }
+                        catch (Exception ex)
+                        {
+                            this.Logger.LogWarning(ex, "Arena PvP reward of {Player} is in the Jewel Bank, but the client could not be notified.", player);
+                        }
+                    }
+                }
+
+                await player.ShowBlueMessageAsync($"You won! {given} jewels went into your Jewel Bank.").ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogError(ex, "The Arena PvP reward of {Player} could not be put into the Jewel Bank.", player);
+            }
+        }
     }
 
     private static bool IsNear(Player player, Point position, int radius)
@@ -248,7 +369,7 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     private string ScoreText()
-        => $"Azure {this.Match.GetScore(BattlegroundTeam.Azure)} : {this.Match.GetScore(BattlegroundTeam.Violet)} Violet";
+        => $"Red {this.Match.GetScore(BattlegroundTeam.Red)} : {this.Match.GetScore(BattlegroundTeam.Blue)} Blue";
 
     private ValueTask AnnounceAsync(string message)
         => this.ForEachPlayerAsync(player => player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).AsTask());
@@ -264,13 +385,13 @@ public sealed class BattlegroundContext : MiniGameContext
             {
                 seconds++;
                 await this.UpdateAltarsAsync().ConfigureAwait(false);
-                this.Match.Advance(clock.Elapsed);
+                this.Match.Advance(clock.Elapsed, this._boss is null);
 
                 if (seconds % 3 == 0)
                 {
                     foreach (var (player, team) in this._teams)
                     {
-                        if (player.IsAlive && IsNear(player, team == BattlegroundTeam.Azure ? AzureBase : VioletBase, BaseRadius))
+                        if (player.IsAlive && IsNear(player, team == BattlegroundTeam.Red ? RedBase : BlueBase, BaseRadius))
                         {
                             Heal(player);
                         }
@@ -332,9 +453,9 @@ public sealed class BattlegroundContext : MiniGameContext
         }
     }
 
-    private async ValueTask SpawnStatueAsync(Point position)
+    private async ValueTask SpawnStatueAsync(Point position, short statueNumber)
     {
-        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == StatueNumber) is not { } definition)
+        if (this._context.Configuration.Monsters.FirstOrDefault(m => m.Number == statueNumber) is not { } definition)
         {
             return;
         }
