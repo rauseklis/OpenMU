@@ -182,6 +182,8 @@ public class AltarOfSpiritsMatchTests
     public void TheFormatAllowsAsManyPlayersAsThereArePlaces()
     {
         Assert.That(AltarOfSpiritsFormat.Standard.TeamSize, Is.EqualTo(20));
+        Assert.That(AltarOfSpiritsFormat.Standard.AltarCount, Is.EqualTo(5));
+        Assert.That(AltarOfSpiritsFormat.Standard.WinningScore, Is.EqualTo(5000));
         Assert.That(AltarOfSpiritsFormat.PlacesPerSide, Is.GreaterThanOrEqualTo(AltarOfSpiritsFormat.Standard.TeamSize), "Every player needs an own starting place.");
     }
 }
