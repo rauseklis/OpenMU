@@ -137,6 +137,9 @@ public sealed class BattlegroundContext : MiniGameContext
     }
 
     /// <inheritdoc />
+    public override bool AllowsMuHelper => false; // no auto play against other players during the PvP event
+
+    /// <inheritdoc />
     public override TimeSpan RespawnDelay => TimeSpan.FromSeconds(RespawnSeconds);
 
     /// <summary>
@@ -205,6 +208,13 @@ public sealed class BattlegroundContext : MiniGameContext
                 {
                     // No parties during the event: party members can't hit each other.
                     await party.KickMySelfAsync(player).ConfigureAwait(false);
+                }
+
+                if (player.Attributes?[Stats.IsMuHelperActive] > 0)
+                {
+                    // No auto play against other players: turn the MU Helper off for anyone who had it running.
+                    await player.MuHelper.StopAsync().ConfigureAwait(false);
+                    await player.ShowBlueMessageAsync("The MU Helper is off during the Arena PvP event.").ConfigureAwait(false);
                 }
 
                 await player.MoveAsync(places[i % places.Count]).ConfigureAwait(false);
