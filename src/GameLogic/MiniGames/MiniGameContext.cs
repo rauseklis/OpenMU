@@ -243,12 +243,6 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     public virtual ExitGate? GetSpawnGate(Player player) => null;
 
     /// <summary>
-    /// Gets a value indicating whether players may use the MU Helper (auto play) while they are in this game.
-    /// Off for PvP games, where auto play against other players is not wanted.
-    /// </summary>
-    public virtual bool AllowsMuHelper => true;
-
-    /// <summary>
     /// Determines whether an item allowed to be equipped during this game.
     /// </summary>
     /// <param name="item">The item.</param>

@@ -70,12 +70,6 @@ public class MuHelper : AsyncDisposable
             return false;
         }
 
-        if (this._player.CurrentMiniGame is { AllowsMuHelper: false })
-        {
-            await this._player.ShowBlueMessageAsync("The MU Helper can't be used during this event.").ConfigureAwait(false);
-            return false;
-        }
-
         this._startTimestamp = DateTime.UtcNow;
         var requiredMoney = this.CalculateRequiredMoney();
 
