@@ -25,7 +25,12 @@ public class MiniGameSpawnGatePlugIn : IPlayerSpawnGateSelectionPlugIn
             return ValueTask.CompletedTask;
         }
 
-        if (player.CurrentMiniGame is { State: MiniGameState.Playing } miniGame
+        // While the game runs, the game places the player (e.g. his team's spot). A player who logs out is no
+        // longer connected: the game may already have ended (its state left Playing) because the others left, but
+        // it still knows where to save him (for the arena PvP event: the town, not the event field). So a
+        // disconnected player is served too, not only one of a game which is still Playing.
+        if (player.CurrentMiniGame is { } miniGame
+            && (miniGame.State == MiniGameState.Playing || !player.IsConnected)
             && miniGame.GetSpawnGate(player) is { } miniGameGate)
         {
             args.Gate = miniGameGate;
