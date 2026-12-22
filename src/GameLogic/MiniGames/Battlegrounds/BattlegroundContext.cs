@@ -35,7 +35,7 @@ public sealed class BattlegroundContext : MiniGameContext
     private const float BossDefenseFactor = 0.05f;
     private const int AltarRadius = 1; // must stand on the altar (the statue blocks its own tile, so a neighbour tile counts)
     private const int BaseRadius = 5;
-    private const int CaptureSeconds = 3;
+    private const int CaptureSeconds = 4; // the spot is yellow for this many seconds, then turns to the team's colour
     private const float BaseHealPortion = 0.35f;
 
     private const int RespawnSeconds = 10;
