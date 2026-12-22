@@ -45,7 +45,10 @@ public sealed class ItemBoxDroppedPlugIn : IItemDropPlugIn
 
         if (item is not null)
         {
-            var droppedItem = new DroppedItem(item, player.Position, player.CurrentMap!, player);
+            // The opener owns the box loot, so another nearby player (or their MU Helper auto-pickup)
+            // cannot snatch it instantly. Same owner-priority window as monster drops; after it lapses
+            // the item becomes free for everyone.
+            var droppedItem = new DroppedItem(item, player.Position, player.CurrentMap!, player, player.GetAsEnumerable());
             await player.CurrentMap!.AddAsync(droppedItem).ConfigureAwait(false);
         }
 

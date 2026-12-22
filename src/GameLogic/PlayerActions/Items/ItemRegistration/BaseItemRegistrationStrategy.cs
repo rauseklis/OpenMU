@@ -130,7 +130,9 @@ public abstract class BaseItemRegistrationStrategy : IItemRegistrationStrategy
                 if (droppedItem != null)
                 {
                     var dropCoordinates = player.CurrentMap!.Terrain.GetRandomCoordinate(player.Position, 2);
-                    var dropped = new DroppedItem(droppedItem, dropCoordinates, player.CurrentMap, player);
+                    // The player who earned the reward owns the drop for the usual owner-priority window,
+                    // so it cannot be snatched instantly by someone else nearby.
+                    var dropped = new DroppedItem(droppedItem, dropCoordinates, player.CurrentMap, player, player.GetAsEnumerable());
                     await player.CurrentMap.AddAsync(dropped).ConfigureAwait(false);
                 }
             }
