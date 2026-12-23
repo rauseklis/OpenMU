@@ -13,7 +13,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 public class WhiteRabbitInvasionTest
 {
     /// <summary>
-    /// 15 rabbits each in Lorencia, Noria and Devias, only server 0, 6 times a day (and by GM command).
+    /// 10 rabbits each in Lorencia, Noria, Devias and Elbeland, on both servers (empty = all), 6 times a day (and by GM command).
     /// </summary>
     [Test]
     public void DefaultConfiguration()
@@ -21,12 +21,12 @@ public class WhiteRabbitInvasionTest
         var config = WhiteRabbitInvasionConfiguration.Default;
 
         Assert.That(config.Timetable, Is.EqualTo(new[] { new TimeOnly(2, 30), new TimeOnly(6, 30), new TimeOnly(11, 30), new TimeOnly(16, 30), new TimeOnly(21, 30), new TimeOnly(23, 30) }));
-        Assert.That(config.GameServerIds, Is.EqualTo(new byte[] { 0 }));
+        Assert.That(config.GameServerIds, Is.Empty);
         Assert.That(config.TaskDuration, Is.EqualTo(TimeSpan.FromMinutes(15)));
         var rabbits = config.Mobs.Single();
         Assert.That(rabbits.MonsterId, Is.EqualTo(413));
-        Assert.That(rabbits.Count, Is.EqualTo(15));
-        Assert.That(rabbits.MapIds, Is.EqualTo(new ushort[] { 0, 3, 2 }));
+        Assert.That(rabbits.Count, Is.EqualTo(10));
+        Assert.That(rabbits.MapIds, Is.EqualTo(new ushort[] { 0, 3, 2, 51 }));
         Assert.That(rabbits.IsSpawnOnAllMaps, Is.True);
     }
 }

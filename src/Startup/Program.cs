@@ -981,6 +981,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the White Rabbit (413) of the White Rabbit invasion.");
         }
 
+        if (await WhiteRabbitBothServersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The White Rabbit invasion now runs on both servers (10 each) and spawns in Elbeland too.");
+        }
+
         if (await CastleSiegePerServerInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");
