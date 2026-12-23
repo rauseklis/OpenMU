@@ -103,4 +103,9 @@ internal static class InvasionMonsters
     /// The Fortune Pouch (Pouch of Blessing) of the Fortune Pouch event.
     /// </summary>
     public const ushort FortunePouch = 365;
+
+    /// <summary>
+    /// The White Rabbit (the client's Moon Rabbit) of the White Rabbit invasion.
+    /// </summary>
+    public const ushort WhiteRabbit = 413;
 }
