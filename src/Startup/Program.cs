@@ -976,6 +976,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");
         }
 
+        if (await AddWhiteRabbitInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the White Rabbit (413) of the White Rabbit invasion.");
+        }
+
         if (await CastleSiegePerServerInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");
