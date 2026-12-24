@@ -52,7 +52,7 @@ internal static class BattlegroundStarter
     /// <returns>The reason why the sign-up was not opened; <c>null</c>, if it was opened.</returns>
     public static async ValueTask<string?> TryOpenSignupAsync(IGameContext gameContext, ILogger logger)
     {
-        if (gameContext is not IGameServerContext { Id: 0 })
+        if (gameContext is not IGameServerContext)
         {
             return "The battleground is not available on this server.";
         }

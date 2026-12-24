@@ -134,7 +134,7 @@ public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodic
     }
 
     /// <summary>
-    /// Gets the default start times of Inferno 500x (server 0), which replace the timetable there; <c>null</c> = no own times.
+    /// Gets the default start times of the game servers, which replace the timetable; <c>null</c> = no own times.
     /// </summary>
     protected virtual IReadOnlyList<TimeOnly>? DefaultServerStartTimes => null;
 
@@ -147,7 +147,7 @@ public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodic
     {
         var configuration = this.Configuration;
         if (gameContext is IGameServerContext server
-            && (configuration?.ServerTimetableGameServerIds is { Count: > 0 } ids ? ids.Contains(server.Id) : server.Id == 0))
+            && (configuration?.ServerTimetableGameServerIds is not { Count: > 0 } ids || ids.Contains(server.Id)))
         {
             if (configuration?.ServerTimetable is { Count: > 0 } configured)
             {

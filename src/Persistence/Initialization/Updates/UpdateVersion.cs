@@ -1032,4 +1032,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddDeathKingUpdatePlugIn"/>.
     /// </summary>
     AddDeathKing = 217,
+
+    /// <summary>
+    /// The version of the <see cref="IcarusPhoenixBothServersUpdatePlugIn"/>.
+    /// </summary>
+    IcarusPhoenixBothServers = 218,
 }
