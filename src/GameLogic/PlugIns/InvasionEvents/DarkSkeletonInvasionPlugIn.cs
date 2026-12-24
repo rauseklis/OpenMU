@@ -496,4 +496,7 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
 
         public int RemoveBoss() => Interlocked.Decrement(ref this._livingBosses);
     }
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(0, 45), new(4, 45), new(8, 45), new(12, 45), new(15, 45), new(20, 45)];
 }

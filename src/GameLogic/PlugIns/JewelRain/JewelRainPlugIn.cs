@@ -55,7 +55,7 @@ public sealed class JewelRainPlugIn : IPeriodicTaskPlugIn, ISupportCustomConfigu
             }
 
             var nowLocal = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, gameContext.ServerTimeZone);
-            foreach (var action in scheduler.Advance(config, nowLocal))
+            foreach (var action in scheduler.Advance(config, nowLocal, gameContext is not IGameServerContext server || !config.ServerIdsWithoutSchedule.Contains(server.Id)))
             {
                 await this.ExecuteAsync(gameContext, config, action, logger).ConfigureAwait(false);
             }

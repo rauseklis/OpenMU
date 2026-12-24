@@ -25,4 +25,7 @@ public sealed class WhiteWizardInvasionPlugIn : SimpleInvasionPlugIn
 
     /// <inheritdoc />
     protected override ushort? AnnouncedMonsterId => InvasionMonsters.WhiteWizard;
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(2, 45), new(6, 45), new(10, 45), new(14, 45), new(18, 45), new(23, 45)];
 }

@@ -31,32 +31,48 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)
     {
-        var gameContext = player.GameContext;
+        var message = await BattlegroundStarter.TryOpenSignupAsync(player.GameContext, player.Logger).ConfigureAwait(false);
+        if (message is not null)
+        {
+            await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
+        }
+    }
+}
+
+/// <summary>
+/// Opens the sign-up of the battleground and starts the match, for the game master command and the schedule.
+/// </summary>
+internal static class BattlegroundStarter
+{
+    /// <summary>
+    /// Opens the sign-up, if the event can run on this game server and none is open or running.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <param name="logger">The logger.</param>
+    /// <returns>The reason why the sign-up was not opened; <c>null</c>, if it was opened.</returns>
+    public static async ValueTask<string?> TryOpenSignupAsync(IGameContext gameContext, ILogger logger)
+    {
         if (gameContext is not IGameServerContext { Id: 0 })
         {
-            await player.ShowBlueMessageAsync("The battleground is not available on this server.").ConfigureAwait(false);
-            return;
+            return "The battleground is not available on this server.";
         }
 
         var format = AltarOfSpiritsFormat.Standard;
         var arena = gameContext.Configuration.Maps.FirstOrDefault(m => m.Number == BattlegroundDefinition.ArenaMapNumber);
         if (arena is null)
         {
-            await player.ShowBlueMessageAsync("The arena map was not found.").ConfigureAwait(false);
-            return;
+            return "The arena map was not found.";
         }
 
         var signup = BattlegroundSignup.Of(gameContext);
         if (signup.CurrentMatch is { IsDisposed: false, IsDisposing: false })
         {
-            await player.ShowBlueMessageAsync("A battleground is already running.").ConfigureAwait(false);
-            return;
+            return "A battleground is already running.";
         }
 
         if (signup.IsOpen)
         {
-            await player.ShowBlueMessageAsync("The sign-up is already open.").ConfigureAwait(false);
-            return;
+            return "The sign-up is already open.";
         }
 
         // Others get some time to sign up at the NPC before the match is put together.
@@ -70,20 +86,22 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
                 await Task.Delay(window / 2).ConfigureAwait(false);
                 await gameContext.SendGlobalNotificationAsync($"[Arena] PvP event: {window.TotalSeconds / 2:0} seconds left to sign up in Devias.").ConfigureAwait(false);
                 await Task.Delay(window - (window / 2)).ConfigureAwait(false);
-                await StartMatchAsync(player, gameContext, signup, format, arena).ConfigureAwait(false);
+                await StartMatchAsync(gameContext, signup, format, arena, logger).ConfigureAwait(false);
             }
             catch (Exception ex)
             {
-                player.Logger.LogError(ex, "Error starting the battleground.");
+                logger.LogError(ex, "Error starting the battleground.");
             }
             finally
             {
                 signup.IsOpen = false;
             }
         });
+
+        return null;
     }
 
-    private static async ValueTask StartMatchAsync(Player player, IGameContext gameContext, BattlegroundSignup signup, AltarOfSpiritsFormat format, GameMapDefinition arena)
+    private static async ValueTask StartMatchAsync(IGameContext gameContext, BattlegroundSignup signup, AltarOfSpiritsFormat format, GameMapDefinition arena, ILogger logger)
     {
         var players = signup.Take(format.TeamSize * 2);
         if (players.Count < 2)
@@ -98,9 +116,9 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
         }
 
         var definition = new BattlegroundDefinition(arena, format);
-        if (await gameContext.MiniGames.GetOrCreateAsync(definition, player).ConfigureAwait(false) is not BattlegroundContext match)
+        if (await gameContext.MiniGames.GetOrCreateAsync(definition, players.First()).ConfigureAwait(false) is not BattlegroundContext match)
         {
-            await player.ShowBlueMessageAsync("The battleground could not be created.").ConfigureAwait(false);
+            logger.LogError("The battleground could not be created.");
             return;
         }
 
@@ -141,7 +159,7 @@ public sealed class StartBattlegroundChatCommandPlugIn : IChatCommandPlugIn
             match.SkipCurrentWait();
         }
 
-        await player.ShowBlueMessageAsync($"Battleground started with {entered.Count} players. It begins in 30 seconds.").ConfigureAwait(false);
+        await gameContext.SendGlobalNotificationAsync($"[Arena] PvP event started with {entered.Count} players. It begins in 30 seconds.").ConfigureAwait(false);
     }
 }
 

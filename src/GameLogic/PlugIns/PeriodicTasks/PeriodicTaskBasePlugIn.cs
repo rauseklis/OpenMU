@@ -134,6 +134,36 @@ public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodic
     }
 
     /// <summary>
+    /// Gets the default start times of Inferno 500x (server 0), which replace the timetable there; <c>null</c> = no own times.
+    /// </summary>
+    protected virtual IReadOnlyList<TimeOnly>? DefaultServerStartTimes => null;
+
+    /// <summary>
+    /// Gets the start times of the game server: its own times, if it has some, otherwise the timetable.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <returns>The start times.</returns>
+    public IList<TimeOnly> GetStartTimes(IGameContext gameContext)
+    {
+        var configuration = this.Configuration;
+        if (gameContext is IGameServerContext server
+            && (configuration?.ServerTimetableGameServerIds is { Count: > 0 } ids ? ids.Contains(server.Id) : server.Id == 0))
+        {
+            if (configuration?.ServerTimetable is { Count: > 0 } configured)
+            {
+                return configured;
+            }
+
+            if (this.DefaultServerStartTimes is { } defaults)
+            {
+                return defaults.ToList();
+            }
+        }
+
+        return configuration?.Timetable ?? [];
+    }
+
+    /// <summary>
     /// Gets a value indicating whether if it's the right time to start the task.
     /// </summary>
     /// <param name="gameContext">The game context.</param>
@@ -142,7 +172,8 @@ public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodic
     /// </returns>
     protected virtual bool IsItTimeToStart(IGameContext gameContext)
     {
-        return this._isStartForced || (this.Configuration?.IsItTimeToStart(gameContext.ServerTimeZone) ?? false);
+        return this._isStartForced
+               || new PeriodicTaskConfiguration { Timetable = this.GetStartTimes(gameContext) }.IsItTimeToStart(gameContext.ServerTimeZone);
     }
 
     /// <summary>

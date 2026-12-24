@@ -32,4 +32,7 @@ public sealed class DevilSquareStartPlugIn : MiniGameStartBasePlugIn<DevilSquare
     {
         return new DevilSquareGameServerState(gameContext);
     }
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 0), new(3, 0), new(5, 0), new(7, 0), new(9, 0), new(11, 0), new(13, 0), new(15, 0), new(17, 0), new(19, 0), new(21, 0), new(23, 0)];
 }

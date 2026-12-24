@@ -31,4 +31,7 @@ public sealed class GoldenInvasionPlugIn : SimpleInvasionPlugIn
 
     /// <inheritdoc />
     protected override IReadOnlyList<ushort>? EventDisplayMapIds => [InvasionMaps.Lorencia, InvasionMaps.Noria, InvasionMaps.Devias];
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(0, 15), new(4, 15), new(8, 15), new(12, 15), new(16, 15), new(20, 15)];
 }

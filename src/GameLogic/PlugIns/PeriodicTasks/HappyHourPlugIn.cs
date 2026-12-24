@@ -132,4 +132,7 @@ public class HappyHourPlugIn : PeriodicTaskBasePlugIn<HappyHourConfiguration, Pe
             player.Logger.LogDebug(ex, "Unexpected error sending start message.");
         }
     }
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 5), new(7, 5), new(13, 5), new(19, 5)];
 }

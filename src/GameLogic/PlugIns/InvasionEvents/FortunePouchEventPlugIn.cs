@@ -31,4 +31,7 @@ public sealed class FortunePouchEventPlugIn : KillAllInvasionPlugInBase<FortuneP
 
     /// <inheritdoc />
     protected override BasicMonsterIntelligence CreateIntelligence(MonsterDefinition monsterDefinition) => new PassiveMonsterIntelligence();
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 15), new(5, 15), new(9, 15), new(13, 15), new(17, 15), new(21, 15)];
 }

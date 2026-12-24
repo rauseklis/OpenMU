@@ -26,4 +26,7 @@ public sealed class SeaWormInvasionPlugIn : KillAllInvasionPlugInBase<SeaWormInv
 
     /// <inheritdoc />
     public object CreateDefaultConfig() => SeaWormInvasionConfiguration.Default;
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(0, 30), new(4, 30), new(8, 30), new(12, 30), new(15, 30), new(20, 30)];
 }
