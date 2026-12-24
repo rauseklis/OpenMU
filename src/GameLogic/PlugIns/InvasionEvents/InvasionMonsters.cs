@@ -108,4 +108,14 @@ internal static class InvasionMonsters
     /// The White Rabbit (the client's Moon Rabbit) of the White Rabbit invasion.
     /// </summary>
     public const ushort WhiteRabbit = 413;
+
+    /// <summary>
+    /// The Death King of the Death King invasion.
+    /// </summary>
+    public const ushort DeathKing = 55;
+
+    /// <summary>
+    /// The Death Bone (skeleton with a scythe) of the Death King invasion.
+    /// </summary>
+    public const ushort DeathBone = 56;
 }

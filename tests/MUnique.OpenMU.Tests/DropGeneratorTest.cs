@@ -249,6 +249,24 @@ public class DropGeneratorTest
     }
 
     /// <summary>
+    /// Tests that a monster's own zen group with an item level drops exactly that amount of zen.
+    /// </summary>
+    [Test]
+    public async Task TestFixedZenOfMonsterGroupAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.CurrentMap!.Definition.DropItemGroups.Clear();
+        var monster = this.GetMonster(1, 70);
+        monster.DropItemGroups.Add(10000, SpecialItemType.Money, false);
+        monster.DropItemGroups.Single().ItemLevel = 100;
+        var generator = new DefaultDropGenerator(this.GetGameConfig(), this.GetRandomizer(0));
+
+        var (_, money) = await generator.GenerateItemDropsAsync(monster, 5000, player).ConfigureAwait(false);
+
+        Assert.That(money, Is.EqualTo(100u));
+    }
+
+    /// <summary>
     /// Tests how the zen scale is derived from the server settings.
     /// </summary>
     [Test]

@@ -56,7 +56,7 @@ internal class DarkSkeletonDropsTest
             .Select(m => m.Number)
             .OrderBy(n => n)
             .ToList();
-        Assert.That(numbers, Is.EqualTo(new short[] { 50, 365, 413, 463, DarkSkeleton, DarkReaper, 1113 }), "The dark skeletons, the Sea Worm, the Fortune Pouch, the White Rabbit and the Fire Flame Ghost.");
+        Assert.That(numbers, Is.EqualTo(new short[] { 50, 55, 56, 365, 413, 463, DarkSkeleton, DarkReaper, 1113 }), "The dark skeletons, the Sea Worm, the Fortune Pouch, the White Rabbit, the Death King with his Death Bone and the Fire Flame Ghost.");
     }
 
     /// <summary>
