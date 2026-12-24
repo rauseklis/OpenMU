@@ -10,6 +10,16 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 public class SeaWormInvasionConfiguration : KillAllInvasionConfiguration
 {
     /// <summary>
+    /// Initializes a new instance of the <see cref="SeaWormInvasionConfiguration"/> class.
+    /// Inferno 500x (server 0) starts the event only at these times; a stored configuration without the values gets them too.
+    /// </summary>
+    public SeaWormInvasionConfiguration()
+    {
+        this.ServerTimetable = [new TimeOnly(0, 30), new TimeOnly(4, 30), new TimeOnly(8, 30), new TimeOnly(12, 30), new TimeOnly(15, 30), new TimeOnly(20, 30)];
+        this.ServerTimetableGameServerIds = [0];
+    }
+
+    /// <summary>
     /// Gets the default configuration: 10 Sea Worms spread over Atlans, outside the forbidden spawn zones,
     /// on game servers 0 and 1, for 14 minutes or until all of them are killed; each kill gives the killer
     /// 10 Goblin Points. There is no daily time yet; a game master starts it with /startseaworm.

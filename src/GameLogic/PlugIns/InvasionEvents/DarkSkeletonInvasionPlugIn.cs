@@ -151,7 +151,7 @@ public sealed class DarkSkeletonInvasionPlugIn : BaseInvasionPlugIn<DarkSkeleton
     /// <inheritdoc />
     protected override bool IsItTimeToStart(IGameContext gameContext)
         => this.IsEnabledOn(gameContext)
-           && (((DarkSkeletonInvasionState)this.GetStateByGameContext(gameContext)).IsStartRequested || base.IsItTimeToStart(gameContext));
+           && (((DarkSkeletonInvasionState)this.GetStateByGameContext(gameContext)).IsStartRequested || (this.Configuration ?? DarkSkeletonInvasionConfiguration.Default).IsScheduledStart(gameContext));
 
     /// <inheritdoc />
     protected override bool IsPreviousEventStillRunning(InvasionGameServerState state)

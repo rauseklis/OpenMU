@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using System.ComponentModel.DataAnnotations;
 using MUnique.OpenMU.Interfaces;
 
@@ -51,4 +52,29 @@ public class KillAllInvasionConfiguration : PeriodicInvasionConfiguration
     /// </summary>
     [Display(Name = "Forbidden Spawn Zones", Description = "Rectangles (per map id) where the event monsters must not spawn.", Order = 13)]
     public IList<SpawnForbiddenZone> ForbiddenSpawnZones { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the start times which replace the normal ones on the game servers of <see cref="ServerTimetableGameServerIds"/>.
+    /// </summary>
+    [Display(Name = "Server Start Times", Description = "The game servers below start only at these times, not at the normal ones.", Order = 30)]
+    public IList<TimeOnly> ServerTimetable { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the game servers which use their own start times.
+    /// </summary>
+    [Display(Name = "Server Start Times Game Server Ids", Description = "These game servers use the server start times.", Order = 31)]
+    public IList<byte> ServerTimetableGameServerIds { get; set; } = [];
+
+    /// <summary>
+    /// Determines whether a scheduled start is due: the server start times replace the normal ones on their servers.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <returns><c>true</c>, if the event should start now.</returns>
+    public bool IsScheduledStart(IGameContext gameContext)
+    {
+        var times = gameContext is IGameServerContext server && this.ServerTimetableGameServerIds.Contains(server.Id)
+            ? this.ServerTimetable
+            : this.Timetable;
+        return new PeriodicTaskConfiguration { Timetable = times }.IsItTimeToStart(gameContext.ServerTimeZone);
+    }
 }
