@@ -748,7 +748,10 @@ public class DefaultDropGenerator : IDropGenerator
         var item = this.GenerateSpecialItem(monster, selectedGroup);
         if (item is null && selectedGroup.ItemType == SpecialItemType.Money)
         {
-            droppedMoney = (uint)(Math.Max(0, gainedExperience) * this._zenExperienceScale + BaseMoneyDrop);
+            // A monster's own Zen group with an item level drops exactly this amount of Zen.
+            droppedMoney = selectedGroup.ItemLevel is > 0 and var fixedAmount && monster.DropItemGroups.Contains(selectedGroup)
+                ? fixedAmount
+                : (uint)(Math.Max(0, gainedExperience) * this._zenExperienceScale + BaseMoneyDrop);
         }
 
         return item;

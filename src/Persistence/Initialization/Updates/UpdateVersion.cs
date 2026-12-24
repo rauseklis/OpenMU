@@ -1027,4 +1027,9 @@ public enum UpdateVersion
     /// The version of the <see cref="WhiteRabbitBothServersUpdatePlugIn"/>.
     /// </summary>
     WhiteRabbitBothServers = 216,
+
+    /// <summary>
+    /// The version of the <see cref="AddDeathKingUpdatePlugIn"/>.
+    /// </summary>
+    AddDeathKing = 217,
 }
