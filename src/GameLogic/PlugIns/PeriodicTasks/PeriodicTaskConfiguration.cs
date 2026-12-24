@@ -42,6 +42,19 @@ public class PeriodicTaskConfiguration
     public IList<TimeOnly> Timetable { get; set; } = new List<TimeOnly>();
 
     /// <summary>
+    /// Gets or sets start times which replace the <see cref="Timetable"/> on the game servers of
+    /// <see cref="ServerTimetableGameServerIds"/>. Empty = the default of the event.
+    /// </summary>
+    [Display(Name = "Server Start Times", Description = "Own start times of the game servers below. Empty = the default of the event.", Order = 30)]
+    public IList<TimeOnly> ServerTimetable { get; set; } = new List<TimeOnly>();
+
+    /// <summary>
+    /// Gets or sets the game servers which use their own start times. Empty = server 0 (Inferno 500x).
+    /// </summary>
+    [Display(Name = "Server Start Times Game Server Ids", Description = "Game servers with own start times. Empty = server 0.", Order = 31)]
+    public IList<byte> ServerTimetableGameServerIds { get; set; } = new List<byte>();
+
+    /// <summary>
     /// Generate a sequence of time points like [00:00, 00:01, ...].
     /// </summary>
     /// <param name="duration">The duration.</param>

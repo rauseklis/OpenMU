@@ -74,12 +74,12 @@ public sealed class JewelRainScheduler
     /// <param name="config">The current configuration.</param>
     /// <param name="nowLocal">The current wall clock time in the server time zone.</param>
     /// <returns>The actions to execute, in order.</returns>
-    public IReadOnlyList<JewelRainAction> Advance(JewelRainConfiguration config, DateTime nowLocal)
+    public IReadOnlyList<JewelRainAction> Advance(JewelRainConfiguration config, DateTime nowLocal, bool isScheduled = true)
     {
         var actions = new List<JewelRainAction>();
         if (this._run is null)
         {
-            this._run = this.TryArm(config, nowLocal);
+            this._run = this.TryArm(config, nowLocal, isScheduled);
         }
 
         if (this._run is { } run)
@@ -93,7 +93,7 @@ public sealed class JewelRainScheduler
         return actions;
     }
 
-    private Run? TryArm(JewelRainConfiguration config, DateTime nowLocal)
+    private Run? TryArm(JewelRainConfiguration config, DateTime nowLocal, bool isScheduled)
     {
         if (!config.Enabled || config.Steps.Count == 0)
         {
@@ -105,6 +105,11 @@ public sealed class JewelRainScheduler
         {
             this._forceStart = false;
             return new Run(nowLocal, config, skipCountdown: true);
+        }
+
+        if (!isScheduled)
+        {
+            return null;
         }
 
         var start = FindNextStart(config, nowLocal, this._lastHandledStart);

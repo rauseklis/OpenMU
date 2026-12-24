@@ -26,4 +26,7 @@ public sealed class DeathKingInvasionPlugIn : KillAllInvasionPlugInBase<DeathKin
 
     /// <inheritdoc />
     public object CreateDefaultConfig() => DeathKingInvasionConfiguration.Default;
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(17, 45), new(22, 45)];
 }

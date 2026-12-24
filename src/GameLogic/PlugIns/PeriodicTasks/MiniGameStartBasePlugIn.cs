@@ -70,7 +70,8 @@ public abstract class MiniGameStartBasePlugIn<TConfiguration, TGameState> : Peri
         }
 
         var timeNow = new TimeOnly(DateTime.UtcNow.TimeOfDay.Ticks);
-        var nextRun = this.Configuration?.Timetable.Where(time => time > timeNow).Order().FirstOrDefault();
+        var nextRun = this.GetStartTimes(gameContext).Where(time => time > timeNow).Order().Cast<TimeOnly?>().FirstOrDefault()
+            ?? this.GetStartTimes(gameContext).Order().Cast<TimeOnly?>().FirstOrDefault();
         return ValueTask.FromResult(nextRun - timeNow);
     }
 

@@ -30,4 +30,7 @@ public sealed class ChaosCastleStartPlugIn : MiniGameStartBasePlugIn<ChaosCastle
     {
         return new ChaosCastleGameServerState(gameContext);
     }
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 30), new(5, 30), new(9, 30), new(13, 30), new(17, 30), new(21, 30)];
 }

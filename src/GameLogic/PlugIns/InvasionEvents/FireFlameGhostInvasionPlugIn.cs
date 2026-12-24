@@ -26,4 +26,7 @@ public sealed class FireFlameGhostInvasionPlugIn : KillAllInvasionPlugInBase<Fir
 
     /// <inheritdoc />
     public object CreateDefaultConfig() => FireFlameGhostInvasionConfiguration.Default;
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(11, 15), new(15, 15), new(19, 15)];
 }

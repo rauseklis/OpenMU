@@ -146,7 +146,7 @@ public abstract class KillAllInvasionPlugInBase<TConfiguration> : BaseInvasionPl
     /// <inheritdoc />
     protected override bool IsItTimeToStart(IGameContext gameContext)
         => this.IsEnabledOn(gameContext)
-           && (((KillAllInvasionState)this.GetStateByGameContext(gameContext)).IsStartRequested || (this.Configuration ?? this.DefaultConfiguration).IsScheduledStart(gameContext));
+           && (((KillAllInvasionState)this.GetStateByGameContext(gameContext)).IsStartRequested || base.IsItTimeToStart(gameContext));
 
     /// <inheritdoc />
     protected override bool IsPreviousEventStillRunning(InvasionGameServerState state)

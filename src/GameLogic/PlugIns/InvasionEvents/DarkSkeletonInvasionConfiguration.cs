@@ -4,7 +4,6 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
-using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using System.ComponentModel.DataAnnotations;
 using MUnique.OpenMU.Interfaces;
 
@@ -13,16 +12,6 @@ using MUnique.OpenMU.Interfaces;
 /// </summary>
 public class DarkSkeletonInvasionConfiguration : PeriodicInvasionConfiguration
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DarkSkeletonInvasionConfiguration"/> class.
-    /// Inferno 500x (server 0) starts the event only at these times; a stored configuration without the values gets them too.
-    /// </summary>
-    public DarkSkeletonInvasionConfiguration()
-    {
-        this.ServerTimetable = [new TimeOnly(0, 45), new TimeOnly(4, 45), new TimeOnly(8, 45), new TimeOnly(12, 45), new TimeOnly(15, 45), new TimeOnly(20, 45)];
-        this.ServerTimetableGameServerIds = [0];
-    }
-
     /// <summary>
     /// Gets the default configuration: every day at 20:00 (server time zone) for 15 minutes,
     /// 10 Dark Mages, 10 Dark Skeletons and 2 Dark Reapers spread over Devias (the main map), plus
@@ -166,29 +155,4 @@ public class DarkSkeletonInvasionConfiguration : PeriodicInvasionConfiguration
         new(InvasionMaps.Devias, 174, 133, 203, 177),
         new(InvasionMaps.Devias, 184, 139, 255, 255),
     ];
-
-    /// <summary>
-    /// Gets or sets the start times which replace the normal ones on the game servers of <see cref="ServerTimetableGameServerIds"/>.
-    /// </summary>
-    [Display(Name = "Server Start Times", Description = "The game servers below start only at these times, not at the normal ones.", Order = 30)]
-    public IList<TimeOnly> ServerTimetable { get; set; } = [];
-
-    /// <summary>
-    /// Gets or sets the game servers which use their own start times.
-    /// </summary>
-    [Display(Name = "Server Start Times Game Server Ids", Description = "These game servers use the server start times.", Order = 31)]
-    public IList<byte> ServerTimetableGameServerIds { get; set; } = [];
-
-    /// <summary>
-    /// Determines whether a scheduled start is due: the server start times replace the normal ones on their servers.
-    /// </summary>
-    /// <param name="gameContext">The game context.</param>
-    /// <returns><c>true</c>, if the event should start now.</returns>
-    public bool IsScheduledStart(IGameContext gameContext)
-    {
-        var times = gameContext is IGameServerContext server && this.ServerTimetableGameServerIds.Contains(server.Id)
-            ? this.ServerTimetable
-            : this.Timetable;
-        return new PeriodicTaskConfiguration { Timetable = times }.IsItTimeToStart(gameContext.ServerTimeZone);
-    }
 }

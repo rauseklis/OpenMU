@@ -48,6 +48,11 @@ public class JewelRainConfiguration
     public bool Enabled { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets the game servers without scheduled jewel rain; a game master can still start it there.
+    /// </summary>
+    public IList<byte> ServerIdsWithoutSchedule { get; set; } = new List<byte> { 0 };
+
+    /// <summary>
     /// Gets or sets the days of the week on which the event takes place (server time zone).
     /// </summary>
     [Display(Name = "Days of Week", Order = 2)]

@@ -31,4 +31,7 @@ public sealed class RedDragonInvasionPlugIn : SimpleInvasionPlugIn
 
     /// <inheritdoc />
     protected override IReadOnlyList<ushort>? EventDisplayMapIds => [InvasionMaps.Lorencia, InvasionMaps.Noria, InvasionMaps.Devias];
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(2, 15), new(6, 15), new(10, 15), new(14, 15), new(18, 15), new(22, 15)];
 }

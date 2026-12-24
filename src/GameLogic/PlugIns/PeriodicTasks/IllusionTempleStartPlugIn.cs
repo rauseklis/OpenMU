@@ -30,4 +30,7 @@ public sealed class IllusionTempleStartPlugIn : MiniGameStartBasePlugIn<Illusion
     {
         return new IllusionTempleGameServerState(gameContext);
     }
+
+    /// <inheritdoc />
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 45), new(7, 45), new(13, 45), new(19, 45)];
 }
