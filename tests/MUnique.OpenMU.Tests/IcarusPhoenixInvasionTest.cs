@@ -40,7 +40,7 @@ public class IcarusPhoenixInvasionTest
         Assert.That(config.PreStartMessageDelay, Is.EqualTo(TimeSpan.FromMinutes(10)));
         Assert.That(config.Timetable, Is.EqualTo(new[] { new TimeOnly(20, 0) }));
         Assert.That(config.TimeZoneId, Is.EqualTo("Europe/Riga"));
-        Assert.That(config.GameServerIds, Is.EqualTo(new byte[] { 0 }));
+        Assert.That(config.GameServerIds, Is.Empty);
         Assert.That(config.MapId, Is.EqualTo(10));
         Assert.That((config.AreaX1, config.AreaY1, config.AreaX2, config.AreaY2), Is.EqualTo(((byte)24, (byte)200, (byte)54, (byte)240)));
         Assert.That((config.PhoenixX, config.PhoenixY), Is.EqualTo(((byte)34, (byte)238)));
@@ -101,13 +101,16 @@ public class IcarusPhoenixInvasionTest
     }
 
     /// <summary>
-    /// The event runs only on the configured game servers (by default server 0).
+    /// The event runs only on the configured game servers (by default all).
     /// </summary>
     [Test]
     public void RunsOnlyOnConfiguredServers()
     {
         var plugIn = new IcarusPhoenixInvasionPlugIn { Configuration = IcarusPhoenixInvasionConfiguration.Default };
 
+        Assert.That(plugIn.IsEnabledOn(CreateServerContext(1)), Is.True);
+
+        plugIn.Configuration.GameServerIds.Add(0);
         Assert.That(plugIn.IsEnabledOn(CreateServerContext(0)), Is.True);
         Assert.That(plugIn.IsEnabledOn(CreateServerContext(1)), Is.False);
 

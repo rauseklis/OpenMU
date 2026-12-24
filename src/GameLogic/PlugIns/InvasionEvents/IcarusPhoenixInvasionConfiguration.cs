@@ -36,7 +36,7 @@ public class IcarusPhoenixInvasionConfiguration : PeriodicInvasionConfiguration
     /// Gets or sets the ids of the game servers on which the event runs. When empty, it runs on every game server.
     /// </summary>
     [Display(Name = "Game Server Ids", Description = "The event runs only on these game servers (empty = all).", Order = 8)]
-    public IList<byte> GameServerIds { get; set; } = [0];
+    public IList<byte> GameServerIds { get; set; } = [];
 
     /// <summary>
     /// Gets or sets the id of the time zone in which the <see cref="PeriodicTaskConfiguration.Timetable"/> is read.

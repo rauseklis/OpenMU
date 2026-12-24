@@ -12,18 +12,20 @@ using MUnique.OpenMU.GameLogic.PlugIns.JewelRain;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
 /// <summary>
-/// Tests the event times of Inferno 500x (server 0).
+/// Tests the event times of both game servers.
 /// </summary>
 [TestFixture]
 public class ServerStartTimesTest
 {
     /// <summary>
-    /// Every event of the agreed table starts at its times on server 0.
+    /// Every event of the agreed table starts at its times on both servers.
     /// </summary>
-    [Test]
-    public void TimesOfServer0()
+    /// <param name="serverId">The game server.</param>
+    [TestCase(0)]
+    [TestCase(1)]
+    public void TimesOfTheTable(byte serverId)
     {
-        var server = Server(0);
+        var server = Server(serverId);
         Assert.That(Text(new DevilSquareStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00"));
         Assert.That(Text(new ChaosCastleStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:30 05:30 09:30 13:30 17:30 21:30"));
         Assert.That(Text(new IllusionTempleStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:45 07:45 13:45 19:45"));
@@ -39,12 +41,12 @@ public class ServerStartTimesTest
     }
 
     /// <summary>
-    /// The other server keeps the timetable of the configuration.
+    /// A server which is not listed for the own start times keeps the timetable of the configuration.
     /// </summary>
     [Test]
     public void OtherServerKeepsTheTimetable()
     {
-        var plugIn = new ChaosCastleStartPlugIn { Configuration = new() { Timetable = [new TimeOnly(3, 0)] } };
+        var plugIn = new ChaosCastleStartPlugIn { Configuration = new() { Timetable = [new TimeOnly(3, 0)], ServerTimetableGameServerIds = [0] } };
 
         Assert.That(Text(plugIn.GetStartTimes(Server(1))), Is.EqualTo("03:00"));
     }
@@ -58,7 +60,7 @@ public class ServerStartTimesTest
         var config = JewelRainConfiguration.Default;
         var wednesday = new DateTime(2026, 12, 23, 21, 0, 0);
 
-        Assert.That(config.ServerIdsWithoutSchedule, Is.EqualTo(new byte[] { 0 }));
+        Assert.That(config.ServerIdsWithoutSchedule, Is.EqualTo(new byte[] { 0, 1 }));
         Assert.That(new JewelRainScheduler().Advance(config, wednesday, false), Is.Empty);
 
         var forced = new JewelRainScheduler();

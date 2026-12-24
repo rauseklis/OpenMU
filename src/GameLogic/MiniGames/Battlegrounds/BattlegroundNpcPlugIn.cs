@@ -12,11 +12,11 @@ using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Puts the sign-up NPC of the battleground into Devias. It's only added at runtime and only on the
-/// server with the id 0, so nothing is written into the configuration.
+/// Puts the sign-up NPC of the battleground into Devias. It's only added at runtime and on the
+/// game servers, so nothing is written into the configuration.
 /// </summary>
 [PlugIn]
-[Display(Name = nameof(BattlegroundNpcSpawnPlugIn), Description = "Places the battleground sign-up NPC in Devias (server 0 only).")]
+[Display(Name = nameof(BattlegroundNpcSpawnPlugIn), Description = "Places the battleground sign-up NPC in Devias (all game servers).")]
 [Guid("7C1B9F0E-4A55-4B7B-9D3E-5B2E0A6C9F11")]
 public sealed class BattlegroundNpcSpawnPlugIn : IPeriodicTaskPlugIn
 {
@@ -35,7 +35,7 @@ public sealed class BattlegroundNpcSpawnPlugIn : IPeriodicTaskPlugIn
     /// <inheritdoc />
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
     {
-        if (gameContext is not IGameServerContext { Id: 0 }
+        if (gameContext is not IGameServerContext
             || !this._spawned.TryAdd(gameContext, new object()))
         {
             return;
@@ -90,7 +90,7 @@ public sealed class BattlegroundNpcTalkPlugIn : IPlayerTalkToNpcPlugIn
     {
         if (npc.Definition.Number != BattlegroundNpcSpawnPlugIn.NpcNumber
             || npc.CurrentMap.Definition.Number != BattlegroundNpcSpawnPlugIn.NpcMapNumber
-            || player.GameContext is not IGameServerContext { Id: 0 })
+            || player.GameContext is not IGameServerContext)
         {
             return;
         }

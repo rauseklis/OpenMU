@@ -991,6 +991,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Death King (55) and the Death Bone (56) of the Death King invasion.");
         }
 
+        if (await IcarusPhoenixBothServersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Icarus Phoenix invasion now runs on both servers.");
+        }
+
         if (await CastleSiegePerServerInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");
