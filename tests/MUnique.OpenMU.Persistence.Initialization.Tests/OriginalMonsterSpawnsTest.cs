@@ -103,7 +103,7 @@ internal class OriginalMonsterSpawnsTest
     {
         var (_, configuration) = await CreateAsync().ConfigureAwait(false);
 
-        var count = Map(configuration, 2).MonsterSpawns.Where(s => s.MonsterDefinition?.Number == monsterNumber).Sum(s => (int)s.Quantity);
+        var count = Map(configuration, 2).MonsterSpawns.Where(s => s.MonsterDefinition?.Number == monsterNumber && !HuntingSpots.IsSpot(2, s)).Sum(s => (int)s.Quantity);
 
         Assert.That(count, Is.EqualTo(expected));
     }
