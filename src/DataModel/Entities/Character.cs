@@ -236,6 +236,11 @@ public class Character
     public int QuestStatPoints { get; set; }
 
     /// <summary>
+    /// Gets or sets the Honour Points which the character earned with quests and hasn't spent yet.
+    /// </summary>
+    public virtual int HonorPoints { get; set; }
+
+    /// <summary>
     /// Gets or sets the number of inventory extensions.
     /// </summary>
     public int InventoryExtensions { get; set; }

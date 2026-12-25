@@ -127,7 +127,7 @@ public static class QuestStructExtensions
         }
 
         int r = 0;
-        foreach (var reward in activeQuest.Rewards.Where(r => player.IsPaid(activeQuest, r)))
+        foreach (var reward in activeQuest.Rewards.Where(r => r.RewardType.Convert() != RewardType.None && player.IsPaid(activeQuest, r)))
         {
             reward.AssignTo(message.GetQuestReward(r), itemSerializer, player.GetRewardValue(activeQuest, reward));
             r++;

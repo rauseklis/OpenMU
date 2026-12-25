@@ -74,4 +74,9 @@ public enum QuestRewardType
     /// The completed quest gives a buff for the specified number of minutes.
     /// </summary>
     Buff,
+
+    /// <summary>
+    /// The completed quest rewards additional <see cref="Character.HonorPoints"/>.
+    /// </summary>
+    HonorPoints,
 }

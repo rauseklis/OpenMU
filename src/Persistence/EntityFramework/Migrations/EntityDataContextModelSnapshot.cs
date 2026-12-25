@@ -1391,6 +1391,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<byte>("GameServerId")
                         .HasColumnType("smallint");
 
+                    b.Property<int>("HonorPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("InventoryExtensions")
                         .HasColumnType("integer");
 

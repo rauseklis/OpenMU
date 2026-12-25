@@ -228,6 +228,10 @@ public class QuestCompletionAction
                 }
 
                 break;
+            case QuestRewardType.HonorPoints:
+                player.SelectedCharacter!.HonorPoints += reward.Value;
+                await player.ShowBlueMessageAsync($"Honour Points: +{reward.Value} (total {player.SelectedCharacter.HonorPoints})").ConfigureAwait(false);
+                break;
             case QuestRewardType.Levels:
                 await AddLevelsAsync(player, reward.Value).ConfigureAwait(false);
                 break;
