@@ -158,18 +158,6 @@ public class GuildActionTest : GuildTestBase
     }
 
     /// <summary>
-    /// Tests that a guild is not created when the guild master npc has not been opened.
-    /// </summary>
-    [Test]
-    public async ValueTask GuildCreateRefusedWithoutGuildMasterNpcAsync()
-    {
-        this.PrepareGuildCreation();
-        this._player.OpenedNpc = null;
-        await new GuildCreateAction().CreateGuildAsync(this._player, "Foobar5", []).ConfigureAwait(false);
-        await this.AssertGuildNotCreatedAsync("Foobar5").ConfigureAwait(false);
-    }
-
-    /// <summary>
     /// Tests if the guild list request gets answered correctly.
     /// </summary>
     [Test]

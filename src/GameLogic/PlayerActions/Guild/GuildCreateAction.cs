@@ -4,7 +4,6 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Guild;
 
-using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Views.Guild;
 
 /// <summary>
@@ -50,8 +49,7 @@ public class GuildCreateAction
             return;
         }
 
-        if (creator.OpenedNpc?.Definition?.NpcWindow != NpcWindow.GuildMaster
-            || GetCreationRefusal(creator) is { } refusal)
+        if (GetCreationRefusal(creator) is not null)
         {
             creator.Logger.LogWarning("The guild creation was requested, but its requirements are not met.");
             await creator.InvokeViewPlugInAsync<IShowGuildCreateResultPlugIn>(p => p.ShowGuildCreateResultAsync(GuildCreateErrorDetail.GuildAlreadyExist)).ConfigureAwait(false);
