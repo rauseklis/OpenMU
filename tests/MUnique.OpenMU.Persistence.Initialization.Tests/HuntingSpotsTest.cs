@@ -67,7 +67,7 @@ internal class HuntingSpotsTest
     }
 
     /// <summary>
-    /// The original spawn update keeps the hunting spots.
+    /// The original spawn update, followed by the hunting spot update as on a server, ends where a new installation does.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -79,6 +79,7 @@ internal class HuntingSpotsTest
 
         using var context = provider.CreateNewContext();
         await new OriginalMonsterSpawnsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        await new HuntingSpotsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
         Assert.That(aida.MonsterSpawns.Count, Is.EqualTo(before));
     }

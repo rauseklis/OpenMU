@@ -26,7 +26,13 @@ public static partial class HuntingSpots
     private const int OldSpotMinimumQuantity = 5;
 
     /// <summary>
-    /// Adds the hunting spots which are missing and removes the older farm spots which clash with them.
+    /// Ordinary single monsters this many tiles around a spot are removed, so a spot stays at its size.
+    /// </summary>
+    private const int ClearedMargin = 4;
+
+    /// <summary>
+    /// Adds the hunting spots which are missing and removes the older farm spots which clash with them
+    /// and the ordinary single monsters standing around them.
     /// Safe to run twice.
     /// </summary>
     /// <param name="context">The persistence context.</param>
@@ -73,6 +79,13 @@ public static partial class HuntingSpots
                 area.SpawnTrigger = SpawnTrigger.Automatic;
                 map.MonsterSpawns.Add(area);
             }
+
+            var spots = Parse(text);
+            foreach (var neighbour in map.MonsterSpawns.Where(s => spots.Any(spot => IsOrdinaryNeighbour(s, spot))).ToList())
+            {
+                map.MonsterSpawns.Remove(neighbour);
+                await context.DeleteAsync(neighbour).ConfigureAwait(false);
+            }
         }
 
         foreach (var number in FastRespawnMonsters)
@@ -82,7 +95,6 @@ public static partial class HuntingSpots
                 monster.RespawnDelay = TimeSpan.FromSeconds(RespawnSeconds);
             }
         }
-
     }
 
     /// <summary>
@@ -107,6 +119,13 @@ public static partial class HuntingSpots
            && spawn.Quantity >= OldSpotMinimumQuantity
            && Math.Abs(spawn.X1 - ((spot.X1 + spot.X2) / 2)) <= ClashDistance
            && Math.Abs(spawn.Y1 - ((spot.Y1 + spot.Y2) / 2)) <= ClashDistance;
+
+    private static bool IsOrdinaryNeighbour(MonsterSpawnArea spawn, Spot spot)
+        => spawn.SpawnTrigger == SpawnTrigger.Automatic
+           && spawn.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster
+           && spawn.X1 == spawn.X2 && spawn.Y1 == spawn.Y2
+           && spawn.X1 >= spot.X1 - ClearedMargin && spawn.X1 <= spot.X2 + ClearedMargin
+           && spawn.Y1 >= spot.Y1 - ClearedMargin && spawn.Y1 <= spot.Y2 + ClearedMargin;
 
     private static bool IsSame(MonsterSpawnArea spawn, Spot spot)
         => spawn.SpawnTrigger == SpawnTrigger.Automatic
