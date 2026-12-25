@@ -1,0 +1,147 @@
+// <copyright file="StoryChainTest.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Persistence.Initialization.Tests;
+
+using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.InMemory;
+
+/// <summary>
+/// Tests the update which adds the first chapters of the story chain to Roland.
+/// </summary>
+[TestFixture]
+internal class StoryChainTest
+{
+    private const short RolandNumber = 385;
+
+    private const short StoryChainGroup = 102;
+
+    private GameConfiguration _configuration = null!;
+
+    /// <summary>
+    /// Creates the data once, with the update applied twice.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [OneTimeSetUp]
+    public async Task SetUpAsync()
+    {
+        var provider = new InMemoryPersistenceContextProvider();
+        await new VersionSeasonSix.DataInitialization(provider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = provider.CreateNewContext();
+        this._configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var update = new StoryChainUpdatePlugIn();
+        await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
+        await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
+    }
+
+    private List<QuestDefinition> Quests => this._configuration.Monsters.Single(m => m.Number == RolandNumber)
+        .Quests.Where(q => q.Group == StoryChainGroup).OrderBy(q => q.Number).ToList();
+
+    /// <summary>
+    /// Applying the update twice still gives exactly the hundred quests of two chapters.
+    /// </summary>
+    [Test]
+    public void AddsTheHundredQuestsOnce()
+    {
+        var quests = this.Quests;
+
+        Assert.That(quests.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 100).Select(n => (3 * n) - 2)));
+        Assert.That(quests.All(q => q.StartingNumber == q.Number - 1 && q.RefuseNumber == q.Number + 1), Is.True);
+        Assert.That(quests.All(q => !q.LimitedToResets && q.MinimumResets == 0 && q.MaximumResets == 0), Is.True);
+        Assert.That(quests.All(q => q.RequiredPartySize == 0 && !q.Repeatable && q.MinimumCharacterLevel == 1), Is.True);
+        Assert.That(quests.Select(q => q.Name.ToString()), Is.Unique);
+    }
+
+    /// <summary>
+    /// Every goal can be met: the monsters appear on a map, the quest items drop from one of them, the events exist.
+    /// </summary>
+    [Test]
+    public void EveryGoalCanBeMet()
+    {
+        var spawned = this._configuration.Maps.SelectMany(m => m.MonsterSpawns).Select(s => s.MonsterDefinition!.Number).ToHashSet();
+        foreach (var quest in this.Quests)
+        {
+            Assert.That(quest.RequiredMonsterKills.Count + quest.RequiredItems.Count + quest.RequiredEvents.Count, Is.EqualTo(1), quest.Name.ToString());
+            foreach (var kill in quest.RequiredMonsterKills)
+            {
+                Assert.That(spawned, Does.Contain(kill.Monster!.Number), quest.Name.ToString());
+                Assert.That(kill.MinimumNumber, Is.GreaterThan(0));
+            }
+
+            foreach (var item in quest.RequiredItems)
+            {
+                Assert.That(this._configuration.DropItemGroups, Does.Contain(item.DropItemGroup), quest.Name.ToString());
+                Assert.That(spawned, Does.Contain(item.DropItemGroup!.Monster!.Number), quest.Name.ToString());
+                Assert.That(item.DropItemGroup.PossibleItems, Is.EqualTo(new[] { item.Item }));
+            }
+
+            foreach (var requirement in quest.RequiredEvents)
+            {
+                Assert.That(
+                    this._configuration.MiniGameDefinitions.Any(d => d.Type == requirement.EventType && d.GameLevel >= requirement.EventLevel),
+                    Is.True,
+                    quest.Name.ToString());
+            }
+        }
+    }
+
+    /// <summary>
+    /// Each chapter has the mix of quest types of the design.
+    /// </summary>
+    [Test]
+    public void ChaptersHaveTheDesignedMix()
+    {
+        foreach (var chapter in this.Quests.Chunk(50))
+        {
+            Assert.That(chapter.Count(q => q.RequiredEvents.Any()), Is.EqualTo(8));
+            Assert.That(chapter.Count(q => q.RequiredItems.Any()), Is.EqualTo(8));
+            Assert.That(chapter.Count(q => q.SharesKillsWithParty), Is.EqualTo(7));
+            Assert.That(chapter.Count(q => q.RequiredMonsterKills.Any() && !q.SharesKillsWithParty), Is.EqualTo(27));
+        }
+    }
+
+    /// <summary>
+    /// The first chapter pays exactly 250 Honour Points, the second 750.
+    /// </summary>
+    [Test]
+    public void ChapterHonorPointsAreExact()
+    {
+        var honor = this.Quests.Select(q => q.Rewards.Single(r => r.RewardType == QuestRewardType.HonorPoints).Value).ToList();
+
+        Assert.That(honor.Take(50).Sum(), Is.EqualTo(250));
+        Assert.That(honor.Skip(50).Sum(), Is.EqualTo(750));
+        Assert.That(honor, Has.All.GreaterThan(0));
+    }
+
+    /// <summary>
+    /// Only the first quest of the chain needs no previous one.
+    /// </summary>
+    [Test]
+    public void OnlyTheFirstQuestNeedsNoPrevious()
+    {
+        var quests = this.Quests;
+
+        Assert.That(quests[0].RequiresPreviousQuest, Is.False);
+        Assert.That(quests.Skip(1).All(q => q.RequiresPreviousQuest), Is.True);
+    }
+
+    /// <summary>
+    /// Every quest pays two stat points, zen and experience; every tenth also a jewel, once per account.
+    /// </summary>
+    [Test]
+    public void StatPointsAreTwoPerQuest()
+    {
+        var quests = this.Quests;
+
+        Assert.That(quests.SelectMany(q => q.Rewards).Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value), Is.EqualTo(200));
+        Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Money)), Is.True);
+        Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Experience)), Is.True);
+        var items = quests.SelectMany(q => q.Rewards).Where(r => r.RewardType == QuestRewardType.Item).ToList();
+        Assert.That(items, Has.Count.EqualTo(10));
+        Assert.That(items.All(r => r.OncePerAccount && r.ItemReward!.Definition!.Name.ToString()!.Contains("Jewel")), Is.True);
+    }
+}

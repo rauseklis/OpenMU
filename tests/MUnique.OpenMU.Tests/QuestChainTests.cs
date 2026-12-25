@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Tests;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
@@ -142,6 +143,27 @@ public class QuestChainTests
         await QuestProgressTracker.AddEventCompletionAsync([player], MiniGameType.BloodCastle, completedLevel).ConfigureAwait(false);
 
         Assert.That(state.EventStates.FirstOrDefault()?.Count ?? 0, Is.EqualTo(expected));
+    }
+
+    /// <summary>
+    /// A character can carry as many of a quest item as the running quests ask for, also when the item is limited
+    /// to fewer.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task QuestItemsCanBeCarriedUpToTheAskedAmountAsync()
+    {
+        var (player, questStates, npc) = await CreatePlayerAtMasterAsync().ConfigureAwait(false);
+        var item = new BasicModel.ItemDefinition { Id = Guid.NewGuid(), StorageLimitPerCharacter = 1 };
+
+        Assert.That(player.GetStorageLimit(item), Is.EqualTo(1));
+
+        var quest = CreateQuest(npc, QuestScaling.StoryChainGroup, 1);
+        quest.RequiredItems.Add(new BasicModel.QuestItemRequirement { Id = Guid.NewGuid(), Item = item, MinimumNumber = 3 });
+        questStates.Add(new BasicModel.CharacterQuestState { Group = quest.Group, ActiveQuest = quest });
+
+        Assert.That(player.GetStorageLimit(item), Is.EqualTo(3));
+        Assert.That(player.GetStorageLimit(new BasicModel.ItemDefinition { Id = Guid.NewGuid() }), Is.Zero, "an unlimited item stays unlimited");
     }
 
     private static BasicModel.QuestDefinition CreateQuest(BasicModel.MonsterDefinition npc, short group, int position)

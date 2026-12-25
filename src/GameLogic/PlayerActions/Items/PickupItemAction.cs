@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Interfaces;
@@ -109,12 +110,13 @@ public class PickupItemAction
             return true;
         }
 
-        if (itemDefinition.StorageLimitPerCharacter == 0)
+        var limit = player.GetStorageLimit(itemDefinition);
+        if (limit == 0)
         {
             return false;
         }
 
-        return player.Inventory?.Items.Count(item => item.Definition == itemDefinition) >= itemDefinition.StorageLimitPerCharacter;
+        return player.Inventory?.Items.Count(item => item.Definition == itemDefinition) >= limit;
     }
 
     private static bool PlayerHasActiveQuestForItem(Player player, Item item)

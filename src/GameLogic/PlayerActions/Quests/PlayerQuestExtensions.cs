@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 
 /// <summary>
@@ -180,6 +181,27 @@ public static class PlayerQuestExtensions
     public static CharacterQuestState? GetQuestState(this Player player, short group)
     {
         return player.SelectedCharacter?.QuestStates.FirstOrDefault(state => state.Group == group);
+    }
+
+    /// <summary>
+    /// Gets how many of the item the character can carry. A running quest which asks for more of a limited item than
+    /// its limit raises it, otherwise the quest couldn't be finished.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="item">The item definition.</param>
+    /// <returns>The number; <c>0</c> means there is no limit.</returns>
+    public static int GetStorageLimit(this Player player, ItemDefinition item)
+    {
+        if (item.StorageLimitPerCharacter == 0)
+        {
+            return 0;
+        }
+
+        var asked = player.SelectedCharacter?.QuestStates?
+            .SelectMany(state => state.ActiveQuest?.RequiredItems ?? Enumerable.Empty<QuestItemRequirement>())
+            .Where(requirement => Equals(requirement.Item, item))
+            .Sum(requirement => requirement.MinimumNumber) ?? 0;
+        return Math.Max(item.StorageLimitPerCharacter, asked);
     }
 
     /// <summary>
