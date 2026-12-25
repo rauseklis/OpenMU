@@ -134,5 +134,5 @@ public class HappyHourPlugIn : PeriodicTaskBasePlugIn<HappyHourConfiguration, Pe
     }
 
     /// <inheritdoc />
-    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(1, 5), new(7, 5), new(13, 5), new(19, 5)];
+    protected override IReadOnlyList<TimeOnly>? DefaultServerStartTimes { get; } = [new(10, 0), new(21, 0)];
 }
