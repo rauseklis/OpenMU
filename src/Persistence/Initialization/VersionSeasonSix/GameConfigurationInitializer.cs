@@ -103,6 +103,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         this.InitializeDevilSquareRewards();
         new BloodCastleInitializer(this.Context, this.GameConfiguration).Initialize();
         OriginalMonsterSpawns.ApplyAsync(this.Context, this.GameConfiguration).AsTask().GetAwaiter().GetResult();
+        HuntingSpots.ApplyAsync(this.Context, this.GameConfiguration).AsTask().GetAwaiter().GetResult();
         new BloodCastleCompletionRewards(this.Context, this.GameConfiguration).Initialize();
         new ChaosCastleInitializer(this.Context, this.GameConfiguration).Initialize();
         new ChaosCastleBoxRewards(this.Context, this.GameConfiguration).Initialize();

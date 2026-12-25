@@ -277,10 +277,55 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
         byte randy = (byte)Math.Min(0xFF, Math.Max(0, newY));
 
         var target = new Point(randx, randy);
+        if (MonsterLeash.AppliesTo(this.SpawnArea))
+        {
+            if (!MonsterLeash.IsInside(this.SpawnArea, this.Position))
+            {
+                // Pulled out of its area, e.g. by chasing a player: walk back.
+                target = this.GetWayBackToSpawnArea();
+            }
+            else if (!MonsterLeash.IsInside(this.SpawnArea, target))
+            {
+                // Stays in its area: skip steps which would leave it.
+                return;
+            }
+        }
+
+        if (SpotZone.IsKeptFree(this.CurrentMap.Definition, this.SpawnArea, target)
+            && !SpotZone.IsKeptFree(this.CurrentMap.Definition, this.SpawnArea, this.Position))
+        {
+            // Monsters of large areas don't wander into the small clusters.
+            return;
+        }
+
         if (this._intelligence.CanWalkOn(target))
         {
             await this.WalkToAsync(target).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Determines whether the monster may walk to the specified position while it chases a player.
+    /// It follows a bit beyond its area, but not far.
+    /// </summary>
+    /// <param name="position">The position.</param>
+    /// <returns><c>true</c> if the monster may walk there.</returns>
+    internal bool IsWithinChaseLeash(Point position)
+    {
+        return !MonsterLeash.AppliesTo(this.SpawnArea)
+               || MonsterLeash.IsInside(this.SpawnArea, position, MonsterLeash.ChaseExtra);
+    }
+
+    private Point GetWayBackToSpawnArea()
+    {
+        var nearest = MonsterLeash.Clamp(this.SpawnArea, this.Position);
+        var step = Math.Max((int)this.Definition.MoveRange, 1);
+        var x = this.Position.X + Math.Clamp(nearest.X - this.Position.X, -step, step);
+        var y = this.Position.Y + Math.Clamp(nearest.Y - this.Position.Y, -step, step);
+        var next = new Point((byte)x, (byte)y);
+        return this._intelligence.CanWalkOn(next)
+            ? next
+            : this.CurrentMap.Terrain.GetRandomCoordinate(nearest, 2);
     }
 
     /// <inheritdoc/>

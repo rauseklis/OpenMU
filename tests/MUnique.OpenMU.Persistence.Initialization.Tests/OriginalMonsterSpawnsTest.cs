@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -28,17 +29,17 @@ internal class OriginalMonsterSpawnsTest
     [TestCase(4, 442)]
     [TestCase(7, 337)]
     [TestCase(8, 217)]
-    [TestCase(10, 80)]
-    [TestCase(24, 61)]
-    [TestCase(25, 61)]
-    [TestCase(26, 61)]
-    [TestCase(27, 61)]
-    [TestCase(28, 61)]
-    [TestCase(29, 67)]
+    [TestCase(10, 39)]
+    [TestCase(24, 11)]
+    [TestCase(25, 11)]
+    [TestCase(26, 11)]
+    [TestCase(27, 11)]
+    [TestCase(28, 11)]
+    [TestCase(29, 17)]
     [TestCase(31, 202)]
     [TestCase(33, 251)]
     [TestCase(34, 174)]
-    [TestCase(36, 67)]
+    [TestCase(36, 17)]
     [TestCase(37, 210)]
     [TestCase(38, 63)]
     [TestCase(41, 28)]
@@ -54,7 +55,7 @@ internal class OriginalMonsterSpawnsTest
         var (_, configuration) = await CreateAsync().ConfigureAwait(false);
 
         var monsters = Map(configuration, mapNumber).MonsterSpawns
-            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster)
+            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster && !HuntingSpots.IsSpot(mapNumber, s))
             .Sum(s => (int)s.Quantity);
 
         Assert.That(monsters, Is.EqualTo(expected));
@@ -102,7 +103,7 @@ internal class OriginalMonsterSpawnsTest
     {
         var (_, configuration) = await CreateAsync().ConfigureAwait(false);
 
-        var count = Map(configuration, 2).MonsterSpawns.Where(s => s.MonsterDefinition?.Number == monsterNumber).Sum(s => (int)s.Quantity);
+        var count = Map(configuration, 2).MonsterSpawns.Where(s => s.MonsterDefinition?.Number == monsterNumber && !HuntingSpots.IsSpot(2, s)).Sum(s => (int)s.Quantity);
 
         Assert.That(count, Is.EqualTo(expected));
     }
@@ -149,7 +150,7 @@ internal class OriginalMonsterSpawnsTest
         Assert.Multiple(() =>
         {
             Assert.That(Automatic(noria, 3), Is.EqualTo(0), "no Spiders in Noria");
-            Assert.That(Automatic(noria, 26), Is.EqualTo(30), "Goblins are the original amount");
+            Assert.That(Automatic(noria, 26), Is.EqualTo(37), "Goblins are the original 30 plus our spot of 7");
             Assert.That(noria.MonsterSpawns, Does.Contain(eventSpawn), "event spawns stay");
             Assert.That(devias.MonsterSpawns, Does.Contain(farmSpot), "farm spots stay");
             Assert.That(farmSpot.Quantity, Is.EqualTo(8));
