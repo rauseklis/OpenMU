@@ -31,7 +31,8 @@ internal class ArenaWarriorDataTest
         var contextProvider = new InMemoryPersistenceContextProvider();
         var gameConfiguration = await CreateConfigurationAsync(contextProvider).ConfigureAwait(false);
 
-        AssertArenaWarriors(gameConfiguration);
+        // A new database also gets our rule of seven monsters per group.
+        AssertArenaWarriors(gameConfiguration, 7);
     }
 
     /// <summary>
@@ -90,7 +91,7 @@ internal class ArenaWarriorDataTest
         return gameConfiguration.Maps.Single(map => map.Number == ArenaNumber);
     }
 
-    private static void AssertArenaWarriors(GameConfiguration gameConfiguration)
+    private static void AssertArenaWarriors(GameConfiguration gameConfiguration, int quantity = MonstersPerSpawnArea)
     {
         var monsters = gameConfiguration.Monsters.Where(m => m.Number is >= FirstNumber and <= LastNumber).ToList();
         Assert.That(monsters, Has.Count.EqualTo(11));
@@ -117,7 +118,7 @@ internal class ArenaWarriorDataTest
 
         var spawns = GetArena(gameConfiguration).MonsterSpawns.Where(IsArenaWarriorSpawn).ToList();
         Assert.That(spawns, Has.Count.EqualTo(SpawnAreas));
-        Assert.That(spawns.All(s => s.Quantity == MonstersPerSpawnArea && s.SpawnTrigger == SpawnTrigger.Automatic), Is.True);
+        Assert.That(spawns.All(s => s.Quantity == quantity && s.SpawnTrigger == SpawnTrigger.Automatic), Is.True);
         Assert.That(spawns.Select(s => s.MonsterDefinition!.Number).Distinct().Count(), Is.EqualTo(11));
     }
 }

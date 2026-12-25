@@ -90,6 +90,40 @@ internal class HuntingSpotsTest
     }
 
     /// <summary>
+    /// Each Kalima level has thirteen spots with the monsters of its own level, and nothing else roams there
+    /// except Schriker and Kundun.
+    /// </summary>
+    /// <param name="mapNumber">The map number.</param>
+    /// <param name="level">The Kalima level.</param>
+    /// <returns>The task.</returns>
+    [TestCase(24, 1)]
+    [TestCase(25, 2)]
+    [TestCase(26, 3)]
+    [TestCase(27, 4)]
+    [TestCase(28, 5)]
+    [TestCase(29, 6)]
+    [TestCase(36, 7)]
+    public async Task KalimaHasTheSpotsOfItsLevelAsync(short mapNumber, int level)
+    {
+        var (_, configuration) = await CreateAsync().ConfigureAwait(false);
+
+        var spawns = Map(configuration, mapNumber).MonsterSpawns
+            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster)
+            .ToList();
+        var spots = spawns.Where(s => VersionSeasonSix.Maps.HuntingSpots.IsSpot(mapNumber, s)).ToList();
+        var others = spawns.Except(spots).Select(s => s.MonsterDefinition!.Designation.ToString()!).Distinct().ToList();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(spawns.All(s => s.MonsterDefinition!.Designation.ToString()!.EndsWith($" {level}", StringComparison.Ordinal)), Is.True, "monsters of this level");
+            Assert.That(spots, Has.Count.EqualTo(13));
+            Assert.That(spots.GroupBy(s => s.MonsterDefinition!.Number).Select(g => g.Count()), Is.EquivalentTo(new[] { 2, 2, 2, 2, 2, 2, 1 }), "two spots of each kind and one of Schriker");
+            Assert.That(Map(configuration, mapNumber).MonsterSpawns.Count(s => s.MonsterDefinition?.Number == 259), Is.EqualTo(1), "Oracle Layla stays");
+            Assert.That(others, Is.EquivalentTo(new[] { $"Schriker {level}", $"Illusion of Kundun {level}" }));
+        });
+    }
+
+    /// <summary>
     /// The update adds missing spots and can run twice.
     /// </summary>
     /// <returns>The task.</returns>

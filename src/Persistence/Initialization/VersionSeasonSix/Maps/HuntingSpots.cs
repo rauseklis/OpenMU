@@ -31,6 +31,21 @@ public static partial class HuntingSpots
 
     private const int GateMargin = 6;
 
+    /// <summary>
+    /// The monsters of Kalima which only live in the spots there: Aegis, Rogue Centurion, Blood Soldier,
+    /// Death Angel, Death Centurion and Necron of each level. Schriker and Kundun stay as they are.
+    /// </summary>
+    private static readonly HashSet<short> SpotOnlyMonsters =
+    [
+        144, 145, 146, 147, 148, 149, // Kalima 1
+        174, 175, 176, 177, 178, 179, // Kalima 2
+        182, 183, 184, 185, 186, 187, // Kalima 3
+        190, 191, 192, 193, 194, 195, // Kalima 4
+        260, 261, 262, 263, 264, 265, // Kalima 5
+        268, 269, 270, 271, 272, 273, // Kalima 6
+        331, 332, 333, 334, 335, 336, // Kalima 7
+    ];
+
     private const int TerrainHeader = 3;
 
     private const int TerrainLength = TerrainHeader + (256 * 256);
@@ -95,6 +110,12 @@ public static partial class HuntingSpots
                 map.MonsterSpawns.Add(area);
             }
 
+            foreach (var roaming in map.MonsterSpawns.Where(IsRoamingSpotOnlyMonster).ToList())
+            {
+                map.MonsterSpawns.Remove(roaming);
+                await context.DeleteAsync(roaming).ConfigureAwait(false);
+            }
+
             MoveNeighboursAway(map, Parse(text));
         }
 
@@ -138,6 +159,11 @@ public static partial class HuntingSpots
            && spawn.Quantity >= OldSpotMinimumQuantity
            && Math.Abs(spawn.X1 - ((spot.X1 + spot.X2) / 2)) <= ClashDistance
            && Math.Abs(spawn.Y1 - ((spot.Y1 + spot.Y2) / 2)) <= ClashDistance;
+
+    private static bool IsRoamingSpotOnlyMonster(MonsterSpawnArea spawn)
+        => spawn.SpawnTrigger == SpawnTrigger.Automatic
+           && spawn.MonsterDefinition is { } monster && SpotOnlyMonsters.Contains(monster.Number)
+           && spawn.X1 == spawn.X2 && spawn.Y1 == spawn.Y2;
 
     private static bool IsGroup(MonsterSpawnArea spawn)
         => spawn.SpawnTrigger == SpawnTrigger.Automatic
