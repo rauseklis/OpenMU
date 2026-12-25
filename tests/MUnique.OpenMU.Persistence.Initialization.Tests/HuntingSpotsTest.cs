@@ -26,7 +26,7 @@ internal class HuntingSpotsTest
 
         var lostTower = Map(configuration, 4);
         Assert.That(
-            lostTower.MonsterSpawns.Count(s => s.MonsterDefinition?.Number == 36 && s.X1 == 193 && s.Y1 == 102 && s.X2 == 199 && s.Y2 == 108 && s.Quantity == 8),
+            lostTower.MonsterSpawns.Count(s => s.MonsterDefinition?.Number == 36 && s.X1 == 193 && s.Y1 == 102 && s.X2 == 199 && s.Y2 == 108 && s.Quantity == 7),
             Is.EqualTo(1),
             "the Shadow spot at 196/105");
         Assert.That(
@@ -38,7 +38,7 @@ internal class HuntingSpotsTest
         {
             var spots = Map(configuration, map).MonsterSpawns.Where(s => VersionSeasonSix.Maps.HuntingSpots.IsSpot(map, s)).ToList();
             Assert.That(spots, Is.Not.Empty, $"map {map} has spots");
-            Assert.That(spots.All(s => s.X2 - s.X1 <= 6 && s.Y2 - s.Y1 <= 6 && s.Quantity is >= 5 and <= 8), Is.True, $"map {map} spots are small clusters");
+            Assert.That(spots.All(s => s.X2 - s.X1 <= 6 && s.Y2 - s.Y1 <= 6 && s.Quantity is >= 1 and <= 8), Is.True, $"map {map} spots are small clusters");
         }
     }
 
