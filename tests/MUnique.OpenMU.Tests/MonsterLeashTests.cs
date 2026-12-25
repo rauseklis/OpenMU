@@ -75,6 +75,24 @@ public class MonsterLeashTests
         Assert.That(MonsterLeash.AppliesTo(area), Is.False);
     }
 
+    /// <summary>
+    /// The monsters of large areas stay away from small clusters, the cluster itself and points are not affected.
+    /// </summary>
+    [Test]
+    public void LargeAreasKeepOffClusters()
+    {
+        var map = new Moq.Mock<GameMapDefinition> { CallBase = true };
+        var cluster = Area(100, 100, 106, 106);
+        cluster.MonsterDefinition = new MonsterDefinition { ObjectKind = NpcObjectKind.Monster };
+        map.Setup(m => m.MonsterSpawns).Returns(new List<MonsterSpawnArea> { cluster });
+        var large = Area(10, 10, 200, 200);
+
+        Assert.That(SpotZone.IsKeptFree(map.Object, large, new Point(110, 103)), Is.True);
+        Assert.That(SpotZone.IsKeptFree(map.Object, large, new Point(111, 103)), Is.False);
+        Assert.That(SpotZone.IsKeptFree(map.Object, cluster, new Point(103, 103)), Is.False);
+        Assert.That(SpotZone.IsKeptFree(map.Object, Area(103, 103, 103, 103), new Point(103, 103)), Is.False);
+    }
+
     private static MonsterSpawnArea Create(byte x1, byte y1, byte x2, byte y2)
     {
         return new MonsterSpawnArea { X1 = x1, Y1 = y1, X2 = x2, Y2 = y2, SpawnTrigger = SpawnTrigger.Automatic };

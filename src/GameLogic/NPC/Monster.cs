@@ -291,6 +291,13 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
             }
         }
 
+        if (SpotZone.IsKeptFree(this.CurrentMap.Definition, this.SpawnArea, target)
+            && !SpotZone.IsKeptFree(this.CurrentMap.Definition, this.SpawnArea, this.Position))
+        {
+            // Monsters of large areas don't wander into the small clusters.
+            return;
+        }
+
         if (this._intelligence.CanWalkOn(target))
         {
             await this.WalkToAsync(target).ConfigureAwait(false);

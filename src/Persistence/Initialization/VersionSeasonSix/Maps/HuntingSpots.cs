@@ -14,10 +14,14 @@ using MUnique.OpenMU.DataModel.Configuration;
 public static partial class HuntingSpots
 {
     /// <summary>
-    /// The numbers of the spot monsters which respawn after <see cref="RespawnSeconds"/>.
-    /// The respawn time belongs to the monster, so it counts wherever this monster lives.
+    /// No monster group is bigger than this, anywhere in the game.
     /// </summary>
-    private static readonly short[] FastRespawnMonsters = [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 34, 36, 39, 40, 41];
+    private const int GroupSize = 7;
+
+    /// <summary>
+    /// The largest width and height (difference of the coordinates) of an area which counts as a group.
+    /// </summary>
+    private const int GroupAreaSize = 12;
 
     private const int RespawnSeconds = 10;
 
@@ -25,14 +29,25 @@ public static partial class HuntingSpots
 
     private const int OldSpotMinimumQuantity = 5;
 
+    private const int GateMargin = 6;
+
+    private const int TerrainHeader = 3;
+
+    private const int TerrainLength = TerrainHeader + (256 * 256);
+
     /// <summary>
-    /// Ordinary single monsters this many tiles around a spot are removed, so a spot stays at its size.
+    /// Ordinary single monsters this many tiles around a spot are moved away, so a spot stays at its size.
     /// </summary>
     private const int ClearedMargin = 4;
 
     /// <summary>
+    /// How far from every spot a moved monster goes at least. The second value is for places without that much room.
+    /// </summary>
+    private static readonly int[] NewPlaceMargins = [8, ClearedMargin + 1];
+
+    /// <summary>
     /// Adds the hunting spots which are missing and removes the older farm spots which clash with them
-    /// and the ordinary single monsters standing around them.
+    /// and moves the ordinary single monsters standing around them farther away.
     /// Safe to run twice.
     /// </summary>
     /// <param name="context">The persistence context.</param>
@@ -80,20 +95,24 @@ public static partial class HuntingSpots
                 map.MonsterSpawns.Add(area);
             }
 
-            var spots = Parse(text);
-            foreach (var neighbour in map.MonsterSpawns.Where(s => spots.Any(spot => IsOrdinaryNeighbour(s, spot))).ToList())
-            {
-                map.MonsterSpawns.Remove(neighbour);
-                await context.DeleteAsync(neighbour).ConfigureAwait(false);
-            }
+            MoveNeighboursAway(map, Parse(text));
         }
 
-        foreach (var number in FastRespawnMonsters)
+        var groups = gameConfiguration.Maps.SelectMany(m => m.MonsterSpawns).Where(IsTooBigGroup).ToList();
+        foreach (var group in groups)
         {
-            if (monsters.TryGetValue(number, out var monster))
-            {
-                monster.RespawnDelay = TimeSpan.FromSeconds(RespawnSeconds);
-            }
+            group.Quantity = GroupSize;
+        }
+
+        // The monsters of all spots and groups come back quickly. The respawn time belongs to the monster,
+        // so it counts wherever this monster lives.
+        var spotMonsters = Data.Values.SelectMany(Parse).Select(s => monsters[s.Monster])
+            .Concat(gameConfiguration.Maps.SelectMany(m => m.MonsterSpawns).Where(IsGroup).Select(s => s.MonsterDefinition!))
+            .Distinct()
+            .ToList();
+        foreach (var monster in spotMonsters)
+        {
+            monster.RespawnDelay = TimeSpan.FromSeconds(RespawnSeconds);
         }
     }
 
@@ -119,6 +138,75 @@ public static partial class HuntingSpots
            && spawn.Quantity >= OldSpotMinimumQuantity
            && Math.Abs(spawn.X1 - ((spot.X1 + spot.X2) / 2)) <= ClashDistance
            && Math.Abs(spawn.Y1 - ((spot.Y1 + spot.Y2) / 2)) <= ClashDistance;
+
+    private static bool IsGroup(MonsterSpawnArea spawn)
+        => spawn.SpawnTrigger == SpawnTrigger.Automatic
+           && spawn.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster
+           && spawn.Quantity >= OldSpotMinimumQuantity
+           && spawn.X2 - spawn.X1 <= GroupAreaSize && spawn.Y2 - spawn.Y1 <= GroupAreaSize;
+
+    private static bool IsTooBigGroup(MonsterSpawnArea spawn) => IsGroup(spawn) && spawn.Quantity > GroupSize;
+
+    private static void MoveNeighboursAway(GameMapDefinition map, List<Spot> spots)
+    {
+        if (map.TerrainData is not { Length: >= TerrainLength } terrain)
+        {
+            return;
+        }
+
+        var neighbours = map.MonsterSpawns
+            .Where(s => spots.Any(spot => IsOrdinaryNeighbour(s, spot)))
+            .OrderBy(s => s.Y1).ThenBy(s => s.X1).ThenBy(s => s.MonsterDefinition!.Number)
+            .ToList();
+        foreach (var neighbour in neighbours)
+        {
+            var place = NewPlaceMargins.Select(margin => FindNewPlace(map, terrain, spots, neighbour, margin)).FirstOrDefault(p => p is not null);
+            if (place is { } found)
+            {
+                (neighbour.X1, neighbour.Y1, neighbour.X2, neighbour.Y2) = (found.X, found.Y, found.X, found.Y);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Searches the nearest free tile which can be walked to from the old place and which is far enough from every spot.
+    /// </summary>
+    private static (byte X, byte Y)? FindNewPlace(GameMapDefinition map, byte[] terrain, List<Spot> spots, MonsterSpawnArea monster, int margin)
+    {
+        var start = (monster.Y1 * 256) + monster.X1;
+        var visited = new HashSet<int> { start };
+        var queue = new Queue<int>();
+        queue.Enqueue(start);
+        while (queue.TryDequeue(out var current))
+        {
+            var x = current % 256;
+            var y = current / 256;
+            if (terrain[TerrainHeader + current] == 0
+                && !spots.Any(s => IsWithin(x, y, s.X1, s.Y1, s.X2, s.Y2, margin))
+                && !map.ExitGates.Any(g => g.IsSpawnGate && IsWithin(x, y, g.X1, g.Y1, g.X2, g.Y2, GateMargin))
+                && !map.MonsterSpawns.Any(s => s != monster && s.X1 == s.X2 && s.Y1 == s.Y2 && IsWithin(x, y, s.X1, s.Y1, s.X2, s.Y2, 1)))
+            {
+                return ((byte)x, (byte)y);
+            }
+
+            for (var nextY = Math.Max(0, y - 1); nextY <= Math.Min(255, y + 1); nextY++)
+            {
+                for (var nextX = Math.Max(0, x - 1); nextX <= Math.Min(255, x + 1); nextX++)
+                {
+                    var next = (nextY * 256) + nextX;
+                    if ((terrain[TerrainHeader + next] & ~1) == 0 && visited.Add(next))
+                    {
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static bool IsWithin(int x, int y, int x1, int y1, int x2, int y2, int margin)
+        => x >= x1 - margin && x <= x2 + margin && y >= y1 - margin && y <= y2 + margin;
 
     private static bool IsOrdinaryNeighbour(MonsterSpawnArea spawn, Spot spot)
         => spawn.SpawnTrigger == SpawnTrigger.Automatic

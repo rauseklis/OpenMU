@@ -43,6 +43,53 @@ internal class HuntingSpotsTest
     }
 
     /// <summary>
+    /// No ordinary single monster stands next to a spot: they are moved away, not removed.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task OrdinaryMonstersAreMovedAwayFromSpotsAsync()
+    {
+        var (_, configuration) = await CreateAsync().ConfigureAwait(false);
+
+        var tooClose = configuration.Maps
+            .Where(map => map.Discriminator == 0)
+            .SelectMany(map =>
+            {
+                var spots = map.MonsterSpawns.Where(s => VersionSeasonSix.Maps.HuntingSpots.IsSpot(map.Number, s)).ToList();
+                return map.MonsterSpawns
+                    .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster && s.X1 == s.X2 && s.Y1 == s.Y2)
+                    .Where(s => spots.Any(spot => s.X1 >= spot.X1 - 4 && s.X1 <= spot.X2 + 4 && s.Y1 >= spot.Y1 - 4 && s.Y1 <= spot.Y2 + 4))
+                    .Select(s => $"{map.Number}: {s.MonsterDefinition!.Designation} at {s.X1}/{s.Y1}");
+            })
+            .ToList();
+
+        Assert.That(tooClose, Is.Empty);
+    }
+
+    /// <summary>
+    /// Every group of monsters has seven of them at most, and every spot monster respawns after ten seconds.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task GroupsAreSevenAndComeBackQuicklyAsync()
+    {
+        var (_, configuration) = await CreateAsync().ConfigureAwait(false);
+
+        var spawns = configuration.Maps
+            .SelectMany(map => map.MonsterSpawns.Select(s => (map.Number, Spawn: s)))
+            .Where(s => s.Spawn.SpawnTrigger == SpawnTrigger.Automatic && s.Spawn.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster)
+            .ToList();
+        var spots = spawns.Where(s => VersionSeasonSix.Maps.HuntingSpots.IsSpot(s.Number, s.Spawn)).ToList();
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(spots.GroupBy(s => (s.Number, s.Spawn.X1, s.Spawn.Y1)).Where(g => g.Sum(s => (int)s.Spawn.Quantity) != 7).Select(g => g.Key), Is.Empty, "spots hold seven");
+            Assert.That(spawns.Where(s => s.Spawn.Quantity > 7 && s.Spawn.X2 - s.Spawn.X1 <= 12 && s.Spawn.Y2 - s.Spawn.Y1 <= 12), Is.Empty, "no bigger group");
+            Assert.That(spots.Where(s => s.Spawn.MonsterDefinition!.RespawnDelay != TimeSpan.FromSeconds(10)), Is.Empty, "ten seconds");
+        });
+    }
+
+    /// <summary>
     /// The update adds missing spots and can run twice.
     /// </summary>
     /// <returns>The task.</returns>

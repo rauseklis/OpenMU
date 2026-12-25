@@ -17,18 +17,18 @@ using MUnique.OpenMU.Persistence.InMemory;
 internal class OriginalMonsterSpawnsTest
 {
     /// <summary>
-    /// A new installation has the original number of monsters on each map, less the ones cleared around our hunting spots.
+    /// A new installation has the original number of monsters on each map.
     /// </summary>
     /// <param name="mapNumber">The map number.</param>
     /// <param name="expected">The expected number of monsters.</param>
     /// <returns>The task.</returns>
     [TestCase(0, 290)]
-    [TestCase(1, 233)]
-    [TestCase(2, 269)]
+    [TestCase(1, 255)]
+    [TestCase(2, 280)]
     [TestCase(3, 340)]
-    [TestCase(4, 319)]
+    [TestCase(4, 442)]
     [TestCase(7, 337)]
-    [TestCase(8, 164)]
+    [TestCase(8, 217)]
     [TestCase(10, 80)]
     [TestCase(24, 61)]
     [TestCase(25, 61)]
@@ -37,19 +37,19 @@ internal class OriginalMonsterSpawnsTest
     [TestCase(28, 61)]
     [TestCase(29, 67)]
     [TestCase(31, 202)]
-    [TestCase(33, 180)]
+    [TestCase(33, 251)]
     [TestCase(34, 174)]
     [TestCase(36, 67)]
-    [TestCase(37, 117)]
-    [TestCase(38, 43)]
+    [TestCase(37, 210)]
+    [TestCase(38, 63)]
     [TestCase(41, 28)]
     [TestCase(42, 9)]
     [TestCase(51, 213)]
     [TestCase(56, 282)]
     [TestCase(57, 120)]
     [TestCase(63, 265)]
-    [TestCase(80, 93)]
-    [TestCase(81, 89)]
+    [TestCase(80, 123)]
+    [TestCase(81, 133)]
     public async Task NewInstallationHasTheOriginalMonstersAsync(short mapNumber, int expected)
     {
         var (_, configuration) = await CreateAsync().ConfigureAwait(false);
@@ -87,17 +87,17 @@ internal class OriginalMonsterSpawnsTest
     }
 
     /// <summary>
-    /// Devias has the original mix, less the monsters cleared around our hunting spots.
+    /// Devias has the original mix.
     /// </summary>
     /// <param name="monsterNumber">The monster number.</param>
     /// <param name="expected">The expected number of monsters.</param>
     /// <returns>The task.</returns>
     [TestCase(19, 40)]
-    [TestCase(20, 75)]
+    [TestCase(20, 82)]
     [TestCase(21, 30)]
     [TestCase(22, 40)]
     [TestCase(23, 40)]
-    [TestCase(24, 33)]
+    [TestCase(24, 37)]
     [TestCase(25, 11)]
     public async Task DeviasHasTheOriginalMixAsync(short monsterNumber, int expected)
     {
@@ -150,7 +150,7 @@ internal class OriginalMonsterSpawnsTest
         Assert.Multiple(() =>
         {
             Assert.That(Automatic(noria, 3), Is.EqualTo(0), "no Spiders in Noria");
-            Assert.That(Automatic(noria, 26), Is.EqualTo(30), "Goblins are the original amount");
+            Assert.That(Automatic(noria, 26), Is.EqualTo(37), "Goblins are the original 30 plus our spot of 7");
             Assert.That(noria.MonsterSpawns, Does.Contain(eventSpawn), "event spawns stay");
             Assert.That(devias.MonsterSpawns, Does.Contain(farmSpot), "farm spots stay");
             Assert.That(farmSpot.Quantity, Is.EqualTo(8));

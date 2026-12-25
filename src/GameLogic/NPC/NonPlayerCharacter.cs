@@ -92,9 +92,11 @@ public class NonPlayerCharacter : AsyncDisposable, IObservable, IRotatable, ILoc
         for (var retry = 0; retry < maxRetry && spawnPoint is null; retry++)
         {
             var candidate = this.GetNewSpawnPoint(this.SpawnArea);
-            if (candidate is not null && maxRetry > 1 && this.IsOccupied(candidate.Value))
+            if (candidate is not null && maxRetry > 1
+                && (this.IsOccupied(candidate.Value) || SpotZone.IsKeptFree(this.CurrentMap.Definition, this.SpawnArea, candidate.Value)))
             {
-                // Monsters of an area start on different tiles, not on top of each other.
+                // Monsters of an area start on different tiles, not on top of each other,
+                // and monsters of large areas don't start inside the small clusters.
                 occupiedPoint = candidate;
                 continue;
             }
