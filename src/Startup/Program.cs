@@ -973,7 +973,7 @@ internal sealed class Program : IDisposable
 
         if (await HuntingSpotsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
-            this._logger.Information("Added the hunting spots to Lost Tower, Tarkan, Aida, Kanturu and Karutan.");
+            this._logger.Information("Added the hunting spots.");
         }
 
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))

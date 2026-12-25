@@ -23,6 +23,11 @@ public static partial class HuntingSpots
     /// </summary>
     private const int GroupAreaSize = 12;
 
+    /// <summary>
+    /// Hydra and Zaikan keep their own, long respawn time.
+    /// </summary>
+    private static readonly short[] SlowRespawnMonsters = [49, 59];
+
     private const int RespawnSeconds = 10;
 
     private const int ClashDistance = 8;
@@ -130,6 +135,7 @@ public static partial class HuntingSpots
         var spotMonsters = Data.Values.SelectMany(Parse).Select(s => monsters[s.Monster])
             .Concat(gameConfiguration.Maps.SelectMany(m => m.MonsterSpawns).Where(IsGroup).Select(s => s.MonsterDefinition!))
             .Distinct()
+            .Where(m => !SlowRespawnMonsters.Contains(m.Number))
             .ToList();
         foreach (var monster in spotMonsters)
         {
