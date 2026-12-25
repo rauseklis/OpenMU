@@ -29,7 +29,7 @@ public class ServerStartTimesTest
         Assert.That(Text(new DevilSquareStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00"));
         Assert.That(Text(new ChaosCastleStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:30 05:30 09:30 13:30 17:30 21:30"));
         Assert.That(Text(new IllusionTempleStartPlugIn().GetStartTimes(server)), Is.EqualTo("01:45 07:45 13:45 19:45"));
-        Assert.That(Text(new HappyHourPlugIn().GetStartTimes(server)), Is.EqualTo("01:05 07:05 13:05 19:05"));
+        Assert.That(Text(new HappyHourPlugIn().GetStartTimes(server)), Is.EqualTo("10:00 21:00"));
         Assert.That(Text(new GoldenInvasionPlugIn().GetStartTimes(server)), Is.EqualTo("00:15 04:15 08:15 12:15 16:15 20:15"));
         Assert.That(Text(new RedDragonInvasionPlugIn().GetStartTimes(server)), Is.EqualTo("02:15 06:15 10:15 14:15 18:15 22:15"));
         Assert.That(Text(new WhiteWizardInvasionPlugIn().GetStartTimes(server)), Is.EqualTo("02:45 06:45 10:45 14:45 18:45 23:45"));
