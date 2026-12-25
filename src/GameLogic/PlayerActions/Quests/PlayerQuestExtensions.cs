@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.DataModel.Entities;
 
 /// <summary>
 /// Quest related extension methods.
@@ -30,7 +31,7 @@ public static class PlayerQuestExtensions
     /// <returns><c>true</c>, if the level and resets are in the range of the quest.</returns>
     public static bool MeetsRequirementsOf(this Player player, QuestDefinition quest)
     {
-        return !IsRetired(quest)
+        return !quest.IsRetired()
                && quest.MinimumCharacterLevel <= player.Level
                && (quest.MaximumCharacterLevel == default || quest.MaximumCharacterLevel >= player.Level)
                && quest.IsOpenAtReset(player.GetResets());
@@ -38,9 +39,11 @@ public static class PlayerQuestExtensions
 
     /// <summary>
     /// The quest master only offers the story chain. The quests which it had before stay in the data, but aren't
-    /// offered anymore.
+    /// offered anymore, and one which a character still runs can't be continued or handed in.
     /// </summary>
-    private static bool IsRetired(QuestDefinition quest)
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c>, if the quest is gone.</returns>
+    public static bool IsRetired(this QuestDefinition quest)
         => quest.QuestGiver?.Number == QuestMasterNpcNumber
            && quest.Group != QuestScaling.StoryChainGroup;
 
@@ -95,7 +98,7 @@ public static class PlayerQuestExtensions
     {
         return player.OpenedNpc?.Definition.Quests
                    .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest))
-                   .Where(player.IsReadyToComplete)
+                   .Where(quest => !quest.IsRetired() && player.IsReadyToComplete(quest))
                    .Take(MaximumQuestListLength)
                    .ToList()
                ?? [];
@@ -130,7 +133,7 @@ public static class PlayerQuestExtensions
     {
         // A running quest stays listed even when the player doesn't meet its requirements anymore, e.g. after a reset.
         var running = player.OpenedNpc?.Definition.Quests
-                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest) && !IsRetired(quest))
+                          .Where(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest) && !quest.IsRetired())
                       ?? Enumerable.Empty<QuestDefinition>();
         if (player.UsesSeparateQuestLists())
         {
@@ -184,24 +187,31 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
-    /// Gets how many of the item the character can carry. A running quest which asks for more of a limited item than
-    /// its limit raises it, otherwise the quest couldn't be finished.
+    /// Determines whether the character can pick up one more of this item. A running quest which asks for more of a
+    /// limited item than its limit raises it, otherwise the quest couldn't be finished. The level counts, because one
+    /// item definition can be two quest items, e.g. the Scroll of Emperor and the Ring of Honor.
     /// </summary>
     /// <param name="player">The player.</param>
-    /// <param name="item">The item definition.</param>
-    /// <returns>The number; <c>0</c> means there is no limit.</returns>
-    public static int GetStorageLimit(this Player player, ItemDefinition item)
+    /// <param name="item">The item which would be picked up.</param>
+    /// <returns><c>true</c>, if there is no limit or it isn't reached.</returns>
+    public static bool CanCarryAnother(this Player player, Item item)
     {
-        if (item.StorageLimitPerCharacter == 0)
+        if (item.Definition is not { } definition)
         {
-            return 0;
+            return false;
+        }
+
+        if (definition.StorageLimitPerCharacter == 0)
+        {
+            return true;
         }
 
         var asked = player.SelectedCharacter?.QuestStates?
-            .SelectMany(state => state.ActiveQuest?.RequiredItems ?? Enumerable.Empty<QuestItemRequirement>())
-            .Where(requirement => Equals(requirement.Item, item))
+            .SelectMany(state => state.ActiveQuest is { } quest && !quest.IsRetired() ? quest.RequiredItems : Enumerable.Empty<QuestItemRequirement>())
+            .Where(requirement => Equals(requirement.Item, definition) && (requirement.DropItemGroup?.ItemLevel is null || requirement.DropItemGroup.ItemLevel == item.Level))
             .Sum(requirement => requirement.MinimumNumber) ?? 0;
-        return Math.Max(item.StorageLimitPerCharacter, asked);
+        var carried = player.Inventory?.Items.Count(other => other.Definition == definition && (asked == 0 || other.Level == item.Level)) ?? 0;
+        return carried < Math.Max(definition.StorageLimitPerCharacter, asked);
     }
 
     /// <summary>

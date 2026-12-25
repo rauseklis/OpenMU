@@ -28,7 +28,7 @@ public class QuestCompletionAction
         using var loggerScope = player.Logger.BeginScope(this.GetType());
         var questState = player.GetQuestState(group, number);
         var activeQuest = questState?.ActiveQuest;
-        if (activeQuest is null)
+        if (activeQuest is null || activeQuest.IsRetired())
         {
             player.Logger.LogDebug("Failed, no active quest");
             return;

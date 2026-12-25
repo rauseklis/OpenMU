@@ -38,8 +38,63 @@ internal class StoryChainTest
         await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
     }
 
+    private static int CountChainQuests(GameConfiguration configuration)
+        => configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Count(q => q.Group == StoryChainGroup);
+
     private List<QuestDefinition> Quests => this._configuration.Monsters.Single(m => m.Number == RolandNumber)
         .Quests.Where(q => q.Group == StoryChainGroup).OrderBy(q => q.Number).ToList();
+
+    /// <summary>
+    /// A new database has the chain right away: it records all updates as installed without running them.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ANewDatabaseHasTheChainAsync()
+    {
+        var provider = new InMemoryPersistenceContextProvider();
+        await new VersionSeasonSix.DataInitialization(provider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+
+        Assert.That(await StoryChainInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.False, "the update counts as installed");
+
+        using var context = provider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        Assert.That(CountChainQuests(configuration), Is.EqualTo(100));
+    }
+
+    /// <summary>
+    /// A database which exists already gets the chain at the start of the server, once.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TheServerStartInstallsTheChainOnceAsync()
+    {
+        var provider = new InMemoryPersistenceContextProvider();
+        await new VersionSeasonSix.DataInitialization(provider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using (var context = provider.CreateNewContext())
+        {
+            var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+            var roland = configuration.Monsters.Single(m => m.Number == RolandNumber);
+            foreach (var quest in roland.Quests.Where(q => q.Group == StoryChainGroup).ToList())
+            {
+                roland.Quests.Remove(quest);
+                await context.DeleteAsync(quest).ConfigureAwait(false);
+            }
+
+            foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.StoryChain).ToList())
+            {
+                await context.DeleteAsync(update).ConfigureAwait(false);
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        Assert.That(await StoryChainInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.True, "first start");
+        Assert.That(await StoryChainInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.False, "second start");
+
+        using var reloaded = provider.CreateNewContext();
+        var reloadedConfiguration = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        Assert.That(CountChainQuests(reloadedConfiguration), Is.EqualTo(100));
+    }
 
     /// <summary>
     /// Applying the update twice still gives exactly the hundred quests of two chapters.

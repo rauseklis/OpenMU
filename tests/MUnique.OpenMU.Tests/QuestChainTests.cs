@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
@@ -147,23 +148,70 @@ public class QuestChainTests
 
     /// <summary>
     /// A character can carry as many of a quest item as the running quests ask for, also when the item is limited
-    /// to fewer.
+    /// to fewer. Each item level counts on its own: a Scroll of Emperor and a Ring of Honor are one item definition.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task QuestItemsCanBeCarriedUpToTheAskedAmountAsync()
+    public async Task QuestItemsAreLimitedPerAskedLevelAsync()
     {
         var (player, questStates, npc) = await CreatePlayerAtMasterAsync().ConfigureAwait(false);
-        var item = new BasicModel.ItemDefinition { Id = Guid.NewGuid(), StorageLimitPerCharacter = 1 };
+        var definition = new BasicModel.ItemDefinition { Id = Guid.NewGuid(), StorageLimitPerCharacter = 1, Width = 1, Height = 1 };
+        Item Create(byte level) => new BasicModel.Item { Id = Guid.NewGuid(), Definition = definition, Level = level };
 
-        Assert.That(player.GetStorageLimit(item), Is.EqualTo(1));
+        var scroll = CreateQuest(npc, QuestScaling.StoryChainGroup, 1);
+        AddItemGoal(scroll, definition, 0, 3);
+        questStates.Add(new BasicModel.CharacterQuestState { Group = scroll.Group, ActiveQuest = scroll });
+        var slot = InventoryConstants.EquippableSlotsCount;
+        for (var i = 0; i < 3; i++)
+        {
+            Assert.That(player.CanCarryAnother(Create(0)), Is.True, $"scroll {i + 1}");
+            await player.Inventory!.AddItemAsync(slot++, Create(0)).ConfigureAwait(false);
+        }
 
-        var quest = CreateQuest(npc, QuestScaling.StoryChainGroup, 1);
-        quest.RequiredItems.Add(new BasicModel.QuestItemRequirement { Id = Guid.NewGuid(), Item = item, MinimumNumber = 3 });
-        questStates.Add(new BasicModel.CharacterQuestState { Group = quest.Group, ActiveQuest = quest });
+        Assert.That(player.CanCarryAnother(Create(0)), Is.False, "the quest asks for three");
 
-        Assert.That(player.GetStorageLimit(item), Is.EqualTo(3));
-        Assert.That(player.GetStorageLimit(new BasicModel.ItemDefinition { Id = Guid.NewGuid() }), Is.Zero, "an unlimited item stays unlimited");
+        // A second quest asks for the other level of the same definition. The three scrolls don't block it.
+        var ring = CreateQuest(npc, 0, 2);
+        ring.QuestGiver = null;
+        AddItemGoal(ring, definition, 1, 1);
+        questStates.Add(new BasicModel.CharacterQuestState { Group = 0, ActiveQuest = ring });
+
+        Assert.That(player.CanCarryAnother(Create(1)), Is.True);
+        await player.Inventory!.AddItemAsync(slot, Create(1)).ConfigureAwait(false);
+        Assert.That(player.CanCarryAnother(Create(1)), Is.False);
+    }
+
+    /// <summary>
+    /// A quest of the old sets which the character still runs is gone for good: it can't be handed in, shows no
+    /// marker and counts nothing.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task AnOldRunningQuestIsDeadAsync()
+    {
+        var (player, questStates, npc) = await CreatePlayerAtMasterAsync().ConfigureAwait(false);
+        var monster = new BasicModel.MonsterDefinition { Id = Guid.NewGuid() };
+        var old = CreateQuest(npc, 100, 1);
+        old.RequiredMonsterKills.Add(new BasicModel.QuestMonsterKillRequirement { Id = Guid.NewGuid(), Monster = monster, MinimumNumber = 0 });
+        var state = new BasicModel.CharacterQuestState { Group = 100, ActiveQuest = old };
+        questStates.Add(state);
+
+        Assert.That(player.GetCompletableQuestsOfOpenedNpc(), Is.Empty);
+        await QuestProgressTracker.AddMonsterKillAsync(player, monster, (_, _, _, _) => ValueTask.CompletedTask).ConfigureAwait(false);
+        Assert.That(state.RequirementStates, Is.Empty);
+        await new QuestCompletionAction().CompleteQuestAsync(player, 100, old.Number).ConfigureAwait(false);
+        Assert.That(state.LastFinishedQuest, Is.Null);
+    }
+
+    private static void AddItemGoal(BasicModel.QuestDefinition quest, BasicModel.ItemDefinition item, byte level, int amount)
+    {
+        quest.RequiredItems.Add(new BasicModel.QuestItemRequirement
+        {
+            Id = Guid.NewGuid(),
+            Item = item,
+            DropItemGroup = new BasicModel.DropItemGroup { Id = Guid.NewGuid(), ItemLevel = level },
+            MinimumNumber = amount,
+        });
     }
 
     private static BasicModel.QuestDefinition CreateQuest(BasicModel.MonsterDefinition npc, short group, int position)

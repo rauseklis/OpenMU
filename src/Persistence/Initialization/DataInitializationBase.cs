@@ -106,6 +106,7 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
         this.CreateGameClientDefinition();
         await this.CreateChatServerDefinitionAsync().ConfigureAwait(false);
         this.GameConfigurationInitializer.Initialize();
+        this.CreateContentOfUpdates();
 
         var gameServerConfiguration = this.CreateGameServerConfiguration(this.GameConfiguration.Maps);
         await this.CreateGameServerDefinitionsAsync(gameServerConfiguration, numberOfGameServers).ConfigureAwait(false);
@@ -197,6 +198,14 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
         this.AddAllUpdateEntries(plugInManager);
 
         await this.Context.SaveChangesAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Creates the content which only an update carries. A new database records all updates as installed without
+    /// running them, so such content has to be created here too.
+    /// </summary>
+    protected virtual void CreateContentOfUpdates()
+    {
     }
 
     /// <summary>

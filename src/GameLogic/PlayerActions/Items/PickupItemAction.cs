@@ -103,22 +103,6 @@ public class PickupItemAction
                || (state == PlayerState.NpcDialogOpened && (player.TemporaryStorage?.Items.Any() ?? false));
     }
 
-    private static bool IsLimitReached(Player player, ItemDefinition? itemDefinition)
-    {
-        if (itemDefinition is null)
-        {
-            return true;
-        }
-
-        var limit = player.GetStorageLimit(itemDefinition);
-        if (limit == 0)
-        {
-            return false;
-        }
-
-        return player.Inventory?.Items.Count(item => item.Definition == itemDefinition) >= limit;
-    }
-
     private static bool PlayerHasActiveQuestForItem(Player player, Item item)
     {
         var questStates = player.SelectedCharacter?.QuestStates;
@@ -141,7 +125,7 @@ public class PickupItemAction
             return (false, null);
         }
 
-        if (IsLimitReached(player, droppedItem.Item.Definition))
+        if (!player.CanCarryAnother(droppedItem.Item))
         {
             var itemName = string.Empty;
             using (CultureHelper.SetTemporaryCulture(player.Culture))

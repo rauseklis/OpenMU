@@ -37,6 +37,7 @@ public static class QuestMarkerExtensions
         foreach (var npc in player.GameContext.Configuration.Monsters.Where(m => m.Quests.Count > 0))
         {
             var ready = npc.Quests.Any(quest => Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest)
+                                                && !quest.IsRetired()
                                                 && player.IsReadyToComplete(quest));
             if (ready)
             {

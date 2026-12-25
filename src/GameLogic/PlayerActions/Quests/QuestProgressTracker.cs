@@ -15,8 +15,8 @@ public static class QuestProgressTracker
 {
     /// <summary>
     /// Counts a monster kill for the killer. Quests which require a party (<see cref="QuestDefinition.RequiredPartySize"/>)
-    /// and quests which share their
-    /// kills (<see cref="QuestDefinition.SharesKillsWithParty"/>) count it for every party member who is nearby and alive as well.
+    /// and quests which share their kills (<see cref="QuestDefinition.SharesKillsWithParty"/>)
+    /// count it for every party member who is nearby and alive as well.
     /// </summary>
     /// <param name="killer">The player who killed the monster.</param>
     /// <param name="monster">The definition of the killed monster.</param>
@@ -131,7 +131,7 @@ public static class QuestProgressTracker
     {
         var classes = -1;
         return player.SelectedCharacter?.QuestStates?
-                   .Where(state => state.ActiveQuest is { } quest && quest.RequiredPartySize <= group.Count
+                   .Where(state => state.ActiveQuest is { } quest && !quest.IsRetired() && quest.RequiredPartySize <= group.Count
                                    && (quest.RequiredDistinctClasses <= 0 || quest.RequiredDistinctClasses <= (classes = classes < 0 ? group.CountDistinctBaseClasses() : classes)))
                    .ToList()
                ?? [];

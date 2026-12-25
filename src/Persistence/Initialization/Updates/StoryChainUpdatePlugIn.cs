@@ -57,13 +57,18 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     /// <inheritdoc />
     public override DateTime CreatedAt => new(2026, 12, 25, 18, 0, 0, DateTimeKind.Utc);
 
-    /// <inheritdoc />
-    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    /// <summary>
+    /// Adds the quests of the chain to Roland, unless he has them already. Also used when a new database is created,
+    /// which records all updates as installed without running them.
+    /// </summary>
+    /// <param name="context">The persistence context.</param>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    internal static void AddQuests(IContext context, GameConfiguration gameConfiguration)
     {
         var roland = gameConfiguration.Monsters.FirstOrDefault(m => m.Number == RolandNumber);
         if (roland is null || roland.Quests.Any(q => q.Group == StoryChainGroup))
         {
-            return ValueTask.CompletedTask;
+            return;
         }
 
         foreach (var data in LoadQuests())
@@ -85,7 +90,12 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
             AddGoals(context, gameConfiguration, quest, data);
             AddRewards(context, gameConfiguration, quest, data);
         }
+    }
 
+    /// <inheritdoc />
+    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    {
+        AddQuests(context, gameConfiguration);
         return ValueTask.CompletedTask;
     }
 
