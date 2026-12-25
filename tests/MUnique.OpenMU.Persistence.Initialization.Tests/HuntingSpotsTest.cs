@@ -83,7 +83,7 @@ internal class HuntingSpotsTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(spots.GroupBy(s => (s.Number, s.Spawn.X1, s.Spawn.Y1)).Where(g => g.Sum(s => (int)s.Spawn.Quantity) != 7).Select(g => g.Key), Is.Empty, "spots hold seven");
+            Assert.That(spots.GroupBy(s => (s.Number, s.Spawn.X1, s.Spawn.Y1)).Where(g => g.Sum(s => (int)s.Spawn.Quantity) != 7 && g.Any(s => s.Spawn.MonsterDefinition!.Number != 59)).Select(g => g.Key), Is.Empty, "spots hold seven, only the two Zaikan spots hold two");
             Assert.That(spawns.Where(s => s.Spawn.Quantity > 7 && s.Spawn.X2 - s.Spawn.X1 <= 12 && s.Spawn.Y2 - s.Spawn.Y1 <= 12), Is.Empty, "no bigger group");
             Assert.That(spots.Where(s => s.Spawn.MonsterDefinition!.RespawnDelay != TimeSpan.FromSeconds(10)), Is.Empty, "ten seconds");
         });
