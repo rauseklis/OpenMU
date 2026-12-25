@@ -17,7 +17,7 @@ public static partial class HuntingSpots
     /// The numbers of the spot monsters which respawn after <see cref="RespawnSeconds"/>.
     /// The respawn time belongs to the monster, so it counts wherever this monster lives.
     /// </summary>
-    private static readonly short[] FastRespawnMonsters = [0, 4];
+    private static readonly short[] FastRespawnMonsters = [0, 1, 4];
 
     private const int RespawnSeconds = 10;
 

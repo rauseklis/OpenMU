@@ -12,7 +12,7 @@ public static partial class HuntingSpots
     private static readonly IReadOnlyDictionary<short, string> Data = new Dictionary<short, string>
     {
         [0] = """
-            0,134,70,140,76,7 4,69,119,75,125,7
+            0,134,70,140,76,7 4,69,119,75,125,7 1,100,88,106,94,7
             """,
         [4] = """
             36,193,102,199,108,8 36,189,129,195,135,8 36,162,122,168,128,8 36,241,132,247,138,8
