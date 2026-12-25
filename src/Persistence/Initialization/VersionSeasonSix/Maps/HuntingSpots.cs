@@ -14,6 +14,14 @@ using MUnique.OpenMU.DataModel.Configuration;
 public static partial class HuntingSpots
 {
     /// <summary>
+    /// The numbers of the spot monsters which respawn after <see cref="RespawnSeconds"/>.
+    /// The respawn time belongs to the monster, so it counts wherever this monster lives.
+    /// </summary>
+    private static readonly short[] FastRespawnMonsters = [0];
+
+    private const int RespawnSeconds = 10;
+
+    /// <summary>
     /// Adds the hunting spots which are missing. Safe to run twice.
     /// </summary>
     /// <param name="context">The persistence context.</param>
@@ -53,6 +61,14 @@ public static partial class HuntingSpots
                 area.Direction = Direction.Undefined;
                 area.SpawnTrigger = SpawnTrigger.Automatic;
                 map.MonsterSpawns.Add(area);
+            }
+        }
+
+        foreach (var number in FastRespawnMonsters)
+        {
+            if (monsters.TryGetValue(number, out var monster))
+            {
+                monster.RespawnDelay = TimeSpan.FromSeconds(RespawnSeconds);
             }
         }
 
