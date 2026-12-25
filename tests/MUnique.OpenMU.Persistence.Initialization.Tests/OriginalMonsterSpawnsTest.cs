@@ -29,7 +29,7 @@ internal class OriginalMonsterSpawnsTest
     [TestCase(4, 442)]
     [TestCase(7, 337)]
     [TestCase(8, 217)]
-    [TestCase(10, 80)]
+    [TestCase(10, 39)]
     [TestCase(24, 11)]
     [TestCase(25, 11)]
     [TestCase(26, 11)]

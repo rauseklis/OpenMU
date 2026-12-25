@@ -36,6 +36,22 @@ public static partial class HuntingSpots
 
     private const int IcarusRespawnSeconds = 12;
 
+    private const short IcarusMapNumber = 10;
+
+    /// <summary>
+    /// How many single monsters of each kind roam Icarus at most, about half of the original amount.
+    /// </summary>
+    private static readonly Dictionary<short, int> IcarusRoamingLimits = new()
+    {
+        { 69, 7 }, // Alquamos
+        { 70, 6 }, // Queen Rainer
+        { 71, 6 }, // Mega Crust
+        { 72, 6 }, // Phantom Knight
+        { 73, 3 }, // Drakan
+        { 74, 3 }, // Alpha Crust
+        { 75, 7 }, // Great Drakan
+    };
+
     private const int RespawnSeconds = 10;
 
     private const int ClashDistance = 8;
@@ -129,6 +145,15 @@ public static partial class HuntingSpots
                 await context.DeleteAsync(roaming).ConfigureAwait(false);
             }
 
+            if (map.Number == IcarusMapNumber)
+            {
+                foreach (var surplus in FindSurplus(map, IcarusRoamingLimits))
+                {
+                    map.MonsterSpawns.Remove(surplus);
+                    await context.DeleteAsync(surplus).ConfigureAwait(false);
+                }
+            }
+
             MoveNeighboursAway(map, Parse(text));
         }
 
@@ -181,6 +206,29 @@ public static partial class HuntingSpots
            && spawn.Quantity >= OldSpotMinimumQuantity
            && Math.Abs(spawn.X1 - ((spot.X1 + spot.X2) / 2)) <= ClashDistance
            && Math.Abs(spawn.Y1 - ((spot.Y1 + spot.Y2) / 2)) <= ClashDistance;
+
+    /// <summary>
+    /// Picks the single monsters beyond the limit of their kind, evenly over the map.
+    /// Running it again picks nothing.
+    /// </summary>
+    private static List<MonsterSpawnArea> FindSurplus(GameMapDefinition map, Dictionary<short, int> limits)
+        => map.MonsterSpawns
+            .Where(s => s.SpawnTrigger == SpawnTrigger.Automatic && s.X1 == s.X2 && s.Y1 == s.Y2
+                        && s.MonsterDefinition is { } monster && limits.ContainsKey(monster.Number))
+            .GroupBy(s => s.MonsterDefinition!.Number)
+            .SelectMany(group =>
+            {
+                var ordered = group.OrderBy(s => s.Y1).ThenBy(s => s.X1).ToList();
+                var limit = limits[group.Key];
+                if (ordered.Count <= limit)
+                {
+                    return Enumerable.Empty<MonsterSpawnArea>();
+                }
+
+                var kept = Enumerable.Range(0, limit).Select(i => ordered[i * ordered.Count / limit]).ToHashSet();
+                return ordered.Where(s => !kept.Contains(s));
+            })
+            .ToList();
 
     private static bool IsRoamingSpotOnlyMonster(MonsterSpawnArea spawn)
         => spawn.SpawnTrigger == SpawnTrigger.Automatic
