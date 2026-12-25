@@ -98,10 +98,10 @@ public class QuestUpgradeTests
     {
         var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
         npc.Number = PlayerQuestExtensions.QuestMasterNpcNumber;
-        var first = CreateQuest(100, 1);
-        var second = CreateQuest(100, 4);
+        var first = CreateQuest(QuestScaling.StoryChainGroup, 1);
+        var second = CreateQuest(QuestScaling.StoryChainGroup, 4);
         second.RequiresPreviousQuest = true;
-        var third = CreateQuest(100, 7);
+        var third = CreateQuest(QuestScaling.StoryChainGroup, 7);
         third.RequiresPreviousQuest = true;
         npc.Quests.Add(third);
         npc.Quests.Add(first);
@@ -113,10 +113,10 @@ public class QuestUpgradeTests
 
         Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, second, third }));
 
-        await action.StartQuestAsync(player, 100, 4).ConfigureAwait(false);
+        await action.StartQuestAsync(player, QuestScaling.StoryChainGroup, 4).ConfigureAwait(false);
         Assert.That(player.SelectedCharacter!.QuestStates.FirstOrDefault()?.ActiveQuest, Is.Null);
 
-        await action.StartQuestAsync(player, 100, 1).ConfigureAwait(false);
+        await action.StartQuestAsync(player, QuestScaling.StoryChainGroup, 1).ConfigureAwait(false);
         var state = player.SelectedCharacter!.QuestStates.Single();
         Assert.That(state.ActiveQuest, Is.SameAs(first));
         Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, second, third }));
@@ -125,9 +125,9 @@ public class QuestUpgradeTests
         state.LastFinishedQuest = first;
         Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { second, third }));
 
-        await action.StartQuestAsync(player, 100, 7).ConfigureAwait(false);
+        await action.StartQuestAsync(player, QuestScaling.StoryChainGroup, 7).ConfigureAwait(false);
         Assert.That(state.ActiveQuest, Is.Null);
-        await action.StartQuestAsync(player, 100, 4).ConfigureAwait(false);
+        await action.StartQuestAsync(player, QuestScaling.StoryChainGroup, 4).ConfigureAwait(false);
         Assert.That(state.ActiveQuest, Is.SameAs(second));
     }
 
@@ -140,7 +140,7 @@ public class QuestUpgradeTests
     {
         var (player, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
         npc.Number = PlayerQuestExtensions.QuestMasterNpcNumber;
-        var quest = CreateQuest(100, 1);
+        var quest = CreateQuest(QuestScaling.StoryChainGroup, 1);
         quest.MinimumCharacterLevel = 1;
         quest.MaximumCharacterLevel = 0;
         npc.Quests.Add(quest);

@@ -36,12 +36,12 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
-    /// The quest master only offers the quests of the sets. The single quests which it had before stay in the
-    /// data, but aren't offered anymore.
+    /// The quest master only offers the story chain. The quests which it had before stay in the data, but aren't
+    /// offered anymore.
     /// </summary>
     private static bool IsRetired(QuestDefinition quest)
         => quest.QuestGiver?.Number == QuestMasterNpcNumber
-           && quest.Group is not (QuestScaling.ChainGroup or QuestScaling.BonusGroup);
+           && quest.Group != QuestScaling.StoryChainGroup;
 
     /// <summary>
     /// Determines whether the quest which has to be finished before this one has been finished.

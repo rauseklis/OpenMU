@@ -24,6 +24,12 @@ public static class QuestScaling
     public const short BonusGroup = 101;
 
     /// <summary>
+    /// The quest group of the one quest chain which the quest master offers. Its quests keep their stored numbers, and
+    /// its progress stays when the character resets.
+    /// </summary>
+    public const short StoryChainGroup = 102;
+
+    /// <summary>
     /// The reset from which on the sets don't change anymore.
     /// </summary>
     private const int MaximumScaledResets = 50;

@@ -33,7 +33,7 @@ public class QuestMasterBoardTests
         var running = CreateQuest(0);
         running.MinimumCharacterLevel = 400;
         npc.Quests.Add(running);
-        questStates.Add(new BasicModel.CharacterQuestState { Group = 100, ActiveQuest = running });
+        questStates.Add(new BasicModel.CharacterQuestState { Group = QuestScaling.StoryChainGroup, ActiveQuest = running });
 
         var list = player.GetQuestListOfOpenedNpc();
 
@@ -55,7 +55,7 @@ public class QuestMasterBoardTests
 
         Assert.That(player.GetQuestListNumber(quest), Is.EqualTo(3));
 
-        var state = new BasicModel.CharacterQuestState { Group = 100, ActiveQuest = quest };
+        var state = new BasicModel.CharacterQuestState { Group = QuestScaling.StoryChainGroup, ActiveQuest = quest };
         questStates.Add(state);
         Assert.That(player.GetQuestListNumber(quest), Is.EqualTo(4));
 
@@ -73,7 +73,7 @@ public class QuestMasterBoardTests
         var (player, questStates, npc) = await CreatePlayerAtNpcAsync(257).ConfigureAwait(false);
         var quest = CreateQuest(3);
         npc.Quests.Add(quest);
-        questStates.Add(new BasicModel.CharacterQuestState { Group = 100, ActiveQuest = quest });
+        questStates.Add(new BasicModel.CharacterQuestState { Group = QuestScaling.StoryChainGroup, ActiveQuest = quest });
 
         Assert.That(player.GetQuestListNumber(quest), Is.EqualTo(3));
     }
@@ -89,7 +89,7 @@ public class QuestMasterBoardTests
         var quest = CreateQuest(0);
         npc.Quests.Add(quest);
 
-        await new QuestSelectAction().SelectQuestAsync(player, 100, 0).ConfigureAwait(false);
+        await new QuestSelectAction().SelectQuestAsync(player, QuestScaling.StoryChainGroup, 0).ConfigureAwait(false);
 
         Mock.Get(player.ViewPlugIns.GetPlugIn<IQuestProgressPlugIn>()!).Verify(v => v.ShowQuestPreviewAsync(quest), Times.Once);
     }
@@ -106,40 +106,15 @@ public class QuestMasterBoardTests
         closed.LimitedToResets = true;
         closed.MaximumResets = 0;
         player.Attributes![Stats.Resets] = 1;
-        questStates.Add(new BasicModel.CharacterQuestState { Group = 100, LastFinishedQuest = first });
+        questStates.Add(new BasicModel.CharacterQuestState { Group = QuestScaling.StoryChainGroup, LastFinishedQuest = first });
 
-        await new QuestStartAction().StartQuestAsync(player, 100, last.StartingNumber).ConfigureAwait(false);
+        await new QuestStartAction().StartQuestAsync(player, QuestScaling.StoryChainGroup, last.StartingNumber).ConfigureAwait(false);
 
         Assert.That(questStates[0].ActiveQuest, Is.EqualTo(last));
     }
 
     /// <summary>
-    /// The board can only select the first quest of its list and the bonus in the second place, so the quest of the
-    /// chain always comes first and the bonus always second, whichever of them is running.
-    /// </summary>
-    /// <param name="running">The running quest: none, the chain quest or the bonus.</param>
-    /// <returns>The task.</returns>
-    [TestCase("none")]
-    [TestCase("chain")]
-    [TestCase("bonus")]
-    public async Task TheChainComesFirstAndTheBonusSecondAsync(string running)
-    {
-        var (player, questStates, npc) = await CreatePlayerAtNpcAsync(QuestMaster).ConfigureAwait(false);
-        var (first, second) = (CreateChained(0, npc), CreateChained(1, npc));
-        var bonus = CreateChained(2, npc);
-        bonus.Group = 101;
-        bonus.RequiresPreviousQuest = false;
-        if (running != "none")
-        {
-            var quest = running == "chain" ? first : bonus;
-            questStates.Add(new BasicModel.CharacterQuestState { Group = quest.Group, ActiveQuest = quest });
-        }
-
-        Assert.That(player.GetQuestListOfOpenedNpc(), Is.EqualTo(new[] { first, bonus, second }));
-    }
-
-    /// <summary>
-    /// The quests which the quest master had before the sets are neither listed nor startable, also when one is running.
+    /// The quests which the quest master had before the chain are neither listed nor startable, also when one is running.
     /// </summary>
     /// <param name="running">Whether the old quest has been accepted before.</param>
     /// <returns>The task.</returns>
@@ -170,7 +145,7 @@ public class QuestMasterBoardTests
     }
 
     private static BasicModel.QuestDefinition CreateQuest(short startingNumber) =>
-        new() { Id = Guid.NewGuid(), Group = 100, StartingNumber = startingNumber, Number = (short)(startingNumber + 1) };
+        new() { Id = Guid.NewGuid(), Group = QuestScaling.StoryChainGroup, StartingNumber = startingNumber, Number = (short)(startingNumber + 1) };
 
     private static async Task<(Player Player, List<CharacterQuestState> QuestStates, BasicModel.MonsterDefinition Npc)> CreatePlayerAtNpcAsync(short npcNumber)
     {
