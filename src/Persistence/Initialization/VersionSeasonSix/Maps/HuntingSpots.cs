@@ -17,17 +17,22 @@ public static partial class HuntingSpots
     /// The numbers of the spot monsters which respawn after <see cref="RespawnSeconds"/>.
     /// The respawn time belongs to the monster, so it counts wherever this monster lives.
     /// </summary>
-    private static readonly short[] FastRespawnMonsters = [0, 1, 4, 6, 7, 14, 24];
+    private static readonly short[] FastRespawnMonsters = [0, 1, 4, 6, 7, 14, 21, 22, 24];
 
     private const int RespawnSeconds = 10;
 
+    private const int ClashDistance = 6;
+
+    private const int OldSpotMinimumQuantity = 5;
+
     /// <summary>
-    /// Adds the hunting spots which are missing. Safe to run twice.
+    /// Adds the hunting spots which are missing and removes the older farm spots which clash with them.
+    /// Safe to run twice.
     /// </summary>
     /// <param name="context">The persistence context.</param>
     /// <param name="gameConfiguration">The game configuration.</param>
     /// <returns>The task.</returns>
-    public static ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    public static async ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         var monsters = gameConfiguration.Monsters.ToDictionary(m => m.Number);
         foreach (var (mapNumber, text) in Data)
@@ -43,6 +48,12 @@ public static partial class HuntingSpots
                 if (!monsters.TryGetValue(spot.Monster, out var monster))
                 {
                     throw new InvalidOperationException($"Map {mapNumber} is missing the monster {spot.Monster} of a hunting spot.");
+                }
+
+                foreach (var old in map.MonsterSpawns.Where(s => IsClashingOldSpot(s, spot)).ToList())
+                {
+                    map.MonsterSpawns.Remove(old);
+                    await context.DeleteAsync(old).ConfigureAwait(false);
                 }
 
                 if (map.MonsterSpawns.Any(s => IsSame(s, spot)))
@@ -72,7 +83,6 @@ public static partial class HuntingSpots
             }
         }
 
-        return ValueTask.CompletedTask;
     }
 
     /// <summary>
@@ -85,6 +95,18 @@ public static partial class HuntingSpots
         => spawn.MonsterDefinition is not null
            && Data.TryGetValue(mapNumber, out var text)
            && Parse(text).Any(s => IsSame(spawn, s));
+
+    /// <summary>
+    /// The older farm spots put a whole group of monsters on one single tile. Such a spot gives way
+    /// to a hunting spot which is at the same place.
+    /// </summary>
+    private static bool IsClashingOldSpot(MonsterSpawnArea spawn, Spot spot)
+        => spawn.SpawnTrigger == SpawnTrigger.Automatic
+           && spawn.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster
+           && spawn.X1 == spawn.X2 && spawn.Y1 == spawn.Y2
+           && spawn.Quantity >= OldSpotMinimumQuantity
+           && Math.Abs(spawn.X1 - ((spot.X1 + spot.X2) / 2)) <= ClashDistance
+           && Math.Abs(spawn.Y1 - ((spot.Y1 + spot.Y2) / 2)) <= ClashDistance;
 
     private static bool IsSame(MonsterSpawnArea spawn, Spot spot)
         => spawn.SpawnTrigger == SpawnTrigger.Automatic
