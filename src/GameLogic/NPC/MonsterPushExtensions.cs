@@ -13,9 +13,44 @@ using MUnique.OpenMU.Pathfinding;
 internal static class MonsterPushExtensions
 {
     /// <summary>
+    /// The chance that a hit with a lightning skill of a monster moves a player who stands still.
+    /// </summary>
+    private const double LightningPushChance = 0.25;
+
+    /// <summary>
+    /// A player who attacked within this time counts as fighting.
+    /// </summary>
+    private static readonly TimeSpan AttackPause = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// Determines whether the player is walking or attacking. Moving such a player would interrupt that action.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><see langword="true"/>, if the player shouldn't be moved.</returns>
+    public static bool IsBusy(this Player player)
+    {
+        return player.IsWalking || DateTime.UtcNow - player.LastAttackTime < AttackPause;
+    }
+
+    /// <summary>
+    /// Moves the target of a lightning skill of a monster. Players are only moved sometimes,
+    /// and never while they are walking or attacking.
+    /// </summary>
+    /// <param name="target">The target.</param>
+    public static async ValueTask MoveByMonsterLightningAsync(this IAttackable target)
+    {
+        if (target is Player player && (player.IsBusy() || !Rand.NextRandomBool(LightningPushChance)))
+        {
+            return;
+        }
+
+        await target.MoveRandomlyAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Pushes a player away from the monster, field by field, until the distance is reached or
     /// the next field isn't walkable or part of a safezone.
-    /// Stunned and frozen players aren't pushed.
+    /// Stunned and frozen players aren't pushed, and neither are walking or attacking players.
     /// </summary>
     /// <param name="monster">The monster.</param>
     /// <param name="player">The player which is pushed.</param>
@@ -24,6 +59,7 @@ internal static class MonsterPushExtensions
     {
         if (distance <= 0
             || !player.IsAlive
+            || player.IsBusy()
             || player.Attributes is not { } attributes
             || attributes[Stats.IsStunned] > 0
             || attributes[Stats.IsFrozen] > 0)

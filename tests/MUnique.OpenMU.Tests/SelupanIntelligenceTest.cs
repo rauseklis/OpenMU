@@ -63,6 +63,26 @@ public class SelupanIntelligenceTest
     }
 
     /// <summary>
+    /// Tests that a player who is attacking is neither pushed nor moved by lightning, so the attack isn't interrupted.
+    /// </summary>
+    [Test]
+    public async Task AttackingPlayerIsNotMovedAsync()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext();
+        var (monster, _) = await CreateSelupanAsync(gameContext, new RaklionEventDefinition()).ConfigureAwait(false);
+        var player = await CreatePlayerAsync(gameContext, new Point(102, 100)).ConfigureAwait(false);
+        player.RememberAttack();
+
+        await monster.PushAwayAsync(player, 4).ConfigureAwait(false);
+        for (var i = 0; i < 100; i++)
+        {
+            await player.MoveByMonsterLightningAsync().ConfigureAwait(false);
+        }
+
+        Assert.That(player.Position, Is.EqualTo(new Point(102, 100)));
+    }
+
+    /// <summary>
     /// Tests that the push stops in front of a field which isn't walkable.
     /// </summary>
     [Test]
