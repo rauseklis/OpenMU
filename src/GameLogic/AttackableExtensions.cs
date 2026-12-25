@@ -534,7 +534,7 @@ public static class AttackableExtensions
 
         if (modifier == Stats.LightningResistance)
         {
-            await target.MoveRandomlyAsync().ConfigureAwait(false);
+            await target.MoveByMonsterLightningAsync().ConfigureAwait(false);
             applied = true;
         }
 

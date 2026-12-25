@@ -189,6 +189,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <inheritdoc />
     public bool IsWalking => this._movement.IsWalking;
 
+    /// <summary>
+    /// Gets the time of the last attack of this player, hit or missed.
+    /// </summary>
+    public DateTime LastAttackTime { get; private set; }
+
     /// <inheritdoc />
     public TimeSpan StepDelay => this._movement.StepDelay;
 
@@ -793,6 +798,14 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         await this.OnDeathAsync(null).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Remembers that this player attacks right now.
+    /// </summary>
+    internal void RememberAttack()
+    {
+        this.LastAttackTime = DateTime.UtcNow;
+    }
+
     /// <inheritdoc/>
     public async ValueTask<HitInfo?> AttackByAsync(IAttacker attacker, SkillEntry? skill, bool isCombo, double damageFactor = 1.0, bool? isFinalStreakHit = null)
     {
@@ -800,6 +813,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         {
             throw new InvalidOperationException("AttributeSystem not set.");
         }
+
+        (attacker as Player)?.RememberAttack();
 
         if (this.IsAttackBlockedBySafezone(attacker) || this.IsAttackBlockedByEvent(attacker))
         {
