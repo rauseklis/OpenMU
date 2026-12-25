@@ -126,6 +126,7 @@ public static class ByteSpanExtensions
 
     /// <summary>
     /// Writes the string into the given span.
+    /// A text which doesn't fit is cut after the last character which fits, instead of failing the whole packet.
     /// </summary>
     /// <param name="target">The target.</param>
     /// <param name="text">The text.</param>
@@ -133,7 +134,18 @@ public static class ByteSpanExtensions
     public static void WriteString(this Span<byte> target, string text, Encoding encoding)
     {
         target.Clear();
-        encoding.GetBytes(text, target);
+        if (target.Length == 0)
+        {
+            return;
+        }
+
+        if (encoding.GetByteCount(text) <= target.Length)
+        {
+            encoding.GetBytes(text, target);
+            return;
+        }
+
+        encoding.GetEncoder().Convert(text.AsSpan(), target, true, out _, out _, out _);
     }
 
     /// <summary>
