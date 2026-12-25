@@ -28,6 +28,14 @@ public static partial class HuntingSpots
     /// </summary>
     private static readonly short[] SlowRespawnMonsters = [49, 59];
 
+    /// <summary>
+    /// The ordinary monsters of Icarus: Alquamos, Queen Rainer, Mega Crust, Phantom Knight, Drakan, Alpha Crust
+    /// and Great Drakan. The boss, Dark Phoenix, is not one of them.
+    /// </summary>
+    private static readonly short[] IcarusMonsters = [69, 70, 71, 72, 73, 74, 75];
+
+    private const int IcarusRespawnSeconds = 12;
+
     private const int RespawnSeconds = 10;
 
     private const int ClashDistance = 8;
@@ -140,6 +148,14 @@ public static partial class HuntingSpots
         foreach (var monster in spotMonsters)
         {
             monster.RespawnDelay = TimeSpan.FromSeconds(RespawnSeconds);
+        }
+
+        foreach (var number in IcarusMonsters)
+        {
+            if (monsters.TryGetValue(number, out var monster))
+            {
+                monster.RespawnDelay = TimeSpan.FromSeconds(IcarusRespawnSeconds);
+            }
         }
     }
 
