@@ -111,6 +111,12 @@ public partial class QuestDefinition
     public int RequiredDistinctClasses { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether a kill counts for every nearby party member who runs the quest, also
+    /// when the quest requires no party. Used for bosses, which a party kills together.
+    /// </summary>
+    public bool SharesKillsWithParty { get; set; }
+
+    /// <summary>
     /// Gets or sets the qualified character class. If <c>null</c>, it's valid for all character classes.
     /// </summary>
     public virtual CharacterClass? QualifiedCharacter { get; set; }

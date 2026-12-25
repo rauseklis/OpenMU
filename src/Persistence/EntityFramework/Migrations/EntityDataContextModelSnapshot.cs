@@ -4182,6 +4182,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<bool>("RequiresPreviousQuest")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("SharesKillsWithParty")
+                        .HasColumnType("boolean");
+
                     b.Property<short>("StartingNumber")
                         .HasColumnType("smallint");
 

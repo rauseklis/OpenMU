@@ -15,7 +15,8 @@ public static class QuestProgressTracker
 {
     /// <summary>
     /// Counts a monster kill for the killer. Quests which require a party (<see cref="QuestDefinition.RequiredPartySize"/>)
-    /// count it for every party member who is nearby and alive as well.
+    /// and quests which share their
+    /// kills (<see cref="QuestDefinition.SharesKillsWithParty"/>) count it for every party member who is nearby and alive as well.
     /// </summary>
     /// <param name="killer">The player who killed the monster.</param>
     /// <param name="monster">The definition of the killed monster.</param>
@@ -47,7 +48,7 @@ public static class QuestProgressTracker
         foreach (var player in players)
         {
             var questStates = GetCountingQuests(player, players)
-                .Where(state => player == killer || state.ActiveQuest!.RequiredPartySize > 0);
+                .Where(state => player == killer || state.ActiveQuest!.RequiredPartySize > 0 || state.ActiveQuest.SharesKillsWithParty);
             foreach (var questState in questStates)
             {
                 var quest = questState.ActiveQuest!;
@@ -91,7 +92,7 @@ public static class QuestProgressTracker
             {
                 var quest = questState.ActiveQuest!;
                 var requirements = quest.RequiredEvents
-                    .Where(r => r.EventType == eventType && (r.EventLevel == 0 || r.EventLevel == eventLevel));
+                    .Where(r => r.EventType == eventType && IsEventLevelMet(quest, r, eventLevel));
                 foreach (var requirement in requirements)
                 {
                     int count;
@@ -119,6 +120,12 @@ public static class QuestProgressTracker
             await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
         }
     }
+
+    // Which level of an event a player enters depends on their own level, so a goal of the story chain also counts the higher ones.
+    private static bool IsEventLevelMet(QuestDefinition quest, QuestEventRequirement requirement, byte eventLevel)
+        => requirement.EventLevel == 0
+           || requirement.EventLevel == eventLevel
+           || (quest.Group == QuestScaling.StoryChainGroup && eventLevel > requirement.EventLevel);
 
     private static List<CharacterQuestState> GetCountingQuests(Player player, IReadOnlyList<Player> group)
     {
