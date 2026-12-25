@@ -88,14 +88,21 @@ public class NonPlayerCharacter : AsyncDisposable, IObservable, IRotatable, ILoc
 
         Point? spawnPoint = null;
 
+        Point? occupiedPoint = null;
         for (var retry = 0; retry < maxRetry && spawnPoint is null; retry++)
         {
-            spawnPoint = this.GetNewSpawnPoint(this.SpawnArea);
-            if (spawnPoint is not null)
+            var candidate = this.GetNewSpawnPoint(this.SpawnArea);
+            if (candidate is not null && maxRetry > 1 && this.IsOccupied(candidate.Value))
             {
-                break;
+                // Monsters of an area start on different tiles, not on top of each other.
+                occupiedPoint = candidate;
+                continue;
             }
+
+            spawnPoint = candidate;
         }
+
+        spawnPoint ??= occupiedPoint;
 
         if (spawnPoint == null)
         {
@@ -208,6 +215,11 @@ public class NonPlayerCharacter : AsyncDisposable, IObservable, IRotatable, ILoc
         }
 
         return configuredDirection;
+    }
+
+    private bool IsOccupied(Point point)
+    {
+        return this.CurrentMap.GetNpcsInRange(point, 0).Any(npc => npc != this && npc.Position == point);
     }
 
     private Point? GetNewSpawnPoint(MonsterSpawnArea spawnArea)

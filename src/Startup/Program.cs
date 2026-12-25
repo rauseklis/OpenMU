@@ -971,6 +971,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Set the monster spawns of the normal maps and Blood Castle 1 to 7 to the original Season 6 ones.");
         }
 
+        if (await HuntingSpotsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the hunting spots to Lost Tower, Tarkan, Aida, Kanturu and Karutan.");
+        }
+
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");

@@ -102,7 +102,8 @@ internal static partial class OriginalMonsterSpawns
     }
 
     private static bool IsOwnSpot(short mapNumber, MonsterSpawnArea spawn)
-        => spawn.X1 == spawn.X2 && spawn.Y1 == spawn.Y2 && OwnSpots.Contains((mapNumber, spawn.MonsterDefinition!.Number, spawn.X1, spawn.Y1));
+        => HuntingSpots.IsSpot(mapNumber, spawn)
+           || (spawn.X1 == spawn.X2 && spawn.Y1 == spawn.Y2 && OwnSpots.Contains((mapNumber, spawn.MonsterDefinition!.Number, spawn.X1, spawn.Y1)));
 
     private static bool Matches(MonsterSpawnArea existing, OriginalSpawn wanted)
         => existing.MonsterDefinition!.Number == wanted.Monster

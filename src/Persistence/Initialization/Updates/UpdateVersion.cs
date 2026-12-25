@@ -1037,4 +1037,9 @@ public enum UpdateVersion
     /// The version of the <see cref="IcarusPhoenixBothServersUpdatePlugIn"/>.
     /// </summary>
     IcarusPhoenixBothServers = 218,
+
+    /// <summary>
+    /// The version of the <see cref="HuntingSpotsUpdatePlugIn"/>.
+    /// </summary>
+    HuntingSpots = 219,
 }
