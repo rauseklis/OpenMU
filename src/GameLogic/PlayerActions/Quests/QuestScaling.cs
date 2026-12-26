@@ -92,7 +92,18 @@ public static class QuestScaling
     /// <returns>The value of the reward.</returns>
     public static int GetRewardValue(this Player player, QuestDefinition quest, QuestReward reward)
     {
-        if (reward.RewardType != QuestRewardType.LevelUpPoints || !IsScaled(quest))
+        if (reward.RewardType != QuestRewardType.LevelUpPoints)
+        {
+            return reward.Value;
+        }
+
+        var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
+        if (quest.Group == StoryChainGroup)
+        {
+            return Math.Clamp(remaining, 0, reward.Value);
+        }
+
+        if (!IsScaled(quest))
         {
             return reward.Value;
         }
@@ -107,7 +118,6 @@ public static class QuestScaling
         // The sets of all resets share the points; each quest gets its part of the share of its set.
         var ofSet = (StatPointsOfAllSets * (resets + 1) / (MaximumScaledResets + 1)) - (StatPointsOfAllSets * resets / (MaximumScaledResets + 1));
         var ofQuest = (ofSet * (index + 1) / count) - (ofSet * index / count);
-        var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
         return Math.Clamp(remaining, 0, ofQuest);
     }
 

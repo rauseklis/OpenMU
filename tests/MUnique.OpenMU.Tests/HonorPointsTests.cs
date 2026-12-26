@@ -33,6 +33,25 @@ public class HonorPointsTests
     }
 
     /// <summary>
+    /// The chain's stat points stop at the same cap as those of the older quests.
+    /// </summary>
+    /// <param name="earned">The stat points which the character got from quests before.</param>
+    /// <param name="expected">The value of the reward.</param>
+    [TestCase(0, 2)]
+    [TestCase(4999, 1)]
+    [TestCase(5000, 0)]
+    public async ValueTask StoryStatPointsStopAtTheCapAsync(int earned, int expected)
+    {
+        var (player, state) = await CreateScenarioAsync(0).ConfigureAwait(false);
+        player.SelectedCharacter!.QuestStatPoints = earned;
+        var reward = player.PersistenceContext.CreateNew<QuestReward>();
+        reward.RewardType = QuestRewardType.LevelUpPoints;
+        reward.Value = 2;
+
+        Assert.That(player.GetRewardValue(state.ActiveQuest!, reward), Is.EqualTo(expected));
+    }
+
+    /// <summary>
     /// The points are paid with the hand-in, and a second hand-in pays nothing.
     /// </summary>
     [Test]
