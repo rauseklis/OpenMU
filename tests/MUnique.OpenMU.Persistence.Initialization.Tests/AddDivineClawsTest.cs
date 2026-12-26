@@ -1,4 +1,4 @@
-// <copyright file="AddDivineClawsTest.cs" company="MUnique">
+﻿// <copyright file="AddDivineClawsTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -39,7 +39,7 @@ internal class AddDivineClawsTest
         Assert.That(claw.Skill?.Number, Is.EqualTo(270));
         Assert.That(GetBaseValue(claw, Stats.MinimumPhysBaseDmgByWeapon), Is.EqualTo(130f));
         Assert.That(GetBaseValue(claw, Stats.MaximumPhysBaseDmgByWeapon), Is.EqualTo(138f));
-        Assert.That(GetBaseValue(claw, Stats.AttackSpeedByWeapon), Is.EqualTo(50f));
+        Assert.That(GetBaseValue(claw, Stats.AttackSpeedByWeapon), Is.EqualTo(40f));
         Assert.That(GetBaseValue(claw, Stats.IsGloveWeaponEquipped), Is.EqualTo(1f));
 
         // No level requirement, like the other Divine Archangel weapons.
@@ -112,7 +112,40 @@ internal class AddDivineClawsTest
         var persistedRedBox = persisted.Items.Single(i => i.Group == BoxGroup && i.Number == RedBoxNumber);
         var persistedGroup = persistedRedBox.DropItems.Single(g => g.ItemType == SpecialItemType.RandomItem);
         Assert.That(persistedGroup.PossibleItems, Does.Contain(persistedClaw));
-        Assert.That(GetBaseValue(persistedClaw, Stats.AttackSpeedByWeapon), Is.EqualTo(50f));
+        Assert.That(GetBaseValue(persistedClaw, Stats.AttackSpeedByWeapon), Is.EqualTo(40f));
+    }
+
+    /// <summary>
+    /// Tests that the speed update lowers a database which still has attack speed 50, and only once.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task SpeedInstallerLowersSpeedOnceAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        var dataInitialization = new VersionSeasonSix.DataInitialization(contextProvider, new NullLoggerFactory());
+        await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
+
+        using (var context = contextProvider.CreateNewContext())
+        {
+            var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+            var claw = gameConfiguration.Items.Single(i => i.Group == SwordGroup && i.Number == ClawNumber);
+            claw.BasePowerUpAttributes.Single(p => p.TargetAttribute?.Id == Stats.AttackSpeedByWeapon.Id).BaseValue = 50;
+            foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.DivineClawsSpeed).ToList())
+            {
+                await context.DeleteAsync(update).ConfigureAwait(false);
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        Assert.That(await DivineClawsSpeedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false), Is.True);
+        Assert.That(await DivineClawsSpeedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false), Is.False);
+
+        using var reloaded = contextProvider.CreateNewContext();
+        var persisted = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var persistedClaw = persisted.Items.Single(i => i.Group == SwordGroup && i.Number == ClawNumber);
+        Assert.That(GetBaseValue(persistedClaw, Stats.AttackSpeedByWeapon), Is.EqualTo(40f));
     }
 
     private static async Task<GameConfiguration> CreateGameConfigurationAsync()

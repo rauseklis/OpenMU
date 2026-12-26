@@ -1011,6 +1011,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Divine Claws of the Archangel (0, 56), dropping from the Red Ribbon Box.");
         }
 
+        if (await DivineClawsSpeedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Divine Claws of the Archangel now have attack speed 40.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
