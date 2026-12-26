@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.GameLogic;
 
+using MUnique.OpenMU.GameLogic.BattleSet;
+
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Persistence;
@@ -23,7 +25,7 @@ public static class PlayerItemExtensions
     {
         item.ThrowNotInitializedProperty(item.Definition is null, nameof(item.Definition));
 
-        if (item.IsRentalExpired())
+        if (item.IsRentalExpired() || !BattleSets.CanBeWornBy(item, player.SelectedCharacter!))
         {
             return false;
         }

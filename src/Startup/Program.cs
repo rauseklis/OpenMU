@@ -981,6 +981,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added chapters 1 and 2 of the story chain to Roland the Quest Master.");
         }
 
+        if (await BattleSetsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Battle armor sets.");
+        }
+
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");

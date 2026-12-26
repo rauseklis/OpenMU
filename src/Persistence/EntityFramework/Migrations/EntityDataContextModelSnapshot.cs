@@ -2492,6 +2492,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("BoundCharacterId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("DefinitionId")
                         .HasColumnType("uuid");
 

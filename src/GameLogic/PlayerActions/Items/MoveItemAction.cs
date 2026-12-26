@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.GameLogic.BattleSet;
+
 using System.ComponentModel;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
@@ -85,6 +87,12 @@ public class MoveItemAction
         switch (movement)
         {
             case Movement.Normal:
+                if (toStorage == Storages.Inventory && toSlot <= LastEquippableItemSlotIndex)
+                {
+                    // A battle piece without owner belongs to the first character which wears it.
+                    BattleSets.Bind(item, player.SelectedCharacter!);
+                }
+
                 await this.MoveNormalAsync(player, fromStorage, fromSlot, toStorage, toSlot, fromItemStorage!, item, toItemStorage!).ConfigureAwait(false);
                 break;
             case Movement.PartiallyStack when toItemStorage?.GetItem(toSlot) is { } targetItem:
@@ -122,6 +130,18 @@ public class MoveItemAction
         if (definition is null)
         {
             return null;
+        }
+
+        // Battle pieces never leave their character, except into the own account vault. Everything else,
+        // like the chaos machine and the other crafting windows, is closed to them.
+        if (BattleSets.IsBattlePiece(definition) && toStorage is not (Storages.Inventory or Storages.Vault))
+        {
+            return toStorage switch
+            {
+                Storages.Trade => nameof(PlayerMessage.ItemCannotBeTraded),
+                Storages.PersonalStore => nameof(PlayerMessage.ItemCannotBeSoldInPersonalStore),
+                _ => nameof(PlayerMessage.ItemCannotBeStored),
+            };
         }
 
         return toStorage switch

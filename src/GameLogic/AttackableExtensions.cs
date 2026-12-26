@@ -344,6 +344,14 @@ public static class AttackableExtensions
             }
         }
 
+        if (isPvp && defender is Player defendingPlayer)
+        {
+            var isMagic = damageType is DamageType.Wizardry or DamageType.Curse;
+            var (remainingDamage, additionalManaToll) = defendingPlayer.BattleSetState.ApplyToHit(defender.Attributes, dmg, attributes, isMagic, manaToll, DateTime.UtcNow);
+            dmg = remainingDamage;
+            manaToll += additionalManaToll;
+        }
+
         return defender.GetHitInfo((uint)dmg, attributes, attacker, (uint)manaToll);
     }
 
