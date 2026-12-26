@@ -42823,6 +42823,11 @@ public readonly struct ImperialGuardianResult
         /// The reward is added character levels.
         /// </summary>
             Levels = 128,
+
+        /// <summary>
+        /// The reward is added Honour Points.
+        /// </summary>
+            HonorPoints = 200,
     }
 
     /// <summary>

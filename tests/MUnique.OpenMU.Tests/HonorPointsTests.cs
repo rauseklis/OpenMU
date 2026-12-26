@@ -1,4 +1,4 @@
-// <copyright file="HonorPointsTests.cs" company="MUnique">
+﻿// <copyright file="HonorPointsTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -20,6 +20,17 @@ public class HonorPointsTests
 {
     private const short Group = QuestScaling.StoryChainGroup;
     private const short Number = 1;
+
+    /// <summary>
+    /// The quest window gets the points as a reward of their own.
+    /// </summary>
+    [Test]
+    public void HonourRewardIsSentToTheClient()
+    {
+        var sent = MUnique.OpenMU.GameServer.RemoteView.Quest.EnumExtensions.Convert(QuestRewardType.HonorPoints);
+
+        Assert.That((int)sent, Is.EqualTo(200));
+    }
 
     /// <summary>
     /// The points are paid with the hand-in, and a second hand-in pays nothing.

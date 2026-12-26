@@ -15944,6 +15944,11 @@
           <Description>The reward is added character levels.</Description>
           <Value>128</Value>
         </EnumValue>
+        <EnumValue>
+          <Name>HonorPoints</Name>
+          <Description>The reward is added Honour Points.</Description>
+          <Value>200</Value>
+        </EnumValue>
       </Values>
     </Enum>
     <Enum>
