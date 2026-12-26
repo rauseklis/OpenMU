@@ -115,6 +115,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new IllusionTempleInitializer(this.Context, this.GameConfiguration).Initialize();
 
         // After all items exist.
+        new BlessedArchangelWeapons(this.Context, this.GameConfiguration).Initialize();
         new ItemRules(this.Context, this.GameConfiguration).Initialize();
         new BonusProgression(this.Context, this.GameConfiguration).Initialize();
         new BloodCastleRewardBalance(this.Context, this.GameConfiguration).Initialize();

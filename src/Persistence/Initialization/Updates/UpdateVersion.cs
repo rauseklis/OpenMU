@@ -1052,4 +1052,9 @@ public enum UpdateVersion
     /// The version of the <see cref="DivineClawsSpeedUpdatePlugIn"/>.
     /// </summary>
     DivineClawsSpeed = 221,
+
+    /// <summary>
+    /// The version of the <see cref="AddBlessedArchangelWeaponsUpdatePlugIn"/>.
+    /// </summary>
+    AddBlessedArchangelWeapons = 222,
 }
