@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.BattleSet;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.MuHelper;
@@ -872,6 +873,10 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         if (attacker is Player attackerPlayer)
         {
             await attackerPlayer.AfterHitTargetAsync().ConfigureAwait(false);
+            if (this.IsAlive)
+            {
+                await BuffStripping.TryStripAsync(attackerPlayer, this).ConfigureAwait(false);
+            }
 
             if (this.IsAlive && Rand.NextRandomBool(attackerPlayer.Attributes![Stats.MaceMasteryStunChance]))
             {
@@ -1699,6 +1704,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
     }
 
+    /// <summary>
+    /// Gets the state of the defensive battle set options.
+    /// </summary>
+    internal BattleSetCombatState BattleSetState { get; } = new();
+
     private async ValueTask HitAsync(HitInfo hitInfo, IAttacker attacker, Skill? skill, bool? isFinalStreakHit = null)
     {
         this._summon.RegisterHit(attacker);
@@ -2197,6 +2207,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         var duration = this.Attributes?[Stats.ItemDurationIncrease] ?? 1;
         var divisor = this.GameContext.Configuration.DamagePerOneItemDurability * (duration == 0 ? 1 : duration);
         var decrement = hitInfo.HealthDamage / divisor * PetDurabilityPolicy.ProtectionMultiplier(protection);
+        if (BattleSets.IsBattlePiece(targetItem.Definition))
+        {
+            decrement *= BattleSets.WearFactor;
+        }
+
         if (targetItem.DecreaseDurability(decrement))
         {
             await this.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(targetItem, false)).ConfigureAwait(false);

@@ -8,6 +8,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Attributes;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.BattleSet;
 using MUnique.OpenMU.Persistence;
 
 /// <summary>
@@ -148,7 +149,8 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
         result = result.Concat(this.GetOptionCombinationBonus(activeItems, gameConfiguration));
 
         return result.SelectMany(p => PowerUpWrapper.CreateByPowerUpDefinition(p, attributeHolder))
-            .Concat(PlusThirteenBonus.GetPowerUps(activeItems, attributeHolder));
+            .Concat(PlusThirteenBonus.GetPowerUps(activeItems, attributeHolder))
+            .Concat(BattleSets.GetPowerUps(activeItems, attributeHolder));
     }
 
     private IEnumerable<PowerUpDefinition> GetOptionCombinationBonus(IEnumerable<Item> activeItems, GameConfiguration gameConfiguration)

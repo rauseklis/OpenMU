@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
+using MUnique.OpenMU.GameLogic.BattleSet;
+
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
@@ -175,7 +177,8 @@ internal class ItemRulesDataTest
 
         await new AddItemRuleFlagsPlugIn().ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
 
-        foreach (var item in gameConfiguration.Items)
+        // The Battle sets came later, with their rules already set.
+        foreach (var item in gameConfiguration.Items.Where(item => !BattleSets.IsBattlePiece(item)))
         {
             var expectedItem = GetItem(expected, item.Group, item.Number);
             Assert.That(Flags(item), Is.EqualTo(Flags(expectedItem)), $"Item ({item.Group},{item.Number})");

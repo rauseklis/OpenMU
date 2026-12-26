@@ -35,6 +35,12 @@ public partial class Item
     public DateTimeOffset? RentalExpiresAt { get; set; }
 
     /// <summary>
+    /// Gets or sets the identifier of the character which this item is bound to. Null means not bound.
+    /// Only that character can wear the item.
+    /// </summary>
+    public Guid? BoundCharacterId { get; set; }
+
+    /// <summary>
     /// Gets or sets the level of the item.
     /// </summary>
     public byte Level { get; set; }
@@ -84,6 +90,7 @@ public partial class Item
         this.SocketCount = otherItem.SocketCount;
         this.PetExperience = otherItem.PetExperience;
         this.RentalExpiresAt = otherItem.RentalExpiresAt;
+        this.BoundCharacterId = otherItem.BoundCharacterId;
         if (otherItem.ItemOptions != null && otherItem.ItemOptions.Any())
         {
             this.ItemOptions.Clear();

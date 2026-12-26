@@ -976,6 +976,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the hunting spots.");
         }
 
+        if (await BattleSetsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Battle armor sets.");
+        }
+
         if (await ElfSoldierQuestsRemovedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed all quests from the Shadow Phantom Soldier.");
