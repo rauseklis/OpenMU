@@ -1006,6 +1006,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");
         }
 
+        if (await AddDivineClawsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Divine Claws of the Archangel (0, 56), dropping from the Red Ribbon Box.");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;

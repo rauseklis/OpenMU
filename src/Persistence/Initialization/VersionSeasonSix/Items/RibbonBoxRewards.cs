@@ -28,7 +28,7 @@ public sealed class RibbonBoxRewards : InitializerBase
     /// <inheritdoc />
     public override void Initialize()
     {
-        var red = this.ConfigureBox(32, 0.10, 10_000_000, [(0, 19), (2, 13), (4, 18), (5, 10), (5, 36)]);
+        var red = this.ConfigureBox(32, 0.10, 10_000_000, [(0, 19), (0, 56), (2, 13), (4, 18), (5, 10), (5, 36)]);
         red.SkillChance = 1;
         red.LuckChance = RedLuckChance;
         this.ConfigureBox(33, 0.20, 5_000_000, [(12, 30), (12, 31), (12, 136), (12, 141)]);

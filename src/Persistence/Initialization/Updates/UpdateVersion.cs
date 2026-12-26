@@ -1042,4 +1042,9 @@ public enum UpdateVersion
     /// The version of the <see cref="HuntingSpotsUpdatePlugIn"/>.
     /// </summary>
     HuntingSpots = 219,
+
+    /// <summary>
+    /// The version of the <see cref="AddDivineClawsUpdatePlugIn"/>.
+    /// </summary>
+    AddDivineClaws = 220,
 }
