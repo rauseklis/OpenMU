@@ -1,4 +1,4 @@
-// <copyright file="StoryChainUpdatePlugIn.cs" company="MUnique">
+﻿// <copyright file="StoryChainUpdatePlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -39,6 +39,15 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
     private const double QuestItemDropChance = 0.05;
 
+    // Items of the chain's own: the class change quests' items would otherwise drop far more often than meant.
+    private static readonly (short Number, string Name)[] StoryItems =
+    [
+        (200, "Roland's Scroll"),
+        (201, "Roland's Blade"),
+        (202, "Roland's Tear"),
+        (203, "Roland's Shard"),
+    ];
+
     /// <inheritdoc />
     public override string Name => PlugInName;
 
@@ -71,6 +80,8 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
             return;
         }
 
+        AddItems(context, gameConfiguration);
+
         foreach (var data in LoadQuests())
         {
             var quest = context.CreateNew<QuestDefinition>();
@@ -97,6 +108,37 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     {
         AddQuests(context, gameConfiguration);
         return ValueTask.CompletedTask;
+    }
+
+    private static void AddItems(IContext context, GameConfiguration gameConfiguration)
+    {
+        foreach (var (number, name) in StoryItems)
+        {
+            if (gameConfiguration.Items.Any(def => def.Group == QuestItemGroup && def.Number == number))
+            {
+                continue;
+            }
+
+            var item = context.CreateNew<ItemDefinition>();
+            item.SetGuid(QuestItemGroup, number);
+            item.Group = QuestItemGroup;
+            item.Number = number;
+            item.Name = name;
+            item.Width = 1;
+            item.Height = 1;
+            item.Durability = 1;
+            item.IsQuestItem = true;
+            item.StorageLimitPerCharacter = 1;
+
+            // Bound and not tradable, so that one character can't collect them for another.
+            item.IsBoundToCharacter = true;
+            item.IsTradable = false;
+            item.IsStorable = false;
+            item.IsPersonalStoreSellable = false;
+            item.IsSellableToNpc = false;
+            item.DropsFromMonsters = false;
+            gameConfiguration.Items.Add(item);
+        }
     }
 
     private static void AddGoals(IContext context, GameConfiguration gameConfiguration, QuestDefinition quest, QuestData data)

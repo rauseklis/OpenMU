@@ -23,7 +23,7 @@ MONSTERS = {
 }
 
 # The quest items which the gather quests ask for, all of item group 14.
-QUEST_ITEMS = [(23, "Scroll of Emperor"), (24, "Broken Sword"), (25, "Tear of Elf"), (26, "Soul Shard of Wizard")]
+QUEST_ITEMS = [(200, "Roland's Scroll"), (201, "Roland's Blade"), (202, "Roland's Tear"), (203, "Roland's Shard")]
 
 MILESTONES = [25, 50]
 BOSSES = [10, 20, 30, 40, 45]

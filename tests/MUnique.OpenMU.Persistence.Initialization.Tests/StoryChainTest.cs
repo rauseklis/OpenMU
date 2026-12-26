@@ -1,4 +1,4 @@
-// <copyright file="StoryChainTest.cs" company="MUnique">
+﻿// <copyright file="StoryChainTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
@@ -37,6 +38,8 @@ internal class StoryChainTest
         await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
         await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
     }
+
+    private static bool IsStoryItem(ItemDefinition item) => item.Group == 14 && item.Number is >= 200 and <= 203;
 
     private static int CountChainQuests(GameConfiguration configuration)
         => configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Count(q => q.Group == StoryChainGroup);
@@ -80,6 +83,12 @@ internal class StoryChainTest
                 await context.DeleteAsync(quest).ConfigureAwait(false);
             }
 
+            foreach (var item in configuration.Items.Where(IsStoryItem).ToList())
+            {
+                configuration.Items.Remove(item);
+                await context.DeleteAsync(item).ConfigureAwait(false);
+            }
+
             foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.StoryChain).ToList())
             {
                 await context.DeleteAsync(update).ConfigureAwait(false);
@@ -94,6 +103,7 @@ internal class StoryChainTest
         using var reloaded = provider.CreateNewContext();
         var reloadedConfiguration = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
         Assert.That(CountChainQuests(reloadedConfiguration), Is.EqualTo(100));
+        Assert.That(reloadedConfiguration.Items.Count(IsStoryItem), Is.EqualTo(4), "the items are created with the quests");
     }
 
     /// <summary>
@@ -141,6 +151,32 @@ internal class StoryChainTest
                     Is.True,
                     quest.Name.ToString());
             }
+        }
+    }
+
+    /// <summary>
+    /// The gather quests ask for items of their own, so that they can't be used for a class change or passed on.
+    /// </summary>
+    [Test]
+    public void GatherQuestsUseTheirOwnItems()
+    {
+        var roland = this._configuration.Monsters.Single(m => m.Number == RolandNumber);
+        var asked = this.Quests.SelectMany(q => q.RequiredItems).Select(r => r.Item!).Distinct().ToList();
+
+        Assert.That(this._configuration.Items.Count(IsStoryItem), Is.EqualTo(4), "created once, although applied twice");
+        Assert.That(asked, Is.EquivalentTo(this._configuration.Items.Where(IsStoryItem)));
+        Assert.That(
+            this._configuration.Monsters.SelectMany(m => m.Quests).Except(roland.Quests.Where(q => q.Group == StoryChainGroup))
+                .SelectMany(q => q.RequiredItems).Select(r => r.Item!).Where(IsStoryItem),
+            Is.Empty,
+            "no other quest asks for them");
+        foreach (var item in asked)
+        {
+            var name = item.Name.ToString();
+            Assert.That(name, Does.StartWith("Roland's "));
+            Assert.That(item.IsQuestItem && item.IsBoundToCharacter, Is.True, name);
+            Assert.That(item.IsTradable || item.IsStorable || item.IsPersonalStoreSellable || item.IsSellableToNpc, Is.False, name);
+            Assert.That(item.DropsFromMonsters, Is.False, name);
         }
     }
 

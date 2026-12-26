@@ -62,7 +62,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 23,
+      "Number": 200,
       "Count": 3,
       "DropMonster": 22
     },
@@ -72,7 +72,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Scroll of Emperor"
+    "Title": "Roland's Scroll"
   },
   {
     "Position": 5,
@@ -214,7 +214,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 24,
+      "Number": 201,
       "Count": 3,
       "DropMonster": 19
     },
@@ -224,7 +224,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Broken Sword"
+    "Title": "Roland's Blade"
   },
   {
     "Position": 13,
@@ -290,7 +290,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 25,
+      "Number": 202,
       "Count": 3,
       "DropMonster": 20
     },
@@ -300,7 +300,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Tear of Elf"
+    "Title": "Roland's Tear"
   },
   {
     "Position": 17,
@@ -404,7 +404,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 26,
+      "Number": 203,
       "Count": 3,
       "DropMonster": 17
     },
@@ -414,7 +414,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Soul Shard of Wizard"
+    "Title": "Roland's Shard"
   },
   {
     "Position": 23,
@@ -594,7 +594,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 23,
+      "Number": 200,
       "Count": 3,
       "DropMonster": 13
     },
@@ -604,7 +604,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Scroll of Emperor II"
+    "Title": "Roland's Scroll II"
   },
   {
     "Position": 33,
@@ -670,7 +670,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 24,
+      "Number": 201,
       "Count": 3,
       "DropMonster": 16
     },
@@ -680,7 +680,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Broken Sword II"
+    "Title": "Roland's Blade II"
   },
   {
     "Position": 37,
@@ -784,7 +784,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 25,
+      "Number": 202,
       "Count": 3,
       "DropMonster": 8
     },
@@ -794,7 +794,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Tear of Elf II"
+    "Title": "Roland's Tear II"
   },
   {
     "Position": 43,
@@ -860,7 +860,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 26,
+      "Number": 203,
       "Count": 3,
       "DropMonster": 10
     },
@@ -870,7 +870,7 @@
     "StatPoints": 2,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Soul Shard of Wizard II"
+    "Title": "Roland's Shard II"
   },
   {
     "Position": 47,
@@ -1012,7 +1012,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 23,
+      "Number": 200,
       "Count": 4,
       "DropMonster": 45
     },
@@ -1022,7 +1022,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Scroll of Emperor III"
+    "Title": "Roland's Scroll III"
   },
   {
     "Position": 55,
@@ -1164,7 +1164,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 24,
+      "Number": 201,
       "Count": 4,
       "DropMonster": 51
     },
@@ -1174,7 +1174,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Broken Sword III"
+    "Title": "Roland's Blade III"
   },
   {
     "Position": 63,
@@ -1240,7 +1240,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 25,
+      "Number": 202,
       "Count": 4,
       "DropMonster": 52
     },
@@ -1250,7 +1250,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Tear of Elf III"
+    "Title": "Roland's Tear III"
   },
   {
     "Position": 67,
@@ -1354,7 +1354,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 26,
+      "Number": 203,
       "Count": 4,
       "DropMonster": 48
     },
@@ -1364,7 +1364,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Soul Shard of Wizard III"
+    "Title": "Roland's Shard III"
   },
   {
     "Position": 73,
@@ -1544,7 +1544,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 23,
+      "Number": 200,
       "Count": 4,
       "DropMonster": 34
     },
@@ -1554,7 +1554,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Scroll of Emperor IV"
+    "Title": "Roland's Scroll IV"
   },
   {
     "Position": 83,
@@ -1620,7 +1620,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 24,
+      "Number": 201,
       "Count": 4,
       "DropMonster": 41
     },
@@ -1630,7 +1630,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Broken Sword IV"
+    "Title": "Roland's Blade IV"
   },
   {
     "Position": 87,
@@ -1734,7 +1734,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 25,
+      "Number": 202,
       "Count": 4,
       "DropMonster": 40
     },
@@ -1744,7 +1744,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Tear of Elf IV"
+    "Title": "Roland's Tear IV"
   },
   {
     "Position": 93,
@@ -1810,7 +1810,7 @@
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 26,
+      "Number": 203,
       "Count": 4,
       "DropMonster": 40
     },
@@ -1820,7 +1820,7 @@
     "StatPoints": 2,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Soul Shard of Wizard IV"
+    "Title": "Roland's Shard IV"
   },
   {
     "Position": 97,
