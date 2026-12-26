@@ -21,6 +21,8 @@ internal class StoryChainTest
 
     private const short StoryChainGroup = 102;
 
+    private const short StoryEventGroup = 103;
+
     private GameConfiguration _configuration = null!;
 
     /// <summary>
@@ -39,13 +41,16 @@ internal class StoryChainTest
         await update.ApplyUpdateAsync(provider.CreateNewContext(), this._configuration).ConfigureAwait(false);
     }
 
-    private static bool IsStoryItem(ItemDefinition item) => item.Group == 14 && item.Number is >= 200 and <= 203;
+    private static bool IsStoryItem(ItemDefinition item) => item.Group == 14 && item.Number is >= 200 and <= 359;
 
     private static int CountChainQuests(GameConfiguration configuration)
         => configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Count(q => q.Group == StoryChainGroup);
 
     private List<QuestDefinition> Quests => this._configuration.Monsters.Single(m => m.Number == RolandNumber)
         .Quests.Where(q => q.Group == StoryChainGroup).OrderBy(q => q.Number).ToList();
+
+    private List<QuestDefinition> EventQuests => this._configuration.Monsters.Single(m => m.Number == RolandNumber)
+        .Quests.Where(q => q.Group == StoryEventGroup).OrderBy(q => q.Number).ToList();
 
     /// <summary>
     /// A new database has the chain right away: it records all updates as installed without running them.
@@ -103,7 +108,7 @@ internal class StoryChainTest
         using var reloaded = provider.CreateNewContext();
         var reloadedConfiguration = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
         Assert.That(CountChainQuests(reloadedConfiguration), Is.EqualTo(100));
-        Assert.That(reloadedConfiguration.Items.Count(IsStoryItem), Is.EqualTo(4), "the items are created with the quests");
+        Assert.That(reloadedConfiguration.Items.Count(IsStoryItem), Is.EqualTo(160), "the items are created with the quests");
     }
 
     /// <summary>
@@ -128,7 +133,7 @@ internal class StoryChainTest
     public void EveryGoalCanBeMet()
     {
         var spawned = this._configuration.Maps.SelectMany(m => m.MonsterSpawns).Select(s => s.MonsterDefinition!.Number).ToHashSet();
-        foreach (var quest in this.Quests)
+        foreach (var quest in this.Quests.Concat(this.EventQuests))
         {
             Assert.That(quest.RequiredMonsterKills.Count + quest.RequiredItems.Count + quest.RequiredEvents.Count, Is.EqualTo(1), quest.Name.ToString());
             foreach (var kill in quest.RequiredMonsterKills)
@@ -163,8 +168,9 @@ internal class StoryChainTest
         var roland = this._configuration.Monsters.Single(m => m.Number == RolandNumber);
         var asked = this.Quests.SelectMany(q => q.RequiredItems).Select(r => r.Item!).Distinct().ToList();
 
-        Assert.That(this._configuration.Items.Count(IsStoryItem), Is.EqualTo(4), "created once, although applied twice");
-        Assert.That(asked, Is.EquivalentTo(this._configuration.Items.Where(IsStoryItem)));
+        Assert.That(this._configuration.Items.Count(IsStoryItem), Is.EqualTo(160), "created once, although applied twice");
+        Assert.That(asked, Has.Count.EqualTo(16), "one for every gather quest of the two chapters");
+        Assert.That(asked, Is.SubsetOf(this._configuration.Items.Where(IsStoryItem)));
         Assert.That(
             this._configuration.Monsters.SelectMany(m => m.Quests).Except(roland.Quests.Where(q => q.Group == StoryChainGroup))
                 .SelectMany(q => q.RequiredItems).Select(r => r.Item!).Where(IsStoryItem),
@@ -173,9 +179,11 @@ internal class StoryChainTest
         foreach (var item in asked)
         {
             var name = item.Name.ToString();
-            Assert.That(name, Does.StartWith("Roland's "));
+            Assert.That(name, Is.Not.Empty);
             Assert.That(item.IsQuestItem && item.IsBoundToCharacter, Is.True, name);
             Assert.That(item.IsTradable || item.IsStorable || item.IsPersonalStoreSellable || item.IsSellableToNpc, Is.False, name);
+            var mostAsked = this.Quests.SelectMany(q => q.RequiredItems).Where(r => r.Item == item).Max(r => r.MinimumNumber);
+            Assert.That((int)item.Durability, Is.GreaterThanOrEqualTo(mostAsked), name);
             Assert.That(item.DropsFromMonsters, Is.False, name);
         }
     }
@@ -188,11 +196,26 @@ internal class StoryChainTest
     {
         foreach (var chapter in this.Quests.Chunk(50))
         {
-            Assert.That(chapter.Count(q => q.RequiredEvents.Any()), Is.EqualTo(8));
+            Assert.That(chapter.Count(q => q.RequiredEvents.Any()), Is.Zero, "events never block the chain");
             Assert.That(chapter.Count(q => q.RequiredItems.Any()), Is.EqualTo(8));
             Assert.That(chapter.Count(q => q.SharesKillsWithParty), Is.EqualTo(7));
-            Assert.That(chapter.Count(q => q.RequiredMonsterKills.Any() && !q.SharesKillsWithParty), Is.EqualTo(27));
+            Assert.That(chapter.Count(q => q.RequiredMonsterKills.Any() && !q.SharesKillsWithParty), Is.EqualTo(35));
         }
+    }
+
+    /// <summary>
+    /// Both chapters have eight event quests, done one after the other but apart from the chain.
+    /// </summary>
+    [Test]
+    public void EventQuestsHaveALineOfTheirOwn()
+    {
+        var events = this.EventQuests;
+
+        Assert.That(events.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 16).Select(n => (3 * n) - 2)));
+        Assert.That(events.All(q => q.RequiredEvents.Count == 1 && q.MinimumResets == 0 && !q.Repeatable), Is.True);
+        Assert.That(events[0].RequiresPreviousQuest, Is.False);
+        Assert.That(events.Skip(1).All(q => q.RequiresPreviousQuest), Is.True);
+        Assert.That(events.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.HonorPoints && r.Value > 0)), Is.True);
     }
 
     /// <summary>
@@ -221,14 +244,21 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// Every quest pays two stat points, zen and experience; every tenth also a jewel, once per account.
+    /// Stat points go to the hard quests; every quest pays zen and experience, every tenth also a jewel, once per account.
     /// </summary>
     [Test]
-    public void StatPointsAreTwoPerQuest()
+    public void StatPointsGoToTheHardQuests()
     {
         var quests = this.Quests;
+        static int Points(QuestDefinition quest) => quest.Rewards.Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value);
 
-        Assert.That(quests.SelectMany(q => q.Rewards).Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value), Is.EqualTo(200));
+        foreach (var chapter in quests.Chunk(50))
+        {
+            Assert.That(chapter.Select(Points).Where(p => p > 0), Is.EqualTo(new[] { 10, 10, 50, 10, 10, 10, 100 }));
+        }
+
+        Assert.That(this.EventQuests.Take(8).Select(Points), Is.EqualTo(new[] { 0, 10, 0, 10, 0, 10, 0, 20 }));
+        Assert.That(quests.Concat(this.EventQuests).Sum(Points), Is.EqualTo(500), "at most 500 at one reset");
         Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Money)), Is.True);
         Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Experience)), Is.True);
         var items = quests.SelectMany(q => q.Rewards).Where(r => r.RewardType == QuestRewardType.Item).ToList();

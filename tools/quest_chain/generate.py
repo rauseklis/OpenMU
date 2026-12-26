@@ -13,6 +13,7 @@ TEXTS = Path(__file__).resolve().parent / "chain.texts.json"
 
 QUESTS_PER_CHAPTER = 50
 CHAIN_GROUP = 102
+EVENT_GROUP = 103
 LINE_WIDTH = 34  # of the quest window
 CHAIN_LENGTH = 1000  # The kill counts rise over the whole chain, also while only a part of it exists.
 FIRST_KILLS = 50
@@ -61,24 +62,37 @@ OFFERS = {
     ],
 }
 
-# The quest items which the gather quests ask for, all of item group 14.
-QUEST_ITEMS = [(200, "Roland's Scroll"), (201, "Roland's Blade"), (202, "Roland's Tear"), (203, "Roland's Shard")]
+# The quest items of the gather quests, all of item group 14: eight a chapter, in the order of the gather places.
+# Each is a part of one monster and drops from it. The client's tools/quest_models/install.py writes the file.
+ITEMS_FILE = OUTPUT.with_name("items.json")
+ITEMS = json.loads(ITEMS_FILE.read_text(encoding="utf-8"))
+ITEM_NAMES = {item["Number"]: item["Name"] for item in ITEMS}
 
+# Stat points go to the hard quests only: 200 in the chain and 50 in the events of a chapter, 250 in all.
+BOSS_STAT_POINTS = 10
+MILESTONE_STAT_POINTS = [50, 100]
+EVENT_STAT_POINTS = [0, 10, 0, 10, 0, 10, 0, 20]
 MILESTONES = [25, 50]
 BOSSES = [10, 20, 30, 40, 45]
 EVENTS = [6, 14, 18, 28, 34, 38, 44, 48]
-GATHERS = [4, 12, 16, 22, 32, 36, 42, 46]
+# The first one follows the Ice Monster, whose shards it asks for.
+GATHERS = [6, 12, 16, 22, 32, 36, 42, 46]
+
+# How many pieces a gather quest asks for: a few in the first ones, then from ten up to a full stack.
+FIRST_GATHERS = (3, 4, 5)
+LOWEST_GATHER = 10
+HIGHEST_GATHER = 50  # the durability of the quest items, which is the size of their stack
 
 CHAPTERS = [
     {
-        "resets": 0, "honor": 250, "money": 100_000, "experience": 100_000, "gather": 3,
+        "resets": 0, "honor": 250, "money": 100_000, "experience": 100_000,
         "hunting": [24, 22, 23, 21, 19, 20, 25, 17, 11, 15, 5, 13, 16, 9, 8, 10, 18],
         "bosses": [(25, 10), (25, 20), (18, 10), (18, 20), (18, 30)],
         "milestones": [(25, 100), (18, 200)],
         "event_counts": [1, 1, 1, 1, 2, 2, 3, 3],
     },
     {
-        "resets": 0, "honor": 750, "money": 150_000, "experience": 500_000, "gather": 4,
+        "resets": 0, "honor": 750, "money": 150_000, "experience": 500_000,
         "hunting": [45, 46, 47, 51, 52, 48, 36, 39, 34, 41, 37, 40, 35],
         "bosses": [(48, 10), (49, 2), (35, 10), (35, 20), (38, 3)],
         "milestones": [(49, 5), (38, 10)],
@@ -90,6 +104,16 @@ CHAPTERS = [
 def hunting_kills(position):
     kills = FIRST_KILLS + (LAST_KILLS - FIRST_KILLS) * (position - 1) / (CHAIN_LENGTH - 1)
     return int(kills / 5 + 0.5) * 5
+
+
+def gather_count(index):
+    """The pieces asked for by the gather quest with this index in the chain, counted from 0."""
+    if index < len(FIRST_GATHERS):
+        return FIRST_GATHERS[index]
+
+    last = CHAIN_LENGTH // QUESTS_PER_CHAPTER * len(GATHERS) - 1
+    rise = (HIGHEST_GATHER - LOWEST_GATHER) * (index - len(FIRST_GATHERS)) / (last - len(FIRST_GATHERS))
+    return int(LOWEST_GATHER + rise + 0.5)
 
 
 def map_of(monster):
@@ -120,49 +144,73 @@ def roman(number):
     return result
 
 
+def plural(name):
+    return name if name.endswith("s") else f"{name}s"
+
+
+def quest_of(group, position, chapter, honor):
+    """A quest of the chain or of the event line, without its goal."""
+    return {
+        "Group": group,
+        "Position": position,
+        "MinimumResets": chapter["resets"],
+        "Kills": [],
+        "Events": [],
+        "Item": None,
+        "SharesKills": False,
+        "Money": chapter["money"],
+        "Experience": chapter["experience"],
+        "StatPoints": 0,
+        "Honor": honor,
+        "Jewel": None,
+    }
+
+
 def build():
+    """The quests of the chain, followed by the ones of the event line."""
     quests = []
+    event_quests = []
     titles = {}
     for chapter_index, chapter in enumerate(CHAPTERS):
         honor = split_honor(chapter["honor"])
         hunts = events = gathers = bosses = milestones = 0
+        hunt_places = QUESTS_PER_CHAPTER - len(MILESTONES) - len(BOSSES) - len(GATHERS)
         last_hunted = chapter["hunting"][0]
         for place in range(1, QUESTS_PER_CHAPTER + 1):
             position = chapter_index * QUESTS_PER_CHAPTER + place
-            quest = {
-                "Position": position,
-                "MinimumResets": chapter["resets"],
-                "Kills": [],
-                "Events": [],
-                "Item": None,
-                "SharesKills": False,
-                "Money": chapter["money"],
-                "Experience": chapter["experience"],
-                "StatPoints": 2,
-                "Honor": honor[place - 1],
-                "Jewel": None,
-            }
+            quest = quest_of(CHAIN_GROUP, position, chapter, honor[place - 1])
+            if place in EVENTS:
+                # The event quest of this place is in a line of its own, so that it never blocks the chain.
+                event = ["BloodCastle", "DevilSquare"][events % 2]
+                extra = quest_of(EVENT_GROUP, len(event_quests) + 1, chapter, honor[place - 1])
+                extra["Events"] = [{"Type": event, "Level": 1, "Count": chapter["event_counts"][events]}]
+                extra["StatPoints"] = EVENT_STAT_POINTS[events]
+                events += 1
+                name = EVENT_NAMES[event]
+                titles[name] = titles.get(name, 0) + 1
+                extra["Title"] = name if titles[name] == 1 else f"{name} {roman(titles[name])}"
+                event_quests.append(extra)
+
             if place in MILESTONES or place in BOSSES:
                 if place in MILESTONES:
                     monster, count = chapter["milestones"][milestones]
+                    quest["StatPoints"] = MILESTONE_STAT_POINTS[milestones]
                     milestones += 1
                 else:
                     monster, count = chapter["bosses"][bosses]
+                    quest["StatPoints"] = BOSS_STAT_POINTS
                     bosses += 1
                 quest["Kills"] = [{"Monster": monster, "Count": count}]
                 quest["SharesKills"] = True
                 title = MONSTERS[monster]
-            elif place in EVENTS:
-                event = ["BloodCastle", "DevilSquare"][events % 2]
-                quest["Events"] = [{"Type": event, "Level": 1, "Count": chapter["event_counts"][events]}]
-                events += 1
-                title = "Blood Castle" if event == "BloodCastle" else "Devil Square"
             elif place in GATHERS:
-                number, title = QUEST_ITEMS[gathers % len(QUEST_ITEMS)]
+                index = chapter_index * len(GATHERS) + gathers
+                item = ITEMS[index]
                 gathers += 1
-                quest["Item"] = {"Number": number, "Count": chapter["gather"], "DropMonster": last_hunted}
+                quest["Item"] = {"Number": item["Number"], "Count": gather_count(index), "DropMonster": item["Monster"]}
+                title = item["Name"]
             else:
-                last_hunted = chapter["hunting"][hunts * len(chapter["hunting"]) // 27]
+                last_hunted = chapter["hunting"][hunts * len(chapter["hunting"]) // hunt_places]
                 hunts += 1
                 quest["Kills"] = [{"Monster": last_hunted, "Count": hunting_kills(position)}]
                 title = MONSTERS[last_hunted]
@@ -175,7 +223,7 @@ def build():
 
             quests.append(quest)
 
-    return quests
+    return quests + event_quests
 
 
 def texts(quests):
@@ -184,14 +232,16 @@ def texts(quests):
     used = {kind: 0 for kind in OFFERS}
     for quest in quests:
         position = quest["Position"]
+        line = "chain" if quest["Group"] == CHAIN_GROUP else "event"
         place = (position - 1) % QUESTS_PER_CHAPTER + 1
         values = {}
         if quest["Item"]:
             kind, item = "gather", quest["Item"]
             monster = item["DropMonster"]
-            name = dict(QUEST_ITEMS)[item["Number"]]
-            task = f"Collect {item['Count']} {name} from the {MONSTERS[monster]} in {map_of(monster)}."
-            summary = f"Return to Roland with {name}."
+            name = ITEM_NAMES[item["Number"]]
+            many = plural(name)
+            task = f"Collect {item['Count']} {many} from the {MONSTERS[monster]} in {map_of(monster)}."
+            summary = f"Return to Roland with the {many}."
         elif quest["Events"]:
             kind, event = "event", quest["Events"][0]
             values["event"] = EVENT_NAMES[event["Type"]]
@@ -211,8 +261,8 @@ def texts(quests):
         offer = OFFERS[kind][used[kind] % len(OFFERS[kind])].format(**values)
         used[kind] += 1
         result.append({
-            "Id": f"chain-{position:04}",
-            "Group": CHAIN_GROUP,
+            "Id": f"{line}-{position:04}",
+            "Group": quest["Group"],
             "Number": 3 * position - 2,
             "Title": quest["Title"],
             "Offer": wrap(offer),

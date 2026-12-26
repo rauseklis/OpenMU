@@ -30,6 +30,18 @@ public static class QuestScaling
     public const short StoryChainGroup = 102;
 
     /// <summary>
+    /// The quest group of the event quests of the story, a line of its own beside the chain.
+    /// </summary>
+    public const short StoryEventGroup = 103;
+
+    /// <summary>
+    /// Determines whether the group belongs to the story of the quest master.
+    /// </summary>
+    /// <param name="group">The quest group.</param>
+    /// <returns><c>true</c> for the chain and the event quests.</returns>
+    public static bool IsStory(short group) => group is StoryChainGroup or StoryEventGroup;
+
+    /// <summary>
     /// The reset from which on the sets don't change anymore.
     /// </summary>
     private const int MaximumScaledResets = 50;
@@ -98,7 +110,7 @@ public static class QuestScaling
         }
 
         var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
-        if (quest.Group == StoryChainGroup)
+        if (IsStory(quest.Group))
         {
             return Math.Clamp(remaining, 0, reward.Value);
         }

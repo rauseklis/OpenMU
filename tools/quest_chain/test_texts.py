@@ -14,9 +14,22 @@ class TextsTest(unittest.TestCase):
         cls.texts = generate.texts(cls.quests)
 
     def test_every_quest_has_an_entry(self):
-        self.assertEqual([t["Number"] for t in self.texts], list(range(1, 299, 3)))
-        self.assertTrue(all(t["Group"] == 102 for t in self.texts))
-        self.assertEqual(len({t["Title"] for t in self.texts}), 100)
+        chain = [t for t in self.texts if t["Group"] == 102]
+        events = [t for t in self.texts if t["Group"] == 103]
+        self.assertEqual(len(self.texts), 116)
+        self.assertEqual([t["Number"] for t in chain], list(range(1, 299, 3)))
+        self.assertEqual([t["Number"] for t in events], list(range(1, 47, 3)))
+        self.assertEqual(len({t["Title"] for t in self.texts}), 116)
+
+    def test_gather_counts_climb(self):
+        counts = [q["Item"]["Count"] for q in self.quests if q["Item"]]
+        self.assertEqual(counts[:4], [3, 4, 5, 10])
+        self.assertEqual(counts, sorted(counts))
+        self.assertEqual(generate.gather_count(159), 50, "the last one of the chain fills a stack")
+
+    def test_events_are_only_in_their_own_line(self):
+        for quest in self.quests:
+            self.assertEqual(bool(quest["Events"]), quest["Group"] == 103, quest["Title"])
 
     def test_texts_fit_the_window(self):
         for text in self.texts:
@@ -31,7 +44,7 @@ class TextsTest(unittest.TestCase):
         for quest, text in zip(self.quests, self.texts):
             task = text["Task"].replace(";", " ")
             if quest["Item"]:
-                item = dict(generate.QUEST_ITEMS)[quest["Item"]["Number"]]
+                item = generate.ITEM_NAMES[quest["Item"]["Number"]]
                 monster = quest["Item"]["DropMonster"]
                 expected = [str(quest["Item"]["Count"]), item, generate.MONSTERS[monster], generate.map_of(monster)]
             elif quest["Kills"]:

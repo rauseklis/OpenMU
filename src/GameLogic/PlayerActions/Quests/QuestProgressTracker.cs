@@ -70,6 +70,10 @@ public static class QuestProgressTracker
                     }
 
                     await onProgress(player, quest, requirement, count).ConfigureAwait(false);
+                    if (count == player.GetRequiredKills(quest, requirement))
+                    {
+                        await player.AnnounceIfReadyAsync(quest).ConfigureAwait(false);
+                    }
                 }
             }
 
@@ -114,6 +118,11 @@ public static class QuestProgressTracker
                         var name = quest.Name.GetTranslation(player.Culture);
                         await player.ShowBlueMessageAsync($"{name}: {requirement.EventType} {count}/{requirement.MinimumNumber}").ConfigureAwait(false);
                     }
+
+                    if (count == requirement.MinimumNumber)
+                    {
+                        await player.AnnounceIfReadyAsync(quest).ConfigureAwait(false);
+                    }
                 }
             }
 
@@ -125,7 +134,7 @@ public static class QuestProgressTracker
     private static bool IsEventLevelMet(QuestDefinition quest, QuestEventRequirement requirement, byte eventLevel)
         => requirement.EventLevel == 0
            || requirement.EventLevel == eventLevel
-           || (quest.Group == QuestScaling.StoryChainGroup && eventLevel > requirement.EventLevel);
+           || (QuestScaling.IsStory(quest.Group) && eventLevel > requirement.EventLevel);
 
     private static List<CharacterQuestState> GetCountingQuests(Player player, IReadOnlyList<Player> group)
     {

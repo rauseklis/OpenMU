@@ -229,7 +229,7 @@ public static class QuestStructExtensions
     {
         condition.Type = ConditionType.Item;
         condition.RequiredCount = (uint)itemRequirement.MinimumNumber;
-        condition.CurrentCount = (uint)(player.Inventory?.Items.Count(item => Equals(item.Definition, itemRequirement.Item)) ?? 0);
+        condition.CurrentCount = (uint)player.CountPieces(itemRequirement.Item);
         condition.RequirementId = itemRequirement.Item!.GetItemType();
         var temporaryItem = new TemporaryItem { Definition = itemRequirement.Item };
         temporaryItem.Durability = temporaryItem.GetMaximumDurabilityOfOnePiece();
@@ -240,7 +240,7 @@ public static class QuestStructExtensions
     {
         condition.SetType(ConditionTypeExtended.Item);
         condition.RequiredCount = (uint)itemRequirement.MinimumNumber;
-        condition.CurrentCount = (uint)(player.Inventory?.Items.Count(item => Equals(item.Definition, itemRequirement.Item)) ?? 0);
+        condition.CurrentCount = (uint)player.CountPieces(itemRequirement.Item);
         condition.RequirementId = itemRequirement.Item!.GetItemType();
         var temporaryItem = new TemporaryItem { Definition = itemRequirement.Item };
         temporaryItem.Durability = temporaryItem.GetMaximumDurabilityOfOnePiece();

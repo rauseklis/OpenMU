@@ -5,11 +5,14 @@
 namespace MUnique.OpenMU.Tests;
 
 using Moq;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
@@ -81,6 +84,71 @@ public class HonorPointsTests
 
         Assert.That(questState.ActiveQuest, Is.Not.Null);
         Assert.That(player.SelectedCharacter!.HonorPoints, Is.Zero);
+    }
+
+    /// <summary>
+    /// The game learns the new total with the hand-in, so that the quest window can show it.
+    /// </summary>
+    [Test]
+    public async ValueTask HandInSendsTheTotalToTheClientAsync()
+    {
+        var (player, _) = await CreateScenarioAsync(0).ConfigureAwait(false);
+
+        await new QuestCompletionAction().CompleteQuestAsync(player, Group, Number).ConfigureAwait(false);
+
+        Mock.Get(player.ViewPlugIns.GetPlugIn<IHonorPointsPlugIn>()!).Verify(v => v.ShowHonorPointsAsync(5), Times.Once);
+    }
+
+    /// <summary>
+    /// The golden message appears with the last kill, and only then.
+    /// </summary>
+    [Test]
+    public async ValueTask LastKillAnnouncesTheQuestOnceAsync()
+    {
+        var (player, state) = await CreateScenarioAsync(0).ConfigureAwait(false);
+        var quest = state.ActiveQuest!;
+        quest.Name = "Worms";
+        var monster = player.PersistenceContext.CreateNew<MonsterDefinition>();
+        var kills = player.PersistenceContext.CreateNew<QuestMonsterKillRequirement>();
+        kills.Monster = monster;
+        kills.MinimumNumber = 2;
+        quest.RequiredMonsterKills.Add(kills);
+        var messages = Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!);
+        ValueTask KillAsync() => QuestProgressTracker.AddMonsterKillAsync(player, monster, (_, _, _, _) => ValueTask.CompletedTask);
+
+        await KillAsync().ConfigureAwait(false);
+        messages.Verify(v => v.ShowMessageAsync(It.IsAny<string>(), MessageType.GoldenCenter), Times.Never);
+        await KillAsync().ConfigureAwait(false);
+        await KillAsync().ConfigureAwait(false);
+
+        messages.Verify(v => v.ShowMessageAsync("Quest complete: Worms. Return to Roland.", MessageType.GoldenCenter), Times.Once);
+    }
+
+    /// <summary>
+    /// Picking up the last item of a gathering quest announces it as well.
+    /// </summary>
+    [Test]
+    public async ValueTask LastItemAnnouncesTheQuestAsync()
+    {
+        var (player, state) = await CreateScenarioAsync(0).ConfigureAwait(false);
+        var quest = state.ActiveQuest!;
+        quest.Name = "Scrolls";
+        var definition = player.PersistenceContext.CreateNew<ItemDefinition>();
+        definition.Width = 1;
+        definition.Height = 1;
+        var required = player.PersistenceContext.CreateNew<QuestItemRequirement>();
+        required.Item = definition;
+        required.MinimumNumber = 1;
+        quest.RequiredItems.Add(required);
+        var item = player.PersistenceContext.CreateNew<Item>();
+        item.Definition = definition;
+        await player.Inventory!.AddItemAsync(item).ConfigureAwait(false);
+
+        await player.AnnounceReadyQuestsAsync(item).ConfigureAwait(false);
+
+        Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!).Verify(
+            v => v.ShowMessageAsync("Quest complete: Scrolls. Return to Roland.", MessageType.GoldenCenter),
+            Times.Once);
     }
 
     private static async ValueTask<(Player Player, CharacterQuestState State)> CreateScenarioAsync(int startMoney)

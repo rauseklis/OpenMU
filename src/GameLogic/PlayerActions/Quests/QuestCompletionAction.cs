@@ -38,8 +38,9 @@ public class QuestCompletionAction
         {
             var requiredLevel = requiredItem.DropItemGroup?.ItemLevel;
             var itemCount = player.Inventory?.Items
-                .Count(i => Equals(i.Definition, requiredItem.Item)
-                            && (requiredLevel is null || requiredLevel == i.Level));
+                .Where(i => Equals(i.Definition, requiredItem.Item)
+                            && (requiredLevel is null || requiredLevel == i.Level))
+                .Sum(i => i.Pieces());
 
             if (requiredItem.MinimumNumber <= itemCount)
             {
@@ -97,12 +98,23 @@ public class QuestCompletionAction
             var items = player.Inventory!.Items
                 .Where(item => Equals(item.Definition, requiredItem.Item)
                                && (requiredLevel is null || requiredLevel == item.Level))
-                .Take(requiredItem.MinimumNumber)
                 .ToList();
 
-            foreach (var item in items)
+            var remaining = requiredItem.MinimumNumber;
+            foreach (var item in items.TakeWhile(_ => remaining > 0))
             {
-                await player.DestroyInventoryItemAsync(item).ConfigureAwait(false);
+                var pieces = item.Pieces();
+                if (pieces > remaining)
+                {
+                    item.Durability -= remaining;
+                    await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(item, false)).ConfigureAwait(false);
+                }
+                else
+                {
+                    await player.DestroyInventoryItemAsync(item).ConfigureAwait(false);
+                }
+
+                remaining -= pieces;
             }
         }
 
@@ -231,6 +243,8 @@ public class QuestCompletionAction
             case QuestRewardType.HonorPoints:
                 player.SelectedCharacter!.HonorPoints += reward.Value;
                 await player.ShowBlueMessageAsync($"Honour Points: +{reward.Value} (total {player.SelectedCharacter.HonorPoints})").ConfigureAwait(false);
+                var honorPoints = player.SelectedCharacter.HonorPoints;
+                await player.InvokeViewPlugInAsync<IHonorPointsPlugIn>(p => p.ShowHonorPointsAsync(honorPoints)).ConfigureAwait(false);
                 break;
             case QuestRewardType.Levels:
                 await AddLevelsAsync(player, reward.Value).ConfigureAwait(false);

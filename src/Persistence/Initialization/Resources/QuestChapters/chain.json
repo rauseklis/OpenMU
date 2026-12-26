@@ -1,5 +1,6 @@
 [
   {
+    "Group": 102,
     "Position": 1,
     "MinimumResets": 0,
     "Kills": [
@@ -13,12 +14,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Worm"
   },
   {
+    "Group": 102,
     "Position": 2,
     "MinimumResets": 0,
     "Kills": [
@@ -32,17 +34,18 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Worm II"
   },
   {
+    "Group": 102,
     "Position": 3,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 22,
+        "Monster": 24,
         "Count": 55
       }
     ],
@@ -51,30 +54,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Worm III"
+  },
+  {
+    "Group": 102,
+    "Position": 4,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 22,
+        "Count": 60
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Ice Monster"
   },
   {
-    "Position": 4,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [],
-    "Item": {
-      "Number": 200,
-      "Count": 3,
-      "DropMonster": 22
-    },
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Roland's Scroll"
-  },
-  {
+    "Group": 102,
     "Position": 5,
     "MinimumResets": 0,
     "Kills": [
@@ -88,32 +94,32 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Ice Monster II"
   },
   {
+    "Group": 102,
     "Position": 6,
     "MinimumResets": 0,
     "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 1
-      }
-    ],
-    "Item": null,
+    "Events": [],
+    "Item": {
+      "Number": 200,
+      "Count": 3,
+      "DropMonster": 22
+    },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Blood Castle"
+    "Title": "Ice Shard"
   },
   {
+    "Group": 102,
     "Position": 7,
     "MinimumResets": 0,
     "Kills": [
@@ -127,17 +133,18 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Hommerd"
   },
   {
+    "Group": 102,
     "Position": 8,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 21,
+        "Monster": 23,
         "Count": 70
       }
     ],
@@ -146,12 +153,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Assassin"
+    "Title": "Hommerd II"
   },
   {
+    "Group": 102,
     "Position": 9,
     "MinimumResets": 0,
     "Kills": [
@@ -165,12 +173,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Assassin II"
+    "Title": "Assassin"
   },
   {
+    "Group": 102,
     "Position": 10,
     "MinimumResets": 0,
     "Kills": [
@@ -184,17 +193,18 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 8,
     "Jewel": "Bless",
     "Title": "Ice Queen"
   },
   {
+    "Group": 102,
     "Position": 11,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 19,
+        "Monster": 21,
         "Count": 80
       }
     ],
@@ -203,35 +213,37 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Yeti"
+    "Title": "Assassin II"
   },
   {
+    "Group": 102,
     "Position": 12,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
       "Number": 201,
-      "Count": 3,
-      "DropMonster": 19
+      "Count": 4,
+      "DropMonster": 21
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Blade"
+    "Title": "Assassin's Dagger"
   },
   {
+    "Group": 102,
     "Position": 13,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 20,
+        "Monster": 19,
         "Count": 85
       }
     ],
@@ -240,32 +252,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Elite Yeti"
+    "Title": "Yeti"
   },
   {
+    "Group": 102,
     "Position": 14,
     "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
+    "Kills": [
       {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 1
+        "Monster": 19,
+        "Count": 90
       }
     ],
+    "Events": [],
     "Item": null,
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Devil Square"
+    "Title": "Yeti II"
   },
   {
+    "Group": 102,
     "Position": 15,
     "MinimumResets": 0,
     "Kills": [
@@ -279,35 +292,37 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Elite Yeti II"
+    "Title": "Elite Yeti"
   },
   {
+    "Group": 102,
     "Position": 16,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
       "Number": 202,
-      "Count": 3,
+      "Count": 5,
       "DropMonster": 20
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Tear"
+    "Title": "Yeti Claw"
   },
   {
+    "Group": 102,
     "Position": 17,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 25,
+        "Monster": 20,
         "Count": 95
       }
     ],
@@ -316,32 +331,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Elite Yeti II"
+  },
+  {
+    "Group": 102,
+    "Position": 18,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 25,
+        "Count": 100
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Ice Queen II"
   },
   {
-    "Position": 18,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 1
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Blood Castle II"
-  },
-  {
+    "Group": 102,
     "Position": 19,
     "MinimumResets": 0,
     "Kills": [
@@ -355,12 +371,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Ice Queen III"
   },
   {
+    "Group": 102,
     "Position": 20,
     "MinimumResets": 0,
     "Kills": [
@@ -374,12 +391,13 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 8,
     "Jewel": "Soul",
     "Title": "Ice Queen IV"
   },
   {
+    "Group": 102,
     "Position": 21,
     "MinimumResets": 0,
     "Kills": [
@@ -393,35 +411,37 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Cyclops"
   },
   {
+    "Group": 102,
     "Position": 22,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
       "Number": 203,
-      "Count": 3,
+      "Count": 10,
       "DropMonster": 17
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Shard"
+    "Title": "Cyclops Eye"
   },
   {
+    "Group": 102,
     "Position": 23,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 11,
+        "Monster": 17,
         "Count": 115
       }
     ],
@@ -430,12 +450,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Ghost"
+    "Title": "Cyclops II"
   },
   {
+    "Group": 102,
     "Position": 24,
     "MinimumResets": 0,
     "Kills": [
@@ -449,12 +470,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Ghost II"
+    "Title": "Ghost"
   },
   {
+    "Group": 102,
     "Position": 25,
     "MinimumResets": 0,
     "Kills": [
@@ -468,13 +490,34 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 50,
     "Honor": 19,
     "Jewel": null,
     "Title": "Ice Queen V"
   },
   {
+    "Group": 102,
     "Position": 26,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 11,
+        "Count": 125
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Ghost II"
+  },
+  {
+    "Group": 102,
+    "Position": 27,
     "MinimumResets": 0,
     "Kills": [
       {
@@ -487,18 +530,19 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Skeleton Archer"
   },
   {
-    "Position": 27,
+    "Group": 102,
+    "Position": 28,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 5,
-        "Count": 125
+        "Monster": 15,
+        "Count": 130
       }
     ],
     "Events": [],
@@ -506,32 +550,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Hell Hound"
+    "Title": "Skeleton Archer II"
   },
   {
-    "Position": 28,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 1
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Devil Square II"
-  },
-  {
+    "Group": 102,
     "Position": 29,
     "MinimumResets": 0,
     "Kills": [
@@ -545,12 +570,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Hell Hound II"
+    "Title": "Hell Hound"
   },
   {
+    "Group": 102,
     "Position": 30,
     "MinimumResets": 0,
     "Kills": [
@@ -564,17 +590,18 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 8,
     "Jewel": "Bless",
     "Title": "Gorgon"
   },
   {
+    "Group": 102,
     "Position": 31,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 13,
+        "Monster": 5,
         "Count": 140
       }
     ],
@@ -583,30 +610,32 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Hell Spider"
+    "Title": "Hell Hound II"
   },
   {
+    "Group": 102,
     "Position": 32,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 200,
-      "Count": 3,
-      "DropMonster": 13
+      "Number": 204,
+      "Count": 10,
+      "DropMonster": 5
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Scroll II"
+    "Title": "Hound Fang"
   },
   {
+    "Group": 102,
     "Position": 33,
     "MinimumResets": 0,
     "Kills": [
@@ -620,32 +649,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Hell Spider"
+  },
+  {
+    "Group": 102,
+    "Position": 34,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 13,
+        "Count": 145
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Hell Spider II"
   },
   {
-    "Position": 34,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 2
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Blood Castle III"
-  },
-  {
+    "Group": 102,
     "Position": 35,
     "MinimumResets": 0,
     "Kills": [
@@ -659,35 +689,37 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Elite Skeleton"
   },
   {
+    "Group": 102,
     "Position": 36,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 201,
-      "Count": 3,
+      "Number": 205,
+      "Count": 11,
       "DropMonster": 16
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Blade II"
+    "Title": "Skeleton Bone"
   },
   {
+    "Group": 102,
     "Position": 37,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 9,
+        "Monster": 16,
         "Count": 155
       }
     ],
@@ -696,32 +728,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Elite Skeleton II"
+  },
+  {
+    "Group": 102,
+    "Position": 38,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 9,
+        "Count": 160
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Thunder Lich"
   },
   {
-    "Position": 38,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 2
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Devil Square III"
-  },
-  {
+    "Group": 102,
     "Position": 39,
     "MinimumResets": 0,
     "Kills": [
@@ -735,12 +768,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Thunder Lich II"
   },
   {
+    "Group": 102,
     "Position": 40,
     "MinimumResets": 0,
     "Kills": [
@@ -754,12 +788,13 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 8,
     "Jewel": "Soul",
     "Title": "Gorgon II"
   },
   {
+    "Group": 102,
     "Position": 41,
     "MinimumResets": 0,
     "Kills": [
@@ -773,31 +808,53 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Poison Bull"
   },
   {
+    "Group": 102,
     "Position": 42,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 202,
-      "Count": 3,
+      "Number": 206,
+      "Count": 11,
       "DropMonster": 8
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Tear II"
+    "Title": "Bull Horn"
   },
   {
+    "Group": 102,
     "Position": 43,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 8,
+        "Count": 175
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Poison Bull II"
+  },
+  {
+    "Group": 102,
+    "Position": 44,
     "MinimumResets": 0,
     "Kills": [
       {
@@ -810,32 +867,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Dark Knight"
   },
   {
-    "Position": 44,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 3
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 100000,
-    "Experience": 100000,
-    "StatPoints": 2,
-    "Honor": 4,
-    "Jewel": null,
-    "Title": "Blood Castle IV"
-  },
-  {
+    "Group": 102,
     "Position": 45,
     "MinimumResets": 0,
     "Kills": [
@@ -849,30 +887,32 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 8,
     "Jewel": null,
     "Title": "Gorgon III"
   },
   {
+    "Group": 102,
     "Position": 46,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 203,
-      "Count": 3,
+      "Number": 207,
+      "Count": 11,
       "DropMonster": 10
     },
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Roland's Shard II"
+    "Title": "Dark Crest"
   },
   {
+    "Group": 102,
     "Position": 47,
     "MinimumResets": 0,
     "Kills": [
@@ -886,32 +926,33 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
     "Title": "Dark Knight II"
   },
   {
+    "Group": 102,
     "Position": 48,
     "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
+    "Kills": [
       {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 3
+        "Monster": 18,
+        "Count": 190
       }
     ],
+    "Events": [],
     "Item": null,
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Devil Square IV"
+    "Title": "Gorgon IV"
   },
   {
+    "Group": 102,
     "Position": 49,
     "MinimumResets": 0,
     "Kills": [
@@ -925,12 +966,13 @@
     "SharesKills": false,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 4,
     "Jewel": null,
-    "Title": "Gorgon IV"
+    "Title": "Gorgon V"
   },
   {
+    "Group": 102,
     "Position": 50,
     "MinimumResets": 0,
     "Kills": [
@@ -944,12 +986,13 @@
     "SharesKills": true,
     "Money": 100000,
     "Experience": 100000,
-    "StatPoints": 2,
+    "StatPoints": 100,
     "Honor": 19,
     "Jewel": "Bless",
-    "Title": "Gorgon V"
+    "Title": "Gorgon VI"
   },
   {
+    "Group": 102,
     "Position": 51,
     "MinimumResets": 0,
     "Kills": [
@@ -963,12 +1006,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Bahamut"
   },
   {
+    "Group": 102,
     "Position": 52,
     "MinimumResets": 0,
     "Kills": [
@@ -982,12 +1026,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Bahamut II"
   },
   {
+    "Group": 102,
     "Position": 53,
     "MinimumResets": 0,
     "Kills": [
@@ -1001,30 +1046,33 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Bahamut III"
   },
   {
+    "Group": 102,
     "Position": 54,
     "MinimumResets": 0,
-    "Kills": [],
+    "Kills": [
+      {
+        "Monster": 46,
+        "Count": 205
+      }
+    ],
     "Events": [],
-    "Item": {
-      "Number": 200,
-      "Count": 4,
-      "DropMonster": 45
-    },
+    "Item": null,
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Scroll III"
+    "Title": "Vepar"
   },
   {
+    "Group": 102,
     "Position": 55,
     "MinimumResets": 0,
     "Kills": [
@@ -1038,32 +1086,32 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Vepar"
+    "Title": "Vepar II"
   },
   {
+    "Group": 102,
     "Position": 56,
     "MinimumResets": 0,
     "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 2
-      }
-    ],
-    "Item": null,
+    "Events": [],
+    "Item": {
+      "Number": 208,
+      "Count": 11,
+      "DropMonster": 46
+    },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Blood Castle V"
+    "Title": "Vepar Pearl"
   },
   {
+    "Group": 102,
     "Position": 57,
     "MinimumResets": 0,
     "Kills": [
@@ -1077,12 +1125,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Vepar II"
+    "Title": "Vepar III"
   },
   {
+    "Group": 102,
     "Position": 58,
     "MinimumResets": 0,
     "Kills": [
@@ -1096,12 +1145,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Valkyrie"
   },
   {
+    "Group": 102,
     "Position": 59,
     "MinimumResets": 0,
     "Kills": [
@@ -1115,12 +1165,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Valkyrie II"
   },
   {
+    "Group": 102,
     "Position": 60,
     "MinimumResets": 0,
     "Kills": [
@@ -1134,17 +1185,18 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 24,
     "Jewel": "Bless",
     "Title": "Lizard King"
   },
   {
+    "Group": 102,
     "Position": 61,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 51,
+        "Monster": 47,
         "Count": 225
       }
     ],
@@ -1153,30 +1205,32 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Great Bahamut"
+    "Title": "Valkyrie III"
   },
   {
+    "Group": 102,
     "Position": 62,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 201,
-      "Count": 4,
-      "DropMonster": 51
+      "Number": 209,
+      "Count": 12,
+      "DropMonster": 47
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Blade III"
+    "Title": "Valkyrie Feather"
   },
   {
+    "Group": 102,
     "Position": 63,
     "MinimumResets": 0,
     "Kills": [
@@ -1190,32 +1244,33 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Great Bahamut"
+  },
+  {
+    "Group": 102,
+    "Position": 64,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 51,
+        "Count": 235
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Great Bahamut II"
   },
   {
-    "Position": 64,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 2
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 150000,
-    "Experience": 500000,
-    "StatPoints": 2,
-    "Honor": 12,
-    "Jewel": null,
-    "Title": "Devil Square V"
-  },
-  {
+    "Group": 102,
     "Position": 65,
     "MinimumResets": 0,
     "Kills": [
@@ -1229,30 +1284,32 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Silver Valkyrie"
   },
   {
+    "Group": 102,
     "Position": 66,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 202,
-      "Count": 4,
+      "Number": 210,
+      "Count": 12,
       "DropMonster": 52
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Tear III"
+    "Title": "Silver Scale Plate"
   },
   {
+    "Group": 102,
     "Position": 67,
     "MinimumResets": 0,
     "Kills": [
@@ -1266,32 +1323,33 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Silver Valkyrie II"
   },
   {
+    "Group": 102,
     "Position": 68,
     "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
+    "Kills": [
       {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 3
+        "Monster": 52,
+        "Count": 250
       }
     ],
+    "Events": [],
     "Item": null,
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Blood Castle VI"
+    "Title": "Silver Valkyrie III"
   },
   {
+    "Group": 102,
     "Position": 69,
     "MinimumResets": 0,
     "Kills": [
@@ -1305,12 +1363,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Lizard King II"
   },
   {
+    "Group": 102,
     "Position": 70,
     "MinimumResets": 0,
     "Kills": [
@@ -1324,12 +1383,13 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 23,
     "Jewel": "Soul",
     "Title": "Hydra"
   },
   {
+    "Group": 102,
     "Position": 71,
     "MinimumResets": 0,
     "Kills": [
@@ -1343,35 +1403,37 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Lizard King III"
   },
   {
+    "Group": 102,
     "Position": 72,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 203,
-      "Count": 4,
+      "Number": 211,
+      "Count": 12,
       "DropMonster": 48
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Shard III"
+    "Title": "Lizard Tail"
   },
   {
+    "Group": 102,
     "Position": 73,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 36,
+        "Monster": 48,
         "Count": 265
       }
     ],
@@ -1380,12 +1442,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Shadow"
+    "Title": "Lizard King IV"
   },
   {
+    "Group": 102,
     "Position": 74,
     "MinimumResets": 0,
     "Kills": [
@@ -1399,12 +1462,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Shadow II"
+    "Title": "Shadow"
   },
   {
+    "Group": 102,
     "Position": 75,
     "MinimumResets": 0,
     "Kills": [
@@ -1418,17 +1482,18 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 50,
     "Honor": 59,
     "Jewel": null,
     "Title": "Hydra II"
   },
   {
+    "Group": 102,
     "Position": 76,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 39,
+        "Monster": 36,
         "Count": 270
       }
     ],
@@ -1437,12 +1502,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Poison Shadow"
+    "Title": "Shadow II"
   },
   {
+    "Group": 102,
     "Position": 77,
     "MinimumResets": 0,
     "Kills": [
@@ -1456,37 +1522,38 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Poison Shadow"
+  },
+  {
+    "Group": 102,
+    "Position": 78,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 39,
+        "Count": 275
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Poison Shadow II"
   },
   {
-    "Position": 78,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 3
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 150000,
-    "Experience": 500000,
-    "StatPoints": 2,
-    "Honor": 12,
-    "Jewel": null,
-    "Title": "Devil Square VI"
-  },
-  {
+    "Group": 102,
     "Position": 79,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 34,
+        "Monster": 39,
         "Count": 280
       }
     ],
@@ -1495,12 +1562,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Cursed Wizard"
+    "Title": "Poison Shadow III"
   },
   {
+    "Group": 102,
     "Position": 80,
     "MinimumResets": 0,
     "Kills": [
@@ -1514,12 +1582,13 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 23,
     "Jewel": "Bless",
     "Title": "Death Gorgon"
   },
   {
+    "Group": 102,
     "Position": 81,
     "MinimumResets": 0,
     "Kills": [
@@ -1533,35 +1602,37 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Cursed Wizard II"
+    "Title": "Cursed Wizard"
   },
   {
+    "Group": 102,
     "Position": 82,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 200,
-      "Count": 4,
+      "Number": 212,
+      "Count": 12,
       "DropMonster": 34
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Scroll IV"
+    "Title": "Cursed Rune"
   },
   {
+    "Group": 102,
     "Position": 83,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 41,
+        "Monster": 34,
         "Count": 290
       }
     ],
@@ -1570,32 +1641,33 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Death Cow"
+    "Title": "Cursed Wizard II"
   },
   {
+    "Group": 102,
     "Position": 84,
     "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
+    "Kills": [
       {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 3
+        "Monster": 34,
+        "Count": 295
       }
     ],
+    "Events": [],
     "Item": null,
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Blood Castle VII"
+    "Title": "Cursed Wizard III"
   },
   {
+    "Group": 102,
     "Position": 85,
     "MinimumResets": 0,
     "Kills": [
@@ -1609,31 +1681,53 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Death Cow II"
+    "Title": "Death Cow"
   },
   {
+    "Group": 102,
     "Position": 86,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 201,
-      "Count": 4,
+      "Number": 213,
+      "Count": 13,
       "DropMonster": 41
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Blade IV"
+    "Title": "Cow Hide"
   },
   {
+    "Group": 102,
     "Position": 87,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 41,
+        "Count": 305
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Death Cow II"
+  },
+  {
+    "Group": 102,
+    "Position": 88,
     "MinimumResets": 0,
     "Kills": [
       {
@@ -1646,32 +1740,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Devil"
   },
   {
-    "Position": 88,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 3
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 150000,
-    "Experience": 500000,
-    "StatPoints": 2,
-    "Honor": 12,
-    "Jewel": null,
-    "Title": "Devil Square VII"
-  },
-  {
+    "Group": 102,
     "Position": 89,
     "MinimumResets": 0,
     "Kills": [
@@ -1685,12 +1760,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Devil II"
   },
   {
+    "Group": 102,
     "Position": 90,
     "MinimumResets": 0,
     "Kills": [
@@ -1704,17 +1780,18 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 23,
     "Jewel": "Soul",
     "Title": "Death Gorgon II"
   },
   {
+    "Group": 102,
     "Position": 91,
     "MinimumResets": 0,
     "Kills": [
       {
-        "Monster": 40,
+        "Monster": 37,
         "Count": 315
       }
     ],
@@ -1723,30 +1800,32 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Death Knight"
+    "Title": "Devil III"
   },
   {
+    "Group": 102,
     "Position": 92,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 202,
-      "Count": 4,
-      "DropMonster": 40
+      "Number": 214,
+      "Count": 13,
+      "DropMonster": 37
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Tear IV"
+    "Title": "Devil Horns"
   },
   {
+    "Group": 102,
     "Position": 93,
     "MinimumResets": 0,
     "Kills": [
@@ -1760,32 +1839,33 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Death Knight"
+  },
+  {
+    "Group": 102,
+    "Position": 94,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 40,
+        "Count": 325
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Death Knight II"
   },
   {
-    "Position": 94,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "BloodCastle",
-        "Level": 1,
-        "Count": 4
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 150000,
-    "Experience": 500000,
-    "StatPoints": 2,
-    "Honor": 12,
-    "Jewel": null,
-    "Title": "Blood Castle VIII"
-  },
-  {
+    "Group": 102,
     "Position": 95,
     "MinimumResets": 0,
     "Kills": [
@@ -1799,31 +1879,53 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 10,
     "Honor": 23,
     "Jewel": null,
     "Title": "Balrog"
   },
   {
+    "Group": 102,
     "Position": 96,
     "MinimumResets": 0,
     "Kills": [],
     "Events": [],
     "Item": {
-      "Number": 203,
-      "Count": 4,
+      "Number": 215,
+      "Count": 13,
       "DropMonster": 40
     },
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
-    "Title": "Roland's Shard IV"
+    "Title": "Death Knight Helm"
   },
   {
+    "Group": 102,
     "Position": 97,
+    "MinimumResets": 0,
+    "Kills": [
+      {
+        "Monster": 40,
+        "Count": 335
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Death Knight III"
+  },
+  {
+    "Group": 102,
+    "Position": 98,
     "MinimumResets": 0,
     "Kills": [
       {
@@ -1836,32 +1938,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Death Gorgon III"
   },
   {
-    "Position": 98,
-    "MinimumResets": 0,
-    "Kills": [],
-    "Events": [
-      {
-        "Type": "DevilSquare",
-        "Level": 1,
-        "Count": 4
-      }
-    ],
-    "Item": null,
-    "SharesKills": false,
-    "Money": 150000,
-    "Experience": 500000,
-    "StatPoints": 2,
-    "Honor": 12,
-    "Jewel": null,
-    "Title": "Devil Square VIII"
-  },
-  {
+    "Group": 102,
     "Position": 99,
     "MinimumResets": 0,
     "Kills": [
@@ -1875,12 +1958,13 @@
     "SharesKills": false,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 0,
     "Honor": 12,
     "Jewel": null,
     "Title": "Death Gorgon IV"
   },
   {
+    "Group": 102,
     "Position": 100,
     "MinimumResets": 0,
     "Kills": [
@@ -1894,9 +1978,345 @@
     "SharesKills": true,
     "Money": 150000,
     "Experience": 500000,
-    "StatPoints": 2,
+    "StatPoints": 100,
     "Honor": 59,
     "Jewel": "Bless",
     "Title": "Balrog II"
+  },
+  {
+    "Group": 103,
+    "Position": 1,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 1
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Blood Castle"
+  },
+  {
+    "Group": 103,
+    "Position": 2,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 1
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 10,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Devil Square"
+  },
+  {
+    "Group": 103,
+    "Position": 3,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 1
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Blood Castle II"
+  },
+  {
+    "Group": 103,
+    "Position": 4,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 1
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 10,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Devil Square II"
+  },
+  {
+    "Group": 103,
+    "Position": 5,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Blood Castle III"
+  },
+  {
+    "Group": 103,
+    "Position": 6,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 10,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Devil Square III"
+  },
+  {
+    "Group": 103,
+    "Position": 7,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 0,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Blood Castle IV"
+  },
+  {
+    "Group": 103,
+    "Position": 8,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 100000,
+    "Experience": 100000,
+    "StatPoints": 20,
+    "Honor": 4,
+    "Jewel": null,
+    "Title": "Devil Square IV"
+  },
+  {
+    "Group": 103,
+    "Position": 9,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Blood Castle V"
+  },
+  {
+    "Group": 103,
+    "Position": 10,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 10,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Devil Square V"
+  },
+  {
+    "Group": 103,
+    "Position": 11,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Blood Castle VI"
+  },
+  {
+    "Group": 103,
+    "Position": 12,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 10,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Devil Square VI"
+  },
+  {
+    "Group": 103,
+    "Position": 13,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Blood Castle VII"
+  },
+  {
+    "Group": 103,
+    "Position": 14,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 10,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Devil Square VII"
+  },
+  {
+    "Group": 103,
+    "Position": 15,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 0,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Blood Castle VIII"
+  },
+  {
+    "Group": 103,
+    "Position": 16,
+    "MinimumResets": 0,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": false,
+    "Money": 150000,
+    "Experience": 500000,
+    "StatPoints": 20,
+    "Honor": 12,
+    "Jewel": null,
+    "Title": "Devil Square VIII"
   }
 ]

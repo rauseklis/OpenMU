@@ -39,15 +39,6 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
     private const double QuestItemDropChance = 0.05;
 
-    // Items of the chain's own: the class change quests' items would otherwise drop far more often than meant.
-    private static readonly (short Number, string Name)[] StoryItems =
-    [
-        (200, "Roland's Scroll"),
-        (201, "Roland's Blade"),
-        (202, "Roland's Tear"),
-        (203, "Roland's Shard"),
-    ];
-
     /// <inheritdoc />
     public override string Name => PlugInName;
 
@@ -82,17 +73,17 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
         AddItems(context, gameConfiguration);
 
-        foreach (var data in LoadQuests())
+        foreach (var data in LoadResource<List<QuestData>>("chain.json"))
         {
             var quest = context.CreateNew<QuestDefinition>();
             quest.Name = data.Title;
-            quest.Group = StoryChainGroup;
+            quest.Group = data.Group;
             quest.Number = (short)((3 * data.Position) - 2);
             quest.StartingNumber = (short)(quest.Number - 1);
             quest.RefuseNumber = (short)(quest.Number + 1);
             quest.MinimumCharacterLevel = 1;
             quest.MinimumResets = data.MinimumResets;
-            quest.RequiresPreviousQuest = data.Position > 1;
+            quest.RequiresPreviousQuest = data.Position > 1; // within its own line
             quest.SharesKillsWithParty = data.SharesKills;
             quest.Repeatable = false;
             quest.QuestGiver = roland;
@@ -112,7 +103,9 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
     private static void AddItems(IContext context, GameConfiguration gameConfiguration)
     {
-        foreach (var (number, name) in StoryItems)
+        // Items of the chain's own: the class change quests' items would otherwise drop far more often than meant.
+        // All 160 are created, also the ones of chapters which have no quests yet.
+        foreach (var (number, name) in LoadResource<List<StoryItemData>>("items.json"))
         {
             if (gameConfiguration.Items.Any(def => def.Group == QuestItemGroup && def.Number == number))
             {
@@ -126,7 +119,9 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
             item.Name = name;
             item.Width = 1;
             item.Height = 1;
-            item.Durability = 1;
+
+            // More than one: the pieces lie in one stack, which the game shows as "1/3".
+            item.Durability = 50;
             item.IsQuestItem = true;
             item.StorageLimitPerCharacter = 1;
 
@@ -184,7 +179,11 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     {
         AddReward(context, quest, QuestRewardType.Money, data.Money);
         AddReward(context, quest, QuestRewardType.Experience, data.Experience);
-        AddReward(context, quest, QuestRewardType.LevelUpPoints, data.StatPoints);
+        if (data.StatPoints > 0)
+        {
+            AddReward(context, quest, QuestRewardType.LevelUpPoints, data.StatPoints);
+        }
+
         AddReward(context, quest, QuestRewardType.HonorPoints, data.Honor);
 
         if (data.Jewel is null)
@@ -212,13 +211,15 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
         return reward;
     }
 
-    private static List<QuestData> LoadQuests()
+    private static T LoadResource<T>(string fileName)
     {
         var assembly = typeof(StoryChainUpdatePlugIn).Assembly;
-        var name = assembly.GetManifestResourceNames().Single(n => n.EndsWith("QuestChapters.chain.json", StringComparison.Ordinal));
+        var name = assembly.GetManifestResourceNames().Single(n => n.EndsWith($"QuestChapters.{fileName}", StringComparison.Ordinal));
         using var stream = assembly.GetManifestResourceStream(name)!;
-        return JsonSerializer.Deserialize<List<QuestData>>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        return JsonSerializer.Deserialize<T>(stream, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
     }
+
+    private sealed record StoryItemData(short Number, string Name);
 
     private sealed record KillData(short Monster, int Count);
 
@@ -227,6 +228,7 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     private sealed record ItemData(short Number, int Count, short DropMonster);
 
     private sealed record QuestData(
+        short Group,
         int Position,
         string Title,
         int MinimumResets,

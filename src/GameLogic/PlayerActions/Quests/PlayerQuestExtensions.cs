@@ -19,6 +19,11 @@ public static class PlayerQuestExtensions
     public const int MaximumQuestListLength = 20;
 
     /// <summary>
+    /// The entries of the quest master's list which are kept for the event quests.
+    /// </summary>
+    public const int EventQuestListShare = 6;
+
+    /// <summary>
     /// The number of Roland the Quest Master, the npc which gives the quests of the quest engine.
     /// </summary>
     public const short QuestMasterNpcNumber = 385;
@@ -45,7 +50,7 @@ public static class PlayerQuestExtensions
     /// <returns><c>true</c>, if the quest is gone.</returns>
     public static bool IsRetired(this QuestDefinition quest)
         => quest.QuestGiver?.Number == QuestMasterNpcNumber
-           && quest.Group != QuestScaling.StoryChainGroup;
+           && !QuestScaling.IsStory(quest.Group);
 
     /// <summary>
     /// Determines whether the quest which has to be finished before this one has been finished.
@@ -143,14 +148,17 @@ public static class PlayerQuestExtensions
                 .Where(quest => !player.GetQuestState(quest.Group).IsDoneForGood(quest))
                 .OrderBy(quest => quest.Group)
                 .ThenBy(quest => quest.Number);
-            // The board can only select the first quest and a bonus in the second place, so the quest of the chain comes
-            // first and the bonus second, whichever of them is running.
+            // The board has a tab for the chain and one for the events, and can only select the first quest of each.
             var quests = running.Union(ahead).ToList();
-            var chain = quests.Where(quest => quest.Group != QuestScaling.BonusGroup).ToList();
-            return chain.Take(1)
-                .Concat(quests.Where(quest => quest.Group == QuestScaling.BonusGroup))
-                .Concat(chain.Skip(1))
-                .Take(MaximumQuestListLength)
+            var chain = quests.Where(quest => quest.Group != QuestScaling.StoryEventGroup)
+                .OrderBy(quest => quest.Group).ThenBy(quest => quest.Number).ToList();
+            var events = quests.Where(quest => quest.Group == QuestScaling.StoryEventGroup)
+                .OrderBy(quest => quest.Number).ToList();
+
+            // The client's list is short, so each line gets a share of it: the next one of each always fits.
+            var eventShare = Math.Min(events.Count, EventQuestListShare);
+            return chain.Take(MaximumQuestListLength - eventShare)
+                .Concat(events.Take(eventShare))
                 .ToList();
         }
 
@@ -210,7 +218,7 @@ public static class PlayerQuestExtensions
             .SelectMany(state => state.ActiveQuest is { } quest && !quest.IsRetired() ? quest.RequiredItems : Enumerable.Empty<QuestItemRequirement>())
             .Where(requirement => Equals(requirement.Item, definition) && (requirement.DropItemGroup?.ItemLevel is null || requirement.DropItemGroup.ItemLevel == item.Level))
             .Sum(requirement => requirement.MinimumNumber) ?? 0;
-        var carried = player.Inventory?.Items.Count(other => other.Definition == definition && (asked == 0 || other.Level == item.Level)) ?? 0;
+        var carried = player.Inventory?.Items.Where(other => other.Definition == definition && (asked == 0 || other.Level == item.Level)).Sum(other => other.Pieces()) ?? 0;
         return carried < Math.Max(definition.StorageLimitPerCharacter, asked);
     }
 

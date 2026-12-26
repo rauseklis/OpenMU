@@ -21,6 +21,8 @@ public static class QuestMarkerExtensions
 
     private static readonly ConditionalWeakTable<Player, string> LastSent = new();
 
+    private static readonly ConditionalWeakTable<Player, string> LastSentGoals = new();
+
     /// <summary>
     /// Calculates the markers of the player: a finished quest wins over an available one.
     /// </summary>
@@ -61,6 +63,39 @@ public static class QuestMarkerExtensions
     }
 
     /// <summary>
+    /// Tells the client how many pieces of which item the running quests ask for, when that changed.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="force">If set to <c>true</c>, the goals are sent even when they didn't change.</param>
+    /// <returns>The task.</returns>
+    public static async ValueTask UpdateQuestItemGoalsAsync(this Player player, bool force = false)
+    {
+        try
+        {
+            var goals = player.SelectedCharacter?.QuestStates?
+                            .SelectMany(state => state.ActiveQuest is { } quest && !quest.IsRetired() ? quest.RequiredItems : Enumerable.Empty<QuestItemRequirement>())
+                            .Where(requirement => requirement.Item is not null)
+                            .Select(requirement => new QuestItemGoal(requirement.Item!.Group, requirement.Item.Number, (byte)Math.Clamp(requirement.MinimumNumber, 0, byte.MaxValue)))
+                            .OrderBy(goal => goal.Group).ThenBy(goal => goal.Number)
+                            .ToList()
+                        ?? [];
+            var signature = string.Join(',', goals);
+            if (!force && (LastSentGoals.TryGetValue(player, out var last) ? last : string.Empty) == signature)
+            {
+                return;
+            }
+
+            LastSentGoals.AddOrUpdate(player, signature);
+            await player.InvokeViewPlugInAsync<IQuestItemGoalPlugIn>(p => p.ShowQuestItemGoalsAsync(goals)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            // Like the markers, this is only shown to the player and must never break a quest action.
+            player.Logger.LogDebug(ex, "Could not update the quest item goals.");
+        }
+    }
+
+    /// <summary>
     /// Sends the markers to the client, but only when they changed since the last time.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -68,6 +103,7 @@ public static class QuestMarkerExtensions
     /// <returns>The task.</returns>
     public static async ValueTask UpdateQuestMarkersAsync(this Player player, bool force = false)
     {
+        await player.UpdateQuestItemGoalsAsync(force).ConfigureAwait(false);
         try
         {
             var markers = player.GetQuestMarkers();
@@ -104,7 +140,8 @@ public static class QuestMarkerExtensions
         {
             var requiredLevel = requiredItem.DropItemGroup?.ItemLevel;
             var itemCount = player.Inventory?.Items
-                .Count(i => Equals(i.Definition, requiredItem.Item) && (requiredLevel is null || requiredLevel == i.Level));
+                .Where(i => Equals(i.Definition, requiredItem.Item) && (requiredLevel is null || requiredLevel == i.Level))
+                .Sum(i => i.Pieces());
             if (requiredItem.MinimumNumber > itemCount)
             {
                 return false;
