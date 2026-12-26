@@ -20,7 +20,7 @@ public sealed class AddDivineClawsUpdatePlugIn : UpdatePlugInBase
     public override string Name => "Add Divine Claws of the Archangel";
 
     /// <inheritdoc />
-    public override string Description => "Adds the Divine Claws of the Archangel (Rage Fighter glove weapon, attack speed 50) and rebuilds the Red Ribbon Box so it drops with the other Archangel weapons, splitting the chance evenly.";
+    public override string Description => "Adds the Divine Claws of the Archangel (Rage Fighter glove weapon) and rebuilds the Red Ribbon Box so it drops with the other Archangel weapons, splitting the chance evenly.";
 
     /// <inheritdoc />
     public override UpdateVersion Version => UpdateVersion.AddDivineClaws;

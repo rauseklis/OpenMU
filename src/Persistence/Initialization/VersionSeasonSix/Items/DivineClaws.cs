@@ -77,7 +77,7 @@ internal sealed class DivineClaws : Weapons
         maxDamagePowerUp.BonusPerLevelTable = damageTable;
         item.BasePowerUpAttributes.Add(maxDamagePowerUp);
 
-        item.BasePowerUpAttributes.Add(this.CreateItemBasePowerUpDefinition(Stats.AttackSpeedByWeapon, 50, AggregateType.AddRaw));
+        item.BasePowerUpAttributes.Add(this.CreateItemBasePowerUpDefinition(Stats.AttackSpeedByWeapon, 40, AggregateType.AddRaw));
 
         // No level requirement, like the other Divine Archangel weapons.
         this.CreateItemRequirementIfNeeded(item, Stats.TotalStrengthRequirementValue, 224);
