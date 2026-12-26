@@ -32,7 +32,7 @@ public class RibbonBoxRewardTests
         var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
         var expected = new Dictionary<short, (int Group, int Number)[]>
         {
-            [32] = [(0, 19), (2, 13), (4, 18), (5, 10), (5, 36)],
+            [32] = [(0, 19), (0, 56), (2, 13), (4, 18), (5, 10), (5, 36)],
             [33] = [(12, 30), (12, 31), (12, 136), (12, 141)],
             [34] = [(13, 8), (13, 9), (13, 12), (13, 13), (13, 21), (13, 22), (13, 23), (13, 25), (13, 26), (13, 27)],
         };
