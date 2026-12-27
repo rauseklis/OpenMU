@@ -50,13 +50,16 @@ internal class AddBlessedArchangelWeaponsTest
             Assert.That(blessed.DropsFromMonsters, Is.False, expected.Name);
             Assert.That(blessed.Durability, Is.EqualTo(source.Durability), expected.Name);
             Assert.That(blessed.Skill?.Number, Is.EqualTo(source.Skill?.Number), expected.Name);
+
+            // After the Archangel weapon rebalance the Blessed weapons sit one tier above their Divine counterparts,
+            // so their base damage is higher than the (nerfed) Divine source. The exact values are checked in RebalanceArchangelWeaponsTest.
             Assert.That(
                 GetBaseValue(blessed, Stats.MinimumPhysBaseDmgByWeapon),
-                Is.EqualTo(GetBaseValue(source, Stats.MinimumPhysBaseDmgByWeapon)),
+                Is.GreaterThan(GetBaseValue(source, Stats.MinimumPhysBaseDmgByWeapon)),
                 expected.Name);
             Assert.That(
                 GetBaseValue(blessed, Stats.MaximumPhysBaseDmgByWeapon),
-                Is.EqualTo(GetBaseValue(source, Stats.MaximumPhysBaseDmgByWeapon)),
+                Is.GreaterThan(GetBaseValue(source, Stats.MaximumPhysBaseDmgByWeapon)),
                 expected.Name);
             Assert.That(blessed.QualifiedCharacters, Is.Not.Empty, expected.Name);
         }

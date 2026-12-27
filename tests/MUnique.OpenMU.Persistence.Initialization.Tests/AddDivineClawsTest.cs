@@ -37,8 +37,9 @@ internal class AddDivineClawsTest
         Assert.That(claw.Durability, Is.EqualTo(100));
         Assert.That(claw.DropsFromMonsters, Is.False);
         Assert.That(claw.Skill?.Number, Is.EqualTo(270));
-        Assert.That(GetBaseValue(claw, Stats.MinimumPhysBaseDmgByWeapon), Is.EqualTo(130f));
-        Assert.That(GetBaseValue(claw, Stats.MaximumPhysBaseDmgByWeapon), Is.EqualTo(138f));
+        // Base damage after the Archangel weapon rebalance (RebalanceArchangelWeaponsTest covers all values).
+        Assert.That(GetBaseValue(claw, Stats.MinimumPhysBaseDmgByWeapon), Is.EqualTo(111f));
+        Assert.That(GetBaseValue(claw, Stats.MaximumPhysBaseDmgByWeapon), Is.EqualTo(117f));
         Assert.That(GetBaseValue(claw, Stats.AttackSpeedByWeapon), Is.EqualTo(40f));
         Assert.That(GetBaseValue(claw, Stats.IsGloveWeaponEquipped), Is.EqualTo(1f));
 

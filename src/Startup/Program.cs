@@ -1096,6 +1096,16 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Removed the test monster spawns (Dark Skeleton, Reaper, Mage and the fallen angels) from Devias.");
         }
+
+        if (await RebalanceArchangelWeaponsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Rebalanced the Divine and Blessed Archangel weapons.");
+        }
+
+        if (await BarShopExpansionInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Expanded the Lorencia bar shops (Thompson with the preview shields, Lumen with the Blessed weapons).");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

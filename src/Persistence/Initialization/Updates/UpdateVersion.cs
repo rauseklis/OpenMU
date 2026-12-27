@@ -1062,4 +1062,14 @@ public enum UpdateVersion
     /// The version of the <see cref="AddPreviewShieldsUpdatePlugIn"/>.
     /// </summary>
     AddPreviewShields = 223,
+
+    /// <summary>
+    /// The version of the <see cref="RebalanceArchangelWeaponsUpdatePlugIn"/>.
+    /// </summary>
+    RebalanceArchangelWeapons = 224,
+
+    /// <summary>
+    /// The version of the <see cref="BarShopExpansionUpdatePlugIn"/>.
+    /// </summary>
+    BarShopExpansion = 225,
 }
