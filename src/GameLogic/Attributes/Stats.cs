@@ -1225,6 +1225,26 @@ public class Stats
     public static AttributeDefinition PlusThirteenStrikeChance { get; } = new(new Guid("5C0B1D2E-7A4F-4E36-9B58-13D0A13C0DE1"), "+13 Weapon Strike Chance", "The chance of the +13 weapon strike, which is an excellent hit with 20% more damage.");
 
     /// <summary>
+    /// Gets the chance of the battle set option which removes a buff of a player when hitting them.
+    /// </summary>
+    public static AttributeDefinition BattleStripBuffChance { get; } = new(new Guid("7E2A4C10-3B61-4D7E-9C2F-1A5B8D0E6F41"), "Battle Set Strip Buff Chance", string.Empty);
+
+    /// <summary>
+    /// Gets the share of damage from players which the battle set takes from mana instead.
+    /// </summary>
+    public static AttributeDefinition BattleDamageFromManaRate { get; } = new(new Guid("7E2A4C10-3B61-4D7E-9C2F-1A5B8D0E6F42"), "Battle Set Damage From Mana Rate", string.Empty);
+
+    /// <summary>
+    /// Gets the damage reduction of the adaptive armor of the battle set.
+    /// </summary>
+    public static AttributeDefinition BattleAdaptiveArmorReduction { get; } = new(new Guid("7E2A4C10-3B61-4D7E-9C2F-1A5B8D0E6F43"), "Battle Set Adaptive Armor Reduction", string.Empty);
+
+    /// <summary>
+    /// Gets the reduction of critical and excellent damage from players of the battle set.
+    /// </summary>
+    public static AttributeDefinition BattlePvpCriticalReduction { get; } = new(new Guid("7E2A4C10-3B61-4D7E-9C2F-1A5B8D0E6F44"), "Battle Set PvP Critical Reduction", string.Empty);
+
+    /// <summary>
     /// Gets the defense ignore chance attribute definition.
     /// </summary>
     public static AttributeDefinition DefenseIgnoreChance { get; } = new(new Guid("56BDC72E-9D37-4EDA-8AC8-9E12473966FC"), "Defense Ignore Chance", string.Empty);

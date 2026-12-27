@@ -1072,4 +1072,9 @@ public enum UpdateVersion
     /// The version of the <see cref="BarShopExpansionUpdatePlugIn"/>.
     /// </summary>
     BarShopExpansion = 225,
+
+    /// <summary>
+    /// The version of the <see cref="BattleSetsUpdatePlugIn"/>.
+    /// </summary>
+    BattleSets = 226,
 }
