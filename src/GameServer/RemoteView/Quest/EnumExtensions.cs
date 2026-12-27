@@ -23,11 +23,13 @@ public static class EnumExtensions
         {
             QuestRewardType.Item => RewardType.Item,
             QuestRewardType.Experience => RewardType.Experience,
+            QuestRewardType.ExperienceShare => RewardType.Experience,
             QuestRewardType.Money => RewardType.Money,
             QuestRewardType.GensAttribution => RewardType.GensContribution,
             QuestRewardType.Buff => RewardType.Buff,
             QuestRewardType.LevelUpPoints => RewardType.LevelUpPoints,
             QuestRewardType.Levels => RewardType.Levels,
+            QuestRewardType.HonorPoints => RewardType.HonorPoints,
             _ => RewardType.None, // the quest window can't show the others, e.g. skills or class changes.
         };
     }

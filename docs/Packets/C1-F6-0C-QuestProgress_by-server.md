@@ -90,3 +90,4 @@ Defines the reward which is given when the quest is completed.
 | 8 | Buff | The reward is a buff. The reward id is the effect number, the count is the duration in minutes. |
 | 64 | LevelUpPoints | The reward is added stat points. |
 | 128 | Levels | The reward is added character levels. |
+| 200 | HonorPoints | The reward is added Honour Points. |

@@ -24,6 +24,24 @@ public static class QuestScaling
     public const short BonusGroup = 101;
 
     /// <summary>
+    /// The quest group of the one quest chain which the quest master offers. Its quests keep their stored numbers, and
+    /// its progress stays when the character resets.
+    /// </summary>
+    public const short StoryChainGroup = 102;
+
+    /// <summary>
+    /// The quest group of the event quests of the story, a line of its own beside the chain.
+    /// </summary>
+    public const short StoryEventGroup = 103;
+
+    /// <summary>
+    /// Determines whether the group belongs to the story of the quest master.
+    /// </summary>
+    /// <param name="group">The quest group.</param>
+    /// <returns><c>true</c> for the chain and the event quests.</returns>
+    public static bool IsStory(short group) => group is StoryChainGroup or StoryEventGroup;
+
+    /// <summary>
     /// The reset from which on the sets don't change anymore.
     /// </summary>
     private const int MaximumScaledResets = 50;
@@ -86,7 +104,23 @@ public static class QuestScaling
     /// <returns>The value of the reward.</returns>
     public static int GetRewardValue(this Player player, QuestDefinition quest, QuestReward reward)
     {
-        if (reward.RewardType != QuestRewardType.LevelUpPoints || !IsScaled(quest))
+        if (reward.RewardType == QuestRewardType.ExperienceShare)
+        {
+            return player.GetExperienceShare(reward.Value);
+        }
+
+        if (reward.RewardType != QuestRewardType.LevelUpPoints)
+        {
+            return reward.Value;
+        }
+
+        var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
+        if (IsStory(quest.Group))
+        {
+            return Math.Clamp(remaining, 0, reward.Value);
+        }
+
+        if (!IsScaled(quest))
         {
             return reward.Value;
         }
@@ -101,7 +135,6 @@ public static class QuestScaling
         // The sets of all resets share the points; each quest gets its part of the share of its set.
         var ofSet = (StatPointsOfAllSets * (resets + 1) / (MaximumScaledResets + 1)) - (StatPointsOfAllSets * resets / (MaximumScaledResets + 1));
         var ofQuest = (ofSet * (index + 1) / count) - (ofSet * index / count);
-        var remaining = StatPointsOfAllSets - (player.SelectedCharacter?.QuestStatPoints ?? 0);
         return Math.Clamp(remaining, 0, ofQuest);
     }
 
@@ -111,6 +144,19 @@ public static class QuestScaling
     /// <param name="player">The player.</param>
     /// <returns>The number of resets.</returns>
     public static int GetResets(this Player player) => (int)(player.Attributes?[Stats.Resets] ?? 0);
+
+    // The part of the experience which the current level takes; nothing at the maximum level.
+    private static int GetExperienceShare(this Player player, int percent)
+    {
+        var table = player.GameContext.ExperienceTable;
+        var level = (int)(player.Attributes?[Stats.Level] ?? 0);
+        if (level < 1 || level + 1 >= table.Length)
+        {
+            return 0;
+        }
+
+        return (int)Math.Min(int.MaxValue, (table[level + 1] - table[level]) * percent / 100);
+    }
 
     private static bool IsScaled(QuestDefinition quest)
         => quest.Group == ChainGroup && quest.QuestGiver?.Number == PlayerQuestExtensions.QuestMasterNpcNumber;

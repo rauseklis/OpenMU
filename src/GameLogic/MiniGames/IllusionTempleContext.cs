@@ -785,8 +785,8 @@ public sealed class IllusionTempleContext : MiniGameContext
     }
 
     /// <inheritdoc />
-    /// <remarks>The members of the winning team.</remarks>
-    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => finishers.Where(this.IsWinner).ToList();
+    /// <remarks>Both teams count: the teams are drawn by chance, so friends who play together can't both win.</remarks>
+    protected override IReadOnlyCollection<Player> GetEventCompleters(ICollection<Player> finishers) => finishers.ToList();
 
     /// <inheritdoc />
     /// <remarks>

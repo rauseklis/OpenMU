@@ -79,7 +79,7 @@ public partial class QuestReward
             return $"Attribute: {this.Value} x {this.AttributeReward}";
         }
 
-        if (this.RewardType is QuestRewardType.Experience or QuestRewardType.Money or QuestRewardType.LevelUpPoints or QuestRewardType.GensAttribution or QuestRewardType.Levels)
+        if (this.RewardType is QuestRewardType.Experience or QuestRewardType.Money or QuestRewardType.LevelUpPoints or QuestRewardType.GensAttribution or QuestRewardType.Levels or QuestRewardType.HonorPoints)
         {
             return $"{this.Value} x {this.RewardType}";
         }

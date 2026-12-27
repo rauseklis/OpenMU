@@ -44,7 +44,7 @@ public static class ShopPotionStacks
     /// </summary>
     /// <param name="definition">The item definition.</param>
     /// <returns><see langword="true"/> if it is a potion.</returns>
-    public static bool IsPotion(ItemDefinition definition) => definition.Group == 14 && PotionNumbers.Contains((byte)definition.Number);
+    public static bool IsPotion(ItemDefinition definition) => definition.Group == 14 && PotionNumbers.Any(number => number == definition.Number);
 
     /// <summary>
     /// Sets the stack limit of all potion definitions to <see cref="MaximumStackSize"/>.

@@ -1077,4 +1077,9 @@ public enum UpdateVersion
     /// The version of the <see cref="BattleSetsUpdatePlugIn"/>.
     /// </summary>
     BattleSets = 226,
+
+    /// <summary>
+    /// The version of the <see cref="StoryChainUpdatePlugIn"/>.
+    /// </summary>
+    StoryChain = 227,
 }

@@ -1,0 +1,1302 @@
+[
+  {
+    "Id": "chain-0001",
+    "Group": 102,
+    "Number": 1,
+    "Title": "Worm",
+    "Offer": "The roads of Devias are not safe;while the Worm roam. Thin them;out.",
+    "Task": "Defeat 50 Worm in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Worm."
+  },
+  {
+    "Id": "chain-0002",
+    "Group": 102,
+    "Number": 4,
+    "Title": "Worm II",
+    "Offer": "Travellers from Devias speak of;nothing but the Worm. Deal with;them.",
+    "Task": "Defeat 55 Worm in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Worm."
+  },
+  {
+    "Id": "chain-0003",
+    "Group": 102,
+    "Number": 7,
+    "Title": "Worm III",
+    "Offer": "A hunter is needed in Devias. The;Worm grow bold.",
+    "Task": "Defeat 55 Worm in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Worm."
+  },
+  {
+    "Id": "chain-0004",
+    "Group": 102,
+    "Number": 10,
+    "Title": "Ice Monster",
+    "Offer": "I can not sleep for the noise from;Devias. It is the Ice Monster;again.",
+    "Task": "Defeat 60 Ice Monster in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Monster."
+  },
+  {
+    "Id": "chain-0005",
+    "Group": 102,
+    "Number": 13,
+    "Title": "Ice Monster II",
+    "Offer": "The roads of Devias are not safe;while the Ice Monster roam. Thin;them out.",
+    "Task": "Defeat 60 Ice Monster in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Monster."
+  },
+  {
+    "Id": "chain-0006",
+    "Group": 102,
+    "Number": 16,
+    "Title": "Ice Shard",
+    "Offer": "I left something in Devias, and;the Ice Monster carry it now.;Bring it back.",
+    "Task": "Collect 3 Ice Shards from the Ice;Monster in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Ice;Shards."
+  },
+  {
+    "Id": "chain-0007",
+    "Group": 102,
+    "Number": 19,
+    "Title": "Hommerd",
+    "Offer": "Travellers from Devias speak of;nothing but the Hommerd. Deal with;them.",
+    "Task": "Defeat 70 Hommerd in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hommerd."
+  },
+  {
+    "Id": "chain-0008",
+    "Group": 102,
+    "Number": 22,
+    "Title": "Hommerd II",
+    "Offer": "A hunter is needed in Devias. The;Hommerd grow bold.",
+    "Task": "Defeat 70 Hommerd in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hommerd."
+  },
+  {
+    "Id": "chain-0009",
+    "Group": 102,
+    "Number": 25,
+    "Title": "Assassin",
+    "Offer": "I can not sleep for the noise from;Devias. It is the Assassin again.",
+    "Task": "Defeat 75 Assassin in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Assassin."
+  },
+  {
+    "Id": "chain-0010",
+    "Group": 102,
+    "Number": 28,
+    "Title": "Ice Queen",
+    "Offer": "A greater threat stirs in Devias.;Bring others if you can.",
+    "Task": "Defeat 10 Ice Queen in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "chain-0011",
+    "Group": 102,
+    "Number": 31,
+    "Title": "Assassin II",
+    "Offer": "The roads of Devias are not safe;while the Assassin roam. Thin them;out.",
+    "Task": "Defeat 80 Assassin in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Assassin."
+  },
+  {
+    "Id": "chain-0012",
+    "Group": 102,
+    "Number": 34,
+    "Title": "Assassin's Dagger",
+    "Offer": "Old magic of mine is scattered in;Devias. Search the Assassin.",
+    "Task": "Collect 4 Assassin's Daggers from;the Assassin in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the;Assassin's Daggers."
+  },
+  {
+    "Id": "chain-0013",
+    "Group": 102,
+    "Number": 37,
+    "Title": "Yeti",
+    "Offer": "Travellers from Devias speak of;nothing but the Yeti. Deal with;them.",
+    "Task": "Defeat 85 Yeti in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Yeti."
+  },
+  {
+    "Id": "chain-0014",
+    "Group": 102,
+    "Number": 40,
+    "Title": "Yeti II",
+    "Offer": "A hunter is needed in Devias. The;Yeti grow bold.",
+    "Task": "Defeat 90 Yeti in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Yeti."
+  },
+  {
+    "Id": "chain-0015",
+    "Group": 102,
+    "Number": 43,
+    "Title": "Elite Yeti",
+    "Offer": "I can not sleep for the noise from;Devias. It is the Elite Yeti;again.",
+    "Task": "Defeat 90 Elite Yeti in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Yeti."
+  },
+  {
+    "Id": "chain-0016",
+    "Group": 102,
+    "Number": 46,
+    "Title": "Yeti Claw",
+    "Offer": "I left something in Devias, and;the Elite Yeti carry it now. Bring;it back.",
+    "Task": "Collect 5 Yeti Claws from the;Elite Yeti in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Yeti;Claws."
+  },
+  {
+    "Id": "chain-0017",
+    "Group": 102,
+    "Number": 49,
+    "Title": "Elite Yeti II",
+    "Offer": "The roads of Devias are not safe;while the Elite Yeti roam. Thin;them out.",
+    "Task": "Defeat 95 Elite Yeti in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Yeti."
+  },
+  {
+    "Id": "chain-0018",
+    "Group": 102,
+    "Number": 52,
+    "Title": "Ice Queen II",
+    "Offer": "Travellers from Devias speak of;nothing but the Ice Queen. Deal;with them.",
+    "Task": "Defeat 100 Ice Queen in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "chain-0019",
+    "Group": 102,
+    "Number": 55,
+    "Title": "Ice Queen III",
+    "Offer": "A hunter is needed in Devias. The;Ice Queen grow bold.",
+    "Task": "Defeat 105 Ice Queen in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "chain-0020",
+    "Group": 102,
+    "Number": 58,
+    "Title": "Ice Queen IV",
+    "Offer": "The Ice Queen leads the dark in;Devias. Strike it down.",
+    "Task": "Defeat 20 Ice Queen in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "chain-0021",
+    "Group": 102,
+    "Number": 61,
+    "Title": "Cyclops",
+    "Offer": "I can not sleep for the noise from;Dungeon. It is the Cyclops again.",
+    "Task": "Defeat 110 Cyclops in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cyclops."
+  },
+  {
+    "Id": "chain-0022",
+    "Group": 102,
+    "Number": 64,
+    "Title": "Cyclops Eye",
+    "Offer": "Old magic of mine is scattered in;Dungeon. Search the Cyclops.",
+    "Task": "Collect 10 Cyclops Eyes from the;Cyclops in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Cyclops;Eyes."
+  },
+  {
+    "Id": "chain-0023",
+    "Group": 102,
+    "Number": 67,
+    "Title": "Cyclops II",
+    "Offer": "The roads of Dungeon are not safe;while the Cyclops roam. Thin them;out.",
+    "Task": "Defeat 115 Cyclops in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cyclops."
+  },
+  {
+    "Id": "chain-0024",
+    "Group": 102,
+    "Number": 70,
+    "Title": "Ghost",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Ghost. Deal with;them.",
+    "Task": "Defeat 120 Ghost in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ghost."
+  },
+  {
+    "Id": "chain-0025",
+    "Group": 102,
+    "Number": 73,
+    "Title": "Ice Queen V",
+    "Offer": "This is a wall many never climb.;The Ice Queen of Devias wait for;you.",
+    "Task": "Defeat 100 Ice Queen in Devias.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "chain-0026",
+    "Group": 102,
+    "Number": 76,
+    "Title": "Ghost II",
+    "Offer": "A hunter is needed in Dungeon. The;Ghost grow bold.",
+    "Task": "Defeat 125 Ghost in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ghost."
+  },
+  {
+    "Id": "chain-0027",
+    "Group": 102,
+    "Number": 79,
+    "Title": "Skeleton Archer",
+    "Offer": "I can not sleep for the noise from;Dungeon. It is the Skeleton Archer;again.",
+    "Task": "Defeat 125 Skeleton Archer in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Skeleton Archer."
+  },
+  {
+    "Id": "chain-0028",
+    "Group": 102,
+    "Number": 82,
+    "Title": "Skeleton Archer II",
+    "Offer": "The roads of Dungeon are not safe;while the Skeleton Archer roam.;Thin them out.",
+    "Task": "Defeat 130 Skeleton Archer in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Skeleton Archer."
+  },
+  {
+    "Id": "chain-0029",
+    "Group": 102,
+    "Number": 85,
+    "Title": "Hell Hound",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Hell Hound. Deal;with them.",
+    "Task": "Defeat 135 Hell Hound in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Hound."
+  },
+  {
+    "Id": "chain-0030",
+    "Group": 102,
+    "Number": 88,
+    "Title": "Gorgon",
+    "Offer": "A greater threat stirs in Dungeon.;Bring others if you can.",
+    "Task": "Defeat 10 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0031",
+    "Group": 102,
+    "Number": 91,
+    "Title": "Hell Hound II",
+    "Offer": "A hunter is needed in Dungeon. The;Hell Hound grow bold.",
+    "Task": "Defeat 140 Hell Hound in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Hound."
+  },
+  {
+    "Id": "chain-0032",
+    "Group": 102,
+    "Number": 94,
+    "Title": "Hound Fang",
+    "Offer": "I left something in Dungeon, and;the Hell Hound carry it now. Bring;it back.",
+    "Task": "Collect 10 Hound Fangs from the;Hell Hound in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Hound;Fangs."
+  },
+  {
+    "Id": "chain-0033",
+    "Group": 102,
+    "Number": 97,
+    "Title": "Hell Spider",
+    "Offer": "I can not sleep for the noise from;Dungeon. It is the Hell Spider;again.",
+    "Task": "Defeat 145 Hell Spider in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Spider."
+  },
+  {
+    "Id": "chain-0034",
+    "Group": 102,
+    "Number": 100,
+    "Title": "Hell Spider II",
+    "Offer": "The roads of Dungeon are not safe;while the Hell Spider roam. Thin;them out.",
+    "Task": "Defeat 145 Hell Spider in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Spider."
+  },
+  {
+    "Id": "chain-0035",
+    "Group": 102,
+    "Number": 103,
+    "Title": "Elite Skeleton",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Elite Skeleton.;Deal with them.",
+    "Task": "Defeat 150 Elite Skeleton in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Skeleton."
+  },
+  {
+    "Id": "chain-0036",
+    "Group": 102,
+    "Number": 106,
+    "Title": "Skeleton Bone",
+    "Offer": "Old magic of mine is scattered in;Dungeon. Search the Elite;Skeleton.",
+    "Task": "Collect 11 Skeleton Bones from the;Elite Skeleton in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Skeleton;Bones."
+  },
+  {
+    "Id": "chain-0037",
+    "Group": 102,
+    "Number": 109,
+    "Title": "Elite Skeleton II",
+    "Offer": "A hunter is needed in Dungeon. The;Elite Skeleton grow bold.",
+    "Task": "Defeat 155 Elite Skeleton in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Skeleton."
+  },
+  {
+    "Id": "chain-0038",
+    "Group": 102,
+    "Number": 112,
+    "Title": "Thunder Lich",
+    "Offer": "I can not sleep for the noise from;Dungeon. It is the Thunder Lich;again.",
+    "Task": "Defeat 160 Thunder Lich in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Thunder Lich."
+  },
+  {
+    "Id": "chain-0039",
+    "Group": 102,
+    "Number": 115,
+    "Title": "Thunder Lich II",
+    "Offer": "The roads of Dungeon are not safe;while the Thunder Lich roam. Thin;them out.",
+    "Task": "Defeat 160 Thunder Lich in;Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Thunder Lich."
+  },
+  {
+    "Id": "chain-0040",
+    "Group": 102,
+    "Number": 118,
+    "Title": "Gorgon II",
+    "Offer": "The Gorgon leads the dark in;Dungeon. Strike it down.",
+    "Task": "Defeat 20 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0041",
+    "Group": 102,
+    "Number": 121,
+    "Title": "Poison Bull",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Poison Bull. Deal;with them.",
+    "Task": "Defeat 170 Poison Bull in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Bull."
+  },
+  {
+    "Id": "chain-0042",
+    "Group": 102,
+    "Number": 124,
+    "Title": "Bull Horn",
+    "Offer": "I left something in Dungeon, and;the Poison Bull carry it now.;Bring it back.",
+    "Task": "Collect 11 Bull Horns from the;Poison Bull in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Bull;Horns."
+  },
+  {
+    "Id": "chain-0043",
+    "Group": 102,
+    "Number": 127,
+    "Title": "Poison Bull II",
+    "Offer": "A hunter is needed in Dungeon. The;Poison Bull grow bold.",
+    "Task": "Defeat 175 Poison Bull in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Bull."
+  },
+  {
+    "Id": "chain-0044",
+    "Group": 102,
+    "Number": 130,
+    "Title": "Dark Knight",
+    "Offer": "I can not sleep for the noise from;Dungeon. It is the Dark Knight;again.",
+    "Task": "Defeat 175 Dark Knight in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Knight."
+  },
+  {
+    "Id": "chain-0045",
+    "Group": 102,
+    "Number": 133,
+    "Title": "Gorgon III",
+    "Offer": "A greater threat stirs in Dungeon.;Bring others if you can.",
+    "Task": "Defeat 30 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0046",
+    "Group": 102,
+    "Number": 136,
+    "Title": "Dark Crest",
+    "Offer": "Old magic of mine is scattered in;Dungeon. Search the Dark Knight.",
+    "Task": "Collect 11 Dark Crests from the;Dark Knight in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Dark;Crests."
+  },
+  {
+    "Id": "chain-0047",
+    "Group": 102,
+    "Number": 139,
+    "Title": "Dark Knight II",
+    "Offer": "The roads of Dungeon are not safe;while the Dark Knight roam. Thin;them out.",
+    "Task": "Defeat 185 Dark Knight in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Knight."
+  },
+  {
+    "Id": "chain-0048",
+    "Group": 102,
+    "Number": 142,
+    "Title": "Gorgon IV",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Gorgon. Deal with;them.",
+    "Task": "Defeat 190 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0049",
+    "Group": 102,
+    "Number": 145,
+    "Title": "Gorgon V",
+    "Offer": "A hunter is needed in Dungeon. The;Gorgon grow bold.",
+    "Task": "Defeat 190 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0050",
+    "Group": 102,
+    "Number": 148,
+    "Title": "Gorgon VI",
+    "Offer": "This is a wall many never climb.;The Gorgon of Dungeon wait for;you.",
+    "Task": "Defeat 200 Gorgon in Dungeon.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "chain-0051",
+    "Group": 102,
+    "Number": 151,
+    "Title": "Bahamut",
+    "Offer": "I can not sleep for the noise from;Atlans. It is the Bahamut again.",
+    "Task": "Defeat 200 Bahamut in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bahamut."
+  },
+  {
+    "Id": "chain-0052",
+    "Group": 102,
+    "Number": 154,
+    "Title": "Bahamut II",
+    "Offer": "The roads of Atlans are not safe;while the Bahamut roam. Thin them;out.",
+    "Task": "Defeat 200 Bahamut in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bahamut."
+  },
+  {
+    "Id": "chain-0053",
+    "Group": 102,
+    "Number": 157,
+    "Title": "Bahamut III",
+    "Offer": "Travellers from Atlans speak of;nothing but the Bahamut. Deal with;them.",
+    "Task": "Defeat 205 Bahamut in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bahamut."
+  },
+  {
+    "Id": "chain-0054",
+    "Group": 102,
+    "Number": 160,
+    "Title": "Vepar",
+    "Offer": "A hunter is needed in Atlans. The;Vepar grow bold.",
+    "Task": "Defeat 205 Vepar in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Vepar."
+  },
+  {
+    "Id": "chain-0055",
+    "Group": 102,
+    "Number": 163,
+    "Title": "Vepar II",
+    "Offer": "I can not sleep for the noise from;Atlans. It is the Vepar again.",
+    "Task": "Defeat 210 Vepar in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Vepar."
+  },
+  {
+    "Id": "chain-0056",
+    "Group": 102,
+    "Number": 166,
+    "Title": "Vepar Pearl",
+    "Offer": "I left something in Atlans, and;the Vepar carry it now. Bring it;back.",
+    "Task": "Collect 11 Vepar Pearls from the;Vepar in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Vepar;Pearls."
+  },
+  {
+    "Id": "chain-0057",
+    "Group": 102,
+    "Number": 169,
+    "Title": "Vepar III",
+    "Offer": "The roads of Atlans are not safe;while the Vepar roam. Thin them;out.",
+    "Task": "Defeat 215 Vepar in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Vepar."
+  },
+  {
+    "Id": "chain-0058",
+    "Group": 102,
+    "Number": 172,
+    "Title": "Valkyrie",
+    "Offer": "Travellers from Atlans speak of;nothing but the Valkyrie. Deal;with them.",
+    "Task": "Defeat 220 Valkyrie in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Valkyrie."
+  },
+  {
+    "Id": "chain-0059",
+    "Group": 102,
+    "Number": 175,
+    "Title": "Valkyrie II",
+    "Offer": "A hunter is needed in Atlans. The;Valkyrie grow bold.",
+    "Task": "Defeat 220 Valkyrie in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Valkyrie."
+  },
+  {
+    "Id": "chain-0060",
+    "Group": 102,
+    "Number": 178,
+    "Title": "Lizard King",
+    "Offer": "The Lizard King leads the dark in;Atlans. Strike it down.",
+    "Task": "Defeat 10 Lizard King in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "chain-0061",
+    "Group": 102,
+    "Number": 181,
+    "Title": "Valkyrie III",
+    "Offer": "I can not sleep for the noise from;Atlans. It is the Valkyrie again.",
+    "Task": "Defeat 225 Valkyrie in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Valkyrie."
+  },
+  {
+    "Id": "chain-0062",
+    "Group": 102,
+    "Number": 184,
+    "Title": "Valkyrie Feather",
+    "Offer": "Old magic of mine is scattered in;Atlans. Search the Valkyrie.",
+    "Task": "Collect 12 Valkyrie Feathers from;the Valkyrie in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Valkyrie;Feathers."
+  },
+  {
+    "Id": "chain-0063",
+    "Group": 102,
+    "Number": 187,
+    "Title": "Great Bahamut",
+    "Offer": "The roads of Atlans are not safe;while the Great Bahamut roam. Thin;them out.",
+    "Task": "Defeat 235 Great Bahamut in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Bahamut."
+  },
+  {
+    "Id": "chain-0064",
+    "Group": 102,
+    "Number": 190,
+    "Title": "Great Bahamut II",
+    "Offer": "Travellers from Atlans speak of;nothing but the Great Bahamut.;Deal with them.",
+    "Task": "Defeat 235 Great Bahamut in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Bahamut."
+  },
+  {
+    "Id": "chain-0065",
+    "Group": 102,
+    "Number": 193,
+    "Title": "Silver Valkyrie",
+    "Offer": "A hunter is needed in Atlans. The;Silver Valkyrie grow bold.",
+    "Task": "Defeat 240 Silver Valkyrie in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Silver Valkyrie."
+  },
+  {
+    "Id": "chain-0066",
+    "Group": 102,
+    "Number": 196,
+    "Title": "Silver Scale Plate",
+    "Offer": "I left something in Atlans, and;the Silver Valkyrie carry it now.;Bring it back.",
+    "Task": "Collect 12 Silver Scale Plates;from the Silver Valkyrie in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Silver;Scale Plates."
+  },
+  {
+    "Id": "chain-0067",
+    "Group": 102,
+    "Number": 199,
+    "Title": "Silver Valkyrie II",
+    "Offer": "I can not sleep for the noise from;Atlans. It is the Silver Valkyrie;again.",
+    "Task": "Defeat 245 Silver Valkyrie in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Silver Valkyrie."
+  },
+  {
+    "Id": "chain-0068",
+    "Group": 102,
+    "Number": 202,
+    "Title": "Silver Valkyrie III",
+    "Offer": "The roads of Atlans are not safe;while the Silver Valkyrie roam.;Thin them out.",
+    "Task": "Defeat 250 Silver Valkyrie in;Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Silver Valkyrie."
+  },
+  {
+    "Id": "chain-0069",
+    "Group": 102,
+    "Number": 205,
+    "Title": "Lizard King II",
+    "Offer": "Travellers from Atlans speak of;nothing but the Lizard King. Deal;with them.",
+    "Task": "Defeat 250 Lizard King in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "chain-0070",
+    "Group": 102,
+    "Number": 208,
+    "Title": "Hydra",
+    "Offer": "A greater threat stirs in Atlans.;Bring others if you can.",
+    "Task": "Defeat 2 Hydra in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hydra."
+  },
+  {
+    "Id": "chain-0071",
+    "Group": 102,
+    "Number": 211,
+    "Title": "Lizard King III",
+    "Offer": "A hunter is needed in Atlans. The;Lizard King grow bold.",
+    "Task": "Defeat 255 Lizard King in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "chain-0072",
+    "Group": 102,
+    "Number": 214,
+    "Title": "Lizard Tail",
+    "Offer": "Old magic of mine is scattered in;Atlans. Search the Lizard King.",
+    "Task": "Collect 12 Lizard Tails from the;Lizard King in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Lizard;Tails."
+  },
+  {
+    "Id": "chain-0073",
+    "Group": 102,
+    "Number": 217,
+    "Title": "Lizard King IV",
+    "Offer": "I can not sleep for the noise from;Atlans. It is the Lizard King;again.",
+    "Task": "Defeat 265 Lizard King in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "chain-0074",
+    "Group": 102,
+    "Number": 220,
+    "Title": "Shadow",
+    "Offer": "The roads of Lost Tower are not;safe while the Shadow roam. Thin;them out.",
+    "Task": "Defeat 265 Shadow in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow."
+  },
+  {
+    "Id": "chain-0075",
+    "Group": 102,
+    "Number": 223,
+    "Title": "Hydra II",
+    "Offer": "This is a wall many never climb.;The Hydra of Atlans wait for you.",
+    "Task": "Defeat 5 Hydra in Atlans.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hydra."
+  },
+  {
+    "Id": "chain-0076",
+    "Group": 102,
+    "Number": 226,
+    "Title": "Shadow II",
+    "Offer": "Travellers from Lost Tower speak;of nothing but the Shadow. Deal;with them.",
+    "Task": "Defeat 270 Shadow in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow."
+  },
+  {
+    "Id": "chain-0077",
+    "Group": 102,
+    "Number": 229,
+    "Title": "Poison Shadow",
+    "Offer": "A hunter is needed in Lost Tower.;The Poison Shadow grow bold.",
+    "Task": "Defeat 275 Poison Shadow in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Shadow."
+  },
+  {
+    "Id": "chain-0078",
+    "Group": 102,
+    "Number": 232,
+    "Title": "Poison Shadow II",
+    "Offer": "I can not sleep for the noise from;Lost Tower. It is the Poison;Shadow again.",
+    "Task": "Defeat 275 Poison Shadow in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Shadow."
+  },
+  {
+    "Id": "chain-0079",
+    "Group": 102,
+    "Number": 235,
+    "Title": "Poison Shadow III",
+    "Offer": "The roads of Lost Tower are not;safe while the Poison Shadow roam.;Thin them out.",
+    "Task": "Defeat 280 Poison Shadow in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Shadow."
+  },
+  {
+    "Id": "chain-0080",
+    "Group": 102,
+    "Number": 238,
+    "Title": "Death Gorgon",
+    "Offer": "The Death Gorgon leads the dark in;Lost Tower. Strike it down.",
+    "Task": "Defeat 10 Death Gorgon in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "chain-0081",
+    "Group": 102,
+    "Number": 241,
+    "Title": "Cursed Wizard",
+    "Offer": "Travellers from Lost Tower speak;of nothing but the Cursed Wizard.;Deal with them.",
+    "Task": "Defeat 285 Cursed Wizard in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cursed Wizard."
+  },
+  {
+    "Id": "chain-0082",
+    "Group": 102,
+    "Number": 244,
+    "Title": "Cursed Rune",
+    "Offer": "I left something in Lost Tower,;and the Cursed Wizard carry it;now. Bring it back.",
+    "Task": "Collect 12 Cursed Runes from the;Cursed Wizard in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Cursed;Runes."
+  },
+  {
+    "Id": "chain-0083",
+    "Group": 102,
+    "Number": 247,
+    "Title": "Cursed Wizard II",
+    "Offer": "A hunter is needed in Lost Tower.;The Cursed Wizard grow bold.",
+    "Task": "Defeat 290 Cursed Wizard in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cursed Wizard."
+  },
+  {
+    "Id": "chain-0084",
+    "Group": 102,
+    "Number": 250,
+    "Title": "Cursed Wizard III",
+    "Offer": "I can not sleep for the noise from;Lost Tower. It is the Cursed;Wizard again.",
+    "Task": "Defeat 295 Cursed Wizard in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cursed Wizard."
+  },
+  {
+    "Id": "chain-0085",
+    "Group": 102,
+    "Number": 253,
+    "Title": "Death Cow",
+    "Offer": "The roads of Lost Tower are not;safe while the Death Cow roam.;Thin them out.",
+    "Task": "Defeat 300 Death Cow in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Cow."
+  },
+  {
+    "Id": "chain-0086",
+    "Group": 102,
+    "Number": 256,
+    "Title": "Cow Hide",
+    "Offer": "Old magic of mine is scattered in;Lost Tower. Search the Death Cow.",
+    "Task": "Collect 13 Cow Hides from the;Death Cow in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Cow;Hides."
+  },
+  {
+    "Id": "chain-0087",
+    "Group": 102,
+    "Number": 259,
+    "Title": "Death Cow II",
+    "Offer": "Travellers from Lost Tower speak;of nothing but the Death Cow. Deal;with them.",
+    "Task": "Defeat 305 Death Cow in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Cow."
+  },
+  {
+    "Id": "chain-0088",
+    "Group": 102,
+    "Number": 262,
+    "Title": "Devil",
+    "Offer": "A hunter is needed in Lost Tower.;The Devil grow bold.",
+    "Task": "Defeat 305 Devil in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Devil."
+  },
+  {
+    "Id": "chain-0089",
+    "Group": 102,
+    "Number": 265,
+    "Title": "Devil II",
+    "Offer": "I can not sleep for the noise from;Lost Tower. It is the Devil again.",
+    "Task": "Defeat 310 Devil in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Devil."
+  },
+  {
+    "Id": "chain-0090",
+    "Group": 102,
+    "Number": 268,
+    "Title": "Death Gorgon II",
+    "Offer": "A greater threat stirs in Lost;Tower. Bring others if you can.",
+    "Task": "Defeat 20 Death Gorgon in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "chain-0091",
+    "Group": 102,
+    "Number": 271,
+    "Title": "Devil III",
+    "Offer": "The roads of Lost Tower are not;safe while the Devil roam. Thin;them out.",
+    "Task": "Defeat 315 Devil in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Devil."
+  },
+  {
+    "Id": "chain-0092",
+    "Group": 102,
+    "Number": 274,
+    "Title": "Devil Horns",
+    "Offer": "I left something in Lost Tower,;and the Devil carry it now. Bring;it back.",
+    "Task": "Collect 13 Devil Horns from the;Devil in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Devil;Horns."
+  },
+  {
+    "Id": "chain-0093",
+    "Group": 102,
+    "Number": 277,
+    "Title": "Death Knight",
+    "Offer": "Travellers from Lost Tower speak;of nothing but the Death Knight.;Deal with them.",
+    "Task": "Defeat 320 Death Knight in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Knight."
+  },
+  {
+    "Id": "chain-0094",
+    "Group": 102,
+    "Number": 280,
+    "Title": "Death Knight II",
+    "Offer": "A hunter is needed in Lost Tower.;The Death Knight grow bold.",
+    "Task": "Defeat 325 Death Knight in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Knight."
+  },
+  {
+    "Id": "chain-0095",
+    "Group": 102,
+    "Number": 283,
+    "Title": "Balrog",
+    "Offer": "The Balrog leads the dark in Lost;Tower. Strike it down.",
+    "Task": "Defeat 3 Balrog in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Balrog."
+  },
+  {
+    "Id": "chain-0096",
+    "Group": 102,
+    "Number": 286,
+    "Title": "Death Knight Helm",
+    "Offer": "Old magic of mine is scattered in;Lost Tower. Search the Death;Knight.",
+    "Task": "Collect 13 Death Knight Helms from;the Death Knight in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland with the Death;Knight Helms."
+  },
+  {
+    "Id": "chain-0097",
+    "Group": 102,
+    "Number": 289,
+    "Title": "Death Knight III",
+    "Offer": "I can not sleep for the noise from;Lost Tower. It is the Death Knight;again.",
+    "Task": "Defeat 335 Death Knight in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Knight."
+  },
+  {
+    "Id": "chain-0098",
+    "Group": 102,
+    "Number": 292,
+    "Title": "Death Gorgon III",
+    "Offer": "The roads of Lost Tower are not;safe while the Death Gorgon roam.;Thin them out.",
+    "Task": "Defeat 335 Death Gorgon in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "chain-0099",
+    "Group": 102,
+    "Number": 295,
+    "Title": "Death Gorgon IV",
+    "Offer": "Travellers from Lost Tower speak;of nothing but the Death Gorgon.;Deal with them.",
+    "Task": "Defeat 340 Death Gorgon in Lost;Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "chain-0100",
+    "Group": 102,
+    "Number": 298,
+    "Title": "Balrog II",
+    "Offer": "This is a wall many never climb.;The Balrog of Lost Tower wait for;you.",
+    "Task": "Defeat 50 Balrog in Lost Tower.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Balrog."
+  },
+  {
+    "Id": "event-0001",
+    "Group": 103,
+    "Number": 1,
+    "Title": "Blood Castle",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
+    "Task": "Win Blood Castle once, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0002",
+    "Group": 103,
+    "Number": 4,
+    "Title": "Golden Budge Dragon",
+    "Offer": "Strangers march on our lands. Meet;the Golden Invasion.",
+    "Task": "Defeat 5 Golden Budge Dragon;during the Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0003",
+    "Group": 103,
+    "Number": 7,
+    "Title": "Devil Square",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square once, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0004",
+    "Group": 103,
+    "Number": 10,
+    "Title": "White Rabbit",
+    "Offer": "Watch the sky for the White Rabbit;Invasion. Go when it comes.",
+    "Task": "Defeat 5 White Rabbit during the;White Rabbit Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the White;Rabbit Invasion."
+  },
+  {
+    "Id": "event-0005",
+    "Group": 103,
+    "Number": 13,
+    "Title": "Blood Castle II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
+    "Task": "Win Blood Castle once, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0006",
+    "Group": 103,
+    "Number": 16,
+    "Title": "Chaos Castle",
+    "Offer": "The Chaos Castle calls for;fighters. Stand among them.",
+    "Task": "Survive Chaos Castle once, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after surviving;Chaos Castle."
+  },
+  {
+    "Id": "event-0007",
+    "Group": 103,
+    "Number": 19,
+    "Title": "Golden Goblin",
+    "Offer": "Strangers march on our lands. Meet;the Golden Invasion.",
+    "Task": "Defeat 5 Golden Goblin during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0008",
+    "Group": 103,
+    "Number": 22,
+    "Title": "Devil Square II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square once, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0009",
+    "Group": 103,
+    "Number": 25,
+    "Title": "Blood Castle III",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0010",
+    "Group": 103,
+    "Number": 28,
+    "Title": "Golden Soldier",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 5 Golden Soldier during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0011",
+    "Group": 103,
+    "Number": 31,
+    "Title": "Devil Square III",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0012",
+    "Group": 103,
+    "Number": 34,
+    "Title": "Red Dragon",
+    "Offer": "Strangers march on our lands. Meet;the Red Dragon Invasion.",
+    "Task": "Defeat 1 Red Dragon during the Red;Dragon Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Red;Dragon Invasion."
+  },
+  {
+    "Id": "event-0013",
+    "Group": 103,
+    "Number": 37,
+    "Title": "Blood Castle IV",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0014",
+    "Group": 103,
+    "Number": 40,
+    "Title": "Devil Square IV",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0015",
+    "Group": 103,
+    "Number": 43,
+    "Title": "Blood Castle V",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0016",
+    "Group": 103,
+    "Number": 46,
+    "Title": "Golden Titan",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 3 Golden Titan during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0017",
+    "Group": 103,
+    "Number": 49,
+    "Title": "Devil Square V",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0018",
+    "Group": 103,
+    "Number": 52,
+    "Title": "White Wizard",
+    "Offer": "Strangers march on our lands. Meet;the White Wizard Invasion.",
+    "Task": "Defeat 1 White Wizard during the;White Wizard Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the White;Wizard Invasion."
+  },
+  {
+    "Id": "event-0019",
+    "Group": 103,
+    "Number": 55,
+    "Title": "Blood Castle VI",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0020",
+    "Group": 103,
+    "Number": 58,
+    "Title": "Illusion Temple",
+    "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
+    "Task": "Finish Illusion Temple once, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after finishing;Illusion Temple."
+  },
+  {
+    "Id": "event-0021",
+    "Group": 103,
+    "Number": 61,
+    "Title": "Golden Dragon",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 2 Golden Dragon during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0022",
+    "Group": 103,
+    "Number": 64,
+    "Title": "Devil Square VI",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0023",
+    "Group": 103,
+    "Number": 67,
+    "Title": "Blood Castle VII",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
+    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0024",
+    "Group": 103,
+    "Number": 70,
+    "Title": "Death King",
+    "Offer": "Strangers march on our lands. Meet;the Death King Invasion.",
+    "Task": "Defeat 1 Death King during the;Death King Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Death;King Invasion."
+  },
+  {
+    "Id": "event-0025",
+    "Group": 103,
+    "Number": 73,
+    "Title": "Devil Square VII",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0026",
+    "Group": 103,
+    "Number": 76,
+    "Title": "Dark Skeleton",
+    "Offer": "Watch the sky for the Dark;Skeleton Invasion. Go when it;comes.",
+    "Task": "Defeat 5 Dark Skeleton during the;Dark Skeleton Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Dark;Skeleton Invasion."
+  },
+  {
+    "Id": "event-0027",
+    "Group": 103,
+    "Number": 79,
+    "Title": "Chaos Castle II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Chaos;Castle.",
+    "Task": "Survive Chaos Castle 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after surviving;Chaos Castle."
+  },
+  {
+    "Id": "event-0028",
+    "Group": 103,
+    "Number": 82,
+    "Title": "Blood Castle VIII",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 4 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0029",
+    "Group": 103,
+    "Number": 85,
+    "Title": "Illusion Temple II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
+    "Task": "Finish Illusion Temple 2 times,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after finishing;Illusion Temple."
+  },
+  {
+    "Id": "event-0030",
+    "Group": 103,
+    "Number": 88,
+    "Title": "Devil Square VIII",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square 4 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  }
+]
