@@ -122,6 +122,9 @@ public class ItemRules : InitializerBase
         Rule(13, 40, Blocked.Repair), // Jack Olantern Ring
         Rule(13, 41, Blocked.Repair), // Transfer Christmas Ring
         Rule(13, 42, Blocked.Repair), // Ring of GM
+        Rule(13, 46, Blocked.Trade, Blocked.Drop, Blocked.SellToNpc, Blocked.PersonalStore, Blocked.Repair), // Devil Square Ticket (reusable event ticket)
+        Rule(13, 47, Blocked.Trade, Blocked.Drop, Blocked.SellToNpc, Blocked.PersonalStore, Blocked.Repair), // Blood Castle Ticket (reusable event ticket)
+        Rule(13, 48, Blocked.Trade, Blocked.Drop, Blocked.SellToNpc, Blocked.PersonalStore, Blocked.Repair), // Kalima Ticket (reusable event ticket)
         Rule(13, 49, Blocked.Repair), // Old Scroll
         Rule(13, 50, Blocked.Repair), // Illusion Sorcerer Covenant
         Rule(13, 51, Blocked.Repair), // Scroll of Blood
@@ -191,6 +194,8 @@ public class ItemRules : InitializerBase
         Rule(14, 85, Blocked.Repair), // Cherry Blossom Wine
         Rule(14, 86, Blocked.Repair), // Cherry Blossom Rice Cake
         Rule(14, 87, Blocked.Repair), // Cherry Blossom Flower Petal
+        Rule(14, 88, Blocked.Repair), // White Cherry Blossom Branch
+        Rule(14, 89, Blocked.Repair), // Red Cherry Blossom Branch
         Rule(14, 90, Blocked.Repair), // Golden Cherry Blossom Branch
         Rule(14, 99, Blocked.Repair), // Christmas Firecracker
         Rule(14, 101, Blocked.Drop, Blocked.Repair), // Suspicious Scrap of Paper
@@ -204,6 +209,8 @@ public class ItemRules : InitializerBase
         Rule(14, 109, Blocked.Drop, Blocked.Repair), // Complete Secromicon
         Rule(14, 110, Blocked.Drop, Blocked.Repair), // Sign of Dimensions
         Rule(14, 111, Blocked.Drop, Blocked.Repair), // Mirror of Dimensions
+        Rule(14, 123, Blocked.Trade, Blocked.SellToNpc, Blocked.PersonalStore, Blocked.Repair), // Golden Box
+        Rule(14, 124, Blocked.Trade, Blocked.SellToNpc, Blocked.PersonalStore, Blocked.Repair), // Silver Box
         Rule(15, 0, Blocked.Repair), // Scroll of Poison
         Rule(15, 1, Blocked.Repair), // Scroll of Meteorite
         Rule(15, 2, Blocked.Repair), // Scroll of Lighting
