@@ -14,7 +14,7 @@ using MUnique.OpenMU.Persistence.Initialization.Items;
 
 /// <summary>
 /// Adds the seven Battle armor sets, each a copy of an existing set under its own item number. The originals don't change.
-/// Every piece has the same strength and requirements; a complete set has 1000 defense at +11 with the +16 option.
+/// Every piece stays at +0; a complete set has 1000 defense, for four and five piece sets alike. There is no defense option.
 /// </summary>
 public sealed class BattleArmors : InitializerBase
 {
@@ -24,14 +24,12 @@ public sealed class BattleArmors : InitializerBase
     private const byte GlovesGroup = 10;
     private const byte BootsGroup = 11;
 
-    // At +11 with the +16 option a piece shows: defense + 36 (level) + 16 (option).
-    private const int FivePieceDefense = 148;
-    private const int FourPieceDefense = 198;
+    private const int FivePieceDefense = 200;
+    private const int FourPieceDefense = 250;
 
-    // With this drop level and +11, the values below give exactly 500 strength (including +16 by the option), agility and vitality.
-    private const byte DropLevel = 56;
-    private const int StrengthRequirement = 174;
-    private const int AgilityAndVitalityRequirement = 180;
+    // With this drop level at +0, the value below gives exactly 500 strength, agility and vitality.
+    private const byte DropLevel = 40;
+    private const int AttributeRequirementValue = 400;
     private const int RequiredLevel = 200;
 
     // All Battle boots show the same moving speed.
@@ -97,9 +95,9 @@ public sealed class BattleArmors : InitializerBase
         item.IsPersonalStoreSellable = false;
         item.IsStorable = true;
         this.CreateItemRequirementIfNeeded(item, Stats.Level, RequiredLevel);
-        this.CreateItemRequirementIfNeeded(item, Stats.TotalStrengthRequirementValue, StrengthRequirement);
-        this.CreateItemRequirementIfNeeded(item, Stats.TotalAgilityRequirementValue, AgilityAndVitalityRequirement);
-        this.CreateItemRequirementIfNeeded(item, Stats.TotalVitalityRequirementValue, AgilityAndVitalityRequirement);
+        this.CreateItemRequirementIfNeeded(item, Stats.TotalStrengthRequirementValue, AttributeRequirementValue);
+        this.CreateItemRequirementIfNeeded(item, Stats.TotalAgilityRequirementValue, AttributeRequirementValue);
+        this.CreateItemRequirementIfNeeded(item, Stats.TotalVitalityRequirementValue, AttributeRequirementValue);
 
         var classes = this.GameConfiguration.DetermineCharacterClasses(set.Wizard, set.Knight, set.Elf, set.Gladiator, set.Lord, set.Summoner, set.RageFighter);
         foreach (var characterClass in classes)
@@ -109,7 +107,6 @@ public sealed class BattleArmors : InitializerBase
 
         // No excellent, harmony or socket options: all seven sets have exactly the same strength.
         item.PossibleItemOptions.Add(this.GameConfiguration.GetLuck());
-        item.PossibleItemOptions.Add(this.GameConfiguration.GetDefenseOption());
 
         var defense = set.Groups.Length == 4 ? FourPieceDefense : FivePieceDefense;
         foreach (var source in template.BasePowerUpAttributes)
@@ -154,8 +151,9 @@ public sealed class BattleArmors : InitializerBase
 
     private void AddSetBonuses(Set set, List<ItemDefinition> pieces)
     {
-        // The same level bonus of a complete set (+10% defense) as the original set has.
-        var templates = this.Template(ArmorGroup, set.SourceNumber).PossibleItemSetGroups.Where(group => group.AlwaysApplies).ToList();
+        // The bonus of a complete set at any level, as the original set has it. The defense bonuses for +10 and higher
+        // are left out, as a battle piece is always +0.
+        var templates = this.Template(ArmorGroup, set.SourceNumber).PossibleItemSetGroups.Where(group => group.AlwaysApplies && group.SetLevel == 0).ToList();
         foreach (var template in templates)
         {
             var group = this.Context.CreateNew<ItemSetGroup>();

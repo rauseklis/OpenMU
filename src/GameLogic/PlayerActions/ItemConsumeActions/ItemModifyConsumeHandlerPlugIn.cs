@@ -6,6 +6,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 
+using MUnique.OpenMU.GameLogic.BattleSet;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Persistence;
 
@@ -23,6 +24,12 @@ public abstract class ItemModifyConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
         }
 
         if (targetItem is null)
+        {
+            return false;
+        }
+
+        // Battle pieces stay as they are sold: no jewel can be used on them.
+        if (BattleSets.IsBattlePiece(targetItem.Definition))
         {
             return false;
         }

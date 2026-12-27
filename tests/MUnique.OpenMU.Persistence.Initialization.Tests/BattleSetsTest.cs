@@ -1,4 +1,4 @@
-// <copyright file="BattleSetsTest.cs" company="MUnique">
+﻿// <copyright file="BattleSetsTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -34,24 +34,23 @@ internal class BattleSetsTest
         {
             Assert.That(set.Count(), Is.EqualTo(BattleSets.PieceCount(set.Key)));
             var shownDefense = 0.0f;
+            var pieceDefense = BattleSets.PieceCount(set.Key) == 4 ? 250 : 200;
             foreach (var definition in set)
             {
-                var item = new TemporaryItem { Definition = definition, Level = BattleSets.ItemLevel, Durability = 255 };
-                var optionLink = new ItemOptionLink
-                {
-                    ItemOption = definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions).Single(o => o.OptionType == ItemOptionTypes.Option),
-                    Level = 4,
-                };
-                item.ItemOptions.Add(optionLink);
+                var item = new TemporaryItem { Definition = definition, Durability = 255 };
+                Assert.That(definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions).Select(o => o.OptionType), Has.None.EqualTo(ItemOptionTypes.Option), definition.Name.Value);
 
                 var requirements = definition.Requirements.Select(item.GetRequirement).Select(r => r.Value).OrderBy(v => v).ToList();
                 Assert.That(requirements, Is.EqualTo(new[] { 200, 500, 500, 500 }), definition.Name.Value);
 
                 var defense = definition.BasePowerUpAttributes.Single(a => a.TargetAttribute == GameLogic.Attributes.Stats.DefenseBase);
-                shownDefense += defense.BaseValue + defense.BonusPerLevelTable!.BonusPerLevel.Single(b => b.Level == BattleSets.ItemLevel).AdditionalValue + 16;
+                Assert.That(defense.BaseValue, Is.EqualTo(pieceDefense), definition.Name.Value);
+                shownDefense += defense.BaseValue;
+                Assert.That(definition.MaximumItemLevel, Is.Zero, definition.Name.Value);
                 Assert.That(definition.IsTradable || definition.IsDroppable || definition.IsSellableToNpc || definition.IsPersonalStoreSellable, Is.False);
                 Assert.That(item.GetMaximumDurabilityOfOnePiece(), Is.EqualTo(255));
                 Assert.That(definition.PossibleItemSetGroups, Is.Not.Empty);
+                Assert.That(definition.PossibleItemSetGroups.Select(group => group.SetLevel), Is.All.Zero);
             }
 
             Assert.That(shownDefense, Is.EqualTo(1000));

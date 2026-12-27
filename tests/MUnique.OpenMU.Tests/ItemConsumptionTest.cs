@@ -393,6 +393,30 @@ public class ItemConsumptionTest
     }
 
     /// <summary>
+    /// No jewel changes a Battle piece, even when its definition would allow the option.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async ValueTask JewelCannotChangeBattlePieceAsync()
+    {
+        var consumeHandler = new LifeJewelConsumeHandlerPlugIn();
+        consumeHandler.Configuration.SuccessChance = 1;
+        var player = await this.GetPlayerAsync().ConfigureAwait(false);
+        var battlePiece = this.GetItemWithPossibleOption();
+        battlePiece.Definition!.Group = 8;
+        battlePiece.Definition.Number = GameLogic.BattleSet.BattleSets.DragonNumber;
+        await player.Inventory!.AddItemAsync((byte)(ItemSlot + 1), battlePiece).ConfigureAwait(false);
+        var jewel = this.GetItem();
+        await player.Inventory.AddItemAsync(ItemSlot, jewel).ConfigureAwait(false);
+
+        var consumed = await consumeHandler.ConsumeItemAsync(player, jewel, battlePiece, FruitUsage.Undefined).ConfigureAwait(false);
+
+        Assert.That(consumed, Is.False);
+        Assert.That(battlePiece.ItemOptions, Is.Empty);
+        Assert.That(player.Inventory.GetItem(ItemSlot), Is.SameAs(jewel));
+    }
+
+    /// <summary>
     /// The live Jewel of Life rule uses a seventy percent chance for adding and upgrading options.
     /// </summary>
     [Test]

@@ -38,8 +38,8 @@ public static class BattleSets
     /// <summary>Item number of the Battle Storm Crow set (Magic Gladiator, no helm).</summary>
     public const short StormCrowNumber = 96;
 
-    /// <summary>The level at which the pieces are sold; it can't be raised further.</summary>
-    public const byte ItemLevel = 11;
+    /// <summary>The level of every piece. It never changes, because no jewel can be used on a battle piece.</summary>
+    public const byte ItemLevel = 0;
 
     /// <summary>The chance to remove one buff of a player when hitting them.</summary>
     public const float StripBuffChance = 0.10f;

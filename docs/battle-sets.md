@@ -15,6 +15,13 @@ unchanged. Selling them (Honour Points, quest lock, once per character) is not p
 | Battle Sacred | Rage Fighter | 59 | 95 | 7, 8, 9, 11 |
 | Battle Storm Crow | Magic Gladiator | 15 | 96 | 8, 9, 10, 11 |
 
+## Level, defense and jewels
+
+Every piece is always +0 and no jewel can be used on it (Bless, Soul, Life, Harmony, refine stones). A piece has
+Luck and no defense option. It gives 200 defense in a five piece set and 250 in the four piece sets (Battle Sacred and
+Battle Storm Crow), so every complete set gives 1000. There is no level bonus of a complete set; the defense rate
+bonus of a complete set applies as for the original sets.
+
 ## Speed
 
 Attack speed on the gloves, set by the owner: Battle Dragon 40, Legendary 60, Guardian 30, Red Wing 50,
@@ -23,8 +30,7 @@ speed of 40 on each claw. All Battle boots show the same moving speed (2).
 
 ## Full set options
 
-All five apply while every piece of one set is worn and none is broken. The +10% defense bonus of a +11 set applies
-as for other sets.
+All five apply while every piece of one set is worn and none is broken.
 
 | Option | Effect | Against |
 | --- | --- | --- |
