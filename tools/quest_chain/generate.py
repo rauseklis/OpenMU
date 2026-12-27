@@ -200,7 +200,7 @@ def quest_of(group, position, chapter, honor):
         "Kills": [],
         "Events": [],
         "Item": None,
-        "SharesKills": False,
+        "SharesKills": True,  # players hunt together: a kill counts for every party member who is there
         "Money": 0,
         "ExperienceShare": 0,
         "Levels": 0,
@@ -235,7 +235,6 @@ def build():
                     quest["StatPoints"] = BOSS_STAT_POINTS
                     bosses += 1
                 quest["Kills"] = [{"Monster": monster, "Count": count}]
-                quest["SharesKills"] = True
                 title = MONSTERS[monster]
             elif place in GATHERS:
                 index = chapter_index * len(GATHERS) + gathers
@@ -284,7 +283,6 @@ def build():
                     weight = 2
             else:
                 extra["Kills"] = [{"Monster": goal, "Count": count}]
-                extra["SharesKills"] = True
                 extra["ExperienceShare"] = INVASION_SHARE
                 name = MONSTERS[goal]
 

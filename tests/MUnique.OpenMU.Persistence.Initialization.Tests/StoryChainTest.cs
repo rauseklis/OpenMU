@@ -200,8 +200,8 @@ internal class StoryChainTest
         {
             Assert.That(chapter.Count(q => q.RequiredEvents.Any()), Is.Zero, "events never block the chain");
             Assert.That(chapter.Count(q => q.RequiredItems.Any()), Is.EqualTo(8));
-            Assert.That(chapter.Count(q => q.SharesKillsWithParty), Is.EqualTo(7));
-            Assert.That(chapter.Count(q => q.RequiredMonsterKills.Any() && !q.SharesKillsWithParty), Is.EqualTo(35));
+            Assert.That(chapter.Count(q => q.RequiredMonsterKills.Any()), Is.EqualTo(42));
+            Assert.That(chapter.All(q => q.SharesKillsWithParty), Is.True, "a party hunts together");
         }
     }
 
