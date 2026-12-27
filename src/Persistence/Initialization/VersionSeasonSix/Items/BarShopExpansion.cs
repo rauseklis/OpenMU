@@ -21,9 +21,10 @@ internal sealed class BarShopExpansion : InitializerBase
     private const int ShopWidth = 8;
     private const int ShopHeight = 15;
 
-    // A walkable, free bar tile next to the other bar NPCs (the former 125,135 was a no-move tile, so Thompson never appeared).
-    private const byte ThompsonSpawnX = 132;
-    private const byte ThompsonSpawnY = 127;
+    // Right next to Lumen the Barmaid (123,135) on the bar counter. Like Lumen, this is a no-move tile, which is fine
+    // for a standing NPC; players open his shop across the counter just as they trade with Lumen.
+    private const byte ThompsonSpawnX = 124;
+    private const byte ThompsonSpawnY = 135;
 
     // The twelve preview shields to show (group 6). The Lightning shield (29) was dropped and is not listed.
     private static readonly short[] ShieldNumbers = { 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34 };

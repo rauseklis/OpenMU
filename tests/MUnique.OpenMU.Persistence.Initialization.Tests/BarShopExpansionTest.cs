@@ -56,8 +56,8 @@ internal class BarShopExpansionTest
         var lorencia = config.Maps.Single(m => m.Number == LorenciaMapNumber);
         var spawn = lorencia.MonsterSpawns.SingleOrDefault(s => s.MonsterDefinition?.Number == ThompsonNpcNumber);
         Assert.That(spawn, Is.Not.Null, "Thompson spawn");
-        Assert.That(spawn!.X1, Is.EqualTo(132));
-        Assert.That(spawn.Y1, Is.EqualTo(127));
+        Assert.That(spawn!.X1, Is.EqualTo(124));
+        Assert.That(spawn.Y1, Is.EqualTo(135));
     }
 
     /// <summary>

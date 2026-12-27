@@ -1111,6 +1111,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Expanded the Lorencia bar shops (Thompson with the preview shields, Lumen with the Blessed weapons).");
         }
+
+        if (await MoveThompsonNextToLumenInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved Thompson the Merchant next to Lumen in the Lorencia bar.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
