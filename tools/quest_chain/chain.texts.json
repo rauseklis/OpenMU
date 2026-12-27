@@ -1055,9 +1055,9 @@
     "Number": 16,
     "Title": "Chaos Castle",
     "Offer": "The Chaos Castle calls for;fighters. Stand among them.",
-    "Task": "Win Chaos Castle once, then return;to Roland.",
+    "Task": "Survive Chaos Castle once, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Chaos Castle."
+    "Summary": "Return to Roland after surviving;Chaos Castle."
   },
   {
     "Id": "event-0007",
@@ -1195,9 +1195,9 @@
     "Number": 58,
     "Title": "Illusion Temple",
     "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
-    "Task": "Win Illusion Temple once, then;return to Roland.",
+    "Task": "Finish Illusion Temple once, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Illusion Temple."
+    "Summary": "Return to Roland after finishing;Illusion Temple."
   },
   {
     "Id": "event-0021",
@@ -1265,9 +1265,9 @@
     "Number": 79,
     "Title": "Chaos Castle II",
     "Offer": "Courage is proven where many;fight. Show me yours in the Chaos;Castle.",
-    "Task": "Win Chaos Castle 2 times, then;return to Roland.",
+    "Task": "Survive Chaos Castle 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Chaos Castle."
+    "Summary": "Return to Roland after surviving;Chaos Castle."
   },
   {
     "Id": "event-0028",
@@ -1285,9 +1285,9 @@
     "Number": 85,
     "Title": "Illusion Temple II",
     "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
-    "Task": "Win Illusion Temple 2 times, then;return to Roland.",
+    "Task": "Finish Illusion Temple 2 times,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Illusion Temple."
+    "Summary": "Return to Roland after finishing;Illusion Temple."
   },
   {
     "Id": "event-0030",

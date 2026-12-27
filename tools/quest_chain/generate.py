@@ -42,6 +42,7 @@ EVENT_NAMES = {
     "BloodCastle": "Blood Castle", "DevilSquare": "Devil Square", "ChaosCastle": "Chaos Castle",
     "IllusionTemple": "Illusion Temple",
 }
+TO_THE_END = {"ChaosCastle": ("Survive", "surviving"), "IllusionTemple": ("Finish", "finishing")}
 INVASIONS = {
     43: "Golden Invasion", 78: "Golden Invasion", 54: "Golden Invasion", 53: "Golden Invasion",
     79: "Golden Invasion", 413: "White Rabbit Invasion", 44: "Red Dragon Invasion",
@@ -319,8 +320,10 @@ def texts(quests):
             kind, event = "event", quest["Events"][0]
             values = {"event": EVENT_NAMES[event["Type"]]}
             times = "once" if event["Count"] == 1 else f"{event['Count']} times"
-            task = f"Win {values['event']} {times}, then return to Roland."
-            summary = f"Return to Roland after winning {values['event']}."
+            # A party of two can't both win these: it's enough to stay until the end.
+            verb, verbing = TO_THE_END.get(event["Type"], ("Win", "winning"))
+            task = f"{verb} {values['event']} {times}, then return to Roland."
+            summary = f"Return to Roland after {verbing} {values['event']}."
         elif quest["Kills"][0]["Monster"] in INVASIONS:
             kind, kill = "invasion", quest["Kills"][0]
             monster = kill["Monster"]
