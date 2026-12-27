@@ -168,6 +168,7 @@ internal class Weapons : InitializerBase
         this.CreateWeapon(0, 33, 0, 261, 1, 2, true, "Storm Hard Glove", 82, 82, 88, 30, 77, 0, 0, 100, 50, 0, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateWeapon(0, 34, 0, 260, 1, 2, true, "Piercing Blade Glove", 105, 95, 101, 35, 86, 0, 0, 120, 60, 0, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateWeapon(0, 35, 0, 270, 1, 2, false, "Phoenix Soul Star", 147, 122, 128, 40, 98, 0, 380, 101, 51, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+        this.CreateWeapon(0, 56, 0, 270, 1, 2, false, "Divine Claws of the Archangel", 138, 130, 138, 40, 100, 0, 0, 224, 89, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 
         this.CreateWeapon(1, 0, 0, 0, 1, 3, true, "Small Axe", 1, 1, 6, 20, 18, 0, 0, 50, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1);
         this.CreateWeapon(1, 1, 0, 0, 1, 3, true, "Hand Axe", 4, 4, 9, 30, 20, 0, 0, 70, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1);

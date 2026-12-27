@@ -1044,7 +1044,37 @@ public enum UpdateVersion
     HuntingSpots = 219,
 
     /// <summary>
+    /// The version of the <see cref="AddDivineClawsUpdatePlugIn"/>.
+    /// </summary>
+    AddDivineClaws = 220,
+
+    /// <summary>
+    /// The version of the <see cref="DivineClawsSpeedUpdatePlugIn"/>.
+    /// </summary>
+    DivineClawsSpeed = 221,
+
+    /// <summary>
+    /// The version of the <see cref="AddBlessedArchangelWeaponsUpdatePlugIn"/>.
+    /// </summary>
+    AddBlessedArchangelWeapons = 222,
+
+    /// <summary>
+    /// The version of the <see cref="AddPreviewShieldsUpdatePlugIn"/>.
+    /// </summary>
+    AddPreviewShields = 223,
+
+    /// <summary>
+    /// The version of the <see cref="RebalanceArchangelWeaponsUpdatePlugIn"/>.
+    /// </summary>
+    RebalanceArchangelWeapons = 224,
+
+    /// <summary>
+    /// The version of the <see cref="BarShopExpansionUpdatePlugIn"/>.
+    /// </summary>
+    BarShopExpansion = 225,
+
+    /// <summary>
     /// The version of the <see cref="BattleSetsUpdatePlugIn"/>.
     /// </summary>
-    BattleSets = 222,
+    BattleSets = 226,
 }

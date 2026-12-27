@@ -116,6 +116,9 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new IllusionTempleInitializer(this.Context, this.GameConfiguration).Initialize();
 
         // After all items exist.
+        new BlessedArchangelWeapons(this.Context, this.GameConfiguration).Initialize();
+        new PreviewShields(this.Context, this.GameConfiguration).Initialize();
+        new ArchangelWeaponRebalance(this.Context, this.GameConfiguration).Initialize();
         new ItemRules(this.Context, this.GameConfiguration).Initialize();
         new BonusProgression(this.Context, this.GameConfiguration).Initialize();
         new BloodCastleRewardBalance(this.Context, this.GameConfiguration).Initialize();
@@ -135,6 +138,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new MonsterBalance(this.Context, this.GameConfiguration).Initialize();
         new HealthLossPerHit(this.Context, this.GameConfiguration).Initialize();
         new LorenciaBarCustomItems(this.Context, this.GameConfiguration).Initialize();
+        new BarShopExpansion(this.Context, this.GameConfiguration).Initialize();
 
         // Last: the bonus steps above remove Box of Luck levels from ordinary drop groups, the Box of Heaven of the dark skeletons included.
         DarkSkeletonMonsters.AddMissingDrops(this.Context, this.GameConfiguration);

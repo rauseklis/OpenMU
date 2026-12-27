@@ -1011,6 +1011,26 @@ internal sealed class Program : IDisposable
             this._logger.Information("Every game server got its own Castle Siege settings: 5x on Saturday, 500x on Sunday.");
         }
 
+        if (await AddDivineClawsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Divine Claws of the Archangel (0, 56), dropping from the Red Ribbon Box.");
+        }
+
+        if (await DivineClawsSpeedInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Divine Claws of the Archangel now have attack speed 40.");
+        }
+
+        if (await AddBlessedArchangelWeaponsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the six Blessed Archangel weapons (0/51, 0/61, 2/25, 4/30, 5/49, 5/50).");
+        }
+
+        if (await AddPreviewShieldsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the thirteen preview shields (group 6, numbers 22-34).");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
@@ -1080,6 +1100,16 @@ internal sealed class Program : IDisposable
         if (await RemoveDeviasTestSpawnsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Removed the test monster spawns (Dark Skeleton, Reaper, Mage and the fallen angels) from Devias.");
+        }
+
+        if (await RebalanceArchangelWeaponsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Rebalanced the Divine and Blessed Archangel weapons.");
+        }
+
+        if (await BarShopExpansionInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Expanded the Lorencia bar shops (Thompson with the preview shields, Lumen with the Blessed weapons).");
         }
     }
 
