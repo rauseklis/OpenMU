@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlugIns;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
+using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -22,6 +23,10 @@ public class QuestMarkerPlugIn : IPlayerStateChangedPlugIn, ICharacterLevelUpPlu
         if (currentState == PlayerState.EnteredWorld && previousState != PlayerState.EnteredWorld)
         {
             await player.UpdateQuestMarkersAsync(force: true).ConfigureAwait(false);
+            if (player.SelectedCharacter is { } character)
+            {
+                await player.InvokeViewPlugInAsync<IHonorPointsPlugIn>(p => p.ShowHonorPointsAsync(character.HonorPoints)).ConfigureAwait(false);
+            }
         }
     }
 

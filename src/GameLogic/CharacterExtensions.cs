@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using Nito.Disposables.Internals;
 
 /// <summary>
@@ -189,7 +190,7 @@ public static class CharacterExtensions
     public static IEnumerable<DropItemGroup> GetQuestDropItemGroups(this Character character, int partySize = 1)
     {
         return character.QuestStates?
-            .Where(q => q.ActiveQuest is { } quest && quest.RequiredPartySize <= partySize)
+            .Where(q => q.ActiveQuest is { } quest && !quest.IsRetired() && quest.RequiredPartySize <= partySize)
             .SelectMany(q => q.ActiveQuest!.RequiredItems)
             .Select(i => i.DropItemGroup)
             .WhereNotNull()

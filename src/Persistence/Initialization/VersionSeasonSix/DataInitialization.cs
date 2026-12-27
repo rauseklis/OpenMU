@@ -50,6 +50,12 @@ public class DataInitialization : DataInitializationBase
     protected override IGameMapsInitializer GameMapsInitializer => new GameMapsInitializer(this.Context, this.GameConfiguration);
 
     /// <inheritdoc />
+    protected override void CreateContentOfUpdates()
+    {
+        Updates.StoryChainUpdatePlugIn.AddQuests(this.Context, this.GameConfiguration);
+    }
+
+    /// <inheritdoc />
     protected override void ConfigureGameServer(GameServerDefinition server)
     {
         server.SmallBonusDropsEnabled = true;

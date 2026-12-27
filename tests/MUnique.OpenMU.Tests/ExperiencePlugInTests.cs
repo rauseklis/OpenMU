@@ -9,7 +9,9 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Quests;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Persistence.InMemory;
@@ -121,6 +123,27 @@ public class ExperiencePlugInTests
         result.SetupGet(a => a.Attributes).Returns(attributes.Object);
         result.SetupGet(a => a.CurrentMap).Returns((GameMap?)null);
         return result;
+    }
+
+    /// <summary>
+    /// A quest's experience share is worth that part of the character's current level, and the window gets it as experience.
+    /// </summary>
+    [Test]
+    public async ValueTask QuestExperienceShareGrowsWithTheLevelAsync()
+    {
+        var player = await this.CreatePlayerAsync(400, false, 50).ConfigureAwait(false);
+        var reward = player.PersistenceContext.CreateNew<QuestReward>();
+        reward.RewardType = QuestRewardType.ExperienceShare;
+        reward.Value = 30;
+        var table = player.GameContext.ExperienceTable;
+
+        var value = player.GetRewardValue(player.PersistenceContext.CreateNew<QuestDefinition>(), reward);
+
+        Assert.That(value, Is.EqualTo((table[51] - table[50]) * 30 / 100));
+        Assert.That(value, Is.Positive);
+        Assert.That(
+            MUnique.OpenMU.GameServer.RemoteView.Quest.EnumExtensions.Convert(QuestRewardType.ExperienceShare),
+            Is.EqualTo(MUnique.OpenMU.GameServer.RemoteView.Quest.EnumExtensions.Convert(QuestRewardType.Experience)));
     }
 
     private static IAttackable CreateKilledObject(float level) => CreateKilledObjectMock(level).Object;

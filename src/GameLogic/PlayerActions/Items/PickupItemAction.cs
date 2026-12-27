@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Configuration.Quests;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Interfaces;
@@ -48,10 +49,12 @@ public class PickupItemAction
                         {
                             await player.InvokeViewPlugInAsync<IItemPickUpFailedPlugIn>(p => p.ItemPickUpFailedAsync(ItemPickFailReason.ItemStacked)).ConfigureAwait(false);
                             await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(stackTarget, false)).ConfigureAwait(false);
+                            await player.AnnounceReadyQuestsAsync(stackTarget).ConfigureAwait(false);
                         }
                         else
                         {
                             await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(droppedItem.Item)).ConfigureAwait(false);
+                            await player.AnnounceReadyQuestsAsync(droppedItem.Item).ConfigureAwait(false);
                         }
                     }
                     else
@@ -102,21 +105,6 @@ public class PickupItemAction
                || (state == PlayerState.NpcDialogOpened && (player.TemporaryStorage?.Items.Any() ?? false));
     }
 
-    private static bool IsLimitReached(Player player, ItemDefinition? itemDefinition)
-    {
-        if (itemDefinition is null)
-        {
-            return true;
-        }
-
-        if (itemDefinition.StorageLimitPerCharacter == 0)
-        {
-            return false;
-        }
-
-        return player.Inventory?.Items.Count(item => item.Definition == itemDefinition) >= itemDefinition.StorageLimitPerCharacter;
-    }
-
     private static bool PlayerHasActiveQuestForItem(Player player, Item item)
     {
         var questStates = player.SelectedCharacter?.QuestStates;
@@ -139,7 +127,7 @@ public class PickupItemAction
             return (false, null);
         }
 
-        if (IsLimitReached(player, droppedItem.Item.Definition))
+        if (!player.CanCarryAnother(droppedItem.Item))
         {
             var itemName = string.Empty;
             using (CultureHelper.SetTemporaryCulture(player.Culture))

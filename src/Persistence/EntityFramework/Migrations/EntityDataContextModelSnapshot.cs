@@ -1391,6 +1391,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<byte>("GameServerId")
                         .HasColumnType("smallint");
 
+                    b.Property<int>("HonorPoints")
+                        .HasColumnType("integer");
+
                     b.Property<int>("InventoryExtensions")
                         .HasColumnType("integer");
 
@@ -4180,6 +4183,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("boolean");
 
                     b.Property<bool>("RequiresPreviousQuest")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("SharesKillsWithParty")
                         .HasColumnType("boolean");
 
                     b.Property<short>("StartingNumber")

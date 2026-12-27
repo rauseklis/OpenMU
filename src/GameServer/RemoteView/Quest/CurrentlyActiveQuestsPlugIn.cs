@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.Quest;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.GameServer.MessageHandler.Quests;
 using MUnique.OpenMU.Network;
@@ -47,6 +48,7 @@ public class CurrentlyActiveQuestsPlugIn : ICurrentlyActiveQuestsPlugIn
             var activeQuests = character.QuestStates
                 .Where(state => state.Group != QuestConstants.LegacyQuestGroup && state.ActiveQuest != null)
                 .Select(s => s.ActiveQuest!)
+                .Where(q => !q.IsRetired())
                 .OrderBy(q => q.Group)
                 .ThenBy(q => q.Number)
                 .Take(maxQuestsPerPacket)
