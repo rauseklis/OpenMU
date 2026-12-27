@@ -10,27 +10,20 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 
 /// <summary>
-/// Expands the Lorencia bar shops:
-/// <list type="bullet">
-/// <item>Thompson the Merchant (231) is placed next to Lumen in the bar and his stock is replaced with the twelve
-/// preview shields (group 6, numbers 22-34 except the dropped Lightning shield 29), each at +0 and as an
-/// excellent +7 item.</item>
-/// <item>Lumen the Barmaid (255) gets the six Blessed Archangel weapons added at +0 and as excellent +7 items, and
-/// her whole stock is repacked so the Blessed weapons sit at the top, the normal stock in the middle and the
-/// Invisible armor set grouped at the very bottom.</item>
-/// </list>
-/// The items are purchasable (the price is calculated from the item). The excellent items carry one excellent
-/// option so their excellent appearance can be previewed.
+/// Expands the Lorencia bar: Thompson the Merchant (231) is spawned next to Lumen and his stock is replaced with the
+/// twelve preview shields (group 6, numbers 22-34 except the dropped Lightning shield 29) and the six Blessed Archangel
+/// weapons, each listed at +0 so their model can be seen and bought. Lumen's own shop is left untouched because it is
+/// already full.
 /// </summary>
 internal sealed class BarShopExpansion : InitializerBase
 {
     private const short ThompsonNpcNumber = 231;
-    private const short LumenNpcNumber = 255;
     private const int ShopWidth = 8;
     private const int ShopHeight = 15;
-    private const byte ExcellentLevel = 7;
-    private const byte ThompsonSpawnX = 125;
-    private const byte ThompsonSpawnY = 135;
+
+    // A walkable, free bar tile next to the other bar NPCs (the former 125,135 was a no-move tile, so Thompson never appeared).
+    private const byte ThompsonSpawnX = 132;
+    private const byte ThompsonSpawnY = 127;
 
     // The twelve preview shields to show (group 6). The Lightning shield (29) was dropped and is not listed.
     private static readonly short[] ShieldNumbers = { 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34 };
@@ -59,16 +52,9 @@ internal sealed class BarShopExpansion : InitializerBase
     /// <inheritdoc />
     public override void Initialize()
     {
-        this.ConfigureThompsonShieldShop();
-        this.ConfigureLumenShop();
+        this.ConfigureThompsonShop();
         this.SpawnThompson();
     }
-
-    private static bool IsBlessed(Item item) =>
-        item.Definition is { } d && BlessedWeapons.Any(b => b.Group == d.Group && b.Number == d.Number);
-
-    private static bool IsInvisiblePiece(Item item) =>
-        item.Definition is { } d && d.Number == InvisibleArmors.Number && d.Group is 7 or 8 or 9 or 10 or 11;
 
     private static int FindFreeSlot(bool[] occupied, int width, int height)
     {
@@ -80,24 +66,7 @@ internal sealed class BarShopExpansion : InitializerBase
             }
         }
 
-        throw new InvalidOperationException("The Lorencia bar shop has no free space left for an item.");
-    }
-
-    private static int FindFreeSlotFromBottom(bool[] occupied, int width, int height)
-    {
-        for (var row = ShopHeight - height; row >= 0; row--)
-        {
-            for (var column = 0; column <= ShopWidth - width; column++)
-            {
-                var slot = (row * ShopWidth) + column;
-                if (Fits(occupied, slot, width, height))
-                {
-                    return slot;
-                }
-            }
-        }
-
-        throw new InvalidOperationException("The Lorencia bar shop has no free space left for the Invisible set.");
+        throw new InvalidOperationException("Thompson's shop has no free space left for an item.");
     }
 
     private static bool Fits(bool[] occupied, int slot, int width, int height)
@@ -132,82 +101,38 @@ internal sealed class BarShopExpansion : InitializerBase
         }
     }
 
-    private void ConfigureThompsonShieldShop()
+    private void ConfigureThompsonShop()
     {
         var thompson = this.GameConfiguration.Monsters.Single(monster => monster.Number == ThompsonNpcNumber);
         var store = thompson.MerchantStore ?? throw new InvalidOperationException("Thompson the Merchant has no merchant store.");
 
-        // Replace the default stock with the preview shields only.
+        // Replace the default stock with the preview shields and the Blessed weapons only.
         foreach (var listing in store.Items.ToList())
         {
             store.Items.Remove(listing);
         }
 
-        const int shieldsPerBand = ShopWidth / 2; // four 2x2 shields per two-row band.
-        for (var version = 0; version < 2; version++)
+        var occupied = new bool[ShopWidth * ShopHeight];
+
+        // The twelve shields, four 2x2 shields per two-row band, in the top rows.
+        const int shieldsPerBand = ShopWidth / 2;
+        for (var i = 0; i < ShieldNumbers.Length; i++)
         {
-            var level = version == 0 ? (byte)0 : ExcellentLevel;
-            var excellent = version == 1;
-            for (var i = 0; i < ShieldNumbers.Length; i++)
-            {
-                var band = i / shieldsPerBand;
-                var column = (i % shieldsPerBand) * 2;
-                var row = (version * 6) + (band * 2);
-                var itemSlot = (byte)((row * ShopWidth) + column);
-                var definition = this.GameConfiguration.Items.Single(item => item.Group == 6 && item.Number == ShieldNumbers[i]);
-                store.Items.Add(this.CreateListing(definition, itemSlot, level, excellent));
-            }
+            var band = i / shieldsPerBand;
+            var column = (i % shieldsPerBand) * 2;
+            var slot = (band * 2 * ShopWidth) + column;
+            var definition = this.GameConfiguration.Items.Single(item => item.Group == 6 && item.Number == ShieldNumbers[i]);
+            store.Items.Add(this.CreateListing(definition, (byte)slot));
+            Occupy(occupied, slot, definition.Width, definition.Height);
         }
-    }
 
-    private void ConfigureLumenShop()
-    {
-        var lumen = this.GameConfiguration.Monsters.Single(monster => monster.Number == LumenNpcNumber);
-        var store = lumen.MerchantStore ?? throw new InvalidOperationException("Lumen the Barmaid has no merchant store.");
-
-        // Add the Blessed weapons at +0 and as excellent +7, if they are not listed yet.
+        // The six Blessed weapons below the shields, each in the next free slot.
         foreach (var (group, number) in BlessedWeapons)
         {
             var definition = this.GameConfiguration.Items.Single(item => item.Group == group && item.Number == number);
-            if (!store.Items.Any(item => item.Definition == definition && item.Level == 0))
-            {
-                store.Items.Add(this.CreateListing(definition, 0, 0, false));
-            }
-
-            if (!store.Items.Any(item => item.Definition == definition && item.Level == ExcellentLevel))
-            {
-                store.Items.Add(this.CreateListing(definition, 0, ExcellentLevel, true));
-            }
-        }
-
-        // Repack the whole shop: Blessed weapons at the top, the normal stock in the middle, the Invisible set
-        // grouped at the very bottom, with every item lined up sequentially.
-        var blessed = store.Items.Where(IsBlessed)
-            .OrderBy(item => item.Definition!.Group).ThenBy(item => item.Definition!.Number).ThenBy(item => item.Level)
-            .ToList();
-        var invisible = store.Items.Where(IsInvisiblePiece)
-            .OrderBy(item => item.Definition!.Group).ThenBy(item => item.Level)
-            .ToList();
-        var rest = store.Items.Except(blessed).Except(invisible)
-            .OrderBy(item => item.Definition!.Group).ThenBy(item => item.Definition!.Number).ThenBy(item => item.Level)
-            .ToList();
-
-        var occupied = new bool[ShopWidth * ShopHeight];
-        foreach (var item in blessed.Concat(rest))
-        {
-            var definition = item.Definition!;
-            var itemSlot = FindFreeSlot(occupied, definition.Width, definition.Height);
-            item.ItemSlot = (byte)itemSlot;
-            Occupy(occupied, itemSlot, definition.Width, definition.Height);
-        }
-
-        // Place the Invisible set as low as possible so it stays grouped at the very bottom.
-        foreach (var item in invisible)
-        {
-            var definition = item.Definition!;
-            var itemSlot = FindFreeSlotFromBottom(occupied, definition.Width, definition.Height);
-            item.ItemSlot = (byte)itemSlot;
-            Occupy(occupied, itemSlot, definition.Width, definition.Height);
+            var slot = FindFreeSlot(occupied, definition.Width, definition.Height);
+            store.Items.Add(this.CreateListing(definition, (byte)slot));
+            Occupy(occupied, slot, definition.Width, definition.Height);
         }
     }
 
@@ -234,25 +159,13 @@ internal sealed class BarShopExpansion : InitializerBase
         spawnArea.Y2 = ThompsonSpawnY;
     }
 
-    private Item CreateListing(ItemDefinition definition, byte itemSlot, byte level, bool excellent)
+    private Item CreateListing(ItemDefinition definition, byte itemSlot)
     {
         var item = this.Context.CreateNew<Item>();
         item.Definition = definition;
         item.ItemSlot = itemSlot;
         item.Durability = definition.Durability;
-        item.Level = level;
-        if (excellent)
-        {
-            var option = definition.PossibleItemOptions.SelectMany(group => group.PossibleOptions)
-                .FirstOrDefault(possibleOption => possibleOption.OptionType == ItemOptionTypes.Excellent);
-            if (option is not null)
-            {
-                var optionLink = this.Context.CreateNew<ItemOptionLink>();
-                optionLink.ItemOption = option;
-                item.ItemOptions.Add(optionLink);
-            }
-        }
-
+        item.Level = 0;
         return item;
     }
 }
