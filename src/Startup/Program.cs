@@ -1021,6 +1021,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the six Blessed Archangel weapons (0/51, 0/61, 2/25, 4/30, 5/49, 5/50).");
         }
 
+        if (await AddPreviewShieldsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the thirteen preview shields (group 6, numbers 22-34).");
+        }
+
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
 
         return contextProvider;
