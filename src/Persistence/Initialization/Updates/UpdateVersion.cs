@@ -1057,4 +1057,9 @@ public enum UpdateVersion
     /// The version of the <see cref="AddBlessedArchangelWeaponsUpdatePlugIn"/>.
     /// </summary>
     AddBlessedArchangelWeapons = 222,
+
+    /// <summary>
+    /// The version of the <see cref="AddPreviewShieldsUpdatePlugIn"/>.
+    /// </summary>
+    AddPreviewShields = 223,
 }
