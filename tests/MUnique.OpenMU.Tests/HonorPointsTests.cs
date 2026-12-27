@@ -55,6 +55,29 @@ public class HonorPointsTests
     }
 
     /// <summary>
+    /// An experience share is worth that part of the character's current level, and the window gets it as experience.
+    /// </summary>
+    [Test]
+    public async ValueTask ExperienceShareGrowsWithTheLevelAsync()
+    {
+        var (player, state) = await CreateScenarioAsync(0).ConfigureAwait(false);
+        var reward = player.PersistenceContext.CreateNew<QuestReward>();
+        reward.RewardType = QuestRewardType.ExperienceShare;
+        reward.Value = 30;
+        player.Attributes![MUnique.OpenMU.GameLogic.Attributes.Stats.Level] = 50;
+        var level = (int)player.Attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.Level];
+        var table = player.GameContext.ExperienceTable;
+
+        var value = player.GetRewardValue(state.ActiveQuest!, reward);
+
+        Assert.That(value, Is.EqualTo((table[level + 1] - table[level]) * 30 / 100));
+        Assert.That(value, Is.Positive);
+        Assert.That(
+            MUnique.OpenMU.GameServer.RemoteView.Quest.EnumExtensions.Convert(QuestRewardType.ExperienceShare),
+            Is.EqualTo(MUnique.OpenMU.GameServer.RemoteView.Quest.EnumExtensions.Convert(QuestRewardType.Experience)));
+    }
+
+    /// <summary>
     /// The points are paid with the hand-in, and a second hand-in pays nothing.
     /// </summary>
     [Test]

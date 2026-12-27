@@ -79,4 +79,9 @@ public enum QuestRewardType
     /// The completed quest rewards additional <see cref="Character.HonorPoints"/>.
     /// </summary>
     HonorPoints,
+
+    /// <summary>
+    /// The completed quest gives the specified percentage of the experience which the character's current level takes.
+    /// </summary>
+    ExperienceShare,
 }

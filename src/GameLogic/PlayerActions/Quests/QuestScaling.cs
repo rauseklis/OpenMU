@@ -104,6 +104,11 @@ public static class QuestScaling
     /// <returns>The value of the reward.</returns>
     public static int GetRewardValue(this Player player, QuestDefinition quest, QuestReward reward)
     {
+        if (reward.RewardType == QuestRewardType.ExperienceShare)
+        {
+            return player.GetExperienceShare(reward.Value);
+        }
+
         if (reward.RewardType != QuestRewardType.LevelUpPoints)
         {
             return reward.Value;
@@ -139,6 +144,19 @@ public static class QuestScaling
     /// <param name="player">The player.</param>
     /// <returns>The number of resets.</returns>
     public static int GetResets(this Player player) => (int)(player.Attributes?[Stats.Resets] ?? 0);
+
+    // The part of the experience which the current level takes; nothing at the maximum level.
+    private static int GetExperienceShare(this Player player, int percent)
+    {
+        var table = player.GameContext.ExperienceTable;
+        var level = (int)(player.Attributes?[Stats.Level] ?? 0);
+        if (level < 1 || level + 1 >= table.Length)
+        {
+            return 0;
+        }
+
+        return (int)Math.Min(int.MaxValue, (table[level + 1] - table[level]) * percent / 100);
+    }
 
     private static bool IsScaled(QuestDefinition quest)
         => quest.Group == ChainGroup && quest.QuestGiver?.Number == PlayerQuestExtensions.QuestMasterNpcNumber;

@@ -278,6 +278,9 @@ public class QuestCompletionAction
             case QuestRewardType.Experience:
                 await player.AddExperienceAsync(reward.Value, null).ConfigureAwait(false);
                 break;
+            case QuestRewardType.ExperienceShare:
+                await player.AddExperienceAsync(player.GetRewardValue(quest, reward), null).ConfigureAwait(false);
+                break;
             case QuestRewardType.Money:
                 player.TryAddMoney(reward.Value);
                 await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);

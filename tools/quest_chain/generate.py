@@ -26,6 +26,9 @@ MONSTERS = {
     45: "Bahamut", 46: "Vepar", 47: "Valkyrie", 51: "Great Bahamut", 52: "Silver Valkyrie", 48: "Lizard King",
     36: "Shadow", 39: "Poison Shadow", 34: "Cursed Wizard", 41: "Death Cow", 37: "Devil", 40: "Death Knight",
     35: "Death Gorgon", 49: "Hydra", 38: "Balrog",
+    # Invasion monsters; they roam in from outside, so they belong to no map.
+    43: "Golden Budge Dragon", 78: "Golden Goblin", 54: "Golden Soldier", 53: "Golden Titan", 79: "Golden Dragon",
+    413: "White Rabbit", 44: "Red Dragon", 135: "White Wizard", 55: "Death King", 1111: "Dark Skeleton",
 }
 
 MAPS = {
@@ -35,7 +38,15 @@ MAPS = {
     "Atlans": (45, 46, 47, 48, 49, 51, 52),
 }
 
-EVENT_NAMES = {"BloodCastle": "Blood Castle", "DevilSquare": "Devil Square"}
+EVENT_NAMES = {
+    "BloodCastle": "Blood Castle", "DevilSquare": "Devil Square", "ChaosCastle": "Chaos Castle",
+    "IllusionTemple": "Illusion Temple",
+}
+INVASIONS = {
+    43: "Golden Invasion", 78: "Golden Invasion", 54: "Golden Invasion", 53: "Golden Invasion",
+    79: "Golden Invasion", 413: "White Rabbit Invasion", 44: "Red Dragon Invasion",
+    135: "White Wizard Invasion", 55: "Death King Invasion", 1111: "Dark Skeleton Invasion",
+}
 
 # The story lines of each quest type, used in turn.
 OFFERS = {
@@ -52,6 +63,10 @@ OFFERS = {
     "event": [
         "Courage is proven where many fight. Show me yours in the {event}.",
         "The {event} calls for fighters. Stand among them.",
+    ],
+    "invasion": [
+        "Strangers march on our lands. Meet the {invasion}.",
+        "Watch the sky for the {invasion}. Go when it comes.",
     ],
     "boss": [
         "A greater threat stirs in {map}. Bring others if you can.",
@@ -71,10 +86,23 @@ ITEM_NAMES = {item["Number"]: item["Name"] for item in ITEMS}
 # Stat points go to the hard quests only: 200 in the chain and 50 in the events of a chapter, 250 in all.
 BOSS_STAT_POINTS = 10
 MILESTONE_STAT_POINTS = [50, 100]
-EVENT_STAT_POINTS = [0, 10, 0, 10, 0, 10, 0, 20]
+BLOOD_CASTLE_STAT_POINTS = [10, 10, 10, 20]
 MILESTONES = [25, 50]
 BOSSES = [10, 20, 30, 40, 45]
-EVENTS = [6, 14, 18, 28, 34, 38, 44, 48]
+
+ZEN_PER_CHAPTER = 20_000_000
+# The part of the current level which a quest pays, in percent; bosses and above pay whole levels instead.
+HUNT_SHARE = 30
+INVASION_SHARE = 50
+BOSS_LEVELS = 1
+MILESTONE_LEVELS = 3
+BLOOD_CASTLE_LEVELS = 2
+EVENT_LEVELS = 1
+# Where the chain pays jewels, and which. The milestone places are left out, as their rewards fill the window.
+JEWEL_PLACES = [4, 8, 10, 15, 20, 23, 29, 33, 35, 40, 45, 47, 49]
+CHAIN_JEWELS = ["Chaos", "Bless", "Soul", "Chaos", "Bless", "Life", "Soul",
+                "Chaos", "Bless", "Life", "Soul", "Chaos", "Creation"]
+BLOOD_CASTLE_JEWELS = ["Bless", "Soul", "Chaos", "Life"]
 # The first one follows the Ice Monster, whose shards it asks for.
 GATHERS = [6, 12, 16, 22, 32, 36, 42, 46]
 
@@ -85,18 +113,29 @@ HIGHEST_GATHER = 50  # the durability of the quest items, which is the size of t
 
 CHAPTERS = [
     {
-        "resets": 0, "honor": 250, "money": 100_000, "experience": 100_000,
+        "resets": 0, "honor": 250,
         "hunting": [24, 22, 23, 21, 19, 20, 25, 17, 11, 15, 5, 13, 16, 9, 8, 10, 18],
         "bosses": [(25, 10), (25, 20), (18, 10), (18, 20), (18, 30)],
         "milestones": [(25, 100), (18, 200)],
-        "event_counts": [1, 1, 1, 1, 2, 2, 3, 3],
+        "pets": {},
+        # A minigame with the wins it asks for, or an invasion monster with the kills.
+        "events": [
+            ("BloodCastle", 1), (43, 5), ("DevilSquare", 1), (413, 5), ("BloodCastle", 1), ("ChaosCastle", 1),
+            (78, 5), ("DevilSquare", 1), ("BloodCastle", 2), (54, 5), ("DevilSquare", 2), (44, 1),
+            ("BloodCastle", 2), ("DevilSquare", 2),
+        ],
     },
     {
-        "resets": 0, "honor": 750, "money": 150_000, "experience": 500_000,
+        "resets": 0, "honor": 750,
         "hunting": [45, 46, 47, 51, 52, 48, 36, 39, 34, 41, 37, 40, 35],
         "bosses": [(48, 10), (49, 2), (35, 10), (35, 20), (38, 3)],
-        "milestones": [(49, 5), (38, 10)],
-        "event_counts": [2, 2, 3, 3, 3, 3, 4, 4],
+        "milestones": [(49, 5), (38, 50)],
+        "pets": {25: "Demon", 50: "Spirit"},
+        "events": [
+            ("BloodCastle", 2), (53, 3), ("DevilSquare", 2), (135, 1), ("BloodCastle", 3), ("IllusionTemple", 1),
+            (79, 2), ("DevilSquare", 3), ("BloodCastle", 3), (55, 1), ("DevilSquare", 3), (1111, 5),
+            ("ChaosCastle", 2), ("BloodCastle", 4), ("IllusionTemple", 2), ("DevilSquare", 4),
+        ],
     },
 ]
 
@@ -124,15 +163,19 @@ def wrap(text):
     return ";".join(textwrap.wrap(text, width=LINE_WIDTH, break_long_words=False, break_on_hyphens=False))
 
 
-def split_honor(total):
-    """Splits the Honour Points of a chapter by weight, with largest remainders, so that the sum is exact."""
-    weights = [5 if i in MILESTONES else 2 if i in BOSSES else 1 for i in range(1, QUESTS_PER_CHAPTER + 1)]
-    exact = [total * w / sum(weights) for w in weights]
+def split(total, weights, step=1):
+    """Splits a total by weight in whole steps, with largest remainders, so that the sum is exact."""
+    steps = total // step
+    exact = [steps * w / sum(weights) for w in weights]
     shares = [int(value) for value in exact]
     by_remainder = sorted(range(len(exact)), key=lambda i: (shares[i] - exact[i], i))
-    for i in by_remainder[: total - sum(shares)]:
+    for i in by_remainder[: steps - sum(shares)]:
         shares[i] += 1
-    return shares
+    return [share * step for share in shares]
+
+
+def split_honor(total):
+    return split(total, [5 if i in MILESTONES else 2 if i in BOSSES else 1 for i in range(1, QUESTS_PER_CHAPTER + 1)])
 
 
 def roman(number):
@@ -158,11 +201,13 @@ def quest_of(group, position, chapter, honor):
         "Events": [],
         "Item": None,
         "SharesKills": False,
-        "Money": chapter["money"],
-        "Experience": chapter["experience"],
+        "Money": 0,
+        "ExperienceShare": 0,
+        "Levels": 0,
         "StatPoints": 0,
         "Honor": honor,
         "Jewel": None,
+        "Pet": None,
     }
 
 
@@ -173,24 +218,13 @@ def build():
     titles = {}
     for chapter_index, chapter in enumerate(CHAPTERS):
         honor = split_honor(chapter["honor"])
-        hunts = events = gathers = bosses = milestones = 0
+        hunts = gathers = bosses = milestones = 0
+        chapter_quests, chapter_events, zen_weights = [], [], []
         hunt_places = QUESTS_PER_CHAPTER - len(MILESTONES) - len(BOSSES) - len(GATHERS)
         last_hunted = chapter["hunting"][0]
         for place in range(1, QUESTS_PER_CHAPTER + 1):
             position = chapter_index * QUESTS_PER_CHAPTER + place
             quest = quest_of(CHAIN_GROUP, position, chapter, honor[place - 1])
-            if place in EVENTS:
-                # The event quest of this place is in a line of its own, so that it never blocks the chain.
-                event = ["BloodCastle", "DevilSquare"][events % 2]
-                extra = quest_of(EVENT_GROUP, len(event_quests) + 1, chapter, honor[place - 1])
-                extra["Events"] = [{"Type": event, "Level": 1, "Count": chapter["event_counts"][events]}]
-                extra["StatPoints"] = EVENT_STAT_POINTS[events]
-                events += 1
-                name = EVENT_NAMES[event]
-                titles[name] = titles.get(name, 0) + 1
-                extra["Title"] = name if titles[name] == 1 else f"{name} {roman(titles[name])}"
-                event_quests.append(extra)
-
             if place in MILESTONES or place in BOSSES:
                 if place in MILESTONES:
                     monster, count = chapter["milestones"][milestones]
@@ -218,10 +252,51 @@ def build():
             titles[title] = titles.get(title, 0) + 1
             quest["Title"] = title if titles[title] == 1 else f"{title} {roman(titles[title])}"
 
-            if place % 10 == 0:
-                quest["Jewel"] = "Bless" if place % 20 == 10 else "Soul"
+            if place in MILESTONES:
+                quest["Levels"] = MILESTONE_LEVELS
+                zen_weights.append(5)
+            elif place in BOSSES:
+                quest["Levels"] = BOSS_LEVELS
+                zen_weights.append(2)
+            else:
+                quest["ExperienceShare"] = HUNT_SHARE
+                zen_weights.append(1)
+            if place in JEWEL_PLACES:
+                quest["Jewel"] = CHAIN_JEWELS[JEWEL_PLACES.index(place)]
+            quest["Pet"] = chapter["pets"].get(place)
 
-            quests.append(quest)
+            chapter_quests.append(quest)
+
+        # The event quests are in a line of their own, so that they never block the chain.
+        blood_castles = 0
+        for goal, count in chapter["events"]:
+            extra = quest_of(EVENT_GROUP, len(event_quests) + len(chapter_events) + 1, chapter, honor[0])
+            weight = 1
+            if goal in EVENT_NAMES:
+                extra["Events"] = [{"Type": goal, "Level": 1, "Count": count}]
+                name = EVENT_NAMES[goal]
+                extra["Levels"] = EVENT_LEVELS
+                if goal == "BloodCastle":
+                    extra["Levels"] = BLOOD_CASTLE_LEVELS
+                    extra["StatPoints"] = BLOOD_CASTLE_STAT_POINTS[blood_castles]
+                    extra["Jewel"] = BLOOD_CASTLE_JEWELS[blood_castles]
+                    blood_castles += 1
+                    weight = 2
+            else:
+                extra["Kills"] = [{"Monster": goal, "Count": count}]
+                extra["SharesKills"] = True
+                extra["ExperienceShare"] = INVASION_SHARE
+                name = MONSTERS[goal]
+
+            titles[name] = titles.get(name, 0) + 1
+            extra["Title"] = name if titles[name] == 1 else f"{name} {roman(titles[name])}"
+            chapter_events.append(extra)
+            zen_weights.append(weight)
+
+        for quest, zen in zip(chapter_quests + chapter_events, split(ZEN_PER_CHAPTER, zen_weights, 1000)):
+            quest["Money"] = zen
+        quests += chapter_quests
+        event_quests += chapter_events
 
     return quests + event_quests
 
@@ -244,10 +319,16 @@ def texts(quests):
             summary = f"Return to Roland with the {many}."
         elif quest["Events"]:
             kind, event = "event", quest["Events"][0]
-            values["event"] = EVENT_NAMES[event["Type"]]
+            values = {"event": EVENT_NAMES[event["Type"]]}
             times = "once" if event["Count"] == 1 else f"{event['Count']} times"
             task = f"Win {values['event']} {times}, then return to Roland."
             summary = f"Return to Roland after winning {values['event']}."
+        elif quest["Kills"][0]["Monster"] in INVASIONS:
+            kind, kill = "invasion", quest["Kills"][0]
+            monster = kill["Monster"]
+            values = {"invasion": INVASIONS[monster]}
+            task = f"Defeat {kill['Count']} {MONSTERS[monster]} during the {INVASIONS[monster]}."
+            summary = f"Return to Roland after the {INVASIONS[monster]}."
         else:
             kind = "milestone" if place in MILESTONES else "boss" if place in BOSSES else "hunt"
             kill = quest["Kills"][0]
@@ -255,7 +336,7 @@ def texts(quests):
             task = f"Defeat {kill['Count']} {MONSTERS[monster]} in {map_of(monster)}."
             summary = f"Return to Roland after defeating {MONSTERS[monster]}."
 
-        if "event" not in values:
+        if kind not in ("event", "invasion"):
             values = {"monster": MONSTERS[monster], "map": map_of(monster)}
 
         offer = OFFERS[kind][used[kind] % len(OFFERS[kind])].format(**values)

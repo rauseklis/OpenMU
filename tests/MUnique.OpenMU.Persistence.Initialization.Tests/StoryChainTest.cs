@@ -133,12 +133,14 @@ internal class StoryChainTest
     public void EveryGoalCanBeMet()
     {
         var spawned = this._configuration.Maps.SelectMany(m => m.MonsterSpawns).Select(s => s.MonsterDefinition!.Number).ToHashSet();
+        // These come with their invasions instead of living on a map.
+        short[] invaders = [43, 44, 53, 54, 55, 78, 79, 135, 413, 1111];
         foreach (var quest in this.Quests.Concat(this.EventQuests))
         {
             Assert.That(quest.RequiredMonsterKills.Count + quest.RequiredItems.Count + quest.RequiredEvents.Count, Is.EqualTo(1), quest.Name.ToString());
             foreach (var kill in quest.RequiredMonsterKills)
             {
-                Assert.That(spawned, Does.Contain(kill.Monster!.Number), quest.Name.ToString());
+                Assert.That(spawned.Contains(kill.Monster!.Number) || invaders.Contains(kill.Monster.Number), Is.True, quest.Name.ToString());
                 Assert.That(kill.MinimumNumber, Is.GreaterThan(0));
             }
 
@@ -204,15 +206,16 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// Both chapters have eight event quests, done one after the other but apart from the chain.
+    /// The event quests of both chapters are done one after the other, apart from the chain.
     /// </summary>
     [Test]
     public void EventQuestsHaveALineOfTheirOwn()
     {
         var events = this.EventQuests;
 
-        Assert.That(events.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 16).Select(n => (3 * n) - 2)));
-        Assert.That(events.All(q => q.RequiredEvents.Count == 1 && q.MinimumResets == 0 && !q.Repeatable), Is.True);
+        Assert.That(events.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 30).Select(n => (3 * n) - 2)));
+        Assert.That(events.All(q => q.RequiredEvents.Count + q.RequiredMonsterKills.Count == 1 && q.MinimumResets == 0 && !q.Repeatable), Is.True);
+        Assert.That(events.Where(q => q.RequiredMonsterKills.Any()).All(q => q.SharesKillsWithParty), Is.True);
         Assert.That(events[0].RequiresPreviousQuest, Is.False);
         Assert.That(events.Skip(1).All(q => q.RequiresPreviousQuest), Is.True);
         Assert.That(events.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.HonorPoints && r.Value > 0)), Is.True);
@@ -244,25 +247,58 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// Stat points go to the hard quests; every quest pays zen and experience, every tenth also a jewel, once per account.
+    /// Stat points go to the hard quests and to Blood Castle.
     /// </summary>
     [Test]
     public void StatPointsGoToTheHardQuests()
     {
-        var quests = this.Quests;
-        static int Points(QuestDefinition quest) => quest.Rewards.Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value);
-
-        foreach (var chapter in quests.Chunk(50))
+        foreach (var chapter in this.Quests.Chunk(50))
         {
             Assert.That(chapter.Select(Points).Where(p => p > 0), Is.EqualTo(new[] { 10, 10, 50, 10, 10, 10, 100 }));
         }
 
-        Assert.That(this.EventQuests.Take(8).Select(Points), Is.EqualTo(new[] { 0, 10, 0, 10, 0, 10, 0, 20 }));
-        Assert.That(quests.Concat(this.EventQuests).Sum(Points), Is.EqualTo(500), "at most 500 at one reset");
-        Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Money)), Is.True);
-        Assert.That(quests.All(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.Experience)), Is.True);
-        var items = quests.SelectMany(q => q.Rewards).Where(r => r.RewardType == QuestRewardType.Item).ToList();
-        Assert.That(items, Has.Count.EqualTo(10));
-        Assert.That(items.All(r => r.OncePerAccount && r.ItemReward!.Definition!.Name.ToString()!.Contains("Jewel")), Is.True);
+        Assert.That(this.EventQuests.Select(Points).Where(p => p > 0), Is.EqualTo(new[] { 10, 10, 10, 20, 10, 10, 10, 20 }));
+        Assert.That(this.Quests.Concat(this.EventQuests).Sum(Points), Is.EqualTo(500), "at most 500 at one reset");
     }
+
+    /// <summary>
+    /// Hunting pays a share of the current level, the hard quests pay whole levels, and a chapter pays 20 million zen.
+    /// </summary>
+    [Test]
+    public void RewardsGrowWithTheCharacter()
+    {
+        var quests = this.Quests;
+        static int Sum(QuestDefinition quest, QuestRewardType type) => quest.Rewards.Where(r => r.RewardType == type).Sum(r => r.Value);
+        var chapters = new[]
+        {
+            quests.Take(50).Concat(this.EventQuests.Take(14)).ToList(),
+            quests.Skip(50).Concat(this.EventQuests.Skip(14)).ToList(),
+        };
+
+        Assert.That(chapters.Select(c => c.Sum(q => Sum(q, QuestRewardType.Money))), Is.All.EqualTo(20_000_000));
+        Assert.That(Sum(quests[0], QuestRewardType.ExperienceShare), Is.EqualTo(30));
+        Assert.That(Sum(quests[9], QuestRewardType.Levels), Is.EqualTo(1), "a boss");
+        Assert.That(Sum(quests[24], QuestRewardType.Levels), Is.EqualTo(3), "a milestone");
+        Assert.That(quests.Concat(this.EventQuests).All(q => q.Rewards.Count <= 5), Is.True, "the quest window shows five");
+    }
+
+    /// <summary>
+    /// A chapter pays seventeen jewels, and the second one the grown forms of the Imp and the Guardian Angel.
+    /// </summary>
+    [Test]
+    public void JewelsAndPetsArePaidOncePerAccount()
+    {
+        var items = this.Quests.Concat(this.EventQuests).SelectMany(q => q.Rewards)
+            .Where(r => r.RewardType == QuestRewardType.Item).ToList();
+        var names = items.Select(r => r.ItemReward!.Definition!.Name.ToString()!).ToList();
+
+        Assert.That(items.All(r => r.OncePerAccount), Is.True);
+        Assert.That(names.Count(n => n.Contains("Jewel")), Is.EqualTo(34));
+        Assert.That(names.Count(n => n.Contains("Chaos")), Is.EqualTo(10));
+        Assert.That(names.Count(n => n.Contains("Creation")), Is.EqualTo(2));
+        Assert.That(names, Does.Contain("Demon").And.Contain("Spirit of Guardian"));
+    }
+
+    private static int Points(QuestDefinition quest)
+        => quest.Rewards.Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value);
 }

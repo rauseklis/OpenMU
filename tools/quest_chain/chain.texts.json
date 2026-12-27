@@ -995,7 +995,7 @@
     "Number": 298,
     "Title": "Balrog II",
     "Offer": "This is a wall many never climb.;The Balrog of Lost Tower wait for;you.",
-    "Task": "Defeat 10 Balrog in Lost Tower.",
+    "Task": "Defeat 50 Balrog in Lost Tower.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Balrog."
   },
@@ -1013,6 +1013,16 @@
     "Id": "event-0002",
     "Group": 103,
     "Number": 4,
+    "Title": "Golden Budge Dragon",
+    "Offer": "Strangers march on our lands. Meet;the Golden Invasion.",
+    "Task": "Defeat 5 Golden Budge Dragon;during the Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0003",
+    "Group": 103,
+    "Number": 7,
     "Title": "Devil Square",
     "Offer": "The Devil Square calls for;fighters. Stand among them.",
     "Task": "Win Devil Square once, then return;to Roland.",
@@ -1020,9 +1030,19 @@
     "Summary": "Return to Roland after winning;Devil Square."
   },
   {
-    "Id": "event-0003",
+    "Id": "event-0004",
     "Group": 103,
-    "Number": 7,
+    "Number": 10,
+    "Title": "White Rabbit",
+    "Offer": "Watch the sky for the White Rabbit;Invasion. Go when it comes.",
+    "Task": "Defeat 5 White Rabbit during the;White Rabbit Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the White;Rabbit Invasion."
+  },
+  {
+    "Id": "event-0005",
+    "Group": 103,
+    "Number": 13,
     "Title": "Blood Castle II",
     "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
     "Task": "Win Blood Castle once, then return;to Roland.",
@@ -1030,52 +1050,32 @@
     "Summary": "Return to Roland after winning;Blood Castle."
   },
   {
-    "Id": "event-0004",
-    "Group": 103,
-    "Number": 10,
-    "Title": "Devil Square II",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square once, then return;to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Devil Square."
-  },
-  {
-    "Id": "event-0005",
-    "Group": 103,
-    "Number": 13,
-    "Title": "Blood Castle III",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
-    "Task": "Win Blood Castle 2 times, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Blood Castle."
-  },
-  {
     "Id": "event-0006",
     "Group": 103,
     "Number": 16,
-    "Title": "Devil Square III",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Title": "Chaos Castle",
+    "Offer": "The Chaos Castle calls for;fighters. Stand among them.",
+    "Task": "Win Chaos Castle once, then return;to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Devil Square."
+    "Summary": "Return to Roland after winning;Chaos Castle."
   },
   {
     "Id": "event-0007",
     "Group": 103,
     "Number": 19,
-    "Title": "Blood Castle IV",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
-    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Title": "Golden Goblin",
+    "Offer": "Strangers march on our lands. Meet;the Golden Invasion.",
+    "Task": "Defeat 5 Golden Goblin during the;Golden Invasion.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Blood Castle."
+    "Summary": "Return to Roland after the Golden;Invasion."
   },
   {
     "Id": "event-0008",
     "Group": 103,
     "Number": 22,
-    "Title": "Devil Square IV",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Title": "Devil Square II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square once, then return;to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after winning;Devil Square."
   },
@@ -1083,8 +1083,8 @@
     "Id": "event-0009",
     "Group": 103,
     "Number": 25,
-    "Title": "Blood Castle V",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
+    "Title": "Blood Castle III",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
     "Task": "Win Blood Castle 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after winning;Blood Castle."
@@ -1093,39 +1093,39 @@
     "Id": "event-0010",
     "Group": 103,
     "Number": 28,
-    "Title": "Devil Square V",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Title": "Golden Soldier",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 5 Golden Soldier during the;Golden Invasion.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Devil Square."
+    "Summary": "Return to Roland after the Golden;Invasion."
   },
   {
     "Id": "event-0011",
     "Group": 103,
     "Number": 31,
-    "Title": "Blood Castle VI",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
-    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Title": "Devil Square III",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Blood Castle."
+    "Summary": "Return to Roland after winning;Devil Square."
   },
   {
     "Id": "event-0012",
     "Group": 103,
     "Number": 34,
-    "Title": "Devil Square VI",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Title": "Red Dragon",
+    "Offer": "Strangers march on our lands. Meet;the Red Dragon Invasion.",
+    "Task": "Defeat 1 Red Dragon during the Red;Dragon Invasion.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after winning;Devil Square."
+    "Summary": "Return to Roland after the Red;Dragon Invasion."
   },
   {
     "Id": "event-0013",
     "Group": 103,
     "Number": 37,
-    "Title": "Blood Castle VII",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
-    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Title": "Blood Castle IV",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after winning;Blood Castle."
   },
@@ -1133,9 +1133,9 @@
     "Id": "event-0014",
     "Group": 103,
     "Number": 40,
-    "Title": "Devil Square VII",
-    "Offer": "The Devil Square calls for;fighters. Stand among them.",
-    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Title": "Devil Square IV",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after winning;Devil Square."
   },
@@ -1143,9 +1143,9 @@
     "Id": "event-0015",
     "Group": 103,
     "Number": 43,
-    "Title": "Blood Castle VIII",
-    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
-    "Task": "Win Blood Castle 4 times, then;return to Roland.",
+    "Title": "Blood Castle V",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 2 times, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after winning;Blood Castle."
   },
@@ -1153,6 +1153,146 @@
     "Id": "event-0016",
     "Group": 103,
     "Number": 46,
+    "Title": "Golden Titan",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 3 Golden Titan during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0017",
+    "Group": 103,
+    "Number": 49,
+    "Title": "Devil Square V",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Devil;Square.",
+    "Task": "Win Devil Square 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0018",
+    "Group": 103,
+    "Number": 52,
+    "Title": "White Wizard",
+    "Offer": "Strangers march on our lands. Meet;the White Wizard Invasion.",
+    "Task": "Defeat 1 White Wizard during the;White Wizard Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the White;Wizard Invasion."
+  },
+  {
+    "Id": "event-0019",
+    "Group": 103,
+    "Number": 55,
+    "Title": "Blood Castle VI",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0020",
+    "Group": 103,
+    "Number": 58,
+    "Title": "Illusion Temple",
+    "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
+    "Task": "Win Illusion Temple once, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Illusion Temple."
+  },
+  {
+    "Id": "event-0021",
+    "Group": 103,
+    "Number": 61,
+    "Title": "Golden Dragon",
+    "Offer": "Watch the sky for the Golden;Invasion. Go when it comes.",
+    "Task": "Defeat 2 Golden Dragon during the;Golden Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Golden;Invasion."
+  },
+  {
+    "Id": "event-0022",
+    "Group": 103,
+    "Number": 64,
+    "Title": "Devil Square VI",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0023",
+    "Group": 103,
+    "Number": 67,
+    "Title": "Blood Castle VII",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Blood;Castle.",
+    "Task": "Win Blood Castle 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0024",
+    "Group": 103,
+    "Number": 70,
+    "Title": "Death King",
+    "Offer": "Strangers march on our lands. Meet;the Death King Invasion.",
+    "Task": "Defeat 1 Death King during the;Death King Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Death;King Invasion."
+  },
+  {
+    "Id": "event-0025",
+    "Group": 103,
+    "Number": 73,
+    "Title": "Devil Square VII",
+    "Offer": "The Devil Square calls for;fighters. Stand among them.",
+    "Task": "Win Devil Square 3 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Devil Square."
+  },
+  {
+    "Id": "event-0026",
+    "Group": 103,
+    "Number": 76,
+    "Title": "Dark Skeleton",
+    "Offer": "Watch the sky for the Dark;Skeleton Invasion. Go when it;comes.",
+    "Task": "Defeat 5 Dark Skeleton during the;Dark Skeleton Invasion.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after the Dark;Skeleton Invasion."
+  },
+  {
+    "Id": "event-0027",
+    "Group": 103,
+    "Number": 79,
+    "Title": "Chaos Castle II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the Chaos;Castle.",
+    "Task": "Win Chaos Castle 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Chaos Castle."
+  },
+  {
+    "Id": "event-0028",
+    "Group": 103,
+    "Number": 82,
+    "Title": "Blood Castle VIII",
+    "Offer": "The Blood Castle calls for;fighters. Stand among them.",
+    "Task": "Win Blood Castle 4 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Blood Castle."
+  },
+  {
+    "Id": "event-0029",
+    "Group": 103,
+    "Number": 85,
+    "Title": "Illusion Temple II",
+    "Offer": "Courage is proven where many;fight. Show me yours in the;Illusion Temple.",
+    "Task": "Win Illusion Temple 2 times, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after winning;Illusion Temple."
+  },
+  {
+    "Id": "event-0030",
+    "Group": 103,
+    "Number": 88,
     "Title": "Devil Square VIII",
     "Offer": "The Devil Square calls for;fighters. Stand among them.",
     "Task": "Win Devil Square 4 times, then;return to Roland.",

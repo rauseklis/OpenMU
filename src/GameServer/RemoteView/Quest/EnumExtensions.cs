@@ -23,6 +23,7 @@ public static class EnumExtensions
         {
             QuestRewardType.Item => RewardType.Item,
             QuestRewardType.Experience => RewardType.Experience,
+            QuestRewardType.ExperienceShare => RewardType.Experience,
             QuestRewardType.Money => RewardType.Money,
             QuestRewardType.GensAttribution => RewardType.GensContribution,
             QuestRewardType.Buff => RewardType.Buff,

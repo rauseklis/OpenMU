@@ -16,10 +16,10 @@ class TextsTest(unittest.TestCase):
     def test_every_quest_has_an_entry(self):
         chain = [t for t in self.texts if t["Group"] == 102]
         events = [t for t in self.texts if t["Group"] == 103]
-        self.assertEqual(len(self.texts), 116)
+        self.assertEqual(len(self.texts), 130)
         self.assertEqual([t["Number"] for t in chain], list(range(1, 299, 3)))
-        self.assertEqual([t["Number"] for t in events], list(range(1, 47, 3)))
-        self.assertEqual(len({t["Title"] for t in self.texts}), 116)
+        self.assertEqual([t["Number"] for t in events], list(range(1, 89, 3)))
+        self.assertEqual(len({t["Title"] for t in self.texts}), 130)
 
     def test_gather_counts_climb(self):
         counts = [q["Item"]["Count"] for q in self.quests if q["Item"]]
@@ -29,7 +29,8 @@ class TextsTest(unittest.TestCase):
 
     def test_events_are_only_in_their_own_line(self):
         for quest in self.quests:
-            self.assertEqual(bool(quest["Events"]), quest["Group"] == 103, quest["Title"])
+            invasion = any(kill["Monster"] in generate.INVASIONS for kill in quest["Kills"])
+            self.assertEqual(bool(quest["Events"]) or invasion, quest["Group"] == 103, quest["Title"])
 
     def test_texts_fit_the_window(self):
         for text in self.texts:
@@ -47,20 +48,21 @@ class TextsTest(unittest.TestCase):
                 item = generate.ITEM_NAMES[quest["Item"]["Number"]]
                 monster = quest["Item"]["DropMonster"]
                 expected = [str(quest["Item"]["Count"]), item, generate.MONSTERS[monster], generate.map_of(monster)]
-            elif quest["Kills"]:
-                monster = quest["Kills"][0]["Monster"]
-                expected = [str(quest["Kills"][0]["Count"]), generate.MONSTERS[monster], generate.map_of(monster)]
-            else:
+            elif quest["Events"]:
                 event = quest["Events"][0]
-                expected = [{"BloodCastle": "Blood Castle", "DevilSquare": "Devil Square"}[event["Type"]]]
+                expected = [generate.EVENT_NAMES[event["Type"]]]
                 expected.append("once" if event["Count"] == 1 else f"{event['Count']} times")
+            else:
+                monster = quest["Kills"][0]["Monster"]
+                where = generate.INVASIONS.get(monster) or generate.map_of(monster)
+                expected = [str(quest["Kills"][0]["Count"]), generate.MONSTERS[monster], where]
             for part in expected:
                 self.assertIn(part, task)
 
     def test_maps(self):
         self.assertEqual(
             [generate.map_of(n) for n in (24, 18, 49, 38)], ["Devias", "Dungeon", "Atlans", "Lost Tower"])
-        for number in generate.MONSTERS:
+        for number in set(generate.MONSTERS) - set(generate.INVASIONS):
             self.assertTrue(generate.map_of(number))
 
     def test_the_written_file_is_current(self):

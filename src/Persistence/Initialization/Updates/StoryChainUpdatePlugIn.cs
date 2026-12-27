@@ -39,6 +39,22 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
     private const double QuestItemDropChance = 0.05;
 
+    private static readonly Dictionary<string, (byte Group, short Number)> Jewels = new()
+    {
+        ["Chaos"] = (12, 15),
+        ["Bless"] = (14, 13),
+        ["Soul"] = (14, 14),
+        ["Life"] = (14, 16),
+        ["Creation"] = (14, 22),
+    };
+
+    // The second forms of the Imp and the Guardian Angel.
+    private static readonly Dictionary<string, (byte Group, short Number)> Pets = new()
+    {
+        ["Demon"] = (13, 64),
+        ["Spirit"] = (13, 65),
+    };
+
     /// <inheritdoc />
     public override string Name => PlugInName;
 
@@ -178,7 +194,16 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     private static void AddRewards(IContext context, GameConfiguration gameConfiguration, QuestDefinition quest, QuestData data)
     {
         AddReward(context, quest, QuestRewardType.Money, data.Money);
-        AddReward(context, quest, QuestRewardType.Experience, data.Experience);
+        if (data.ExperienceShare > 0)
+        {
+            AddReward(context, quest, QuestRewardType.ExperienceShare, data.ExperienceShare);
+        }
+
+        if (data.Levels > 0)
+        {
+            AddReward(context, quest, QuestRewardType.Levels, data.Levels);
+        }
+
         if (data.StatPoints > 0)
         {
             AddReward(context, quest, QuestRewardType.LevelUpPoints, data.StatPoints);
@@ -186,17 +211,24 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
         AddReward(context, quest, QuestRewardType.HonorPoints, data.Honor);
 
-        if (data.Jewel is null)
+        // Once per account, so that further characters can't farm the jewels and pets.
+        if (data.Jewel is { } jewel)
         {
-            return;
+            AddItemReward(context, gameConfiguration, quest, Jewels[jewel]);
         }
 
-        short number = data.Jewel == "Bless" ? (short)13 : (short)14;
-        var item = context.CreateNew<Item>();
-        item.Definition = gameConfiguration.Items.First(def => def.Group == QuestItemGroup && def.Number == number);
-        item.Durability = 1;
+        if (data.Pet is { } pet)
+        {
+            AddItemReward(context, gameConfiguration, quest, Pets[pet]);
+        }
+    }
 
-        // Once per account, so that further characters can't farm the jewels.
+    private static void AddItemReward(IContext context, GameConfiguration gameConfiguration, QuestDefinition quest, (byte Group, short Number) key)
+    {
+        var item = context.CreateNew<Item>();
+        item.Definition = gameConfiguration.Items.First(def => def.Group == key.Group && def.Number == key.Number);
+        item.Durability = item.Definition.Durability;
+
         var reward = AddReward(context, quest, QuestRewardType.Item, 1);
         reward.ItemReward = item;
         reward.OncePerAccount = true;
@@ -237,8 +269,10 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
         ItemData? Item,
         bool SharesKills,
         int Money,
-        int Experience,
+        int ExperienceShare,
+        int Levels,
         int StatPoints,
         int Honor,
-        string? Jewel);
+        string? Jewel,
+        string? Pet);
 }
