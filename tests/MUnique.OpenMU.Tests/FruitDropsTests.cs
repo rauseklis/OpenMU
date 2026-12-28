@@ -94,7 +94,8 @@ public class FruitDropsTests
     }
 
     /// <summary>
-    /// Tests that a brand-new Season 6 database already has the fruit drops on exactly those six maps.
+    /// Tests that a brand-new Season 6 database already has the fruit drops on exactly those maps
+    /// (the six global fruit maps plus the Land of Trials bonus on map 31).
     /// </summary>
     [Test]
     public async Task NewSeasonSixDatabaseHasTheFruitDrops()
@@ -114,7 +115,7 @@ public class FruitDropsTests
             .OrderBy(n => n)
             .ToList();
 
-        Assert.That(withFruits, Is.EqualTo(new[] { 6, 10, 33, 37, 38, 39 }));
+        Assert.That(withFruits, Is.EqualTo(new[] { 6, 10, 31, 33, 37, 38, 39 }));
         Assert.That(withAnyFruit, Is.EqualTo(withFruits), "no other map may drop fruits");
     }
 
