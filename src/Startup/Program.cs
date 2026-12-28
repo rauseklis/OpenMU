@@ -1136,6 +1136,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("The Golden Invasion is now announced as the Golden Dragon invasion.");
         }
+
+        if (await DungeonHellSpidersInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Hell Spiders to the Dungeon.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

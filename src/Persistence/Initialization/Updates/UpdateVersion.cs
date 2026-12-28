@@ -1102,4 +1102,9 @@ public enum UpdateVersion
     /// The version of the <see cref="GoldenDragonMessagesUpdatePlugIn"/>.
     /// </summary>
     GoldenDragonMessages = 231,
+
+    /// <summary>
+    /// The version of the <see cref="DungeonHellSpidersUpdatePlugIn"/>.
+    /// </summary>
+    DungeonHellSpiders = 232,
 }
