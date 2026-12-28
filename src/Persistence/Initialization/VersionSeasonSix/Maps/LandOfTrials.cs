@@ -43,7 +43,7 @@ internal class LandOfTrials : BaseMapInitializer
     /// <inheritdoc/>
     protected override IEnumerable<MonsterSpawnArea> CreateMonsterSpawns()
     {
-        // Monsters:
+        // Single-point monsters (reduced to ~50% of the original count per kind):
         yield return this.CreateMonsterSpawn(100, this.NpcDictionary[290], 069, 103); // Lizard Warrior
         yield return this.CreateMonsterSpawn(101, this.NpcDictionary[290], 077, 102); // Lizard Warrior
         yield return this.CreateMonsterSpawn(102, this.NpcDictionary[290], 067, 085); // Lizard Warrior
@@ -65,27 +65,6 @@ internal class LandOfTrials : BaseMapInitializer
         yield return this.CreateMonsterSpawn(118, this.NpcDictionary[290], 223, 039); // Lizard Warrior
         yield return this.CreateMonsterSpawn(119, this.NpcDictionary[290], 191, 021); // Lizard Warrior
         yield return this.CreateMonsterSpawn(120, this.NpcDictionary[290], 050, 060); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(121, this.NpcDictionary[290], 054, 065); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(122, this.NpcDictionary[290], 059, 059); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(123, this.NpcDictionary[290], 082, 074); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(124, this.NpcDictionary[290], 092, 083); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(125, this.NpcDictionary[290], 094, 092); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(126, this.NpcDictionary[290], 139, 050); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(127, this.NpcDictionary[290], 157, 034); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(128, this.NpcDictionary[290], 170, 055); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(129, this.NpcDictionary[290], 172, 062); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(130, this.NpcDictionary[290], 142, 066); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(131, this.NpcDictionary[290], 153, 059); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(132, this.NpcDictionary[290], 155, 070); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(133, this.NpcDictionary[290], 162, 061); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(134, this.NpcDictionary[290], 165, 070); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(135, this.NpcDictionary[290], 170, 074); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(136, this.NpcDictionary[290], 167, 082); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(137, this.NpcDictionary[290], 156, 089); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(138, this.NpcDictionary[290], 144, 077); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(139, this.NpcDictionary[290], 087, 077); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(140, this.NpcDictionary[290], 122, 081); // Lizard Warrior
-        yield return this.CreateMonsterSpawn(141, this.NpcDictionary[290], 103, 091); // Lizard Warrior
 
         yield return this.CreateMonsterSpawn(200, this.NpcDictionary[291], 105, 190); // Fire Golem
         yield return this.CreateMonsterSpawn(201, this.NpcDictionary[291], 088, 183); // Fire Golem
@@ -102,21 +81,6 @@ internal class LandOfTrials : BaseMapInitializer
         yield return this.CreateMonsterSpawn(212, this.NpcDictionary[291], 080, 234); // Fire Golem
         yield return this.CreateMonsterSpawn(213, this.NpcDictionary[291], 138, 173); // Fire Golem
         yield return this.CreateMonsterSpawn(214, this.NpcDictionary[291], 134, 229); // Fire Golem
-        yield return this.CreateMonsterSpawn(215, this.NpcDictionary[291], 155, 227); // Fire Golem
-        yield return this.CreateMonsterSpawn(216, this.NpcDictionary[291], 145, 209); // Fire Golem
-        yield return this.CreateMonsterSpawn(217, this.NpcDictionary[291], 144, 198); // Fire Golem
-        yield return this.CreateMonsterSpawn(218, this.NpcDictionary[291], 131, 215); // Fire Golem
-        yield return this.CreateMonsterSpawn(219, this.NpcDictionary[291], 120, 225); // Fire Golem
-        yield return this.CreateMonsterSpawn(220, this.NpcDictionary[291], 052, 188); // Fire Golem
-        yield return this.CreateMonsterSpawn(221, this.NpcDictionary[291], 222, 221); // Fire Golem
-        yield return this.CreateMonsterSpawn(222, this.NpcDictionary[291], 231, 211); // Fire Golem
-        yield return this.CreateMonsterSpawn(223, this.NpcDictionary[291], 208, 217); // Fire Golem
-        yield return this.CreateMonsterSpawn(224, this.NpcDictionary[291], 233, 199); // Fire Golem
-        yield return this.CreateMonsterSpawn(225, this.NpcDictionary[291], 197, 204); // Fire Golem
-        yield return this.CreateMonsterSpawn(226, this.NpcDictionary[291], 198, 192); // Fire Golem
-        yield return this.CreateMonsterSpawn(227, this.NpcDictionary[291], 187, 175); // Fire Golem
-        yield return this.CreateMonsterSpawn(228, this.NpcDictionary[291], 216, 183); // Fire Golem
-        yield return this.CreateMonsterSpawn(229, this.NpcDictionary[291], 193, 167); // Fire Golem
 
         yield return this.CreateMonsterSpawn(300, this.NpcDictionary[292], 098, 175); // Queen Bee
         yield return this.CreateMonsterSpawn(301, this.NpcDictionary[292], 224, 147); // Queen Bee
@@ -138,26 +102,6 @@ internal class LandOfTrials : BaseMapInitializer
         yield return this.CreateMonsterSpawn(317, this.NpcDictionary[292], 183, 140); // Queen Bee
         yield return this.CreateMonsterSpawn(318, this.NpcDictionary[292], 175, 127); // Queen Bee
         yield return this.CreateMonsterSpawn(319, this.NpcDictionary[292], 191, 120); // Queen Bee
-        yield return this.CreateMonsterSpawn(320, this.NpcDictionary[292], 152, 112); // Queen Bee
-        yield return this.CreateMonsterSpawn(321, this.NpcDictionary[292], 146, 126); // Queen Bee
-        yield return this.CreateMonsterSpawn(322, this.NpcDictionary[292], 159, 121); // Queen Bee
-        yield return this.CreateMonsterSpawn(323, this.NpcDictionary[292], 120, 132); // Queen Bee
-        yield return this.CreateMonsterSpawn(324, this.NpcDictionary[292], 133, 168); // Queen Bee
-        yield return this.CreateMonsterSpawn(325, this.NpcDictionary[292], 141, 182); // Queen Bee
-        yield return this.CreateMonsterSpawn(326, this.NpcDictionary[292], 144, 169); // Queen Bee
-        yield return this.CreateMonsterSpawn(327, this.NpcDictionary[292], 128, 224); // Queen Bee
-        yield return this.CreateMonsterSpawn(328, this.NpcDictionary[292], 141, 221); // Queen Bee
-        yield return this.CreateMonsterSpawn(329, this.NpcDictionary[292], 163, 225); // Queen Bee
-        yield return this.CreateMonsterSpawn(330, this.NpcDictionary[292], 155, 218); // Queen Bee
-        yield return this.CreateMonsterSpawn(331, this.NpcDictionary[292], 123, 146); // Queen Bee
-        yield return this.CreateMonsterSpawn(332, this.NpcDictionary[292], 133, 145); // Queen Bee
-        yield return this.CreateMonsterSpawn(333, this.NpcDictionary[292], 128, 136); // Queen Bee
-        yield return this.CreateMonsterSpawn(334, this.NpcDictionary[292], 138, 133); // Queen Bee
-        yield return this.CreateMonsterSpawn(335, this.NpcDictionary[292], 095, 138); // Queen Bee
-        yield return this.CreateMonsterSpawn(336, this.NpcDictionary[292], 223, 204); // Queen Bee
-        yield return this.CreateMonsterSpawn(337, this.NpcDictionary[292], 208, 208); // Queen Bee
-        yield return this.CreateMonsterSpawn(338, this.NpcDictionary[292], 227, 180); // Queen Bee
-        yield return this.CreateMonsterSpawn(339, this.NpcDictionary[292], 224, 191); // Queen Bee
 
         yield return this.CreateMonsterSpawn(400, this.NpcDictionary[293], 225, 132); // Poison Golem
         yield return this.CreateMonsterSpawn(401, this.NpcDictionary[293], 224, 124); // Poison Golem
@@ -179,25 +123,6 @@ internal class LandOfTrials : BaseMapInitializer
         yield return this.CreateMonsterSpawn(417, this.NpcDictionary[293], 080, 111); // Poison Golem
         yield return this.CreateMonsterSpawn(418, this.NpcDictionary[293], 114, 088); // Poison Golem
         yield return this.CreateMonsterSpawn(419, this.NpcDictionary[293], 124, 088); // Poison Golem
-        yield return this.CreateMonsterSpawn(420, this.NpcDictionary[293], 131, 079); // Poison Golem
-        yield return this.CreateMonsterSpawn(421, this.NpcDictionary[293], 137, 083); // Poison Golem
-        yield return this.CreateMonsterSpawn(422, this.NpcDictionary[293], 155, 079); // Poison Golem
-        yield return this.CreateMonsterSpawn(423, this.NpcDictionary[293], 163, 089); // Poison Golem
-        yield return this.CreateMonsterSpawn(424, this.NpcDictionary[293], 180, 086); // Poison Golem
-        yield return this.CreateMonsterSpawn(425, this.NpcDictionary[293], 188, 105); // Poison Golem
-        yield return this.CreateMonsterSpawn(426, this.NpcDictionary[293], 188, 099); // Poison Golem
-        yield return this.CreateMonsterSpawn(427, this.NpcDictionary[293], 186, 092); // Poison Golem
-        yield return this.CreateMonsterSpawn(428, this.NpcDictionary[293], 182, 129); // Poison Golem
-        yield return this.CreateMonsterSpawn(429, this.NpcDictionary[293], 189, 138); // Poison Golem
-        yield return this.CreateMonsterSpawn(430, this.NpcDictionary[293], 166, 122); // Poison Golem
-        yield return this.CreateMonsterSpawn(431, this.NpcDictionary[293], 151, 121); // Poison Golem
-        yield return this.CreateMonsterSpawn(432, this.NpcDictionary[293], 067, 095); // Poison Golem
-        yield return this.CreateMonsterSpawn(433, this.NpcDictionary[293], 087, 140); // Poison Golem
-        yield return this.CreateMonsterSpawn(434, this.NpcDictionary[293], 103, 133); // Poison Golem
-        yield return this.CreateMonsterSpawn(435, this.NpcDictionary[293], 111, 138); // Poison Golem
-        yield return this.CreateMonsterSpawn(436, this.NpcDictionary[293], 117, 143); // Poison Golem
-        yield return this.CreateMonsterSpawn(437, this.NpcDictionary[293], 152, 098); // Poison Golem
-        yield return this.CreateMonsterSpawn(438, this.NpcDictionary[293], 150, 106); // Poison Golem
 
         yield return this.CreateMonsterSpawn(500, this.NpcDictionary[294], 228, 042); // Ax Warrior
         yield return this.CreateMonsterSpawn(501, this.NpcDictionary[294], 182, 031); // Ax Warrior
@@ -223,29 +148,26 @@ internal class LandOfTrials : BaseMapInitializer
         yield return this.CreateMonsterSpawn(521, this.NpcDictionary[294], 059, 040); // Ax Warrior
         yield return this.CreateMonsterSpawn(522, this.NpcDictionary[294], 041, 041); // Ax Warrior
         yield return this.CreateMonsterSpawn(523, this.NpcDictionary[294], 050, 037); // Ax Warrior
-        yield return this.CreateMonsterSpawn(524, this.NpcDictionary[294], 052, 043); // Ax Warrior
-        yield return this.CreateMonsterSpawn(525, this.NpcDictionary[294], 072, 039); // Ax Warrior
-        yield return this.CreateMonsterSpawn(526, this.NpcDictionary[294], 078, 045); // Ax Warrior
-        yield return this.CreateMonsterSpawn(527, this.NpcDictionary[294], 072, 050); // Ax Warrior
-        yield return this.CreateMonsterSpawn(528, this.NpcDictionary[294], 064, 053); // Ax Warrior
-        yield return this.CreateMonsterSpawn(529, this.NpcDictionary[294], 093, 035); // Ax Warrior
-        yield return this.CreateMonsterSpawn(530, this.NpcDictionary[294], 097, 039); // Ax Warrior
-        yield return this.CreateMonsterSpawn(531, this.NpcDictionary[294], 103, 036); // Ax Warrior
-        yield return this.CreateMonsterSpawn(532, this.NpcDictionary[294], 102, 028); // Ax Warrior
-        yield return this.CreateMonsterSpawn(533, this.NpcDictionary[294], 053, 052); // Ax Warrior
-        yield return this.CreateMonsterSpawn(534, this.NpcDictionary[294], 043, 062); // Ax Warrior
-        yield return this.CreateMonsterSpawn(535, this.NpcDictionary[294], 127, 036); // Ax Warrior
-        yield return this.CreateMonsterSpawn(536, this.NpcDictionary[294], 130, 029); // Ax Warrior
-        yield return this.CreateMonsterSpawn(537, this.NpcDictionary[294], 137, 029); // Ax Warrior
-        yield return this.CreateMonsterSpawn(538, this.NpcDictionary[294], 133, 037); // Ax Warrior
-        yield return this.CreateMonsterSpawn(539, this.NpcDictionary[294], 132, 046); // Ax Warrior
-        yield return this.CreateMonsterSpawn(540, this.NpcDictionary[294], 143, 037); // Ax Warrior
-        yield return this.CreateMonsterSpawn(541, this.NpcDictionary[294], 150, 033); // Ax Warrior
-        yield return this.CreateMonsterSpawn(542, this.NpcDictionary[294], 163, 037); // Ax Warrior
-        yield return this.CreateMonsterSpawn(543, this.NpcDictionary[294], 170, 045); // Ax Warrior
-        yield return this.CreateMonsterSpawn(544, this.NpcDictionary[294], 143, 056); // Ax Warrior
-        yield return this.CreateMonsterSpawn(545, this.NpcDictionary[294], 059, 071); // Ax Warrior
-        yield return this.CreateMonsterSpawn(546, this.NpcDictionary[294], 073, 069); // Ax Warrior
+
+        // New grouped camps: each monster scatters within a ~4-tile area (centre +/- 2) around the given point.
+        yield return this.CreateMonsterSpawn(700, this.NpcDictionary[294], 047, 051, 048, 052, 5); // Ax Warrior camp (49,50) x5
+        yield return this.CreateMonsterSpawn(701, this.NpcDictionary[294], 094, 098, 092, 096, 4); // Ax Warrior camp (96,94) x4
+        yield return this.CreateMonsterSpawn(702, this.NpcDictionary[290], 094, 098, 092, 096, 1); // Lizard Warrior camp (96,94) x1
+        yield return this.CreateMonsterSpawn(703, this.NpcDictionary[290], 214, 218, 022, 026, 4); // Lizard Warrior camp (216,24) x4
+        yield return this.CreateMonsterSpawn(704, this.NpcDictionary[294], 214, 218, 022, 026, 1); // Ax Warrior camp (216,24) x1
+        yield return this.CreateMonsterSpawn(705, this.NpcDictionary[290], 131, 135, 044, 048, 5); // Lizard Warrior camp (133,46) x5
+        yield return this.CreateMonsterSpawn(706, this.NpcDictionary[293], 222, 226, 082, 086, 5); // Poison Golem camp (224,84) x5
+        yield return this.CreateMonsterSpawn(707, this.NpcDictionary[293], 151, 155, 072, 076, 5); // Poison Golem camp (153,74) x5
+        yield return this.CreateMonsterSpawn(708, this.NpcDictionary[292], 202, 206, 208, 212, 5); // Queen Bee camp (204,210) x5
+        yield return this.CreateMonsterSpawn(709, this.NpcDictionary[292], 187, 191, 175, 179, 5); // Queen Bee camp (189,177) x5
+        yield return this.CreateMonsterSpawn(710, this.NpcDictionary[292], 115, 119, 138, 142, 2); // Queen Bee camp (117,140) x2
+        yield return this.CreateMonsterSpawn(711, this.NpcDictionary[293], 115, 119, 138, 142, 2); // Poison Golem camp (117,140) x2
+        yield return this.CreateMonsterSpawn(712, this.NpcDictionary[291], 115, 119, 138, 142, 1); // Fire Golem camp (117,140) x1
+        yield return this.CreateMonsterSpawn(713, this.NpcDictionary[292], 143, 147, 210, 214, 3); // Queen Bee camp (145,212) x3
+        yield return this.CreateMonsterSpawn(714, this.NpcDictionary[291], 143, 147, 210, 214, 2); // Fire Golem camp (145,212) x2
+        yield return this.CreateMonsterSpawn(715, this.NpcDictionary[292], 096, 100, 195, 199, 1); // Queen Bee camp (98,197) x1
+        yield return this.CreateMonsterSpawn(716, this.NpcDictionary[291], 096, 100, 195, 199, 4); // Fire Golem camp (98,197) x4
+        yield return this.CreateMonsterSpawn(717, this.NpcDictionary[291], 028, 032, 176, 180, 5); // Fire Golem camp (30,178) x5
 
         yield return this.CreateMonsterSpawn(600, this.NpcDictionary[295], 220, 211); // Erohim
     }
@@ -427,7 +349,7 @@ internal class LandOfTrials : BaseMapInitializer
             monster.AttackDelay = new TimeSpan(1600 * TimeSpan.TicksPerMillisecond);
             monster.RespawnDelay = new TimeSpan(43200 * TimeSpan.TicksPerSecond);
             monster.Attribute = 2;
-            monster.NumberOfMaximumItemDrops = 1;
+            monster.NumberOfMaximumItemDrops = 2;
             monster.AttackSkill = this.GameConfiguration.Skills.FirstOrDefault(s => s.Number == (short)SkillNumber.MonsterSkill);
             var attributes = new Dictionary<AttributeDefinition, float>
             {
@@ -446,6 +368,9 @@ internal class LandOfTrials : BaseMapInitializer
 
             monster.AddAttributes(attributes, this.Context, this.GameConfiguration);
             monster.SetGuid(monster.Number);
+
+            // Erohim drops exactly two excellent items per kill, from the Box of Kundun+4/+5 pool.
+            this.AddErohimExcellentDrops(monster);
         }
     }
 
@@ -465,5 +390,50 @@ internal class LandOfTrials : BaseMapInitializer
 
         this.MapDefinition!.DropItemGroups.Add(jewelsDropItemGroup);
         this.GameConfiguration.DropItemGroups.Add(jewelsDropItemGroup);
+
+        // Bonus: Land of Trials drops each of the five fruits at 1.2% (6% total), above the usual 1% on the other fruit maps.
+        var fruit = this.GameConfiguration.Items.First(item => item.Group == 13 && item.Number == 15);
+        for (byte level = 0; level < 5; level++)
+        {
+            var fruitGroup = this.Context.CreateNew<DropItemGroup>();
+            fruitGroup.SetGuid(this.MapNumber, (byte)(10 + level));
+            fruitGroup.Chance = 0.012;
+            fruitGroup.ItemLevel = level;
+            fruitGroup.Description = "Land of Trials fruit bonus";
+            fruitGroup.PossibleItems.Add(fruit);
+            this.MapDefinition!.DropItemGroups.Add(fruitGroup);
+            this.GameConfiguration.DropItemGroups.Add(fruitGroup);
+        }
+    }
+
+    /// <summary>
+    /// Makes Erohim drop exactly two excellent items per kill, picked from the same item pool as
+    /// Box of Kundun+4 and +5 (the Box of Luck +11 and +12 tiers). Two guaranteed groups fill both
+    /// of Erohim's item-drop slots, so the map's other drops do not take their place.
+    /// </summary>
+    private void AddErohimExcellentDrops(MonsterDefinition monster)
+    {
+        var box = this.GameConfiguration.Items.First(item => item.Group == 14 && item.Number == 11);
+        var pool = box.DropItems
+            .Where(dropGroup => dropGroup.SourceItemLevel is 11 or 12)
+            .SelectMany(dropGroup => dropGroup.PossibleItems)
+            .Distinct()
+            .ToList();
+
+        for (var i = 0; i < 2; i++)
+        {
+            var group = this.Context.CreateNew<DropItemGroup>();
+            group.Description = "Erohim: excellent item (Box of Kundun+4/+5 pool)";
+            group.Chance = 1.0;
+            group.ItemType = SpecialItemType.Excellent;
+            group.Monster = monster;
+            foreach (var item in pool)
+            {
+                group.PossibleItems.Add(item);
+            }
+
+            monster.DropItemGroups.Add(group);
+            this.GameConfiguration.DropItemGroups.Add(group);
+        }
     }
 }
