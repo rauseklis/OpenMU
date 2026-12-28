@@ -1092,4 +1092,9 @@ public enum UpdateVersion
     /// The version of the <see cref="LandOfTrialsBoloReworkUpdatePlugIn"/>.
     /// </summary>
     LandOfTrialsBoloReworkSeason6 = 229,
+
+    /// <summary>
+    /// The version of the <see cref="SilverMedalLevelsUpdatePlugIn"/>.
+    /// </summary>
+    SilverMedalLevels = 230,
 }

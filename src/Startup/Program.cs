@@ -1126,6 +1126,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Reworked the Land of Trials spawns and camps, Erohim's excellent drops, the fruit bonus and Bolo's shop.");
         }
+
+        if (await SilverMedalLevelsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Silver Medal now drops from monsters of level 20 to 42.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

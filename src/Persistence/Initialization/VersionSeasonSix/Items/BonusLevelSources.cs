@@ -30,7 +30,7 @@ public sealed class BonusLevelSources(IContext context, GameConfiguration config
         new("Star", 1, 72, 99, .0005),
         new("Firecracker", 2, 60, 74, .0015),
         new("Heart of Love", 3, 50, 60, .003),
-        new("Silver Medal", 5, 1, 44, .01),
+        new("Silver Medal", 5, 20, 42, .01),
         new("Gold Medal", 6, 45, 59, .0035),
         new("Box of Heaven", 7, 20, 74, .0005),
     ];
