@@ -487,17 +487,15 @@ internal partial class NpcInitialization
 
     private ItemStorage CreateBoloStore(short number)
     {
+        // Bolo only sells consumables: the health/SD potion stacks and a Town Portal Scroll,
+        // the same small items the Potion Girl sells. No armor or weapons.
         List<Item> itemList = new()
         {
-            this.ItemHelper.CreateWeapon(0, ItemGroups.Swords, 16, 3, 3, true, false, null), // Sword of Destruction +3+Luck+12
-            this.ItemHelper.CreateWeapon(1, ItemGroups.Scepters, 8, 3, 3, true, true, null), // Battle Scepter +3+Skill+Luck+12
-            this.ItemHelper.CreateWeapon(2, ItemGroups.Scepters, 9, 3, 3, true, true, null), // Master Scepter +3+Skill+Luck+12
-            this.ItemHelper.CreateWeapon(3, ItemGroups.Bows, 14, 3, 3, true, true, null), // Aquagold Crossbow +3+Skill+Luck+12
-            this.ItemHelper.CreateWeapon(5, ItemGroups.Bows, 16, 3, 3, true, true, null), // Saint's Crossbow +3+Skill+Luck+12
-            this.ItemHelper.CreateWeapon(7, ItemGroups.Staff, 6, 3, 3, true, false, null), // Staff of Resurrection +3+Luck+12
+            this.ItemHelper.CreateItem(32, 10, 14, 1, 0), // Town Portal Scroll
         };
 
         var storage = this.CreateMerchantStore(itemList);
+        ShopPotionStacks.AddListings(this.Context, this.GameConfiguration, storage, [0, 1, 2, 3, 4, 5, 6, 8]);
         storage.SetGuid(number);
         return storage;
     }
