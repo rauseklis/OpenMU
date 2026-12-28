@@ -1107,4 +1107,9 @@ public enum UpdateVersion
     /// The version of the <see cref="DungeonHellSpidersUpdatePlugIn"/>.
     /// </summary>
     DungeonHellSpiders = 232,
+
+    /// <summary>
+    /// The version of the <see cref="DungeonSkeletonsUpdatePlugIn"/>.
+    /// </summary>
+    DungeonSkeletons = 233,
 }

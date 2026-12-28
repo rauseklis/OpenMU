@@ -21,8 +21,8 @@ LAST_KILLS = 3000
 
 MONSTERS = {
     24: "Worm", 22: "Ice Monster", 23: "Hommerd", 21: "Assassin", 19: "Yeti", 20: "Elite Yeti", 25: "Ice Queen",
-    17: "Cyclops", 11: "Ghost", 15: "Skeleton Archer", 5: "Hell Hound", 13: "Hell Spider", 16: "Elite Skeleton",
-    9: "Thunder Lich", 8: "Poison Bull", 10: "Dark Knight", 18: "Gorgon",
+    17: "Cyclops", 11: "Ghost", 15: "Skeleton Archer", 5: "Hell Hound", 13: "Hell Spider", 16: "Chief Skeleton Warrior",
+    9: "Thunder Lich", 8: "Poison Bull Fighter", 10: "Dark Knight", 18: "Gorgon",
     45: "Bahamut", 46: "Vepar", 47: "Valkyrie", 51: "Great Bahamut", 52: "Silver Valkyrie", 48: "Lizard King",
     36: "Shadow", 39: "Poison Shadow", 34: "Cursed Wizard", 41: "Death Cow", 37: "Devil", 40: "Death Knight",
     35: "Death Gorgon", 49: "Hydra", 38: "Balrog",
