@@ -1082,4 +1082,9 @@ public enum UpdateVersion
     /// The version of the <see cref="StoryChainUpdatePlugIn"/>.
     /// </summary>
     StoryChain = 227,
+
+    /// <summary>
+    /// The version of the <see cref="BattleSetTestShopUpdatePlugIn"/>.
+    /// </summary>
+    BattleSetTestShop = 228,
 }

@@ -1116,6 +1116,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Expanded the Lorencia bar shops (Thompson with the preview shields, Lumen with the Blessed weapons).");
         }
+
+        if (await BattleSetTestShopInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the temporary Battle set shops to Lorencia.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

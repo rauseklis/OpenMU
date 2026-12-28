@@ -14,9 +14,10 @@ using MUnique.OpenMU.DataModel.Entities;
 public static class PlayerQuestExtensions
 {
     /// <summary>
-    /// The number of quests which the quest list of the game client can hold.
+    /// The number of quests which the quest list of the game client can hold: a chapter of the chain and the
+    /// share of the events. A list of 61 would be the most the packet can carry.
     /// </summary>
-    public const int MaximumQuestListLength = 20;
+    public const int MaximumQuestListLength = 56;
 
     /// <summary>
     /// The entries of the quest master's list which are kept for the event quests.
@@ -155,10 +156,11 @@ public static class PlayerQuestExtensions
             var events = quests.Where(quest => quest.Group == QuestScaling.StoryEventGroup)
                 .OrderBy(quest => quest.Number).ToList();
 
-            // The client's list is short, so each line gets a share of it: the next one of each always fits.
+            // Each line gets a share of the list: the next one of each always fits. The events come first, so that a
+            // client which can only hold 20 entries still shows both tabs.
             var eventShare = Math.Min(events.Count, EventQuestListShare);
-            return chain.Take(MaximumQuestListLength - eventShare)
-                .Concat(events.Take(eventShare))
+            return events.Take(eventShare)
+                .Concat(chain.Take(MaximumQuestListLength - eventShare))
                 .ToList();
         }
 
