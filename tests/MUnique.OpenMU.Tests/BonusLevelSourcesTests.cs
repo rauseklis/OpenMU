@@ -24,7 +24,7 @@ public class BonusLevelSourcesTests
         [1] = (72, 99, .0005),
         [2] = (60, 74, .0015),
         [3] = (50, 60, .003),
-        [5] = (1, 44, .01),
+        [5] = (20, 42, .01),
         [6] = (45, 59, .0035),
         [7] = (20, 74, .0005),
     };
@@ -136,7 +136,10 @@ public class BonusLevelSourcesTests
     /// </summary>
     [TestCase(55, new byte[] { 3, 6, 7 })]
     [TestCase(60, new byte[] { 2, 3, 7 })]
-    [TestCase(44, new byte[] { 5, 7 })]
+    [TestCase(19, new byte[0])]
+    [TestCase(20, new byte[] { 5, 7 })]
+    [TestCase(42, new byte[] { 5, 7 })]
+    [TestCase(43, new byte[] { 7 })]
     [TestCase(45, new byte[] { 6, 7 })]
     [TestCase(75, new byte[] { 1 })]
     public void BandsOverlapAsApproved(int level, byte[] expected)
@@ -192,6 +195,47 @@ public class BonusLevelSourcesTests
         Assert.That(await BonusLevelSourcesInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.True);
         Assert.That(configuration.DropItemGroups.Where(IsSource).All(group => group.Chance < .5), Is.True);
         Assert.That(await BonusLevelSourcesInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>
+    /// A database with the old range of 1 to 44 ends up like a new one: from the Devias Worm up to below Atlans.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task UpdateNarrowsTheSilverMedalRangeOfAnExistingDatabaseAsync()
+    {
+        var provider = new InMemoryPersistenceContextProvider();
+        await new SeasonSixDataInitialization(provider, NullLoggerFactory.Instance).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = provider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        var expected = Fingerprint(configuration);
+
+        // The old state: every monster up to level 44 has a source with the range 1 to 44.
+        foreach (var group in configuration.DropItemGroups.Where(group => IsSource(group) && group.ItemLevel == 5))
+        {
+            group.MinimumMonsterLevel = 1;
+            group.MaximumMonsterLevel = 44;
+        }
+
+        var spider = configuration.Monsters.Single(monster => monster.Number == 3);
+        var spiderGroup = context.CreateNew<DropItemGroup>();
+        spiderGroup.ItemType = SpecialItemType.SmallBonus;
+        spiderGroup.ItemLevel = 5;
+        spiderGroup.Chance = .01;
+        spiderGroup.Monster = spider;
+        spiderGroup.MinimumMonsterLevel = 1;
+        spiderGroup.MaximumMonsterLevel = 44;
+        spiderGroup.PossibleItems.Add(configuration.Items.Single(item => item.Group == 14 && item.Number == 11));
+        configuration.DropItemGroups.Add(spiderGroup);
+        var lorencia = configuration.Maps.First(map => map.Number == 0);
+        lorencia.DropItemGroups.Add(spiderGroup);
+
+        var update = new SilverMedalLevelsUpdatePlugIn();
+        await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        Assert.That(Fingerprint(configuration), Is.EqualTo(expected));
+        Assert.That(lorencia.DropItemGroups, Does.Not.Contain(spiderGroup));
+        Assert.That(configuration.DropItemGroups, Does.Not.Contain(spiderGroup));
     }
 
     /// <summary>
