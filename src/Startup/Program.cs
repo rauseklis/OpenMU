@@ -1141,6 +1141,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Added the Hell Spiders to the Dungeon.");
         }
+
+        if (await DungeonSkeletonsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added the Dungeon skeletons and updated the monster names.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

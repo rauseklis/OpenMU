@@ -343,19 +343,19 @@
     "Id": "chain-0035",
     "Group": 102,
     "Number": 103,
-    "Title": "Elite Skeleton",
-    "Offer": "Travellers from Dungeon speak of;nothing but the Elite Skeleton.;Deal with them.",
-    "Task": "Defeat 150 Elite Skeleton in;Dungeon.",
+    "Title": "Chief Skeleton Warrior",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Chief Skeleton;Warrior. Deal with them.",
+    "Task": "Defeat 150 Chief Skeleton Warrior;in Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Elite Skeleton."
+    "Summary": "Return to Roland after defeating;Chief Skeleton Warrior."
   },
   {
     "Id": "chain-0036",
     "Group": 102,
     "Number": 106,
     "Title": "Skeleton Bone",
-    "Offer": "Old magic of mine is scattered in;Dungeon. Search the Elite;Skeleton.",
-    "Task": "Collect 11 Skeleton Bones from the;Elite Skeleton in Dungeon.",
+    "Offer": "Old magic of mine is scattered in;Dungeon. Search the Chief Skeleton;Warrior.",
+    "Task": "Collect 11 Skeleton Bones from the;Chief Skeleton Warrior in Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland with the Skeleton;Bones."
   },
@@ -363,11 +363,11 @@
     "Id": "chain-0037",
     "Group": 102,
     "Number": 109,
-    "Title": "Elite Skeleton II",
-    "Offer": "A hunter is needed in Dungeon. The;Elite Skeleton grow bold.",
-    "Task": "Defeat 155 Elite Skeleton in;Dungeon.",
+    "Title": "Chief Skeleton Warrior II",
+    "Offer": "A hunter is needed in Dungeon. The;Chief Skeleton Warrior grow bold.",
+    "Task": "Defeat 155 Chief Skeleton Warrior;in Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Elite Skeleton."
+    "Summary": "Return to Roland after defeating;Chief Skeleton Warrior."
   },
   {
     "Id": "chain-0038",
@@ -403,19 +403,19 @@
     "Id": "chain-0041",
     "Group": 102,
     "Number": 121,
-    "Title": "Poison Bull",
-    "Offer": "Travellers from Dungeon speak of;nothing but the Poison Bull. Deal;with them.",
-    "Task": "Defeat 170 Poison Bull in Dungeon.",
+    "Title": "Poison Bull Fighter",
+    "Offer": "Travellers from Dungeon speak of;nothing but the Poison Bull;Fighter. Deal with them.",
+    "Task": "Defeat 170 Poison Bull Fighter in;Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Poison Bull."
+    "Summary": "Return to Roland after defeating;Poison Bull Fighter."
   },
   {
     "Id": "chain-0042",
     "Group": 102,
     "Number": 124,
     "Title": "Bull Horn",
-    "Offer": "I left something in Dungeon, and;the Poison Bull carry it now.;Bring it back.",
-    "Task": "Collect 11 Bull Horns from the;Poison Bull in Dungeon.",
+    "Offer": "I left something in Dungeon, and;the Poison Bull Fighter carry it;now. Bring it back.",
+    "Task": "Collect 11 Bull Horns from the;Poison Bull Fighter in Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland with the Bull;Horns."
   },
@@ -423,11 +423,11 @@
     "Id": "chain-0043",
     "Group": 102,
     "Number": 127,
-    "Title": "Poison Bull II",
-    "Offer": "A hunter is needed in Dungeon. The;Poison Bull grow bold.",
-    "Task": "Defeat 175 Poison Bull in Dungeon.",
+    "Title": "Poison Bull Fighter II",
+    "Offer": "A hunter is needed in Dungeon. The;Poison Bull Fighter grow bold.",
+    "Task": "Defeat 175 Poison Bull Fighter in;Dungeon.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Poison Bull."
+    "Summary": "Return to Roland after defeating;Poison Bull Fighter."
   },
   {
     "Id": "chain-0044",
