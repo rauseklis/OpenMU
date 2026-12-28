@@ -18,8 +18,8 @@ internal static class InvasionConfigurationDefaults
     {
         TaskDuration = TimeSpan.FromMinutes(30),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
-        StartMessage = "[{mapName}] Golden invasion!",
-        EndMessage = "[{mapName}] Golden invasion has ended.",
+        StartMessage = "Golden Dragon invasion in {mapName}!",
+        EndMessage = "Golden Dragon invasion in {mapName} has ended.",
         Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4)).ToList(),
         Mobs =
         [
