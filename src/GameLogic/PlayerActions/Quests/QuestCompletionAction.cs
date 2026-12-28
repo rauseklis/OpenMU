@@ -91,6 +91,19 @@ public class QuestCompletionAction
             return;
         }
 
+        // Everything which can fail before the quest is closed must happen before anything is taken or paid:
+        // a quest which stays open after its rewards could be handed in again.
+        var claimResets = activeQuest.Group is QuestScaling.ChainGroup or QuestScaling.BonusGroup ? player.GetResets() : 0;
+        var claimed = player.Account?.QuestClaims?.Any(c => c.Group == activeQuest.Group && c.Number == activeQuest.Number && c.Resets == claimResets) ?? false;
+        if (!claimed && player.Account?.QuestClaims is { } claims && activeQuest.Rewards.Any(r => r.OncePerAccount))
+        {
+            var claim = player.PersistenceContext.CreateNew<AccountQuestClaim>();
+            claim.Group = activeQuest.Group;
+            claim.Number = activeQuest.Number;
+            claim.Resets = claimResets;
+            claims.Add(claim);
+        }
+
         questState!.LastFinishedQuest = activeQuest;
         foreach (var requiredItem in activeQuest.RequiredItems)
         {
@@ -118,8 +131,7 @@ public class QuestCompletionAction
             }
         }
 
-        var claimResets = activeQuest.Group is QuestScaling.ChainGroup or QuestScaling.BonusGroup ? player.GetResets() : 0;
-        var claimed = player.Account?.QuestClaims?.Any(c => c.Group == activeQuest.Group && c.Number == activeQuest.Number && c.Resets == claimResets) ?? false;
+        await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         foreach (var reward in activeQuest.Rewards)
         {
             if (reward.OncePerAccount && claimed)
@@ -131,16 +143,6 @@ public class QuestCompletionAction
             await AddRewardAsync(player, reward, activeQuest).ConfigureAwait(false);
         }
 
-        if (!claimed && player.Account?.QuestClaims is { } claims && activeQuest.Rewards.Any(r => r.OncePerAccount))
-        {
-            var claim = player.PersistenceContext.CreateNew<AccountQuestClaim>();
-            claim.Group = activeQuest.Group;
-            claim.Number = activeQuest.Number;
-            claim.Resets = claimResets;
-            claims.Add(claim);
-        }
-
-        await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IQuestCompletionResponsePlugIn>(p => p.QuestCompletedAsync(activeQuest)).ConfigureAwait(false);
         await player.UpdateQuestMarkersAsync().ConfigureAwait(false);
         if (activeQuest.Group != 0)

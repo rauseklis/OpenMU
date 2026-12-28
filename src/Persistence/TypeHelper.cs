@@ -17,7 +17,7 @@ public static class TypeHelper
     /// <summary>
     /// A cache which holds extended types (Value) for their corresponding base type (Key).
     /// </summary>
-    private static readonly IDictionary<Type, Type> BaseToPersistentTypes = new ConcurrentDictionary<Type, Type>();
+    private static readonly ConcurrentDictionary<Type, Type> BaseToPersistentTypes = new();
 
     /// <summary>
     /// Gets the ef core type of <typeparamref name="TBase"/>.
@@ -44,13 +44,8 @@ public static class TypeHelper
             return baseType;
         }
 
-        if (!BaseToPersistentTypes.TryGetValue(baseType, out var persistentType))
-        {
-            persistentType = origin.GetTypes().First(t => t.BaseType == baseType);
-            BaseToPersistentTypes.Add(baseType, persistentType);
-        }
-
-        return persistentType;
+        // Two players may ask for a type at the same moment for the first time, so the cache must not fail on a second add.
+        return BaseToPersistentTypes.GetOrAdd(baseType, type => origin.GetTypes().First(t => t.BaseType == type));
     }
 
     /// <summary>
