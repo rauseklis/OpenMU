@@ -151,6 +151,38 @@ public class HonorPointsTests
             Times.Once);
     }
 
+    /// <summary>
+    /// Every picked up quest item shows how many of them the character has, until there are enough.
+    /// </summary>
+    [Test]
+    public async ValueTask PickingUpAQuestItemShowsTheCountAsync()
+    {
+        var (player, state) = await CreateScenarioAsync(0).ConfigureAwait(false);
+        var quest = state.ActiveQuest!;
+        quest.Name = "Shards";
+        var definition = player.PersistenceContext.CreateNew<ItemDefinition>();
+        definition.Name = "Ice Shard";
+        definition.Width = 1;
+        definition.Height = 1;
+        var required = player.PersistenceContext.CreateNew<QuestItemRequirement>();
+        required.Item = definition;
+        required.MinimumNumber = 2;
+        quest.RequiredItems.Add(required);
+        var messages = Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!);
+
+        for (var i = 0; i < 3; i++)
+        {
+            var item = player.PersistenceContext.CreateNew<Item>();
+            item.Definition = definition;
+            await player.Inventory!.AddItemAsync(item).ConfigureAwait(false);
+            await player.AnnounceReadyQuestsAsync(item).ConfigureAwait(false);
+        }
+
+        messages.Verify(v => v.ShowMessageAsync("[Shards] Collect Ice Shard - 1/2", MessageType.BlueNormal), Times.Once);
+        messages.Verify(v => v.ShowMessageAsync("[Shards] Collect Ice Shard - 2/2", MessageType.BlueNormal), Times.Once);
+        messages.Verify(v => v.ShowMessageAsync(It.IsAny<string>(), MessageType.BlueNormal), Times.Exactly(2));
+    }
+
     private static async ValueTask<(Player Player, CharacterQuestState State)> CreateScenarioAsync(int startMoney)
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
