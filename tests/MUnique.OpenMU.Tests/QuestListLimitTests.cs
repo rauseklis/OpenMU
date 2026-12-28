@@ -12,7 +12,7 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
 
 /// <summary>
-/// Tests the quest list which a quest NPC offers. The game client has room for 20 entries.
+/// Tests the quest list which a quest NPC offers. The game client has room for 56 entries.
 /// </summary>
 [TestFixture]
 public class QuestListLimitTests
@@ -25,14 +25,14 @@ public class QuestListLimitTests
     public async Task ListIsCutToTheClientLimitAsync()
     {
         var (player, _, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
-        for (short i = 1; i <= 30; i++)
+        for (short i = 1; i <= 60; i++)
         {
             npc.Quests.Add(CreateQuest(i));
         }
 
         var list = player.GetQuestListOfOpenedNpc();
 
-        Assert.That(list.Select(q => q.Group), Is.EqualTo(Enumerable.Range(1, 20).Select(i => (short)i)));
+        Assert.That(list.Select(q => q.Group), Is.EqualTo(Enumerable.Range(1, 56).Select(i => (short)i)));
     }
 
     /// <summary>
@@ -43,17 +43,17 @@ public class QuestListLimitTests
     public async Task RunningQuestIsNeverCutOffAsync()
     {
         var (player, questStates, npc) = await CreatePlayerAtNpcAsync().ConfigureAwait(false);
-        for (short i = 1; i <= 30; i++)
+        for (short i = 1; i <= 60; i++)
         {
             npc.Quests.Add(CreateQuest(i));
         }
 
-        var running = npc.Quests.Single(q => q.Group == 30);
-        questStates.Add(new BasicModel.CharacterQuestState { Group = 30, ActiveQuest = running });
+        var running = npc.Quests.Single(q => q.Group == 60);
+        questStates.Add(new BasicModel.CharacterQuestState { Group = 60, ActiveQuest = running });
 
         var list = player.GetQuestListOfOpenedNpc();
 
-        Assert.That(list, Has.Count.EqualTo(20));
+        Assert.That(list, Has.Count.EqualTo(56));
         Assert.That(list[0], Is.SameAs(running));
     }
 

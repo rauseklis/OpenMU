@@ -41,6 +41,33 @@ public class QuestMasterBoardTests
     }
 
     /// <summary>
+    /// The whole chapter is listed. The events come first, so that a client with the old, short list still shows both tabs.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task ListsAWholeChapterWithTheEventsInFrontAsync()
+    {
+        var (player, _, npc) = await CreatePlayerAtNpcAsync(QuestMaster).ConfigureAwait(false);
+        for (short i = 0; i < 60; i++)
+        {
+            npc.Quests.Add(CreateQuest((short)(i * 3)));
+        }
+
+        for (short i = 0; i < 10; i++)
+        {
+            var quest = CreateQuest((short)(i * 3));
+            quest.Group = QuestScaling.StoryEventGroup;
+            npc.Quests.Add(quest);
+        }
+
+        var list = player.GetQuestListOfOpenedNpc();
+
+        Assert.That(list.Take(6).Select(q => q.Group), Is.All.EqualTo(QuestScaling.StoryEventGroup));
+        Assert.That(list.Skip(6).Select(q => q.Group), Is.All.EqualTo(QuestScaling.StoryChainGroup));
+        Assert.That(list.Skip(6).Count(), Is.EqualTo(50));
+    }
+
+    /// <summary>
     /// The number in the list tells the board whether the quest is open, running or ready to be handed in.
     /// </summary>
     /// <returns>The task.</returns>

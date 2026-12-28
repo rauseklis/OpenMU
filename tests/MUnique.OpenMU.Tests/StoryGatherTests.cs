@@ -113,11 +113,11 @@ public class StoryGatherTests
 
         var list = player.GetQuestListOfOpenedNpc();
 
-        Assert.That(list, Has.Count.EqualTo(20));
-        Assert.That(list.Count(q => q.Group == Group), Is.EqualTo(14));
+        Assert.That(list, Has.Count.EqualTo(36));
+        Assert.That(list.Count(q => q.Group == Group), Is.EqualTo(30));
+        Assert.That(list[6].Number, Is.EqualTo(1));
+        Assert.That(list[0].Group, Is.EqualTo(QuestScaling.StoryEventGroup));
         Assert.That(list[0].Number, Is.EqualTo(1));
-        Assert.That(list[14].Group, Is.EqualTo(QuestScaling.StoryEventGroup));
-        Assert.That(list[14].Number, Is.EqualTo(1));
     }
 
     /// <summary>
