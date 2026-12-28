@@ -63,7 +63,7 @@ public class MonsterBalanceTests
             scalerConfiguration.IsActive = true;
 
             old.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Money && g.Monster is null && old.Maps.Any(m => m.DropItemGroups.Contains(g))).Chance = 0.5;
-            old.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Excellent).PossibleItems.Add(old.Items.Single(i => i.Group == 13 && i.Number == 21));
+            old.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Excellent && g.Monster is null && old.Maps.Any(m => m.DropItemGroups.Contains(g))).PossibleItems.Add(old.Items.Single(i => i.Group == 13 && i.Number == 21));
             foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.MonsterBalance).ToList())
             {
                 await context.DeleteAsync(update).ConfigureAwait(false);
@@ -89,7 +89,7 @@ public class MonsterBalanceTests
         Assert.That(plugIn.GetFactors(2), Is.EqualTo((1.0f, 1.0f)), "other servers are not scaled");
         Assert.That(result.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Money && g.Monster is null && result.Maps.Any(m => m.DropItemGroups.Contains(g))).Chance, Is.EqualTo(0.25));
         Assert.That(result.DropItemGroups.Single(g => g.Description.Value == "Scroll of Archangel+1").Chance, Is.EqualTo(archangelChance), "Special groups are not touched.");
-        Assert.That(result.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Excellent).PossibleItems.Any(ExcellentJewellery.IsExcellentRingOrPendant), Is.False);
+        Assert.That(result.DropItemGroups.Single(g => g.ItemType == SpecialItemType.Excellent && g.Monster is null && result.Maps.Any(m => m.DropItemGroups.Contains(g))).PossibleItems.Any(ExcellentJewellery.IsExcellentRingOrPendant), Is.False);
         Assert.That(result.Items.Any(i => i.Group == 13 && i.Number == 21), Is.True, "The ring itself must still exist.");
     }
 
