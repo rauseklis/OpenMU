@@ -1121,6 +1121,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Added the temporary Battle set shops to Lorencia.");
         }
+
+        if (await LandOfTrialsBoloReworkInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Reworked the Land of Trials spawns and camps, Erohim's excellent drops, the fruit bonus and Bolo's shop.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
