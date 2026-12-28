@@ -1097,4 +1097,9 @@ public enum UpdateVersion
     /// The version of the <see cref="SilverMedalLevelsUpdatePlugIn"/>.
     /// </summary>
     SilverMedalLevels = 230,
+
+    /// <summary>
+    /// The version of the <see cref="GoldenDragonMessagesUpdatePlugIn"/>.
+    /// </summary>
+    GoldenDragonMessages = 231,
 }

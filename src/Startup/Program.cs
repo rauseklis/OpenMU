@@ -1131,6 +1131,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("The Silver Medal now drops from monsters of level 20 to 42.");
         }
+
+        if (await GoldenDragonMessagesInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Golden Invasion is now announced as the Golden Dragon invasion.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
