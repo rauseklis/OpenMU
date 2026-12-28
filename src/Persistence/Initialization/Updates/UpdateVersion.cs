@@ -1087,4 +1087,9 @@ public enum UpdateVersion
     /// The version of the <see cref="BattleSetTestShopUpdatePlugIn"/>.
     /// </summary>
     BattleSetTestShop = 228,
+
+    /// <summary>
+    /// The version of the <see cref="LandOfTrialsBoloReworkUpdatePlugIn"/>.
+    /// </summary>
+    LandOfTrialsBoloReworkSeason6 = 229,
 }
