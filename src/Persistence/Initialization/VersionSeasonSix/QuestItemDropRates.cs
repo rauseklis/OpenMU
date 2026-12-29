@@ -15,7 +15,12 @@ public static class QuestItemDropRates
     public const byte LegacyQuestGroup = 0;
 
     /// <summary>
-    /// Quests 0 (Scroll of Emperor) and 1 (Treasures of MU), first class change: one piece about every 1500 kills.
+    /// Quest 0 (Scroll of Emperor): 3 percent.
+    /// </summary>
+    public const double ScrollOfEmperor = 0.03;
+
+    /// <summary>
+    /// Quest 1 (Treasures of MU), first class change: one piece about every 1500 kills.
     /// </summary>
     public const double FirstClassChange = 1.0 / 1500.0;
 
@@ -36,7 +41,8 @@ public static class QuestItemDropRates
     /// <returns>The chance per kill, or <see langword="null"/> if the quest does not use this kind of drop.</returns>
     public static double? ForQuest(short questNumber) => questNumber switch
     {
-        0 or 1 => FirstClassChange,
+        0 => ScrollOfEmperor,
+        1 => FirstClassChange,
         2 or 3 => HeroAndDarkStone,
         _ => null,
     };

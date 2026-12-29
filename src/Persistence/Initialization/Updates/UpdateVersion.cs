@@ -1132,4 +1132,9 @@ public enum UpdateVersion
     /// The version of the <see cref="JewelDropLoweredUpdatePlugIn"/>.
     /// </summary>
     JewelDropLowered = 240,
+
+    /// <summary>
+    /// The version of the <see cref="ScrollOfEmperorDropUpdatePlugIn"/>.
+    /// </summary>
+    ScrollOfEmperorDrop = 241,
 }
