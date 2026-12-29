@@ -28,7 +28,7 @@ public class ResetConfiguration
     /// Gets or sets the character level after a reset.
     /// </summary>
     [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ResetConfiguration_LevelAfterReset_Name))]
-    public int LevelAfterReset { get; set; } = 10;
+    public int LevelAfterReset { get; set; } = 1;
 
     /// <summary>
     /// Gets or sets the required money for a reset.

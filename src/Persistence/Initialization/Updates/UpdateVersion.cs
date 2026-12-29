@@ -1122,4 +1122,14 @@ public enum UpdateVersion
     /// The version of the <see cref="SkeletonNamesHealthAndElfBuffUpdatePlugIn"/>.
     /// </summary>
     SkeletonNamesHealthAndElfBuff = 235,
+
+    /// <summary>
+    /// The version of the <see cref="LevelAfterResetUpdatePlugIn"/>.
+    /// </summary>
+    LevelAfterReset = 239, // 236 to 238 are used by open work
+
+    /// <summary>
+    /// The version of the <see cref="JewelDropLoweredUpdatePlugIn"/>.
+    /// </summary>
+    JewelDropLowered = 240,
 }
