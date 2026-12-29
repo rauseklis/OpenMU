@@ -266,3 +266,5 @@ internal sealed class CashShopCatalog
 /// <param name="ItemLevel">The delivered item level.</param>
 /// <param name="Quantity">The number of items.</param>
 internal sealed record CashShopOffer(int PackageSeq, int ProductSeq, int PriceSeq, CashShopCurrency Currency, long Price, byte ItemGroup, short ItemNumber, byte ItemLevel, int Quantity, int? RentalDurationSeconds = null);
+
+// CI baseline check, not to be merged.
