@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.NPC;
 
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
@@ -12,18 +13,6 @@ using MUnique.OpenMU.Pathfinding;
 /// </summary>
 internal static class MonsterPushExtensions
 {
-    /// <summary>
-    /// The chance that a lightning hit of a monster moves a player who stands still.
-    /// The lightning resistance is checked before: without a pendant every hit gets here, with a
-    /// Pendant of Lighting +0 every second one, with +4 every sixth one.
-    /// </summary>
-    private const double LightningPushChance = 0.5;
-
-    /// <summary>
-    /// The chance that a lightning hit of a monster moves a player who is attacking.
-    /// </summary>
-    private const double FightingLightningPushChance = 0.3;
-
     /// <summary>
     /// A player who attacked within this time counts as fighting.
     /// </summary>
@@ -40,20 +29,67 @@ internal static class MonsterPushExtensions
     }
 
     /// <summary>
-    /// Moves the target of a lightning skill of a monster. Players are only moved sometimes,
-    /// less often while they are attacking, and never while they are walking.
+    /// Gets the chance that a lightning hit of a monster pushes a player: 50 % without lightning resistance,
+    /// 25 % with a Pendant of Lighting +0 (resistance 1), 10 % with a +4 one (resistance 5) and above.
+    /// </summary>
+    /// <param name="resistance">The lightning resistance of the player.</param>
+    /// <returns>The chance.</returns>
+    public static double GetLightningPushChance(float resistance)
+    {
+        if (resistance <= 1)
+        {
+            return 0.5 - (Math.Max(0, resistance) * 0.25);
+        }
+
+        return Math.Max(0.1, 0.25 - ((resistance - 1) * 0.15 / 4));
+    }
+
+    /// <summary>
+    /// Moves the target of a lightning skill of a monster by one field. A walking player steps aside and
+    /// keeps walking. Targets which are no players are moved whenever the resistance didn't block the hit.
     /// </summary>
     /// <param name="target">The target.</param>
-    public static async ValueTask MoveByMonsterLightningAsync(this IAttackable target)
+    /// <param name="resistance">The lightning resistance of the target.</param>
+    public static async ValueTask MoveByMonsterLightningAsync(this IAttackable target, float resistance)
     {
-        if (target is Player player
-            && (player.IsWalking
-                || !Rand.NextRandomBool(player.IsBusy() ? FightingLightningPushChance : LightningPushChance)))
+        if (target is not Player player)
+        {
+            if (Rand.NextRandomBool(1 / (resistance + 1)))
+            {
+                await target.MoveRandomlyAsync().ConfigureAwait(false);
+            }
+
+            return;
+        }
+
+        if (!Rand.NextRandomBool(GetLightningPushChance(resistance)) || player.CurrentMap is not { } map)
         {
             return;
         }
 
-        await target.MoveRandomlyAsync().ConfigureAwait(false);
+        int offsetX;
+        int offsetY;
+        do
+        {
+            offsetX = Rand.NextInt(-1, 2);
+            offsetY = Rand.NextInt(-1, 2);
+        }
+        while (offsetX == 0 && offsetY == 0);
+
+        if (player.IsWalking)
+        {
+            // Moving the player on the server would end the walk on the client and set it back
+            // to the position on the server, which is a few fields behind.
+            await player.InvokeViewPlugInAsync<IShowPushNudgePlugIn>(p => p.NudgeAsync(offsetX, offsetY)).ConfigureAwait(false);
+            return;
+        }
+
+        var x = (byte)(player.Position.X + offsetX);
+        var y = (byte)(player.Position.Y + offsetY);
+        if (map.Terrain.AIgrid[x, y] == 1)
+        {
+            await player.MoveAsync(new Point(x, y)).ConfigureAwait(false);
+        }
     }
 
     /// <summary>

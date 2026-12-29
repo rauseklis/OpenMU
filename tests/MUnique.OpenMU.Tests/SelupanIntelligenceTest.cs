@@ -88,15 +88,29 @@ public class SelupanIntelligenceTest
         var player = await CreatePlayerAsync(gameContext, new Point(102, 100)).ConfigureAwait(false);
         var moved = false;
 
-        // With a chance of 30 % per hit, 200 hits without any movement practically can't happen.
+        // With a chance of 25 % per hit, 200 hits without any movement practically can't happen.
         for (var i = 0; i < 200 && !moved; i++)
         {
             player.RememberAttack();
-            await player.MoveByMonsterLightningAsync().ConfigureAwait(false);
+            await player.MoveByMonsterLightningAsync(1).ConfigureAwait(false);
             moved = player.Position != new Point(102, 100);
         }
 
         Assert.That(moved, Is.True);
+    }
+
+    /// <summary>
+    /// Tests the chances of the lightning push by the lightning resistance.
+    /// </summary>
+    /// <param name="resistance">The resistance.</param>
+    /// <param name="chance">The expected chance.</param>
+    [TestCase(0, 0.5)]
+    [TestCase(1, 0.25)]
+    [TestCase(5, 0.1)]
+    [TestCase(9, 0.1)]
+    public void LightningPushChanceByResistance(float resistance, double chance)
+    {
+        Assert.That(MonsterPushExtensions.GetLightningPushChance(resistance), Is.EqualTo(chance).Within(0.0001));
     }
 
     /// <summary>

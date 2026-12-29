@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.PlugIns;
 
@@ -68,7 +69,10 @@ public class EventsChatCommandPlugIn : IChatCommandPlugIn
     {
         var display = timedEvent.GetType().GetCustomAttribute<DisplayAttribute>();
         var name = display?.GetName() ?? timedEvent.GetType().Name;
-        return name.Replace("StartPlugIn", string.Empty, StringComparison.Ordinal)
+        name = name.Replace("StartPlugIn", string.Empty, StringComparison.Ordinal)
             .Replace("PlugIn", string.Empty, StringComparison.Ordinal);
+
+        // "BloodCastle" -> "Blood Castle"
+        return Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", " ");
     }
 }
