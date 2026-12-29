@@ -1151,6 +1151,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.1 %.");
         }
+
+        if (await SkeletonNamesHealthAndElfBuffInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Updated the skeleton names, the x500 monster health and the Elf Soldier buff.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

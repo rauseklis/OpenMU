@@ -29,6 +29,12 @@ internal static class DarkSkeletonMonsters
     /// <summary>The number of the Dark Mage monster (Skull Staff, Flame).</summary>
     internal const short DarkMageNumber = 1113;
 
+    /// <summary>The name players see for the monster 1111 (first called Dark Skeleton).</summary>
+    internal const string BoneCrusherName = "Bone Crusher";
+
+    /// <summary>The name players see for the monster 1113 (first called Dark Mage).</summary>
+    internal const string DarkSkeletonName = "Dark Skeleton";
+
     // The same for both; the other values (health, damage, defense, rates, attack range and speed) are per monster
     // in All. They are the values in the database; the server scales health and attack rate of all monsters.
     private const int Level = 100;
@@ -60,7 +66,7 @@ internal static class DarkSkeletonMonsters
     /// </summary>
     internal static IReadOnlyList<DarkSkeleton> All { get; } =
     [
-        new(DarkSkeletonNumber, "Dark Skeleton", SkillNumber.EvilSpirit, 10, 221, 81, new(25000, 100, 100, 300, 100, 3, 2000),
+        new(DarkSkeletonNumber, BoneCrusherName, SkillNumber.EvilSpirit, 10, 221, 81, new(25000, 100, 100, 300, 100, 3, 2000),
         [
             BoxOfLuck("Box of Heaven", 0.4, BoxOfHeavenLevel),
             BoxOfLuck("Firecracker", 0.4, FirecrackerLevel),
@@ -74,7 +80,7 @@ internal static class DarkSkeletonMonsters
             new("Blue Chocolate Box", 0.1, BlueChocolateBoxNumber, 0),
             new("Cherry Blossom Play-Box", 0.1, CherryBlossomPlayBoxNumber, 0),
         ]),
-        new(DarkMageNumber, "Dark Mage", SkillNumber.Flame, 10, 223, 83, new(10000, 100, 100, 100, 100, 4, 2000),
+        new(DarkMageNumber, DarkSkeletonName, SkillNumber.Flame, 10, 223, 83, new(10000, 100, 100, 100, 100, 4, 2000),
         [
             BoxOfLuck("Silver Medal", 0.18, SilverMedalLevel),
             BoxOfLuck("Gold Medal", 0.18, GoldMedalLevel),
