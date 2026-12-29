@@ -1122,4 +1122,9 @@ public enum UpdateVersion
     /// The version of the <see cref="SkeletonNamesHealthAndElfBuffUpdatePlugIn"/>.
     /// </summary>
     SkeletonNamesHealthAndElfBuff = 235,
+
+    /// <summary>
+    /// The version of the <see cref="SpotSpacingUpdatePlugIn"/>.
+    /// </summary>
+    SpotSpacing = 239,
 }
