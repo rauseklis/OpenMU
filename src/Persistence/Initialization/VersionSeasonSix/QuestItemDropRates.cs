@@ -15,19 +15,19 @@ public static class QuestItemDropRates
     public const byte LegacyQuestGroup = 0;
 
     /// <summary>
-    /// Quest 0 (Scroll of Emperor): 3 percent.
+    /// Quest 0 (Scroll of Emperor): 1 percent.
     /// </summary>
-    public const double ScrollOfEmperor = 0.03;
+    public const double ScrollOfEmperor = 0.01;
 
     /// <summary>
-    /// Quest 1 (Treasures of MU), first class change: one piece about every 1500 kills.
+    /// Quest 1 (Treasures of MU), first class change: 1 percent.
     /// </summary>
-    public const double FirstClassChange = 1.0 / 1500.0;
+    public const double FirstClassChange = 0.01;
 
     /// <summary>
-    /// Quests 2 (Hero Status) and 3 (Secret of the Dark Stone): one piece about every 3000 kills.
+    /// Quests 2 (Hero Status) and 3 (Secret of the Dark Stone): 1 percent.
     /// </summary>
-    public const double HeroAndDarkStone = 1.0 / 3000.0;
+    public const double HeroAndDarkStone = 0.01;
 
     /// <summary>
     /// The previous chance of every item of the quests 0 to 3 (0.1 percent).

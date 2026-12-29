@@ -1171,6 +1171,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("The Scroll of Emperor now drops with a chance of 3 %.");
         }
+
+        if (await ClassQuestDropsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The class quest items now drop with a chance of 1 %.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
