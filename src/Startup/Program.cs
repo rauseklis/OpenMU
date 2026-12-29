@@ -1162,11 +1162,6 @@ internal sealed class Program : IDisposable
             this._logger.Information("Installed the pet, mount and seal balance update.");
         }
 
-        if (await SpotSpacingInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
-        {
-            this._logger.Information("Moved the monster spots which were too close together.");
-        }
-
         if (await EventGoblinPointsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Set the Goblin Points of the event monsters.");

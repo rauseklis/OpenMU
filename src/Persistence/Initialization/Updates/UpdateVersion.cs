@@ -1129,11 +1129,6 @@ public enum UpdateVersion
     PetAndSealBalance = 236,
 
     /// <summary>
-    /// The version of the <see cref="SpotSpacingUpdatePlugIn"/>.
-    /// </summary>
-    SpotSpacing = 237,
-
-    /// <summary>
     /// The version of the <see cref="EventGoblinPointsUpdatePlugIn"/>.
     /// </summary>
     EventGoblinPoints = 238,
