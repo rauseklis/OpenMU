@@ -1146,6 +1146,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Added the Dungeon skeletons and updated the monster names.");
         }
+
+        if (await JewelDropRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.1 %.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)

@@ -1112,4 +1112,9 @@ public enum UpdateVersion
     /// The version of the <see cref="DungeonSkeletonsUpdatePlugIn"/>.
     /// </summary>
     DungeonSkeletons = 233,
+
+    /// <summary>
+    /// The version of the <see cref="JewelDropRateUpdatePlugIn"/>.
+    /// </summary>
+    JewelDropRate = 234,
 }
