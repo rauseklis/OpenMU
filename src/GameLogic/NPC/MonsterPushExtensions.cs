@@ -13,9 +13,16 @@ using MUnique.OpenMU.Pathfinding;
 internal static class MonsterPushExtensions
 {
     /// <summary>
-    /// The chance that a hit with a lightning skill of a monster moves a player who stands still.
+    /// The chance that a lightning hit of a monster moves a player who stands still.
+    /// The lightning resistance is checked before: without a pendant every hit gets here, with a
+    /// Pendant of Lighting +0 every second one, with +4 every sixth one.
     /// </summary>
-    private const double LightningPushChance = 0.25;
+    private const double LightningPushChance = 0.5;
+
+    /// <summary>
+    /// The chance that a lightning hit of a monster moves a player who is attacking.
+    /// </summary>
+    private const double FightingLightningPushChance = 0.3;
 
     /// <summary>
     /// A player who attacked within this time counts as fighting.
@@ -34,12 +41,14 @@ internal static class MonsterPushExtensions
 
     /// <summary>
     /// Moves the target of a lightning skill of a monster. Players are only moved sometimes,
-    /// and never while they are walking or attacking.
+    /// less often while they are attacking, and never while they are walking.
     /// </summary>
     /// <param name="target">The target.</param>
     public static async ValueTask MoveByMonsterLightningAsync(this IAttackable target)
     {
-        if (target is Player player && (player.IsBusy() || !Rand.NextRandomBool(LightningPushChance)))
+        if (target is Player player
+            && (player.IsWalking
+                || !Rand.NextRandomBool(player.IsBusy() ? FightingLightningPushChance : LightningPushChance)))
         {
             return;
         }
