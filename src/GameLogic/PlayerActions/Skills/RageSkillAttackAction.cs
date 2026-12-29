@@ -40,7 +40,6 @@ public class RageSkillAttackAction
 
         var explicitTarget = player.GetObject(explicitTargetId) as IAttackable;
         if (player.SkillList is null || player.SkillList.GetSkill(skillId) is not { } skill
-                                     || WeaponSkillRule.IsBlocked(player, skill.Skill!)
                                      || (explicitTarget is not null
                                          && (!explicitTarget.IsInRange(player.Position, skill.Skill!.Range)
                                              || !explicitTarget.IsActive()
