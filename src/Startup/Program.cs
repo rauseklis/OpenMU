@@ -1156,6 +1156,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("Updated the skeleton names, the x500 monster health and the Elf Soldier buff.");
         }
+
+        if (await PetAndSealBalanceInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the pet, mount and seal balance update.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
