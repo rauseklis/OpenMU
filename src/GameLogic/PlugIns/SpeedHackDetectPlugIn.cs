@@ -25,6 +25,7 @@ using MUnique.OpenMU.PlugIns;
 public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration<SpeedHackDetectConfiguration>, ISupportDefaultCustomConfiguration, ISpeedHackCheatCheckPlugIn
 {
     private const int NormalStepDelayMs = 300;
+    private const int RecordedAttackIntervals = 10;
     private readonly ConditionalWeakTable<Player, SpeedHackState> _playerStates = new();
 
     /// <summary>
@@ -179,6 +180,12 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             var elapsedMs = (now - state.LastAttackTokenUpdateTime).TotalMilliseconds;
             state.LastAttackTokenUpdateTime = now;
 
+            state.RecentAttackIntervals.Enqueue((int)Math.Min(elapsedMs, int.MaxValue));
+            while (state.RecentAttackIntervals.Count > RecordedAttackIntervals)
+            {
+                state.RecentAttackIntervals.Dequeue();
+            }
+
             var regen = elapsedMs / minIntervalMs;
             state.AttackTokens = Math.Min(config.MaxAttackTokens, state.AttackTokens + regen);
 
@@ -189,7 +196,7 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             }
 
             shouldRecordViolation = true;
-            detail = $"attack speed {attributes[Stats.AttackSpeed]}, magic speed {attributes[Stats.MagicSpeed]}, minimum interval {minIntervalMs:F0}ms, tokens left {state.AttackTokens:F2}";
+            detail = $"attack speed {attributes[Stats.AttackSpeed]}, magic speed {attributes[Stats.MagicSpeed]}, minimum interval {minIntervalMs:F0}ms, tokens left {state.AttackTokens:F2}, last intervals in ms {string.Join(' ', state.RecentAttackIntervals)}";
         }
 
         if (shouldRecordViolation)
@@ -331,8 +338,9 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
         {
             await player.DisconnectAsync().ConfigureAwait(false);
         }
-        else if (shouldWarn)
+        else if (shouldWarn && (config.AutoBan || config.DisconnectOnViolation))
         {
+            // While violations are only logged, the player isn't accused of anything.
             await player.ShowBlueMessageAsync("Warning: Unusual activity detected (speed check). Repeated violations will result in account restriction.").ConfigureAwait(false);
         }
         else
@@ -363,6 +371,8 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
         public DateTime LastAttackTokenUpdateTime { get; set; } = DateTime.MinValue;
 
         public DateTime LastAlertTime { get; set; } = DateTime.MinValue;
+
+        public Queue<int> RecentAttackIntervals { get; } = new();
 
         public Queue<DateTime> AlertTimes { get; }
 
