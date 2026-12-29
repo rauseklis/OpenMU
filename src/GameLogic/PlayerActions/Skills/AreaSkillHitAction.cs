@@ -20,6 +20,7 @@ public class AreaSkillHitAction
         if (skill.Skill?.SkillType != SkillType.AreaSkillExplicitHits
             || !target.IsAlive
             || target.IsAtSafezone()
+            || WeaponSkillRule.IsBlocked(player, skill.Skill)
             || (target is Player && !player.GameContext.Configuration.AreaSkillHitsPlayer))
         {
             return;

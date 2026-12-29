@@ -110,7 +110,7 @@ internal class DarkSkeletonDataTest
 
         var skeleton = monsters.Single(m => m.Number == DarkSkeleton);
         var reaper = monsters.Single(m => m.Number == DarkReaper);
-        Assert.That(skeleton.Designation.ToString(), Is.EqualTo("Dark Skeleton"));
+        Assert.That(skeleton.Designation.ToString(), Is.EqualTo("Bone Crusher"));
         Assert.That(reaper.Designation.ToString(), Is.EqualTo("Dark Reaper"));
 
         // The owner's values (in the database; the server scales health and attack rate).

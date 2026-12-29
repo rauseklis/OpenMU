@@ -139,7 +139,7 @@ internal class DarkMageTest
     private static void AssertDarkMage(GameConfiguration configuration)
     {
         var mage = configuration.Monsters.Single(m => m.Number == DarkMage);
-        Assert.That(mage.Designation.ToString(), Is.EqualTo("Dark Mage"));
+        Assert.That(mage.Designation.ToString(), Is.EqualTo("Dark Skeleton"));
         Assert.That(mage.AttackSkill?.Number, Is.EqualTo(Flame));
         Assert.That(mage.RespawnDelay, Is.EqualTo(TimeSpan.FromSeconds(10)));
         Assert.That(mage.AttackRange, Is.EqualTo(4));
