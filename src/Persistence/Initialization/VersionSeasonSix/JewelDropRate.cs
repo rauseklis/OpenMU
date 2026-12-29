@@ -7,13 +7,13 @@ namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix;
 using MUnique.OpenMU.DataModel.Configuration;
 
 /// <summary>
-/// An ordinary monster drops a jewel with a chance of 0.1 %. For that, the jewel drop group contains only jewels
-/// (no Ale, pets or Town Portal Scroll, which still drop as random items) and has a chance of 0.1 %.
+/// An ordinary monster drops a jewel with a chance of 0.085 %. For that, the jewel drop group contains only jewels
+/// (no Ale, pets or Town Portal Scroll, which still drop as random items) and has a chance of 0.085 %.
 /// </summary>
 public sealed class JewelDropRate(IContext context, GameConfiguration configuration) : InitializerBase(context, configuration)
 {
     /// <summary>The chance of the jewel drop group.</summary>
-    public const double Chance = 0.001;
+    public const double Chance = 0.00085; // 15 % less than the 0.1 % of update 234
 
     private static readonly (byte Group, short Number)[] NonJewels =
     [
