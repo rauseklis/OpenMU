@@ -1137,4 +1137,9 @@ public enum UpdateVersion
     /// The version of the <see cref="ScrollOfEmperorDropUpdatePlugIn"/>.
     /// </summary>
     ScrollOfEmperorDrop = 241,
+
+    /// <summary>
+    /// The version of the <see cref="ClassQuestDropsUpdatePlugIn"/>.
+    /// </summary>
+    ClassQuestDrops = 242,
 }
