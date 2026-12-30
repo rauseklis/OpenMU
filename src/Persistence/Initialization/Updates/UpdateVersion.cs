@@ -1147,4 +1147,9 @@ public enum UpdateVersion
     /// The version of the <see cref="StoryChapters3To5UpdatePlugIn"/>.
     /// </summary>
     StoryChapters3To5 = 243,
+
+    /// <summary>
+    /// The version of the <see cref="GoldenInvasionRewardsUpdatePlugIn"/>.
+    /// </summary>
+    GoldenInvasionRewards = 244,
 }

@@ -750,6 +750,12 @@ public class DefaultDropGenerator : IDropGenerator
         }
 
         var item = this.GenerateSpecialItem(monster, selectedGroup);
+        if (item is null && selectedGroup.ItemType == SpecialItemType.MoneyTenThousands
+            && selectedGroup.ItemLevel is > 0 and var tenThousands)
+        {
+            droppedMoney = (uint)tenThousands * 10_000;
+        }
+
         if (item is null && selectedGroup.ItemType == SpecialItemType.Money)
         {
             // A monster's own Zen group with an item level drops exactly this amount of Zen.

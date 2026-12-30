@@ -92,7 +92,7 @@ public partial class DropItemGroupTable
         {
             return group.ItemType switch
             {
-                SpecialItemType.Money => Resources.Money,
+                SpecialItemType.Money or SpecialItemType.MoneyTenThousands => Resources.Money,
                 SpecialItemType.RandomItem or SpecialItemType.Excellent or SpecialItemType.SocketItem => Resources.RandomItemsByMonsterLevel,
                 SpecialItemType.Ancient => Resources.RandomAncientItems,
                 _ => Resources.NoItems,
