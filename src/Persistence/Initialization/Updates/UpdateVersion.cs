@@ -1161,5 +1161,5 @@ public enum UpdateVersion
     /// <summary>
     /// The version of the <see cref="LifeOptionAndSoulRateUpdatePlugIn"/>.
     /// </summary>
-    LifeOptionAndSoulRate = 244,
+    LifeOptionAndSoulRate = 246, // 244 and 245 are used by open work
 }
