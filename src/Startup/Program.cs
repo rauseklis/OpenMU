@@ -1152,6 +1152,16 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added chapters 3 to 5 of the story quest chain.");
         }
 
+        if (await LifeOptionAndSoulRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Item options now go up to +28, and the Jewel of Soul succeeds with 65 %.");
+        }
+
+        if (await InfernoHealthAndSeaWormInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Raised the monster health of server 1 and strengthened the Sea Worm.");
+        }
+
         if (await JewelDropRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.1 %.");
@@ -1190,6 +1200,11 @@ internal sealed class Program : IDisposable
         if (await ClassQuestDropsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("The class quest items now drop with a chance of 1 %.");
+        }
+
+        if (await GoldenInvasionRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Golden Invasion has its new monster counts and drops.");
         }
     }
 
