@@ -43,6 +43,9 @@ public sealed class PetAndSealBalanceUpdatePlugIn : UpdatePlugInBase
     // Pet Unicorn money rate. Before: 1.5 (Zen +50 %). 1.3 is Zen +30 %.
     internal const float UnicornMoneyRate = 1.3f;
 
+    // Panda Transformation Ring money rate. Before: 1.5 (Zen +50 %). 1.3 is Zen +30 %.
+    internal const float PandaRingMoneyRate = 1.3f;
+
     // Experience bonus of the pets. Before: Panda 0.5, Pet Skeleton 0.3, plus 0.3 with the Skeleton ring.
     internal const float PandaExperience = 0.2f;
     internal const float SkeletonExperience = 0.1f;
@@ -92,6 +95,7 @@ public sealed class PetAndSealBalanceUpdatePlugIn : UpdatePlugInBase
         SetOption(gameConfiguration, 37, Stats.AttackDamageIncrease, FenrirBlackDamage);
         SetOption(gameConfiguration, 37, Stats.DamageReceiveDecrement, FenrirBlueDamageReceived);
         SetBase(gameConfiguration, 106, Stats.MoneyAmountRate, UnicornMoneyRate);
+        SetBase(gameConfiguration, 76, Stats.MoneyAmountRate, PandaRingMoneyRate);
         SetBase(gameConfiguration, 80, Stats.BonusExperienceRate, PandaExperience);
         SetBase(gameConfiguration, 123, Stats.BonusExperienceRate, SkeletonExperience);
         SetSkeletonRingExperience(gameConfiguration);

@@ -35,6 +35,8 @@ public class PetAndSealBalanceTest
         Assert.That(panda.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.BonusExperienceRate).BaseValue, Is.EqualTo(0.2f));
         var unicorn = configuration.Items.Single(i => i.Group == 13 && i.Number == 106);
         Assert.That(unicorn.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.MoneyAmountRate).BaseValue, Is.EqualTo(1.3f));
+        var pandaRing = configuration.Items.Single(i => i.Group == 13 && i.Number == 76);
+        Assert.That(pandaRing.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.MoneyAmountRate).BaseValue, Is.EqualTo(1.3f));
         var wealth = configuration.MagicEffects.Single(e => e.Number == 41);
         Assert.That(wealth.PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.ExperienceRate).Boost!.ConstantValue.Value, Is.EqualTo(1.3f));
     }
