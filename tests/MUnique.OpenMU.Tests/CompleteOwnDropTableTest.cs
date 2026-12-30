@@ -82,6 +82,27 @@ public class CompleteOwnDropTableTest
     }
 
     /// <summary>
+    /// Tests that a group of fixed money drops its item level times 10000 Zen (the Golden Soldier, Vepar and Wheel).
+    /// </summary>
+    [Test]
+    public async ValueTask DropsFixedMoneyInTenThousandsAsync()
+    {
+        var monster = CreateMonster();
+        var zen = CreateGroup(0.5, 150, CreateItemDefinition(14, 11), monster);
+        zen.ItemType = SpecialItemType.MoneyTenThousands;
+        zen.PossibleItems.Clear();
+        monster.DropItemGroups.Add(zen);
+        monster.DropItemGroups.Add(CreateGroup(0.5, 0, CreateItemDefinition(14, 11), monster));
+
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var generator = new DefaultDropGenerator(CreateGameConfig(), CreateRandomizer(0.1));
+        var (items, money) = await generator.GenerateItemDropsAsync(monster, 1000, player).ConfigureAwait(false);
+
+        Assert.That(items, Is.Empty);
+        Assert.That(money, Is.EqualTo(1_500_000u));
+    }
+
+    /// <summary>
     /// Tests which own drop tables count as complete.
     /// </summary>
     [Test]

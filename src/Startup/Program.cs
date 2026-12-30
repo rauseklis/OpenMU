@@ -1191,6 +1191,11 @@ internal sealed class Program : IDisposable
         {
             this._logger.Information("The class quest items now drop with a chance of 1 %.");
         }
+
+        if (await GoldenInvasionRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Golden Invasion has its new monster counts and drops.");
+        }
     }
 
     private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
