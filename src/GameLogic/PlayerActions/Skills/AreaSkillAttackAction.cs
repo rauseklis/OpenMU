@@ -43,6 +43,11 @@ public class AreaSkillAttackAction
             return;
         }
 
+        if (WeaponSkillRule.IsBlocked(player, skill))
+        {
+            return;
+        }
+
         // An area far outside of the skill's reach is cast around the player instead. Some skills which hit
         // around the caster send an outdated position, so the cast is not refused.
         var reach = Math.Max(Math.Max((int)skill.Range, (int)(skill.AreaSkillSettings?.EffectRange ?? 0)), MinimumAreaReach) + AreaReachTolerance;

@@ -1,4 +1,4 @@
-// <copyright file="BaseInvasionPlugIn.cs" company="MUnique">
+﻿// <copyright file="BaseInvasionPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -127,8 +127,41 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
                 this.AttachDeathBroadcast(monster, state);
             }
 
+            this.RewardKill(monster);
             this.OnMonsterCreated(monster, state);
         }
+    }
+
+    // Gives the killer of an event monster the Goblin Points of the invasion.
+    private void RewardKill(Monster monster)
+    {
+        var goblinPoints = this.Configuration?.GoblinPointsPerKill ?? 0;
+        if (goblinPoints <= 0)
+        {
+            return;
+        }
+
+        var gameMap = monster.CurrentMap;
+
+        void OnDied(object? sender, DeathInformation death)
+        {
+            monster.Died -= OnDied;
+            var killer = gameMap.GetObject(death.KillerId) switch
+            {
+                Player player => player,
+                Monster { SummonedBy: { } owner } => owner,
+                _ => null,
+            };
+            if (killer is null)
+            {
+                return;
+            }
+
+            var logger = killer.GameContext.LoggerFactory.CreateLogger(this.GetType());
+            _ = Task.Run(() => GoblinPointsReward.GiveAsync(killer, goblinPoints, $"{monster.Definition.Designation} kill", logger).AsTask());
+        }
+
+        monster.Died += OnDied;
     }
 
     /// <summary>

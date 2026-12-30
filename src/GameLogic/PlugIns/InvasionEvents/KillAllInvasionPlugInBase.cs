@@ -1,4 +1,4 @@
-// <copyright file="KillAllInvasionPlugInBase.cs" company="MUnique">
+﻿// <copyright file="KillAllInvasionPlugInBase.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -13,7 +13,6 @@ using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Pathfinding;
-using MUnique.OpenMU.Persistence.CashShop;
 
 /// <summary>
 /// Base of an invasion whose monsters spawn at random places of their maps which can be reached on foot from the town
@@ -226,19 +225,12 @@ public abstract class KillAllInvasionPlugInBase<TConfiguration> : BaseInvasionPl
     {
         var killAllState = (KillAllInvasionState)state;
         killAllState.AddLiving();
-        var goblinPoints = this.Configuration?.GoblinPointsPerKill ?? 0;
-        var gameMap = monster.CurrentMap;
         var eventName = this.EventName;
 
         void OnDied(object? sender, DeathInformation e)
         {
             monster.Died -= OnDied;
             var logger = killAllState.Context.LoggerFactory.CreateLogger(this.GetType());
-            if (goblinPoints > 0 && FindKillingPlayer(gameMap, e) is { } killer)
-            {
-                _ = Task.Run(() => GiveGoblinPointsAsync(killer, goblinPoints, (string)monster.Definition.Designation, logger));
-            }
-
             if (killAllState.RemoveLiving() == 0 && killAllState.State == PeriodicTaskState.Started)
             {
                 // The periodic task finishes the event on its next check (within about a second).
@@ -249,40 +241,6 @@ public abstract class KillAllInvasionPlugInBase<TConfiguration> : BaseInvasionPl
         }
 
         monster.Died += OnDied;
-    }
-
-    /// <summary>
-    /// Finds the player who killed the monster: the attacker itself, or the owner of a summoned monster.
-    /// </summary>
-    /// <param name="gameMap">The map of the killed monster.</param>
-    /// <param name="death">The death information.</param>
-    /// <returns>The killing player, or <c>null</c>.</returns>
-    private static Player? FindKillingPlayer(GameMap gameMap, DeathInformation death)
-        => gameMap.GetObject(death.KillerId) switch
-        {
-            Player player => player,
-            Monster { SummonedBy: { } owner } => owner,
-            _ => null,
-        };
-
-    private static async Task GiveGoblinPointsAsync(Player killer, int goblinPoints, string monsterName, ILogger logger)
-    {
-        try
-        {
-            var repository = killer.GameContext.PersistenceContextProvider.CreateCashShopRepository();
-            if (repository is null || killer.Account is not Persistence.IIdentifiable account)
-            {
-                return;
-            }
-
-            var credit = new CashShopBalance(GoblinPoints: goblinPoints);
-            await repository.CreditAsync(account.Id, killer.GetGameServerId(), Guid.NewGuid(), credit, $"{monsterName} kill by {killer.Name}").ConfigureAwait(false);
-            await killer.ShowBlueMessageAsync($"You got {goblinPoints} Goblin Points for the {monsterName}.").ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Could not give {GoblinPoints} Goblin Points to {Killer} for a {Monster}.", goblinPoints, killer.Name, monsterName);
-        }
     }
 
     private static bool[,]? BuildForbiddenMask(ushort mapId, IEnumerable<SpawnForbiddenZone> zones)

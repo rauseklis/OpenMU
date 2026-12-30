@@ -1,4 +1,4 @@
-// <copyright file="PeriodicInvasionConfiguration.cs" company="MUnique">
+﻿// <copyright file="PeriodicInvasionConfiguration.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -37,4 +37,10 @@ public class PeriodicInvasionConfiguration : PeriodicTaskConfiguration
     /// </summary>
     [Display(Name = "Monster Spawns", Order = 7)]
     public IList<InvasionSpawnConfiguration> Mobs { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the Goblin Points which the killer of an event monster gets for each kill.
+    /// </summary>
+    [Display(Name = "Goblin Points Per Kill", Description = "The killer gets these Goblin Points (Cash Shop) for each killed event monster. 0 = none.", Order = 10)]
+    public int GoblinPointsPerKill { get; set; }
 }
