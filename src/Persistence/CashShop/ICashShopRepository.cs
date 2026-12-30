@@ -36,6 +36,17 @@ public interface ICashShopRepository
     /// <returns>The outcome; the balance is unchanged unless it is <see cref="CashShopPurchaseResult.Success"/>.</returns>
     Task<CashShopPurchaseResult> PurchaseAsync(Guid accountId, byte serverId, CashShopCurrency currency, long price, CashShopStorageItem item, CancellationToken cancellationToken = default);
 
+    /// <summary>Atomically debits the price from the buyer and stores the gifted item in the receiver's Cash Shop storage on the same game server.</summary>
+    /// <param name="buyerAccountId">The account which pays for the gift.</param>
+    /// <param name="receiverAccountId">The account which receives the item in its storage.</param>
+    /// <param name="serverId">The game server identifier; both accounts share it.</param>
+    /// <param name="currency">The currency which pays the price.</param>
+    /// <param name="price">The price, in whole units of the currency.</param>
+    /// <param name="item">The item to store for the receiver; its <see cref="CashShopStorageItem.Id"/> is ignored.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The outcome; the buyer's balance is unchanged unless it is <see cref="CashShopPurchaseResult.Success"/>.</returns>
+    Task<CashShopPurchaseResult> GiftAsync(Guid buyerAccountId, Guid receiverAccountId, byte serverId, CashShopCurrency currency, long price, CashShopStorageItem item, CancellationToken cancellationToken = default);
+
     /// <summary>Lists the storage items of the account, oldest first.</summary>
     /// <param name="accountId">The real account identifier.</param>
     /// <param name="serverId">The game server identifier.</param>
