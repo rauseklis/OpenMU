@@ -127,7 +127,7 @@ public class ItemConsumptionTest
     public async ValueTask JewelOfSoulAsync(byte itemLevel, bool consumptionExpectation, bool success, byte expectedItemLevel)
     {
         var randomizer = new Mock<IRandomizer>();
-        randomizer.Setup(r => r.NextRandomBool(50)).Returns(success);
+        randomizer.Setup(r => r.NextRandomBool(65)).Returns(success);
         var consumeHandler = new SoulJewelConsumeHandlerPlugIn(randomizer.Object);
 
         var player = await this.GetPlayerAsync().ConfigureAwait(false);
@@ -182,41 +182,36 @@ public class ItemConsumptionTest
     }
 
     /// <summary>
-    /// Tests if a failed Jewel of life removes the option at any level.
+    /// A failed Jewel of Life takes the option back by one level; at the first level the option is removed.
     /// </summary>
-    /// <param name="numberOfOptions">The number of options.</param>
-    [TestCase(1)]
-    [TestCase(2)]
-    [TestCase(3)]
-    public async ValueTask JewelOfLifeFailRemovesOptionAsync(int numberOfOptions)
+    /// <param name="levelBefore">The option level before the failure.</param>
+    /// <param name="levelAfter">The option level after the failure; zero means no option.</param>
+    [TestCase(1, 0)]
+    [TestCase(2, 1)]
+    [TestCase(3, 2)]
+    public async ValueTask JewelOfLifeFailLowersOptionByOneLevelAsync(int levelBefore, int levelAfter)
     {
         var consumeHandler = new LifeJewelConsumeHandlerPlugIn();
         consumeHandler.Configuration.SuccessChance = 1;
         var player = await this.GetPlayerAsync().ConfigureAwait(false);
         var upgradeableItem = this.GetItemWithPossibleOption();
-        var upgradableItemSlot = (byte)(ItemSlot + 1);
-        await player.Inventory!.AddItemAsync(upgradableItemSlot, upgradeableItem).ConfigureAwait(false);
+        await player.Inventory!.AddItemAsync((byte)(ItemSlot + 1), upgradeableItem).ConfigureAwait(false);
 
-        for (int i = 0; i < numberOfOptions; i++)
+        for (int i = 0; i < levelBefore; i++)
         {
-            var jol1 = this.GetItem();
-            await player.Inventory.AddItemAsync(ItemSlot, jol1).ConfigureAwait(false);
-            jol1.Durability = 1;
-
-            await consumeHandler.ConsumeItemAsync(player, jol1, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+            var jewel = this.GetItem();
+            await player.Inventory.AddItemAsync(ItemSlot, jewel).ConfigureAwait(false);
+            await consumeHandler.ConsumeItemAsync(player, jewel, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
         }
 
-        Assert.That(upgradeableItem.ItemOptions.Count, Is.EqualTo(1));
-
-        // then adding fails, so option needs to be removed
         consumeHandler.Configuration.SuccessChance = 0;
-        var jol2 = this.GetItem();
-        await player.Inventory.AddItemAsync(ItemSlot, jol2).ConfigureAwait(false);
-        jol2.Durability = 1;
-        var jolConsumed = await consumeHandler.ConsumeItemAsync(player, jol2, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+        var failing = this.GetItem();
+        await player.Inventory.AddItemAsync(ItemSlot, failing).ConfigureAwait(false);
+        var consumed = await consumeHandler.ConsumeItemAsync(player, failing, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
 
-        Assert.That(jolConsumed, Is.True);
-        Assert.That(upgradeableItem.ItemOptions.Count, Is.EqualTo(0));
+        Assert.That(consumed, Is.True);
+        Assert.That(upgradeableItem.ItemOptions.Sum(link => link.Level), Is.EqualTo(levelAfter));
+        Assert.That(upgradeableItem.ItemOptions.Count, Is.EqualTo(levelAfter == 0 ? 0 : 1));
     }
 
     /// <summary>
@@ -417,14 +412,26 @@ public class ItemConsumptionTest
     }
 
     /// <summary>
-    /// The live Jewel of Life rule uses a seventy percent chance for adding and upgrading options.
+    /// The live Jewel of Life rule uses a fifty percent chance for adding and upgrading options.
     /// </summary>
     [Test]
-    public void JewelOfLifeUsesSeventyPercentSuccessChance()
+    public void JewelOfLifeUsesFiftyPercentSuccessChance()
     {
         var consumeHandler = new LifeJewelConsumeHandlerPlugIn();
 
-        Assert.That(consumeHandler.Configuration.SuccessChance, Is.EqualTo(0.7));
+        Assert.That(consumeHandler.Configuration.SuccessChance, Is.EqualTo(0.5));
+    }
+
+    /// <summary>
+    /// Luck raises the Jewel of Soul from 65 to 90 percent.
+    /// </summary>
+    [Test]
+    public void JewelOfSoulUsesSixtyFivePercentAndNinetyWithLuck()
+    {
+        var config = (UpgradeItemLevelConfiguration)new SoulJewelConsumeHandlerPlugIn().CreateDefaultConfig();
+
+        Assert.That(config.SuccessRatePercentage, Is.EqualTo(65));
+        Assert.That(config.SuccessRatePercentage + config.SuccessRateBonusWithLuckPercentage, Is.EqualTo(90));
     }
 
     private Item GetItem()
