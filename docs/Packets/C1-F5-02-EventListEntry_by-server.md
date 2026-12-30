@@ -2,7 +2,7 @@
 
 ## Is sent when
 
-After the client requested the list of timed events. One message is sent for each event which has start times.
+When the player enters the world and then periodically, so the client's event window stays up to date. One message is sent for each event which has start times.
 
 ## Causes the following actions on the client side
 

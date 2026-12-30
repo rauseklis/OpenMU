@@ -31261,7 +31261,7 @@ public readonly ref struct ChatCommandParameterRef
 
 
 /// <summary>
-/// Is sent by the server when: After the client requested the list of timed events. One message is sent for each event which has start times.
+/// Is sent by the server when: When the player enters the world and then periodically, so the client's event window stays up to date. One message is sent for each event which has start times.
 /// Causes reaction on client side: The client adds the event to its event window, showing the time until its next start and whether it's active now.
 /// </summary>
 public readonly ref struct EventListEntryRef

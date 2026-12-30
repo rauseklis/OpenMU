@@ -12032,9 +12032,9 @@
       <Code>F5</Code>
       <SubCode>02</SubCode>
       <Name>EventListEntry</Name>
-      <Length>44</Length>
+      <Length>48</Length>
       <Direction>ServerToClient</Direction>
-      <SentWhen>After the client requested the list of timed events. One message is sent for each event which has start times.</SentWhen>
+      <SentWhen>When the player enters the world and then periodically, so the client's event window stays up to date. One message is sent for each event which has start times.</SentWhen>
       <CausedReaction>The client adds the event to its event window, showing the time until its next start and whether it's active now.</CausedReaction>
       <Fields>
         <Field>
@@ -12067,6 +12067,12 @@
           <Name>Name</Name>
           <Length>32</Length>
           <Description>The display name of the event.</Description>
+        </Field>
+        <Field>
+          <Index>44</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ServerSecondsOfDay</Name>
+          <Description>The time of day on the server, in seconds, so the client can show the server clock.</Description>
         </Field>
       </Fields>
     </Packet>

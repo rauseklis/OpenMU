@@ -39,13 +39,15 @@ public class EventListViewPlugIn : IEventListViewPlugIn
         }
 
         var count = Math.Min(events.Count, byte.MaxValue);
+        var serverTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, this._player.GameContext.ServerTimeZone);
+        var serverSeconds = (uint)serverTime.TimeOfDay.TotalSeconds;
         for (var index = 0; index < count; index++)
         {
-            await SendEntryAsync(connection, events[index], (byte)index, (byte)count).ConfigureAwait(false);
+            await SendEntryAsync(connection, events[index], (byte)index, (byte)count, serverSeconds).ConfigureAwait(false);
         }
     }
 
-    private static ValueTask SendEntryAsync(IConnection connection, TimedEventInfo info, byte index, byte count)
+    private static ValueTask SendEntryAsync(IConnection connection, TimedEventInfo info, byte index, byte count, uint serverSeconds)
     {
         int Write()
         {
@@ -58,6 +60,7 @@ public class EventListViewPlugIn : IEventListViewPlugIn
                 IsActive = info.IsActive,
                 SecondsToNextStart = (uint)Math.Clamp(info.Wait.TotalSeconds, 0, uint.MaxValue),
                 Name = info.Name,
+                ServerSecondsOfDay = serverSeconds,
             };
 
             return length;

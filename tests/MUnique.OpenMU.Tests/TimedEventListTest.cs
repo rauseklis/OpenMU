@@ -44,6 +44,23 @@ public class TimedEventListTest
         Assert.That(TimedEventList.GetDisplayName(typeof(BloodCastleStartPlugIn)), Is.EqualTo("Blood Castle"));
     }
 
+    /// <summary>
+    /// Every timed event has a name which fits into the 32 bytes of the message.
+    /// </summary>
+    [Test]
+    public void AllEventNamesFitIntoTheMessage()
+    {
+        var names = typeof(TimedEventList).Assembly.GetTypes()
+            .Where(type => !type.IsAbstract && typeof(ITimedEventPlugIn).IsAssignableFrom(type))
+            .Select(TimedEventList.GetDisplayName)
+            .OrderBy(name => name)
+            .ToList();
+        TestContext.Out.WriteLine("EVENT NAMES: " + string.Join(" | ", names));
+
+        Assert.That(names, Is.Not.Empty);
+        Assert.That(names.Where(name => System.Text.Encoding.UTF8.GetByteCount(name) > 31), Is.Empty);
+    }
+
     private sealed class BloodCastleStartPlugIn
     {
     }

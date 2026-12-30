@@ -5603,31 +5603,6 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
-    /// Sends a <see cref="EventListRequest" /> to this connection.
-    /// </summary>
-    /// <param name="connection">The connection.</param>
-    /// <remarks>
-    /// Is sent by the client when: A client which has an event window requests the list of the running and upcoming timed events. It's sent when the window is opened and refreshed periodically while it's open.
-    /// Causes reaction on server side: The server sends an EventListEntry message for each timed event which has start times.
-    /// </remarks>
-    public static async ValueTask SendEventListRequestAsync(this IConnection? connection)
-    {
-        if (connection is null)
-        {
-            return;
-        }
-
-        int WritePacket()
-        {
-            var length = EventListRequestRef.Length;
-            var packet = new EventListRequestRef(connection.Output.GetSpan(length)[..length]);
-            return packet.Header.Length;
-        }
-
-        await connection.SendAsync(WritePacket).ConfigureAwait(false);
-    }
-
-    /// <summary>
     /// Sends a <see cref="AuctionOpenRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>
