@@ -47,6 +47,8 @@ public class CashShopProtocolTests
     {
         Assert.That(CashShopProtocol.EmptyStorage(), Is.EqualTo(new byte[] { 0xC1, 12, 0xD2, 6, 0, 0, 0, 0, 1, 0, 1, 0 }));
         Assert.That(CashShopProtocol.Refused(3), Is.EqualTo(new byte[] { 0xC1, 9, 0xD2, 3, 6, 0, 0, 0, 0 }));
+        Assert.That(CashShopProtocol.Refused(4), Is.EqualTo(new byte[] { 0xC1, 17, 0xD2, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }));
+        Assert.That(CashShopProtocol.GiftResult(0), Is.EqualTo(new byte[] { 0xC1, 17, 0xD2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }));
         Assert.That(new CashShopPacketHandlerPlugIn().Key, Is.EqualTo(0xD2));
         Assert.That(new CashShopPacketHandlerPlugIn().IsEncryptionExpected, Is.False);
     }
