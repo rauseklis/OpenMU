@@ -1,4 +1,4 @@
-// <copyright file="Program.cs" company="MUnique">
+﻿// <copyright file="Program.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -1160,6 +1160,16 @@ internal sealed class Program : IDisposable
         if (await SkeletonNamesHealthAndElfBuffInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Updated the skeleton names, the x500 monster health and the Elf Soldier buff.");
+        }
+
+        if (await PetAndSealBalanceInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the pet, mount and seal balance update.");
+        }
+
+        if (await EventGoblinPointsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Set the Goblin Points of the event monsters.");
         }
 
         if (await LevelAfterResetInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))

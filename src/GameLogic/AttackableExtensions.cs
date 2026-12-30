@@ -523,12 +523,24 @@ public static class AttackableExtensions
         }
 
         var resistance = target.Attributes[modifier];
-        if (resistance >= 255 || !Rand.NextRandomBool(1 / (resistance + 1)))
+        if (resistance >= 255)
         {
             return false;
         }
 
         var applied = false;
+
+        // The push has its own chances by resistance, independent of the roll for the effect below.
+        if (modifier == Stats.LightningResistance)
+        {
+            await target.MoveByMonsterLightningAsync(resistance).ConfigureAwait(false);
+            applied = true;
+        }
+
+        if (!Rand.NextRandomBool(1 / (resistance + 1)))
+        {
+            return applied;
+        }
 
         if (skill.MagicEffectDef is { } effectDefinition
             && !target.MagicEffectList.ContainsEffect(effectDefinition.Number)
@@ -537,12 +549,6 @@ public static class AttackableExtensions
         {
             // power-up is the wrong term here... it's more like a power-down ;-)
             await target.ApplyMagicEffectAsync(attacker, effectDefinition, duration, hitInfo, [.. powerUps]).ConfigureAwait(false);
-            applied = true;
-        }
-
-        if (modifier == Stats.LightningResistance)
-        {
-            await target.MoveByMonsterLightningAsync().ConfigureAwait(false);
             applied = true;
         }
 
