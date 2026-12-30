@@ -26,9 +26,17 @@ MONSTERS = {
     45: "Bahamut", 46: "Vepar", 47: "Valkyrie", 51: "Great Bahamut", 52: "Silver Valkyrie", 48: "Lizard King",
     36: "Shadow", 39: "Poison Shadow", 34: "Cursed Wizard", 41: "Death Cow", 37: "Devil", 40: "Death Knight",
     35: "Death Gorgon", 49: "Hydra", 38: "Balrog",
+    62: "Mutant", 60: "Bloody Wolf", 57: "Iron Wheel", 58: "Tantalos", 61: "Beam Knight", 59: "Zaikan",
+    63: "Death Beam Knight",
+    69: "Alquamos", 71: "Mega Crust", 70: "Queen Rainier", 73: "Drakan", 74: "Alpha Crust", 72: "Phantom Knight",
+    75: "Great Drakan", 77: "Phoenix of Darkness",
+    308: "Death Tree", 307: "Forest Orc", 306: "Death Rider", 305: "Blue Golem", 304: "Witch Queen", 309: "Hell Maine",
+    # The numbers of Kalima 1; a kill of the same monster in any Kalima counts for them.
+    147: "Aegis", 148: "Rogue Centurion", 146: "Blood Soldier", 144: "Death Angel", 149: "Necron",
+    145: "Death Centurion", 160: "Schriker", 161: "Illusion of Kundun",
     # Invasion monsters; they roam in from outside, so they belong to no map.
     43: "Golden Budge Dragon", 78: "Golden Goblin", 54: "Golden Soldier", 53: "Golden Titan", 79: "Golden Dragon",
-    413: "White Rabbit", 44: "Red Dragon", 135: "White Wizard", 55: "Death King", 1111: "Dark Skeleton",
+    413: "White Rabbit", 44: "Red Dragon", 135: "White Wizard", 55: "Death King", 1111: "Bone Crusher",
 }
 
 MAPS = {
@@ -36,6 +44,10 @@ MAPS = {
     "Dungeon": (5, 8, 9, 10, 11, 13, 15, 16, 17, 18),
     "Lost Tower": (34, 35, 36, 37, 38, 39, 40, 41),
     "Atlans": (45, 46, 47, 48, 49, 51, 52),
+    "Tarkan": (57, 58, 59, 60, 61, 62, 63),
+    "Icarus": (69, 70, 71, 72, 73, 74, 75, 77),
+    "Aida": (304, 305, 306, 307, 308, 309),
+    "Kalima": (144, 145, 146, 147, 148, 149, 160, 161),
 }
 
 EVENT_NAMES = {
@@ -112,6 +124,9 @@ FIRST_GATHERS = (3, 4, 5)
 LOWEST_GATHER = 10
 HIGHEST_GATHER = 50  # the durability of the quest items, which is the size of their stack
 
+# Monsters of which only a few exist and which come back slowly: fewer pieces, which drop more often.
+RARE_GATHERS = {59: (5, 0.5), 63: (3, 1.0)}
+
 CHAPTERS = [
     {
         "resets": 0, "honor": 250,
@@ -136,6 +151,42 @@ CHAPTERS = [
             ("BloodCastle", 2), (53, 3), ("DevilSquare", 2), (135, 1), ("BloodCastle", 3), ("IllusionTemple", 1),
             (79, 2), ("DevilSquare", 3), ("BloodCastle", 3), (55, 1), ("DevilSquare", 3), (1111, 5),
             ("ChaosCastle", 2), ("BloodCastle", 4), ("IllusionTemple", 2), ("DevilSquare", 4),
+        ],
+    },
+    {
+        "resets": 1, "honor": 1250,
+        "hunting": [62, 60, 57, 58, 61, 69, 71, 147, 148, 146],
+        "bosses": [(59, 3), (59, 5), (59, 10), (63, 2), (63, 3)],
+        "milestones": [(63, 5), (77, 10)],
+        "pets": {},
+        "events": [
+            ("BloodCastle", 3), (53, 5), ("DevilSquare", 3), (135, 2), ("BloodCastle", 3), ("IllusionTemple", 1),
+            (78, 10), ("DevilSquare", 3), ("BloodCastle", 4), (44, 2), ("DevilSquare", 4), (1111, 8),
+            ("ChaosCastle", 2), ("BloodCastle", 4), ("IllusionTemple", 2), ("DevilSquare", 4),
+        ],
+    },
+    {
+        "resets": 2, "honor": 1750,
+        "hunting": [57, 58, 61, 71, 70, 73, 146, 144, 149, 74],
+        "bosses": [(59, 10), (63, 5), (77, 10), (63, 8), (77, 15)],
+        "milestones": [(77, 20), (59, 50)],
+        "pets": {},
+        "events": [
+            ("BloodCastle", 4), (79, 3), ("DevilSquare", 4), (55, 2), ("BloodCastle", 4), ("IllusionTemple", 2),
+            (54, 10), ("DevilSquare", 4), ("BloodCastle", 5), (135, 2), ("DevilSquare", 5), (1111, 10),
+            ("ChaosCastle", 3), ("BloodCastle", 5), ("IllusionTemple", 3), ("DevilSquare", 5),
+        ],
+    },
+    {
+        "resets": 3, "honor": 2250,
+        "hunting": [74, 72, 75, 145, 160, 308, 307, 306],
+        "bosses": [(309, 5), (309, 10), (63, 10), (77, 25), (161, 1)],
+        "milestones": [(309, 15), (309, 40)],
+        "pets": {},
+        "events": [
+            ("BloodCastle", 5), (53, 8), ("DevilSquare", 5), (44, 3), ("BloodCastle", 5), ("IllusionTemple", 3),
+            (79, 5), ("DevilSquare", 5), ("BloodCastle", 6), (55, 3), ("DevilSquare", 6), (1111, 12),
+            ("ChaosCastle", 4), ("BloodCastle", 6), ("IllusionTemple", 3), ("DevilSquare", 6),
         ],
     },
 ]
@@ -241,7 +292,10 @@ def build():
                 index = chapter_index * len(GATHERS) + gathers
                 item = ITEMS[index]
                 gathers += 1
-                quest["Item"] = {"Number": item["Number"], "Count": gather_count(index), "DropMonster": item["Monster"]}
+                count, chance = RARE_GATHERS.get(item["Monster"], (gather_count(index), None))
+                quest["Item"] = {"Number": item["Number"], "Count": count, "DropMonster": item["Monster"]}
+                if chance:
+                    quest["Item"]["DropChance"] = chance
                 title = item["Name"]
             else:
                 last_hunted = chapter["hunting"][hunts * len(chapter["hunting"]) // hunt_places]

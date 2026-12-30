@@ -66,7 +66,7 @@ internal class StoryChainTest
 
         using var context = provider.CreateNewContext();
         var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
-        Assert.That(CountChainQuests(configuration), Is.EqualTo(100));
+        Assert.That(CountChainQuests(configuration), Is.EqualTo(250));
     }
 
     /// <summary>
@@ -107,21 +107,22 @@ internal class StoryChainTest
 
         using var reloaded = provider.CreateNewContext();
         var reloadedConfiguration = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
-        Assert.That(CountChainQuests(reloadedConfiguration), Is.EqualTo(100));
+        Assert.That(CountChainQuests(reloadedConfiguration), Is.EqualTo(250));
         Assert.That(reloadedConfiguration.Items.Count(IsStoryItem), Is.EqualTo(160), "the items are created with the quests");
     }
 
     /// <summary>
-    /// Applying the update twice still gives exactly the hundred quests of two chapters.
+    /// Applying the update twice still gives exactly the quests of five chapters.
     /// </summary>
     [Test]
-    public void AddsTheHundredQuestsOnce()
+    public void AddsTheQuestsOnce()
     {
         var quests = this.Quests;
 
-        Assert.That(quests.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 100).Select(n => (3 * n) - 2)));
+        Assert.That(quests.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 250).Select(n => (3 * n) - 2)));
         Assert.That(quests.All(q => q.StartingNumber == q.Number - 1 && q.RefuseNumber == q.Number + 1), Is.True);
-        Assert.That(quests.All(q => !q.LimitedToResets && q.MinimumResets == 0 && q.MaximumResets == 0), Is.True);
+        Assert.That(quests.All(q => !q.LimitedToResets && q.MaximumResets == 0), Is.True);
+        Assert.That(quests.Chunk(50).Select(c => c.Select(q => q.MinimumResets).Distinct().Single()), Is.EqualTo(new[] { 0, 0, 1, 2, 3 }));
         Assert.That(quests.All(q => q.RequiredPartySize == 0 && !q.Repeatable && q.MinimumCharacterLevel == 1), Is.True);
         Assert.That(quests.Select(q => q.Name.ToString()), Is.Unique);
     }
@@ -171,7 +172,7 @@ internal class StoryChainTest
         var asked = this.Quests.SelectMany(q => q.RequiredItems).Select(r => r.Item!).Distinct().ToList();
 
         Assert.That(this._configuration.Items.Count(IsStoryItem), Is.EqualTo(160), "created once, although applied twice");
-        Assert.That(asked, Has.Count.EqualTo(16), "one for every gather quest of the two chapters");
+        Assert.That(asked, Has.Count.EqualTo(40), "one for every gather quest of the five chapters");
         Assert.That(asked, Is.SubsetOf(this._configuration.Items.Where(IsStoryItem)));
         Assert.That(
             this._configuration.Monsters.SelectMany(m => m.Quests).Except(roland.Quests.Where(q => q.Group == StoryChainGroup))
@@ -206,15 +207,15 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// The event quests of both chapters are done one after the other, apart from the chain.
+    /// The event quests of all chapters are done one after the other, apart from the chain.
     /// </summary>
     [Test]
     public void EventQuestsHaveALineOfTheirOwn()
     {
         var events = this.EventQuests;
 
-        Assert.That(events.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 30).Select(n => (3 * n) - 2)));
-        Assert.That(events.All(q => q.RequiredEvents.Count + q.RequiredMonsterKills.Count == 1 && q.MinimumResets == 0 && !q.Repeatable), Is.True);
+        Assert.That(events.Select(q => (int)q.Number), Is.EqualTo(Enumerable.Range(1, 78).Select(n => (3 * n) - 2)));
+        Assert.That(events.All(q => q.RequiredEvents.Count + q.RequiredMonsterKills.Count == 1 && !q.Repeatable), Is.True);
         Assert.That(events.Where(q => q.RequiredMonsterKills.Any()).All(q => q.SharesKillsWithParty), Is.True);
         Assert.That(events[0].RequiresPreviousQuest, Is.False);
         Assert.That(events.Skip(1).All(q => q.RequiresPreviousQuest), Is.True);
@@ -222,15 +223,14 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// The first chapter pays exactly 250 Honour Points, the second 750.
+    /// Each chapter pays 500 Honour Points more than the one before, from 250 and 750 on.
     /// </summary>
     [Test]
     public void ChapterHonorPointsAreExact()
     {
         var honor = this.Quests.Select(q => q.Rewards.Single(r => r.RewardType == QuestRewardType.HonorPoints).Value).ToList();
 
-        Assert.That(honor.Take(50).Sum(), Is.EqualTo(250));
-        Assert.That(honor.Skip(50).Sum(), Is.EqualTo(750));
+        Assert.That(honor.Chunk(50).Select(c => c.Sum()), Is.EqualTo(new[] { 250, 750, 1250, 1750, 2250 }));
         Assert.That(honor, Has.All.GreaterThan(0));
     }
 
@@ -257,8 +257,8 @@ internal class StoryChainTest
             Assert.That(chapter.Select(Points).Where(p => p > 0), Is.EqualTo(new[] { 10, 10, 50, 10, 10, 10, 100 }));
         }
 
-        Assert.That(this.EventQuests.Select(Points).Where(p => p > 0), Is.EqualTo(new[] { 10, 10, 10, 20, 10, 10, 10, 20 }));
-        Assert.That(this.Quests.Concat(this.EventQuests).Sum(Points), Is.EqualTo(500), "at most 500 at one reset");
+        Assert.That(this.EventQuests.Select(Points).Where(p => p > 0), Is.EqualTo(Enumerable.Repeat(new[] { 10, 10, 10, 20 }, 5).SelectMany(p => p)));
+        Assert.That(this.Quests.Concat(this.EventQuests).Sum(Points), Is.EqualTo(1250), "250 a chapter, so at most 500 at one reset");
     }
 
     /// <summary>
@@ -269,11 +269,10 @@ internal class StoryChainTest
     {
         var quests = this.Quests;
         static int Sum(QuestDefinition quest, QuestRewardType type) => quest.Rewards.Where(r => r.RewardType == type).Sum(r => r.Value);
-        var chapters = new[]
-        {
-            quests.Take(50).Concat(this.EventQuests.Take(14)).ToList(),
-            quests.Skip(50).Concat(this.EventQuests.Skip(14)).ToList(),
-        };
+        var events = this.EventQuests;
+        var chapters = quests.Chunk(50)
+            .Select((chapter, i) => chapter.Concat(i == 0 ? events.Take(14) : events.Skip(14 + ((i - 1) * 16)).Take(16)).ToList())
+            .ToList();
 
         Assert.That(chapters.Select(c => c.Sum(q => Sum(q, QuestRewardType.Money))), Is.All.EqualTo(20_000_000));
         Assert.That(Sum(quests[0], QuestRewardType.ExperienceShare), Is.EqualTo(30));
@@ -283,7 +282,7 @@ internal class StoryChainTest
     }
 
     /// <summary>
-    /// A chapter pays seventeen jewels, and the second one the grown forms of the Imp and the Guardian Angel.
+    /// A chapter pays seventeen jewels or more, and the second one the grown forms of the Imp and the Guardian Angel.
     /// </summary>
     [Test]
     public void JewelsAndPetsArePaidOncePerAccount()
@@ -293,10 +292,23 @@ internal class StoryChainTest
         var names = items.Select(r => r.ItemReward!.Definition!.Name.ToString()!).ToList();
 
         Assert.That(items.All(r => r.OncePerAccount), Is.True);
-        Assert.That(names.Count(n => n.Contains("Jewel")), Is.EqualTo(34));
-        Assert.That(names.Count(n => n.Contains("Chaos")), Is.EqualTo(10));
-        Assert.That(names.Count(n => n.Contains("Creation")), Is.EqualTo(2));
+        Assert.That(names.Count(n => n.Contains("Jewel")), Is.EqualTo(85), "13 in the chain and 4 in Blood Castle a chapter");
+        Assert.That(names.Count(n => n.Contains("Chaos")), Is.EqualTo(25));
+        Assert.That(names.Count(n => n.Contains("Creation")), Is.EqualTo(5));
         Assert.That(names, Does.Contain("Demon").And.Contain("Spirit of Guardian"));
+    }
+
+    /// <summary>
+    /// The rare monsters of Tarkan are asked for fewer pieces, which drop more often.
+    /// </summary>
+    [Test]
+    public void RareMonstersDropMoreOften()
+    {
+        var items = this.Quests.SelectMany(q => q.RequiredItems).ToDictionary(r => (int)r.DropItemGroup!.Monster!.Number);
+
+        Assert.That((items[59].MinimumNumber, items[59].DropItemGroup!.Chance), Is.EqualTo((5, 0.5)));
+        Assert.That((items[63].MinimumNumber, items[63].DropItemGroup!.Chance), Is.EqualTo((3, 1.0)));
+        Assert.That(items[62].DropItemGroup!.Chance, Is.EqualTo(0.05));
     }
 
     private static int Points(QuestDefinition quest)

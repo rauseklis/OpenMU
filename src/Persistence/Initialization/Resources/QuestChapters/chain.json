@@ -2184,6 +2184,3284 @@
     "Title": "Balrog II"
   },
   {
+    "Group": 102,
+    "Position": 101,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 345
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mutant"
+  },
+  {
+    "Group": 102,
+    "Position": 102,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 350
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mutant II"
+  },
+  {
+    "Group": 102,
+    "Position": 103,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 350
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mutant III"
+  },
+  {
+    "Group": 102,
+    "Position": 104,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 62,
+        "Count": 355
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Mutant IV"
+  },
+  {
+    "Group": 102,
+    "Position": 105,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 355
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bloody Wolf"
+  },
+  {
+    "Group": 102,
+    "Position": 106,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 216,
+      "Count": 13,
+      "DropMonster": 62
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mutant Claw"
+  },
+  {
+    "Group": 102,
+    "Position": 107,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 365
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bloody Wolf II"
+  },
+  {
+    "Group": 102,
+    "Position": 108,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 60,
+        "Count": 365
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Bloody Wolf III"
+  },
+  {
+    "Group": 102,
+    "Position": 109,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 370
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel"
+  },
+  {
+    "Group": 102,
+    "Position": 110,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 3
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 39,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Zaikan"
+  },
+  {
+    "Group": 102,
+    "Position": 111,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 375
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel II"
+  },
+  {
+    "Group": 102,
+    "Position": 112,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 217,
+      "Count": 14,
+      "DropMonster": 60
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bloody Wolf Pelt"
+  },
+  {
+    "Group": 102,
+    "Position": 113,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 380
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel III"
+  },
+  {
+    "Group": 102,
+    "Position": 114,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 385
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel IV"
+  },
+  {
+    "Group": 102,
+    "Position": 115,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 385
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Tantalos"
+  },
+  {
+    "Group": 102,
+    "Position": 116,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 218,
+      "Count": 14,
+      "DropMonster": 57
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel Cog"
+  },
+  {
+    "Group": 102,
+    "Position": 117,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 395
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Tantalos II"
+  },
+  {
+    "Group": 102,
+    "Position": 118,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 395
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Tantalos III"
+  },
+  {
+    "Group": 102,
+    "Position": 119,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 400
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight"
+  },
+  {
+    "Group": 102,
+    "Position": 120,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 39,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Zaikan II"
+  },
+  {
+    "Group": 102,
+    "Position": 121,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 405
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight II"
+  },
+  {
+    "Group": 102,
+    "Position": 122,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 219,
+      "Count": 14,
+      "DropMonster": 58
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Tantallos Tusks"
+  },
+  {
+    "Group": 102,
+    "Position": 123,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 410
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Beam Knight III"
+  },
+  {
+    "Group": 102,
+    "Position": 124,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 415
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight IV"
+  },
+  {
+    "Group": 102,
+    "Position": 125,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 50,
+    "Honor": 99,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Beam Knight"
+  },
+  {
+    "Group": 102,
+    "Position": 126,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 420
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alquamos"
+  },
+  {
+    "Group": 102,
+    "Position": 127,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 420
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alquamos II"
+  },
+  {
+    "Group": 102,
+    "Position": 128,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 69,
+        "Count": 425
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alquamos III"
+  },
+  {
+    "Group": 102,
+    "Position": 129,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 430
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Mega Crust"
+  },
+  {
+    "Group": 102,
+    "Position": 130,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 39,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Zaikan III"
+  },
+  {
+    "Group": 102,
+    "Position": 131,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 435
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mega Crust II"
+  },
+  {
+    "Group": 102,
+    "Position": 132,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 220,
+      "Count": 14,
+      "DropMonster": 61
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Lens"
+  },
+  {
+    "Group": 102,
+    "Position": 133,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 440
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Mega Crust III"
+  },
+  {
+    "Group": 102,
+    "Position": 134,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 445
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mega Crust IV"
+  },
+  {
+    "Group": 102,
+    "Position": 135,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 147,
+        "Count": 445
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Aegis"
+  },
+  {
+    "Group": 102,
+    "Position": 136,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 221,
+      "Count": 15,
+      "DropMonster": 69
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alquamos Feather"
+  },
+  {
+    "Group": 102,
+    "Position": 137,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 147,
+        "Count": 450
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Aegis II"
+  },
+  {
+    "Group": 102,
+    "Position": 138,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 147,
+        "Count": 455
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Aegis III"
+  },
+  {
+    "Group": 102,
+    "Position": 139,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 148,
+        "Count": 460
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rogue Centurion"
+  },
+  {
+    "Group": 102,
+    "Position": 140,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 2
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 39,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Death Beam Knight II"
+  },
+  {
+    "Group": 102,
+    "Position": 141,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 148,
+        "Count": 465
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rogue Centurion II"
+  },
+  {
+    "Group": 102,
+    "Position": 142,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 222,
+      "Count": 15,
+      "DropMonster": 147
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Aegis Shield Shard"
+  },
+  {
+    "Group": 102,
+    "Position": 143,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 148,
+        "Count": 470
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rogue Centurion III"
+  },
+  {
+    "Group": 102,
+    "Position": 144,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 148,
+        "Count": 470
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rogue Centurion IV"
+  },
+  {
+    "Group": 102,
+    "Position": 145,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 3
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 39,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Death Beam Knight III"
+  },
+  {
+    "Group": 102,
+    "Position": 146,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 223,
+      "Count": 15,
+      "DropMonster": 148
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rogue Centurion Blade"
+  },
+  {
+    "Group": 102,
+    "Position": 147,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 480
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 19,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Blood Soldier"
+  },
+  {
+    "Group": 102,
+    "Position": 148,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 485
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 19,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Blood Soldier II"
+  },
+  {
+    "Group": 102,
+    "Position": 149,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 485
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 19,
+    "Jewel": "Creation",
+    "Pet": null,
+    "Title": "Blood Soldier III"
+  },
+  {
+    "Group": 102,
+    "Position": 150,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 100,
+    "Honor": 99,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phoenix of Darkness"
+  },
+  {
+    "Group": 102,
+    "Position": 151,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 495
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel V"
+  },
+  {
+    "Group": 102,
+    "Position": 152,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 495
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel VI"
+  },
+  {
+    "Group": 102,
+    "Position": 153,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 500
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Iron Wheel VII"
+  },
+  {
+    "Group": 102,
+    "Position": 154,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 57,
+        "Count": 500
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Iron Wheel VIII"
+  },
+  {
+    "Group": 102,
+    "Position": 155,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 505
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Tantalos IV"
+  },
+  {
+    "Group": 102,
+    "Position": 156,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 224,
+      "Count": 5,
+      "DropMonster": 59,
+      "DropChance": 0.5
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Zaikan Mask"
+  },
+  {
+    "Group": 102,
+    "Position": 157,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 510
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Tantalos V"
+  },
+  {
+    "Group": 102,
+    "Position": 158,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 58,
+        "Count": 515
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Tantalos VI"
+  },
+  {
+    "Group": 102,
+    "Position": 159,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 515
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight V"
+  },
+  {
+    "Group": 102,
+    "Position": 160,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 55,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Zaikan IV"
+  },
+  {
+    "Group": 102,
+    "Position": 161,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 520
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight VI"
+  },
+  {
+    "Group": 102,
+    "Position": 162,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 225,
+      "Count": 3,
+      "DropMonster": 63,
+      "DropChance": 1.0
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Beam Core"
+  },
+  {
+    "Group": 102,
+    "Position": 163,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 530
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight VII"
+  },
+  {
+    "Group": 102,
+    "Position": 164,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 61,
+        "Count": 530
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Beam Knight VIII"
+  },
+  {
+    "Group": 102,
+    "Position": 165,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 535
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Mega Crust V"
+  },
+  {
+    "Group": 102,
+    "Position": 166,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 226,
+      "Count": 16,
+      "DropMonster": 71
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mega Crust Shell"
+  },
+  {
+    "Group": 102,
+    "Position": 167,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 540
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mega Crust VI"
+  },
+  {
+    "Group": 102,
+    "Position": 168,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 71,
+        "Count": 545
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Mega Crust VII"
+  },
+  {
+    "Group": 102,
+    "Position": 169,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 545
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Queen Rainier"
+  },
+  {
+    "Group": 102,
+    "Position": 170,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 55,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Death Beam Knight IV"
+  },
+  {
+    "Group": 102,
+    "Position": 171,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 550
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Queen Rainier II"
+  },
+  {
+    "Group": 102,
+    "Position": 172,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 227,
+      "Count": 16,
+      "DropMonster": 70
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Rainer Crown"
+  },
+  {
+    "Group": 102,
+    "Position": 173,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 560
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Queen Rainier III"
+  },
+  {
+    "Group": 102,
+    "Position": 174,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 70,
+        "Count": 560
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Queen Rainier IV"
+  },
+  {
+    "Group": 102,
+    "Position": 175,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 20
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 50,
+    "Honor": 139,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phoenix of Darkness II"
+  },
+  {
+    "Group": 102,
+    "Position": 176,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 565
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Drakan"
+  },
+  {
+    "Group": 102,
+    "Position": 177,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 570
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Drakan II"
+  },
+  {
+    "Group": 102,
+    "Position": 178,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 73,
+        "Count": 575
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Drakan III"
+  },
+  {
+    "Group": 102,
+    "Position": 179,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 575
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Blood Soldier IV"
+  },
+  {
+    "Group": 102,
+    "Position": 180,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 55,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phoenix of Darkness III"
+  },
+  {
+    "Group": 102,
+    "Position": 181,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 580
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Blood Soldier V"
+  },
+  {
+    "Group": 102,
+    "Position": 182,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 228,
+      "Count": 16,
+      "DropMonster": 146
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Blood Soldier Gauntlet"
+  },
+  {
+    "Group": 102,
+    "Position": 183,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 585
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Blood Soldier VI"
+  },
+  {
+    "Group": 102,
+    "Position": 184,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 146,
+        "Count": 590
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Blood Soldier VII"
+  },
+  {
+    "Group": 102,
+    "Position": 185,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 144,
+        "Count": 595
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Death Angel"
+  },
+  {
+    "Group": 102,
+    "Position": 186,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 229,
+      "Count": 17,
+      "DropMonster": 144
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Angel Wing"
+  },
+  {
+    "Group": 102,
+    "Position": 187,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 144,
+        "Count": 600
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Angel II"
+  },
+  {
+    "Group": 102,
+    "Position": 188,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 144,
+        "Count": 600
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Angel III"
+  },
+  {
+    "Group": 102,
+    "Position": 189,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 149,
+        "Count": 605
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Necron"
+  },
+  {
+    "Group": 102,
+    "Position": 190,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 8
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 55,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Death Beam Knight V"
+  },
+  {
+    "Group": 102,
+    "Position": 191,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 149,
+        "Count": 610
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Necron II"
+  },
+  {
+    "Group": 102,
+    "Position": 192,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 230,
+      "Count": 17,
+      "DropMonster": 149
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Necron Skull"
+  },
+  {
+    "Group": 102,
+    "Position": 193,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 149,
+        "Count": 615
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Necron III"
+  },
+  {
+    "Group": 102,
+    "Position": 194,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 149,
+        "Count": 620
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Necron IV"
+  },
+  {
+    "Group": 102,
+    "Position": 195,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 15
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 55,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Phoenix of Darkness IV"
+  },
+  {
+    "Group": 102,
+    "Position": 196,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 231,
+      "Count": 17,
+      "DropMonster": 74
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust Pincer"
+  },
+  {
+    "Group": 102,
+    "Position": 197,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 630
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Alpha Crust"
+  },
+  {
+    "Group": 102,
+    "Position": 198,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 630
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust II"
+  },
+  {
+    "Group": 102,
+    "Position": 199,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 635
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 27,
+    "Jewel": "Creation",
+    "Pet": null,
+    "Title": "Alpha Crust III"
+  },
+  {
+    "Group": 102,
+    "Position": 200,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 59,
+        "Count": 50
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 100,
+    "Honor": 139,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Zaikan V"
+  },
+  {
+    "Group": 102,
+    "Position": 201,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 640
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust IV"
+  },
+  {
+    "Group": 102,
+    "Position": 202,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 645
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust V"
+  },
+  {
+    "Group": 102,
+    "Position": 203,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 645
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust VI"
+  },
+  {
+    "Group": 102,
+    "Position": 204,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 650
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Alpha Crust VII"
+  },
+  {
+    "Group": 102,
+    "Position": 205,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 74,
+        "Count": 650
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Alpha Crust VIII"
+  },
+  {
+    "Group": 102,
+    "Position": 206,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 232,
+      "Count": 17,
+      "DropMonster": 73
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Drakan Scale"
+  },
+  {
+    "Group": 102,
+    "Position": 207,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 660
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phantom Knight"
+  },
+  {
+    "Group": 102,
+    "Position": 208,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 660
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Phantom Knight II"
+  },
+  {
+    "Group": 102,
+    "Position": 209,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 665
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phantom Knight III"
+  },
+  {
+    "Group": 102,
+    "Position": 210,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 309,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 71,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Hell Maine"
+  },
+  {
+    "Group": 102,
+    "Position": 211,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 72,
+        "Count": 670
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phantom Knight IV"
+  },
+  {
+    "Group": 102,
+    "Position": 212,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 233,
+      "Count": 18,
+      "DropMonster": 72
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Phantom Visor"
+  },
+  {
+    "Group": 102,
+    "Position": 213,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 675
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Great Drakan"
+  },
+  {
+    "Group": 102,
+    "Position": 214,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 680
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Great Drakan II"
+  },
+  {
+    "Group": 102,
+    "Position": 215,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 680
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Great Drakan III"
+  },
+  {
+    "Group": 102,
+    "Position": 216,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 234,
+      "Count": 18,
+      "DropMonster": 145
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Centurion Medal"
+  },
+  {
+    "Group": 102,
+    "Position": 217,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 690
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Great Drakan IV"
+  },
+  {
+    "Group": 102,
+    "Position": 218,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 75,
+        "Count": 690
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Great Drakan V"
+  },
+  {
+    "Group": 102,
+    "Position": 219,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 695
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Centurion"
+  },
+  {
+    "Group": 102,
+    "Position": 220,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 309,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 71,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Hell Maine II"
+  },
+  {
+    "Group": 102,
+    "Position": 221,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 700
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Centurion II"
+  },
+  {
+    "Group": 102,
+    "Position": 222,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 235,
+      "Count": 18,
+      "DropMonster": 160
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Schriker Heart"
+  },
+  {
+    "Group": 102,
+    "Position": 223,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 705
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Death Centurion III"
+  },
+  {
+    "Group": 102,
+    "Position": 224,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 145,
+        "Count": 710
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Centurion IV"
+  },
+  {
+    "Group": 102,
+    "Position": 225,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 309,
+        "Count": 15
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 50,
+    "Honor": 178,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Hell Maine III"
+  },
+  {
+    "Group": 102,
+    "Position": 226,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 715
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Schriker"
+  },
+  {
+    "Group": 102,
+    "Position": 227,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 715
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Schriker II"
+  },
+  {
+    "Group": 102,
+    "Position": 228,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 720
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Schriker III"
+  },
+  {
+    "Group": 102,
+    "Position": 229,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 160,
+        "Count": 725
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Schriker IV"
+  },
+  {
+    "Group": 102,
+    "Position": 230,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 63,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 71,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Beam Knight VI"
+  },
+  {
+    "Group": 102,
+    "Position": 231,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 730
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Tree"
+  },
+  {
+    "Group": 102,
+    "Position": 232,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 236,
+      "Count": 18,
+      "DropMonster": 75
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Great Drakan Wing"
+  },
+  {
+    "Group": 102,
+    "Position": 233,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 735
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Death Tree II"
+  },
+  {
+    "Group": 102,
+    "Position": 234,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 740
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Tree III"
+  },
+  {
+    "Group": 102,
+    "Position": 235,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 740
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Death Tree IV"
+  },
+  {
+    "Group": 102,
+    "Position": 236,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 237,
+      "Count": 19,
+      "DropMonster": 308
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Tree Root"
+  },
+  {
+    "Group": 102,
+    "Position": 237,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 308,
+        "Count": 745
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Tree V"
+  },
+  {
+    "Group": 102,
+    "Position": 238,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 750
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Forest Orc"
+  },
+  {
+    "Group": 102,
+    "Position": 239,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 755
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Forest Orc II"
+  },
+  {
+    "Group": 102,
+    "Position": 240,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 77,
+        "Count": 25
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 71,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Phoenix of Darkness V"
+  },
+  {
+    "Group": 102,
+    "Position": 241,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 760
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Forest Orc III"
+  },
+  {
+    "Group": 102,
+    "Position": 242,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 238,
+      "Count": 19,
+      "DropMonster": 307
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Forest Orc Tooth"
+  },
+  {
+    "Group": 102,
+    "Position": 243,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 307,
+        "Count": 765
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Forest Orc IV"
+  },
+  {
+    "Group": 102,
+    "Position": 244,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 770
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Rider"
+  },
+  {
+    "Group": 102,
+    "Position": 245,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 161,
+        "Count": 1
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 10,
+    "Honor": 71,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Illusion of Kundun"
+  },
+  {
+    "Group": 102,
+    "Position": 246,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [],
+    "Item": {
+      "Number": 239,
+      "Count": 19,
+      "DropMonster": 306
+    },
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Rider Lance Tip"
+  },
+  {
+    "Group": 102,
+    "Position": 247,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 775
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Death Rider II"
+  },
+  {
+    "Group": 102,
+    "Position": 248,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 780
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death Rider III"
+  },
+  {
+    "Group": 102,
+    "Position": 249,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 306,
+        "Count": 780
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 30,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 35,
+    "Jewel": "Creation",
+    "Pet": null,
+    "Title": "Death Rider IV"
+  },
+  {
+    "Group": 102,
+    "Position": 250,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 309,
+        "Count": 40
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 1204000,
+    "ExperienceShare": 0,
+    "Levels": 3,
+    "StatPoints": 100,
+    "Honor": 178,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Hell Maine IV"
+  },
+  {
     "Group": 103,
     "Position": 1,
     "MinimumResets": 0,
@@ -2862,5 +6140,1094 @@
     "Jewel": null,
     "Pet": null,
     "Title": "Devil Square VIII"
+  },
+  {
+    "Group": 103,
+    "Position": 31,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 20,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Blood Castle IX"
+  },
+  {
+    "Group": 103,
+    "Position": 32,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 53,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Titan II"
+  },
+  {
+    "Group": 103,
+    "Position": 33,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square IX"
+  },
+  {
+    "Group": 103,
+    "Position": 34,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 135,
+        "Count": 2
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "White Wizard II"
+  },
+  {
+    "Group": 103,
+    "Position": 35,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 20,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Blood Castle X"
+  },
+  {
+    "Group": 103,
+    "Position": 36,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 1
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple III"
+  },
+  {
+    "Group": 103,
+    "Position": 37,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 78,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Goblin II"
+  },
+  {
+    "Group": 103,
+    "Position": 38,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square X"
+  },
+  {
+    "Group": 103,
+    "Position": 39,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 20,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Blood Castle XI"
+  },
+  {
+    "Group": 103,
+    "Position": 40,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 44,
+        "Count": 2
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Red Dragon II"
+  },
+  {
+    "Group": 103,
+    "Position": 41,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XI"
+  },
+  {
+    "Group": 103,
+    "Position": 42,
+    "MinimumResets": 1,
+    "Kills": [
+      {
+        "Monster": 1111,
+        "Count": 8
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bone Crusher II"
+  },
+  {
+    "Group": 103,
+    "Position": 43,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "ChaosCastle",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Chaos Castle III"
+  },
+  {
+    "Group": 103,
+    "Position": 44,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 481000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 20,
+    "Honor": 20,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Blood Castle XII"
+  },
+  {
+    "Group": 103,
+    "Position": 45,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple IV"
+  },
+  {
+    "Group": 103,
+    "Position": 46,
+    "MinimumResets": 1,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 20,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XII"
+  },
+  {
+    "Group": 103,
+    "Position": 47,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 28,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Blood Castle XIII"
+  },
+  {
+    "Group": 103,
+    "Position": 48,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 79,
+        "Count": 3
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Dragon II"
+  },
+  {
+    "Group": 103,
+    "Position": 49,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XIII"
+  },
+  {
+    "Group": 103,
+    "Position": 50,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 55,
+        "Count": 2
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death King II"
+  },
+  {
+    "Group": 103,
+    "Position": 51,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 28,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Blood Castle XIV"
+  },
+  {
+    "Group": 103,
+    "Position": 52,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 2
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple V"
+  },
+  {
+    "Group": 103,
+    "Position": 53,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 54,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Soldier II"
+  },
+  {
+    "Group": 103,
+    "Position": 54,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XIV"
+  },
+  {
+    "Group": 103,
+    "Position": 55,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 28,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Blood Castle XV"
+  },
+  {
+    "Group": 103,
+    "Position": 56,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 135,
+        "Count": 2
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "White Wizard III"
+  },
+  {
+    "Group": 103,
+    "Position": 57,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XV"
+  },
+  {
+    "Group": 103,
+    "Position": 58,
+    "MinimumResets": 2,
+    "Kills": [
+      {
+        "Monster": 1111,
+        "Count": 10
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bone Crusher III"
+  },
+  {
+    "Group": 103,
+    "Position": 59,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "ChaosCastle",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Chaos Castle IV"
+  },
+  {
+    "Group": 103,
+    "Position": 60,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 481000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 20,
+    "Honor": 28,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Blood Castle XVI"
+  },
+  {
+    "Group": 103,
+    "Position": 61,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple VI"
+  },
+  {
+    "Group": 103,
+    "Position": 62,
+    "MinimumResets": 2,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 28,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XVI"
+  },
+  {
+    "Group": 103,
+    "Position": 63,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 36,
+    "Jewel": "Bless",
+    "Pet": null,
+    "Title": "Blood Castle XVII"
+  },
+  {
+    "Group": 103,
+    "Position": 64,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 53,
+        "Count": 8
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Titan III"
+  },
+  {
+    "Group": 103,
+    "Position": 65,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XVII"
+  },
+  {
+    "Group": 103,
+    "Position": 66,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 44,
+        "Count": 3
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Red Dragon III"
+  },
+  {
+    "Group": 103,
+    "Position": 67,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 36,
+    "Jewel": "Soul",
+    "Pet": null,
+    "Title": "Blood Castle XVIII"
+  },
+  {
+    "Group": 103,
+    "Position": 68,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple VII"
+  },
+  {
+    "Group": 103,
+    "Position": 69,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 79,
+        "Count": 5
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Golden Dragon III"
+  },
+  {
+    "Group": 103,
+    "Position": 70,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 5
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XVIII"
+  },
+  {
+    "Group": 103,
+    "Position": 71,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 6
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 482000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 10,
+    "Honor": 36,
+    "Jewel": "Chaos",
+    "Pet": null,
+    "Title": "Blood Castle XIX"
+  },
+  {
+    "Group": 103,
+    "Position": 72,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 55,
+        "Count": 3
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Death King III"
+  },
+  {
+    "Group": 103,
+    "Position": 73,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 6
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XIX"
+  },
+  {
+    "Group": 103,
+    "Position": 74,
+    "MinimumResets": 3,
+    "Kills": [
+      {
+        "Monster": 1111,
+        "Count": 12
+      }
+    ],
+    "Events": [],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 50,
+    "Levels": 0,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Bone Crusher IV"
+  },
+  {
+    "Group": 103,
+    "Position": 75,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "ChaosCastle",
+        "Level": 1,
+        "Count": 4
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Chaos Castle V"
+  },
+  {
+    "Group": 103,
+    "Position": 76,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "BloodCastle",
+        "Level": 1,
+        "Count": 6
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 481000,
+    "ExperienceShare": 0,
+    "Levels": 2,
+    "StatPoints": 20,
+    "Honor": 36,
+    "Jewel": "Life",
+    "Pet": null,
+    "Title": "Blood Castle XX"
+  },
+  {
+    "Group": 103,
+    "Position": 77,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "IllusionTemple",
+        "Level": 1,
+        "Count": 3
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Illusion Temple VIII"
+  },
+  {
+    "Group": 103,
+    "Position": 78,
+    "MinimumResets": 3,
+    "Kills": [],
+    "Events": [
+      {
+        "Type": "DevilSquare",
+        "Level": 1,
+        "Count": 6
+      }
+    ],
+    "Item": null,
+    "SharesKills": true,
+    "Money": 241000,
+    "ExperienceShare": 0,
+    "Levels": 1,
+    "StatPoints": 0,
+    "Honor": 36,
+    "Jewel": null,
+    "Pet": null,
+    "Title": "Devil Square XX"
   }
 ]

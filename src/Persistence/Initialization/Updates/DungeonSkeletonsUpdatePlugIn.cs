@@ -45,32 +45,20 @@ public sealed class DungeonSkeletonsUpdatePlugIn : UpdatePlugInBase
     /// <inheritdoc />
     public override DateTime CreatedAt => new(2026, 12, 28, 13, 0, 0, DateTimeKind.Utc);
 
-    /// <inheritdoc />
-    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    /// <summary>
+    /// Adds the camp and the names. Also used when a new database is created, which records all updates as installed.
+    /// </summary>
+    /// <param name="context">The persistence context.</param>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    internal static void AddContent(IContext context, GameConfiguration gameConfiguration)
     {
-        foreach (var (number, oldName, clientName) in Renames)
-        {
-            var monster = gameConfiguration.Monsters.Single(m => m.Number == number);
-            if (monster.Designation.ToString() == oldName)
-            {
-                monster.Designation = clientName;
-            }
-
-            foreach (var quest in gameConfiguration.Monsters.SelectMany(m => m.Quests))
-            {
-                var name = quest.Name.ToString()!;
-                if (name.Contains(oldName, StringComparison.Ordinal) && !name.Contains(clientName, StringComparison.Ordinal))
-                {
-                    quest.Name = name.Replace(oldName, clientName, StringComparison.Ordinal);
-                }
-            }
-        }
+        ClientMonsterNames.Apply(gameConfiguration, Renames);
 
         var dungeon = gameConfiguration.Maps.First(map => map.Number == VersionSeasonSix.Maps.Dungeon.Number && map.Discriminator == 0);
         if (dungeon.MonsterSpawns.Any(spawn => spawn.MonsterDefinition?.Number == SkeletonNumber
                                                && spawn.X1 == CentreX - Radius && spawn.Y1 == CentreY - Radius))
         {
-            return ValueTask.CompletedTask;
+            return;
         }
 
         var area = context.CreateNew<MonsterSpawnArea>();
@@ -84,6 +72,13 @@ public sealed class DungeonSkeletonsUpdatePlugIn : UpdatePlugInBase
         area.X2 = CentreX + Radius;
         area.Y1 = CentreY - Radius;
         area.Y2 = CentreY + Radius;
+        return;
+    }
+
+    /// <inheritdoc />
+    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    {
+        AddContent(context, gameConfiguration);
         return ValueTask.CompletedTask;
     }
 }

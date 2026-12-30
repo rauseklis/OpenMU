@@ -16,13 +16,13 @@ class TextsTest(unittest.TestCase):
     def test_every_quest_has_an_entry(self):
         chain = [t for t in self.texts if t["Group"] == 102]
         events = [t for t in self.texts if t["Group"] == 103]
-        self.assertEqual(len(self.texts), 130)
-        self.assertEqual([t["Number"] for t in chain], list(range(1, 299, 3)))
-        self.assertEqual([t["Number"] for t in events], list(range(1, 89, 3)))
-        self.assertEqual(len({t["Title"] for t in self.texts}), 130)
+        self.assertEqual(len(self.texts), 328)
+        self.assertEqual([t["Number"] for t in chain], list(range(1, 749, 3)))
+        self.assertEqual([t["Number"] for t in events], list(range(1, 233, 3)))
+        self.assertEqual(len({t["Title"] for t in self.texts}), 328)
 
     def test_gather_counts_climb(self):
-        counts = [q["Item"]["Count"] for q in self.quests if q["Item"]]
+        counts = [q["Item"]["Count"] for q in self.quests if q["Item"] and q["Item"]["DropMonster"] not in generate.RARE_GATHERS]
         self.assertEqual(counts[:4], [3, 4, 5, 10])
         self.assertEqual(counts, sorted(counts))
         self.assertEqual(generate.gather_count(159), 50, "the last one of the chain fills a stack")
