@@ -1162,4 +1162,9 @@ public enum UpdateVersion
     /// The version of the <see cref="GoldenInvasionRewardsUpdatePlugIn"/>.
     /// </summary>
     GoldenInvasionRewards = 244,
+
+    /// <summary>
+    /// The version of the <see cref="LifeOptionAndSoulRateUpdatePlugIn"/>.
+    /// </summary>
+    LifeOptionAndSoulRate = 246,
 }
