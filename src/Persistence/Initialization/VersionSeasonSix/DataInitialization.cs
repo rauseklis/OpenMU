@@ -53,6 +53,9 @@ public class DataInitialization : DataInitializationBase
     protected override void CreateContentOfUpdates()
     {
         Updates.StoryChainUpdatePlugIn.AddQuests(this.Context, this.GameConfiguration);
+        Updates.DungeonHellSpidersUpdatePlugIn.AddContent(this.Context, this.GameConfiguration);
+        Updates.DungeonSkeletonsUpdatePlugIn.AddContent(this.Context, this.GameConfiguration);
+        Updates.StoryChapters3To5UpdatePlugIn.Rename(this.GameConfiguration);
     }
 
     /// <inheritdoc />

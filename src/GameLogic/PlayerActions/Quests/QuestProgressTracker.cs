@@ -29,7 +29,7 @@ public static class QuestProgressTracker
         var tooSmallParty = killer.SelectedCharacter?.QuestStates?
             .Select(state => state.ActiveQuest)
             .FirstOrDefault(quest => quest is { RequiredPartySize: > 0 } && quest.RequiredPartySize > players.Count
-                                     && quest.RequiredMonsterKills.Any(r => Equals(r.Monster, monster)));
+                                     && quest.RequiredMonsterKills.Any(r => QuestMonsterFamily.Counts(quest, r.Monster, monster)));
         if (tooSmallParty is not null)
         {
             await killer.ShowBlueMessageAsync($"{tooSmallParty.Name}: needs a party of {tooSmallParty.RequiredPartySize} nearby (now {players.Count}). This kill does not count.").ConfigureAwait(false);
@@ -39,7 +39,7 @@ public static class QuestProgressTracker
             .Select(state => state.ActiveQuest)
             .FirstOrDefault(quest => quest is { RequiredDistinctClasses: > 0 } && quest.RequiredPartySize <= players.Count
                                      && quest.RequiredDistinctClasses > players.CountDistinctBaseClasses()
-                                     && quest.RequiredMonsterKills.Any(r => Equals(r.Monster, monster)));
+                                     && quest.RequiredMonsterKills.Any(r => QuestMonsterFamily.Counts(quest, r.Monster, monster)));
         if (tooFewClasses is not null)
         {
             await killer.ShowBlueMessageAsync($"{tooFewClasses.Name}: needs {tooFewClasses.RequiredDistinctClasses} different classes nearby (now {players.CountDistinctBaseClasses()}). This kill does not count.").ConfigureAwait(false);
@@ -52,7 +52,7 @@ public static class QuestProgressTracker
             foreach (var questState in questStates)
             {
                 var quest = questState.ActiveQuest!;
-                foreach (var requirement in quest.RequiredMonsterKills.Where(r => Equals(r.Monster, monster)))
+                foreach (var requirement in quest.RequiredMonsterKills.Where(r => QuestMonsterFamily.Counts(quest, r.Monster, monster)))
                 {
                     int count;
                     lock (questState)

@@ -48,7 +48,7 @@ public class QuestMonsterKillCountPlugIn : IAttackableGotKilledPlugIn, ISupportC
                     var message = string.Format(
                         translation,
                         quest.Name.GetTranslation(member.Culture),
-                        monster.Definition.Designation.GetTranslation(member.Culture),
+                        QuestMonsterFamily.DisplayName(monster.Definition, monster.Definition.Designation.GetTranslation(member.Culture) ?? string.Empty),
                         count,
                         requiredCount);
 
