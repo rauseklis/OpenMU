@@ -33184,7 +33184,7 @@ public readonly struct EventListEntry
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 44;
+    public static int Length => 48;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -33234,6 +33234,15 @@ public readonly struct EventListEntry
     {
         get => this._data.Span.ExtractString(12, 32, System.Text.Encoding.UTF8);
         set => this._data.Slice(12, 32).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the time of day on the server, in seconds, so the client can show the server clock.
+    /// </summary>
+    public uint ServerSecondsOfDay
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[44..]);
+        set => WriteUInt32LittleEndian(this._data.Span[44..], value);
     }
 
     /// <summary>
