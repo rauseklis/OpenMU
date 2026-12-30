@@ -4283,6 +4283,18 @@
       <Fields />
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>02</SubCode>
+      <Name>EventListRequest</Name>
+      <Caption>Request event list</Caption>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>A client which has an event window requests the list of the running and upcoming timed events. It's sent when the window is opened and refreshed periodically while it's open.</SentWhen>
+      <CausedReaction>The server sends an EventListEntry message for each timed event which has start times.</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
       <HeaderType>C3HeaderWithSubCode</HeaderType>
       <Code>D5</Code>
       <SubCode>00</SubCode>

@@ -6829,6 +6829,42 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="EventListEntry" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="index">The index of this event within the list, starting at 0.</param>
+    /// <param name="count">The total number of events, so the client knows when it received all of them.</param>
+    /// <param name="isActive">A value indicating whether the event runs right now.</param>
+    /// <param name="secondsToNextStart">The number of seconds until the next start; 0 when the event is active now.</param>
+    /// <param name="name">The display name of the event.</param>
+    /// <remarks>
+    /// Is sent by the server when: After the client requested the list of timed events. One message is sent for each event which has start times.
+    /// Causes reaction on client side: The client adds the event to its event window, showing the time until its next start and whether it's active now.
+    /// </remarks>
+    public static async ValueTask SendEventListEntryAsync(this IConnection? connection, byte @index, byte @count, bool @isActive, uint @secondsToNextStart, string @name)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = EventListEntryRef.Length;
+            var packet = new EventListEntryRef(connection.Output.GetSpan(length)[..length]);
+            packet.Index = @index;
+            packet.Count = @count;
+            packet.IsActive = @isActive;
+            packet.SecondsToNextStart = @secondsToNextStart;
+            packet.Name = @name;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="EventChipRegistrationResult" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>
