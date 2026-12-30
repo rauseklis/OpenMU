@@ -1152,6 +1152,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added chapters 3 to 5 of the story quest chain.");
         }
 
+        if (await InfernoHealthAndSeaWormInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Raised the monster health of server 1 and strengthened the Sea Worm.");
+        }
+
         if (await JewelDropRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.1 %.");

@@ -1157,4 +1157,11 @@ public enum UpdateVersion
     /// The version of the <see cref="StoryChapters3To5UpdatePlugIn"/>.
     /// </summary>
     StoryChapters3To5 = 243,
+
+    // 244 is taken by the Golden Invasion rewards update (pull request 282).
+
+    /// <summary>
+    /// The version of the <see cref="InfernoHealthAndSeaWormUpdatePlugIn"/>.
+    /// </summary>
+    InfernoHealthAndSeaWorm = 245,
 }
