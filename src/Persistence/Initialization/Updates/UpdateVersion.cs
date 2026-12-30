@@ -1164,6 +1164,11 @@ public enum UpdateVersion
     GoldenInvasionRewards = 244,
 
     /// <summary>
+    /// The version of the <see cref="InfernoHealthAndSeaWormUpdatePlugIn"/>.
+    /// </summary>
+    InfernoHealthAndSeaWorm = 245,
+
+    /// <summary>
     /// The version of the <see cref="LifeOptionAndSoulRateUpdatePlugIn"/>.
     /// </summary>
     LifeOptionAndSoulRate = 246,
