@@ -35,16 +35,16 @@ public sealed class PetAndSealBalanceUpdatePlugIn : UpdatePlugInBase
     internal const float SpiritOfGuardianDamageReceived = 0.85f;
 
     // Mounts. Before: Dinorant 1.15 / 0.9, Fenrir black 1.1, Fenrir blue 0.9.
-    internal const float DinorantDamage = 1.08f;
+    internal const float DinorantDamage = 1.1f;
     internal const float DinorantDamageReceived = 0.95f;
-    internal const float FenrirBlackDamage = 1.05f;
-    internal const float FenrirBlueDamageReceived = 0.95f;
+    internal const float FenrirBlackDamage = 1.1f;
+    internal const float FenrirBlueDamageReceived = 0.9f;
 
     // Pet Unicorn money rate. Before: 1.5 (Zen +50 %). 1.3 is Zen +30 %.
     internal const float UnicornMoneyRate = 1.3f;
 
-    // Panda Transformation Ring money rate. Before: 1.5 (Zen +50 %). 1.3 is Zen +30 %.
-    internal const float PandaRingMoneyRate = 1.3f;
+    // Panda Transformation Ring money rate. Before: 1.5 (Zen +50 %). 1.2 is Zen +20 %.
+    internal const float PandaRingMoneyRate = 1.2f;
 
     // Experience bonus of the pets. Before: Panda 0.5, Pet Skeleton 0.3, plus 0.3 with the Skeleton ring.
     internal const float PandaExperience = 0.2f;
@@ -56,13 +56,21 @@ public sealed class PetAndSealBalanceUpdatePlugIn : UpdatePlugInBase
     internal const float WealthExperience = 1.3f;
     internal const float SealDropBonus = 0.25f;
 
+    // Scroll buffs. Before: Quickness +15 attack speed, Health +200 HP, Mana +300 MP.
+    internal const int ScrollQuicknessAttackSpeed = 20;
+    internal const int ScrollHealthMaxHp = 300;
+    internal const int ScrollManaMaxMp = 500;
+
+    // Elixir stat bonus (10 days). Before: +50 to the stat.
+    internal const int ElixirStatBonus = 100;
+
     private const byte PetGroup = 13;
 
     /// <inheritdoc />
     public override string Name => "Pet, mount and seal balance";
 
     /// <inheritdoc />
-    public override string Description => "Lowers the bonuses of the pets, the mounts and the experience seals.";
+    public override string Description => "Lowers the bonuses of the pets, the mounts and the experience seals, and adjusts the scroll and elixir buffs.";
 
     /// <inheritdoc />
     public override UpdateVersion Version => UpdateVersion.PetAndSealBalance;
@@ -110,6 +118,18 @@ public sealed class PetAndSealBalanceUpdatePlugIn : UpdatePlugInBase
         {
             SetEffect(gameConfiguration, effect, PremiumBuffStats.ItemDropBonus, SealDropBonus);
         }
+
+        // Scroll buffs (magic effect numbers): Quickness 44, Health 48, Mana 49.
+        SetEffect(gameConfiguration, 44, Stats.AttackSpeedAny, ScrollQuicknessAttackSpeed);
+        SetEffect(gameConfiguration, 48, Stats.MaximumHealth, ScrollHealthMaxHp);
+        SetEffect(gameConfiguration, 49, Stats.MaximumMana, ScrollManaMaxMp);
+
+        // Elixirs (magic effect numbers 50-54): strength, agility, vitality, energy, leadership.
+        SetEffect(gameConfiguration, 50, Stats.TotalStrength, ElixirStatBonus);
+        SetEffect(gameConfiguration, 51, Stats.TotalAgility, ElixirStatBonus);
+        SetEffect(gameConfiguration, 52, Stats.TotalVitality, ElixirStatBonus);
+        SetEffect(gameConfiguration, 53, Stats.TotalEnergy, ElixirStatBonus);
+        SetEffect(gameConfiguration, 54, Stats.TotalLeadership, ElixirStatBonus);
 
         return ValueTask.CompletedTask;
     }

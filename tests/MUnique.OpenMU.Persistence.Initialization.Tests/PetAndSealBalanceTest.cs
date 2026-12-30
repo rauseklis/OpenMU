@@ -36,8 +36,14 @@ public class PetAndSealBalanceTest
         var unicorn = configuration.Items.Single(i => i.Group == 13 && i.Number == 106);
         Assert.That(unicorn.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.MoneyAmountRate).BaseValue, Is.EqualTo(1.3f));
         var pandaRing = configuration.Items.Single(i => i.Group == 13 && i.Number == 76);
-        Assert.That(pandaRing.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.MoneyAmountRate).BaseValue, Is.EqualTo(1.3f));
+        Assert.That(pandaRing.BasePowerUpAttributes.Single(p => p.TargetAttribute == Stats.MoneyAmountRate).BaseValue, Is.EqualTo(1.2f));
         var wealth = configuration.MagicEffects.Single(e => e.Number == 41);
         Assert.That(wealth.PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.ExperienceRate).Boost!.ConstantValue.Value, Is.EqualTo(1.3f));
+        var quickness = configuration.MagicEffects.Single(e => e.Number == 44);
+        Assert.That(quickness.PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.AttackSpeedAny).Boost!.ConstantValue.Value, Is.EqualTo(20));
+        var mana = configuration.MagicEffects.Single(e => e.Number == 49);
+        Assert.That(mana.PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.MaximumMana).Boost!.ConstantValue.Value, Is.EqualTo(500));
+        var elixirStrength = configuration.MagicEffects.Single(e => e.Number == 50);
+        Assert.That(elixirStrength.PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.TotalStrength).Boost!.ConstantValue.Value, Is.EqualTo(100));
     }
 }

@@ -20,12 +20,12 @@ public sealed class EventGoblinPointsUpdatePlugIn : UpdatePlugInBase
     // Goblin Points per killed monster. A value which is already set stays.
     internal const int Golden = 10;
     internal const int RedDragon = 30;
-    internal const int WhiteWizard = 30;
+    internal const int WhiteWizard = 20;
     internal const int DarkSkeleton = 10;
-    internal const int DeathKing = 10;
+    internal const int DeathKing = 100;
     internal const int WhiteRabbit = 10;
     internal const int FortunePouch = 5;
-    internal const int IcarusPhoenix = 2;
+    internal const int IcarusPhoenix = 1;
 
     /// <inheritdoc />
     public override string Name => "Goblin Points of event monsters";
