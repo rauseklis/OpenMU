@@ -136,6 +136,27 @@ public class CashShopRepositoryTests
         Assert.That(await this._repository.ListStorageAsync(this._otherAccountId, 0), Is.Empty);
     }
 
+    /// <summary>A gift debits the buyer and stores the item in the receiver's storage, not the buyer's.</summary>
+    [Test]
+    public async Task GiftDebitsBuyerAndStoresForReceiver()
+    {
+        await this._repository.CreditAsync(this._accountId, 0, Guid.NewGuid(), new CashShopBalance(100, 50, 30), "gift setup");
+        var item = new CashShopStorageItem(0, 122, 7, 9, 13, 44, 0, 1);
+
+        Assert.That(await this._repository.GiftAsync(this._accountId, this._otherAccountId, 0, CashShopCurrency.WCoinC, 20, item), Is.EqualTo(CashShopPurchaseResult.Success));
+        Assert.That(await this._repository.GetBalanceAsync(this._accountId, 0), Is.EqualTo(new CashShopBalance(80, 50, 30)), "buyer paid");
+        Assert.That(await this._repository.GetBalanceAsync(this._otherAccountId, 0), Is.EqualTo(new CashShopBalance()), "receiver not charged");
+
+        var receiverStorage = await this._repository.ListStorageAsync(this._otherAccountId, 0);
+        Assert.That(receiverStorage, Has.Count.EqualTo(1));
+        Assert.That(receiverStorage[0] with { Id = 0 }, Is.EqualTo(item));
+        Assert.That(await this._repository.ListStorageAsync(this._accountId, 0), Is.Empty, "buyer keeps nothing");
+
+        Assert.That(await this._repository.GiftAsync(this._accountId, this._otherAccountId, 0, CashShopCurrency.WCoinC, 81, item), Is.EqualTo(CashShopPurchaseResult.InsufficientFunds));
+        Assert.That(await this._repository.GetBalanceAsync(this._accountId, 0), Is.EqualTo(new CashShopBalance(80, 50, 30)), "failed gift keeps the balance");
+        Assert.That(await this._repository.ListStorageAsync(this._otherAccountId, 0), Has.Count.EqualTo(1), "failed gift adds nothing");
+    }
+
     /// <summary>Parallel purchases cannot spend more than the balance.</summary>
     [Test]
     public async Task ConcurrentPurchasesCannotOverspend()

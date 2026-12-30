@@ -550,6 +550,10 @@ public sealed class Party : AsyncDisposable
             {
                 await member.InvokeViewPlugInAsync<IUpdatePartyListPlugIn>(
                     p => p.UpdatePartyListAsync()).ConfigureAwait(false);
+
+                // The client shows 0 % for a member until it gets the health, and the periodic update only sends changes.
+                await member.InvokeViewPlugInAsync<IPartyHealthViewPlugIn>(
+                    p => p.UpdatePartyHealthAsync()).ConfigureAwait(false);
             }
             catch (Exception ex)
             {

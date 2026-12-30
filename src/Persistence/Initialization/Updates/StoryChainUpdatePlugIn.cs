@@ -74,7 +74,7 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     public override DateTime CreatedAt => new(2026, 12, 25, 18, 0, 0, DateTimeKind.Utc);
 
     /// <summary>
-    /// Adds the quests of the chain to Roland, unless he has them already. Also used when a new database is created,
+    /// Adds the quests of the chain which Roland doesn't have yet. Also used by the updates of further chapters and when a new database is created,
     /// which records all updates as installed without running them.
     /// </summary>
     /// <param name="context">The persistence context.</param>
@@ -82,15 +82,21 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
     internal static void AddQuests(IContext context, GameConfiguration gameConfiguration)
     {
         var roland = gameConfiguration.Monsters.FirstOrDefault(m => m.Number == RolandNumber);
-        if (roland is null || roland.Quests.Any(q => q.Group == StoryChainGroup))
+        if (roland is null)
         {
             return;
         }
 
         AddItems(context, gameConfiguration);
 
+        var existing = roland.Quests.Select(q => (q.Group, q.Number)).ToHashSet();
         foreach (var data in LoadResource<List<QuestData>>("chain.json"))
         {
+            if (existing.Contains((data.Group, (short)((3 * data.Position) - 2))))
+            {
+                continue;
+            }
+
             var quest = context.CreateNew<QuestDefinition>();
             quest.Name = data.Title;
             quest.Group = data.Group;
@@ -181,7 +187,7 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
             var dropGroup = context.CreateNew<DropItemGroup>();
             dropGroup.Description = $"Quest Item '{requirement.Item.Name}' ({data.Title})";
             dropGroup.PossibleItems.Add(requirement.Item);
-            dropGroup.Chance = QuestItemDropChance;
+            dropGroup.Chance = item.DropChance ?? QuestItemDropChance;
             dropGroup.ItemLevel = 0;
             dropGroup.Monster = gameConfiguration.Monsters.Single(m => m.Number == item.DropMonster);
             gameConfiguration.DropItemGroups.Add(dropGroup);
@@ -257,7 +263,7 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
 
     private sealed record EventData(string Type, byte Level, int Count);
 
-    private sealed record ItemData(short Number, int Count, short DropMonster);
+    private sealed record ItemData(short Number, int Count, short DropMonster, double? DropChance);
 
     private sealed record QuestData(
         short Group,

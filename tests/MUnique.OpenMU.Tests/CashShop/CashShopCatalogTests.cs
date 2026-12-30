@@ -160,6 +160,33 @@ public class CashShopCatalogTests
         Assert.That((await CashShopRequests.HandleAsync(player, request, repository.Object, CashShopCatalog.Default, _ => true)).Single(), Is.EqualTo(CashShopProtocol.BuyResult(1)));
     }
 
+    /// <summary>A gift resolves the same offer as a buy, debits the buyer, and reports delivered, no-recipient and not-enough outcomes.</summary>
+    [Test]
+    public async Task GiftDeliversToResolvedReceiverAndReportsOutcome()
+    {
+        await using var player = await PlayerTestHelper.CreatePlayerAsync();
+        var buyerId = CashShopProtocolTests.GiveIdentifiableAccount(player);
+        player.GameContext.Configuration.Items.Add(CreateDefinition(13, 44));
+        Assert.That(CashShopCatalog.Default.TryResolve(122, 22, 0, out var offer), Is.True);
+        var receiverId = Guid.NewGuid();
+        var request = GiftRequest(122, 22, 0, "Receiver");
+        Func<Player, string, CancellationToken, ValueTask<Guid?>> resolve =
+            (_, name, _) => new ValueTask<Guid?>(name == "Receiver" ? receiverId : null);
+
+        var repository = new Mock<ICashShopRepository>(MockBehavior.Strict);
+        repository.Setup(r => r.GiftAsync(buyerId, receiverId, (byte)0, CashShopCurrency.WCoinC, offer.Price, It.Is<CashShopStorageItem>(i => i.ItemGroup == 13 && i.ItemNumber == 44 && i.PackageSeq == 122), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CashShopPurchaseResult.Success);
+        Assert.That((await CashShopRequests.HandleAsync(player, request, repository.Object, CashShopCatalog.Default, _ => true, resolve)).Single(), Is.EqualTo(CashShopProtocol.GiftResult(0)));
+
+        // An unknown recipient is reported without taking any currency.
+        Func<Player, string, CancellationToken, ValueTask<Guid?>> resolveNone = (_, _, _) => new ValueTask<Guid?>((Guid?)null);
+        Assert.That((await CashShopRequests.HandleAsync(player, request, repository.Object, CashShopCatalog.Default, _ => true, resolveNone)).Single(), Is.EqualTo(CashShopProtocol.GiftResult(3)));
+
+        repository.Setup(r => r.GiftAsync(buyerId, receiverId, (byte)0, CashShopCurrency.WCoinC, offer.Price, It.IsAny<CashShopStorageItem>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(CashShopPurchaseResult.InsufficientFunds);
+        Assert.That((await CashShopRequests.HandleAsync(player, request, repository.Object, CashShopCatalog.Default, _ => true, resolve)).Single(), Is.EqualTo(CashShopProtocol.GiftResult(1)));
+    }
+
     /// <summary>An item which is missing in the item data is refused before any currency is taken.</summary>
     [Test]
     public async Task BuyOfAnUnknownItemIsRefusedWithoutDebit()
@@ -259,6 +286,20 @@ public class CashShopCatalogTests
         BitConverter.GetBytes(package).CopyTo(packet, 4);
         BitConverter.GetBytes(category).CopyTo(packet, 8);
         BitConverter.GetBytes(priceSeq).CopyTo(packet, 12);
+        return packet;
+    }
+
+    private static byte[] GiftRequest(int package, int category, int priceSeq, string receiver)
+    {
+        var packet = new byte[234];
+        packet[0] = 0xC1;
+        packet[1] = (byte)packet.Length;
+        packet[2] = 0xD2;
+        packet[3] = 4;
+        BitConverter.GetBytes(package).CopyTo(packet, 4);
+        BitConverter.GetBytes(category).CopyTo(packet, 8);
+        BitConverter.GetBytes(priceSeq).CopyTo(packet, 12);
+        System.Text.Encoding.UTF8.GetBytes(receiver).CopyTo(packet, 23);
         return packet;
     }
 

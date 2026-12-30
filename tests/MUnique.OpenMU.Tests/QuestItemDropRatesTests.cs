@@ -87,7 +87,12 @@ public class QuestItemDropRatesTests
             Assert.That(quest.RequiredItems, Is.Not.Empty, quest.Name);
             foreach (var requirement in quest.RequiredItems)
             {
-                var expected = quest.Number <= 1 ? QuestItemDropRates.FirstClassChange : QuestItemDropRates.HeroAndDarkStone;
+                var expected = quest.Number switch
+                {
+                    0 => QuestItemDropRates.ScrollOfEmperor,
+                    1 => QuestItemDropRates.FirstClassChange,
+                    _ => QuestItemDropRates.HeroAndDarkStone,
+                };
                 Assert.That(requirement.DropItemGroup!.Chance, Is.EqualTo(expected).Within(1e-12), quest.Name);
             }
         }

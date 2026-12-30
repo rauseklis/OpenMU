@@ -139,6 +139,53 @@ public sealed class CashShopRepository : ICashShopRepository
     }
 
     /// <inheritdoc />
+    public async Task<CashShopPurchaseResult> GiftAsync(Guid buyerAccountId, Guid receiverAccountId, byte serverId, CashShopCurrency currency, long price, CashShopStorageItem item, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        if (buyerAccountId == Guid.Empty || receiverAccountId == Guid.Empty || price < 0 || price > CashShopBalance.Maximum || item.Quantity <= 0)
+        {
+            throw new ArgumentException("Invalid Cash Shop gift.");
+        }
+
+        await using var context = this._contextFactory();
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+        var debited = currency switch
+        {
+            CashShopCurrency.WCoinC => await context.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE data."CashShopBalance" SET "WCoinC" = "WCoinC" - {price}
+                WHERE "AccountId"={buyerAccountId} AND "GameServerId"={(short)serverId} AND "WCoinC" >= {price}
+                """, cancellationToken).ConfigureAwait(false),
+            CashShopCurrency.WCoinP => await context.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE data."CashShopBalance" SET "WCoinP" = "WCoinP" - {price}
+                WHERE "AccountId"={buyerAccountId} AND "GameServerId"={(short)serverId} AND "WCoinP" >= {price}
+                """, cancellationToken).ConfigureAwait(false),
+            CashShopCurrency.GoblinPoints => await context.Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE data."CashShopBalance" SET "GoblinPoints" = "GoblinPoints" - {price}
+                WHERE "AccountId"={buyerAccountId} AND "GameServerId"={(short)serverId} AND "GoblinPoints" >= {price}
+                """, cancellationToken).ConfigureAwait(false),
+            _ => throw new ArgumentOutOfRangeException(nameof(currency)),
+        };
+
+        if (debited != 1)
+        {
+            return CashShopPurchaseResult.InsufficientFunds;
+        }
+
+        var stored = await context.Database.SqlQuery<int>($"""
+            SELECT COUNT(*)::int AS "Value" FROM data."CashShopStorage"
+            WHERE "AccountId"={receiverAccountId} AND "GameServerId"={(short)serverId}
+            """).SingleAsync(cancellationToken).ConfigureAwait(false);
+        if (stored >= MaximumStorageItems)
+        {
+            return CashShopPurchaseResult.StorageFull;
+        }
+
+        await InsertAsync(context, receiverAccountId, serverId, item, cancellationToken).ConfigureAwait(false);
+        await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
+        return CashShopPurchaseResult.Success;
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<CashShopStorageItem>> ListStorageAsync(Guid accountId, byte serverId, CancellationToken cancellationToken = default)
     {
         await using var context = this._contextFactory();

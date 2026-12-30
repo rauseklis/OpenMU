@@ -1132,4 +1132,29 @@ public enum UpdateVersion
     /// The version of the <see cref="EventGoblinPointsUpdatePlugIn"/>.
     /// </summary>
     EventGoblinPoints = 238,
+
+    /// <summary>
+    /// The version of the <see cref="LevelAfterResetUpdatePlugIn"/>.
+    /// </summary>
+    LevelAfterReset = 239, // 236 to 238 are used by open work
+
+    /// <summary>
+    /// The version of the <see cref="JewelDropLoweredUpdatePlugIn"/>.
+    /// </summary>
+    JewelDropLowered = 240,
+
+    /// <summary>
+    /// The version of the <see cref="ScrollOfEmperorDropUpdatePlugIn"/>.
+    /// </summary>
+    ScrollOfEmperorDrop = 241,
+
+    /// <summary>
+    /// The version of the <see cref="ClassQuestDropsUpdatePlugIn"/>.
+    /// </summary>
+    ClassQuestDrops = 242,
+
+    /// <summary>
+    /// The version of the <see cref="StoryChapters3To5UpdatePlugIn"/>.
+    /// </summary>
+    StoryChapters3To5 = 243,
 }
