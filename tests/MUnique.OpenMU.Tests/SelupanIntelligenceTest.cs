@@ -63,10 +63,10 @@ public class SelupanIntelligenceTest
     }
 
     /// <summary>
-    /// Tests that a player who is attacking is neither pushed nor moved by lightning, so the attack isn't interrupted.
+    /// Tests that a player who is attacking isn't pushed, so the attack isn't interrupted.
     /// </summary>
     [Test]
-    public async Task AttackingPlayerIsNotMovedAsync()
+    public async Task AttackingPlayerIsNotPushedAsync()
     {
         var gameContext = (GameContext)GameContextTestHelper.CreateGameContext();
         var (monster, _) = await CreateSelupanAsync(gameContext, new RaklionEventDefinition()).ConfigureAwait(false);
@@ -74,12 +74,43 @@ public class SelupanIntelligenceTest
         player.RememberAttack();
 
         await monster.PushAwayAsync(player, 4).ConfigureAwait(false);
-        for (var i = 0; i < 100; i++)
-        {
-            await player.MoveByMonsterLightningAsync().ConfigureAwait(false);
-        }
 
         Assert.That(player.Position, Is.EqualTo(new Point(102, 100)));
+    }
+
+    /// <summary>
+    /// Tests that the lightning of a monster still moves an attacking player sometimes.
+    /// </summary>
+    [Test]
+    public async Task LightningSometimesMovesAttackingPlayerAsync()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext();
+        var player = await CreatePlayerAsync(gameContext, new Point(102, 100)).ConfigureAwait(false);
+        var moved = false;
+
+        // With a chance of 25 % per hit, 200 hits without any movement practically can't happen.
+        for (var i = 0; i < 200 && !moved; i++)
+        {
+            player.RememberAttack();
+            await player.MoveByMonsterLightningAsync(1).ConfigureAwait(false);
+            moved = player.Position != new Point(102, 100);
+        }
+
+        Assert.That(moved, Is.True);
+    }
+
+    /// <summary>
+    /// Tests the chances of the lightning push by the lightning resistance.
+    /// </summary>
+    /// <param name="resistance">The resistance.</param>
+    /// <param name="chance">The expected chance.</param>
+    [TestCase(0, 0.5)]
+    [TestCase(1, 0.25)]
+    [TestCase(5, 0.1)]
+    [TestCase(9, 0.1)]
+    public void LightningPushChanceByResistance(float resistance, double chance)
+    {
+        Assert.That(MonsterPushExtensions.GetLightningPushChance(resistance), Is.EqualTo(chance).Within(0.0001));
     }
 
     /// <summary>

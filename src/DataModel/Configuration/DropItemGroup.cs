@@ -51,6 +51,11 @@ public enum SpecialItemType
     /// An independent small-gift roll, separate from ordinary loot and premium bonuses.
     /// </summary>
     SmallBonus,
+
+    /// <summary>
+    /// A fixed amount of money from a monster's own drop group: the item level of the group times 10000 Zen.
+    /// </summary>
+    MoneyTenThousands,
 }
 
 /// <summary>

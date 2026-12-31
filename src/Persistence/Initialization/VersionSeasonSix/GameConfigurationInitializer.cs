@@ -136,6 +136,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new CherryPlayBoxBonusSources(this.Context, this.GameConfiguration).Initialize();
         new ShopValuablesCleanup(this.Context, this.GameConfiguration).Initialize();
         new MonsterBalance(this.Context, this.GameConfiguration).Initialize();
+        new AdditionalOptionLevels(this.Context, this.GameConfiguration).Initialize(); // after all items and their options
         new JewelDropRate(this.Context, this.GameConfiguration).Initialize(); // after MonsterBalance, which halves the common chances
         new HealthLossPerHit(this.Context, this.GameConfiguration).Initialize();
         new LorenciaBarCustomItems(this.Context, this.GameConfiguration).Initialize();

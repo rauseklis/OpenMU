@@ -29,6 +29,9 @@ public class DungeonSkeletonsTest
         var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
         var dungeon = configuration.Maps.Single(m => m.Number == 1 && m.Discriminator == 0);
 
+        // A new database has the camp already; take it away to see the update add it to an existing one.
+        dungeon.MonsterSpawns.Remove(dungeon.MonsterSpawns.Single(s => s.X1 == 156 && s.Y1 == 40));
+
         var update = new DungeonSkeletonsUpdatePlugIn();
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);
         await update.ApplyUpdateAsync(provider.CreateNewContext(), configuration).ConfigureAwait(false);

@@ -43,6 +43,11 @@ public abstract class ItemUpgradeConsumeHandlerPlugIn : ItemModifyConsumeHandler
         /// Removes the option.
         /// </summary>
         RemoveOption,
+
+        /// <summary>
+        /// The option goes down by one level. At the first level it is removed.
+        /// </summary>
+        DecreaseOptionLevel,
     }
 
     /// <summary>
@@ -114,6 +119,17 @@ public abstract class ItemUpgradeConsumeHandlerPlugIn : ItemModifyConsumeHandler
         {
             case ItemFailResult.RemoveOption:
                 item.ItemOptions.Remove(itemOption);
+                break;
+            case ItemFailResult.DecreaseOptionLevel:
+                if (itemOption.Level > 1)
+                {
+                    itemOption.Level--;
+                }
+                else
+                {
+                    item.ItemOptions.Remove(itemOption);
+                }
+
                 break;
             case ItemFailResult.SetOptionToBaseLevel:
                 itemOption.Level = itemOption.ItemOption?.LevelDependentOptions.Min(ldo => ldo.Level) ?? itemOption.Level;

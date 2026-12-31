@@ -1,4 +1,4 @@
-// <copyright file="Program.cs" company="MUnique">
+﻿// <copyright file="Program.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -1147,6 +1147,26 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added the Dungeon skeletons and updated the monster names.");
         }
 
+        if (await StoryChapters3To5Installer.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Added chapters 3 to 5 of the story quest chain.");
+        }
+
+        if (await LifeOptionAndSoulRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Item options now go up to +28, and the Jewel of Soul succeeds with 65 %.");
+        }
+
+        if (await SpotSpacingInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the monster spots which were too close together.");
+        }
+
+        if (await InfernoHealthAndSeaWormInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Raised the monster health of server 1 and strengthened the Sea Worm.");
+        }
+
         if (await JewelDropRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.1 %.");
@@ -1157,9 +1177,39 @@ internal sealed class Program : IDisposable
             this._logger.Information("Updated the skeleton names, the x500 monster health and the Elf Soldier buff.");
         }
 
-        if (await SpotSpacingInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        if (await PetAndSealBalanceInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
-            this._logger.Information("Moved the monster spots which were too close together.");
+            this._logger.Information("Installed the pet, mount and seal balance update.");
+        }
+
+        if (await EventGoblinPointsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Set the Goblin Points of the event monsters.");
+        }
+
+        if (await LevelAfterResetInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Characters are now level 1 after a reset.");
+        }
+
+        if (await JewelDropLoweredInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Ordinary monsters now drop a jewel with a chance of 0.085 %.");
+        }
+
+        if (await ScrollOfEmperorDropInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Scroll of Emperor now drops with a chance of 3 %.");
+        }
+
+        if (await ClassQuestDropsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The class quest items now drop with a chance of 1 %.");
+        }
+
+        if (await GoldenInvasionRewardsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("The Golden Invasion has its new monster counts and drops.");
         }
     }
 

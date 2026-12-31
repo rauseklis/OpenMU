@@ -33,6 +33,8 @@ internal class InvasionMobsInitialization : Version095d.InvasionMobsInitializati
         ArenaWarriorMonsters.AddMissing(this.Context, this.GameConfiguration);
         DarkSkeletonMonsters.AddMissing(this.Context, this.GameConfiguration);
         GhostAndPouchMonsters.AddMissing(this.Context, this.GameConfiguration);
+
+        GoldenInvasionDrops.AddMissing(this.Context, this.GameConfiguration);
     }
 
     /// <inheritdoc />

@@ -90,6 +90,16 @@ internal static class CashShopProtocol
         return packet;
     }
 
+    /// <summary>Builds the answer to a gift request, in the layout the installed client's gift response struct expects.</summary>
+    /// <param name="result">0 = delivered; 1 = not enough currency; 2 = recipient storage full; 3 = recipient not found; 5 = no longer available; 6 = cannot be gifted; 0xFF = error.</param>
+    /// <returns>The 17-byte answer.</returns>
+    internal static byte[] GiftResult(byte result)
+    {
+        var packet = Create(0x04, 17);
+        packet[4] = result;
+        return packet;
+    }
+
     /// <summary>Builds the answer to a use request.</summary>
     /// <param name="result">0 = used; 1 = no such item; 21 = inventory full; 22 = cannot be used; 0xFF = error.</param>
     /// <returns>The 5-byte answer.</returns>

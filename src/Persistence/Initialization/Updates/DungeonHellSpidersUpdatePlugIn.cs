@@ -38,14 +38,18 @@ public sealed class DungeonHellSpidersUpdatePlugIn : UpdatePlugInBase
     /// <inheritdoc />
     public override DateTime CreatedAt => new(2026, 12, 28, 12, 0, 0, DateTimeKind.Utc);
 
-    /// <inheritdoc />
-    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    /// <summary>
+    /// Adds the camp. Also used when a new database is created, which records all updates as installed.
+    /// </summary>
+    /// <param name="context">The persistence context.</param>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    internal static void AddContent(IContext context, GameConfiguration gameConfiguration)
     {
         var dungeon = gameConfiguration.Maps.First(map => map.Number == VersionSeasonSix.Maps.Dungeon.Number && map.Discriminator == 0);
         if (dungeon.MonsterSpawns.Any(spawn => spawn.MonsterDefinition?.Number == HellSpiderNumber
                                                && spawn.X1 == CentreX - Radius && spawn.Y1 == CentreY - Radius))
         {
-            return ValueTask.CompletedTask;
+            return;
         }
 
         var area = context.CreateNew<MonsterSpawnArea>();
@@ -59,6 +63,13 @@ public sealed class DungeonHellSpidersUpdatePlugIn : UpdatePlugInBase
         area.X2 = CentreX + Radius;
         area.Y1 = CentreY - Radius;
         area.Y2 = CentreY + Radius;
+        return;
+    }
+
+    /// <inheritdoc />
+    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    {
+        AddContent(context, gameConfiguration);
         return ValueTask.CompletedTask;
     }
 }

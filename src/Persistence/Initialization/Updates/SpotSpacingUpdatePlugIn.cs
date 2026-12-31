@@ -9,7 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Moves monster spots which were too close to another spot.
+/// Moves or removes monster spots which were too close to another spot.
 /// </summary>
 [PlugIn]
 [Display(Name = "Spot spacing", Description = "Moves monster spots which were too close to another spot.")]
@@ -25,6 +25,20 @@ public sealed class SpotSpacingUpdatePlugIn : UpdatePlugInBase
     /// </summary>
     public static readonly (short Map, int OldX, int OldY, int NewX, int NewY)[] Moves =
     [
+        (7, 27, 44, 108, 22), // Bahamut (7)
+        (4, 30, 17, 23, 10), // Death Knight (7)
+        (6, 66, 74, 67, 74), // Sphinx Wizzard (7)
+        (10, 42, 175, 48, 202), // Great Drakan (7)
+        (81, 139, 141, 65, 87), // Orcus (7)
+    ];
+
+    /// <summary>
+    /// The removed spots: map number and center.
+    /// </summary>
+    public static readonly (short Map, int X, int Y)[] Removals =
+    [
+        (4, 14, 57), // Death Gorgon (7)
+        (7, 50, 54), // Vepar (3)
     ];
 
     /// <inheritdoc />
@@ -43,13 +57,14 @@ public sealed class SpotSpacingUpdatePlugIn : UpdatePlugInBase
     public override bool IsMandatory => true;
 
     /// <inheritdoc />
-    public override DateTime CreatedAt => new(2026, 12, 30, 15, 0, 0, DateTimeKind.Utc);
+    public override DateTime CreatedAt => new(2026, 12, 31, 12, 0, 0, DateTimeKind.Utc);
 
     /// <inheritdoc />
-    protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
+    protected override async ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         // Find all areas first, so that a moved spot isn't found again by another move.
         var moves = Moves.Select(move => (Move: move, Areas: FindAreas(gameConfiguration, move.Map, move.OldX, move.OldY))).ToList();
+        var removals = Removals.SelectMany(spot => FindAreas(gameConfiguration, spot.Map, spot.X, spot.Y)).ToList();
         foreach (var (move, areas) in moves)
         {
             foreach (var area in areas)
@@ -63,7 +78,11 @@ public sealed class SpotSpacingUpdatePlugIn : UpdatePlugInBase
             }
         }
 
-        return ValueTask.CompletedTask;
+        foreach (var area in removals)
+        {
+            gameConfiguration.Maps.First(map => map.MonsterSpawns.Contains(area)).MonsterSpawns.Remove(area);
+            await context.DeleteAsync(area).ConfigureAwait(false);
+        }
     }
 
     private static List<MonsterSpawnArea> FindAreas(GameConfiguration gameConfiguration, short mapNumber, int x, int y)

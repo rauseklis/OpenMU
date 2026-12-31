@@ -41,7 +41,7 @@ public class SoulJewelConsumeHandlerPlugIn : UpgradeItemLevelJewelConsumeHandler
     {
         MaximumLevel = 8,
         MinimumLevel = 0,
-        SuccessRatePercentage = 50,
+        SuccessRatePercentage = 65,
         SuccessRateBonusWithLuckPercentage = 25,
         ResetToLevel0WhenFailMinLevel = 7,
     };

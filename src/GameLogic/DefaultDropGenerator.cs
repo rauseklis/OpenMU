@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.Premium;
 using Nito.AsyncEx;
 
@@ -304,6 +305,8 @@ public class DefaultDropGenerator : IDropGenerator
         return character.GetQuestDropItemGroups();
     }
 
+    private static bool IsStoryQuestItem(ItemDefinition item) => item is { IsQuestItem: true, Group: 14, Number: >= 200 and <= 359 };
+
     private static bool IsGroupRelevant(MonsterDefinition monsterDefinition, DropItemGroup group)
     {
         if (group.MinimumMonsterLevel.HasValue && monsterDefinition[Stats.Level] < group.MinimumMonsterLevel)
@@ -316,7 +319,8 @@ public class DefaultDropGenerator : IDropGenerator
             return false;
         }
 
-        if (group.Monster is { } monster && !monster.Equals(monsterDefinition))
+        if (group.Monster is { } monster && !monster.Equals(monsterDefinition)
+            && !(group.PossibleItems.Any(IsStoryQuestItem) && QuestMonsterFamily.IsSameFamily(monster, monsterDefinition)))
         {
             return false;
         }
@@ -746,6 +750,12 @@ public class DefaultDropGenerator : IDropGenerator
         }
 
         var item = this.GenerateSpecialItem(monster, selectedGroup);
+        if (item is null && selectedGroup.ItemType == SpecialItemType.MoneyTenThousands
+            && selectedGroup.ItemLevel is > 0 and var tenThousands)
+        {
+            droppedMoney = (uint)tenThousands * 10_000;
+        }
+
         if (item is null && selectedGroup.ItemType == SpecialItemType.Money)
         {
             // A monster's own Zen group with an item level drops exactly this amount of Zen.

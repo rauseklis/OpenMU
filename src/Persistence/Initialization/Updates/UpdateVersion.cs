@@ -1,4 +1,4 @@
-// <copyright file="UpdateVersion.cs" company="MUnique">
+﻿// <copyright file="UpdateVersion.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -1124,7 +1124,57 @@ public enum UpdateVersion
     SkeletonNamesHealthAndElfBuff = 235,
 
     /// <summary>
+    /// The version of the <see cref="PetAndSealBalanceUpdatePlugIn"/>.
+    /// </summary>
+    PetAndSealBalance = 236,
+
+    /// <summary>
+    /// The version of the <see cref="EventGoblinPointsUpdatePlugIn"/>.
+    /// </summary>
+    EventGoblinPoints = 238,
+
+    /// <summary>
+    /// The version of the <see cref="LevelAfterResetUpdatePlugIn"/>.
+    /// </summary>
+    LevelAfterReset = 239, // 236 to 238 are used by open work
+
+    /// <summary>
+    /// The version of the <see cref="JewelDropLoweredUpdatePlugIn"/>.
+    /// </summary>
+    JewelDropLowered = 240,
+
+    /// <summary>
+    /// The version of the <see cref="ScrollOfEmperorDropUpdatePlugIn"/>.
+    /// </summary>
+    ScrollOfEmperorDrop = 241,
+
+    /// <summary>
+    /// The version of the <see cref="ClassQuestDropsUpdatePlugIn"/>.
+    /// </summary>
+    ClassQuestDrops = 242,
+
+    /// <summary>
+    /// The version of the <see cref="StoryChapters3To5UpdatePlugIn"/>.
+    /// </summary>
+    StoryChapters3To5 = 243,
+
+    /// <summary>
+    /// The version of the <see cref="GoldenInvasionRewardsUpdatePlugIn"/>.
+    /// </summary>
+    GoldenInvasionRewards = 244,
+
+    /// <summary>
+    /// The version of the <see cref="InfernoHealthAndSeaWormUpdatePlugIn"/>.
+    /// </summary>
+    InfernoHealthAndSeaWorm = 245,
+
+    /// <summary>
+    /// The version of the <see cref="LifeOptionAndSoulRateUpdatePlugIn"/>.
+    /// </summary>
+    LifeOptionAndSoulRate = 246,
+
+    /// <summary>
     /// The version of the <see cref="SpotSpacingUpdatePlugIn"/>.
     /// </summary>
-    SpotSpacing = 239,
+    SpotSpacing = 247,
 }

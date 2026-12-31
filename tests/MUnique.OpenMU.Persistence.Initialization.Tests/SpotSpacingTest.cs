@@ -16,10 +16,10 @@ using MUnique.OpenMU.Persistence.InMemory;
 public class SpotSpacingTest
 {
     /// <summary>
-    /// Tests that every move of the list finds its spot.
+    /// Tests that every move and removal of the list finds its spot.
     /// </summary>
     [Test]
-    public async Task EverySpotIsMovedAsync()
+    public async Task EverySpotIsMovedOrRemovedAsync()
     {
         var provider = new InMemoryPersistenceContextProvider();
         await new VersionSeasonSix.DataInitialization(provider, new NullLoggerFactory()).CreateInitialDataAsync(1, true).ConfigureAwait(false);
@@ -35,20 +35,23 @@ public class SpotSpacingTest
 
         // Some spots of the live database aren't part of the fresh data (e.g. the Vepar in Atlans), so they're added here.
         var monster = configuration.Monsters.First(m => m.ObjectKind == NpcObjectKind.Monster);
-        foreach (var move in SpotSpacingUpdatePlugIn.Moves.Where(m => Count(m.Map, m.OldX, m.OldY) == 0))
+        var wanted = SpotSpacingUpdatePlugIn.Moves.Select(m => (m.Map, X: m.OldX, Y: m.OldY))
+            .Concat(SpotSpacingUpdatePlugIn.Removals);
+        foreach (var spot in wanted.Where(s => Count(s.Map, s.X, s.Y) == 0))
         {
-            var map = configuration.Maps.First(m => m.Number == move.Map && m.Discriminator == 0);
+            var map = configuration.Maps.First(m => m.Number == spot.Map && m.Discriminator == 0);
             var area = context.CreateNew<MonsterSpawnArea>();
             area.GameMap = map;
             area.MonsterDefinition = monster;
             area.Quantity = 1;
             area.SpawnTrigger = SpawnTrigger.Automatic;
-            area.X1 = area.X2 = (byte)move.OldX;
-            area.Y1 = area.Y2 = (byte)move.OldY;
+            area.X1 = area.X2 = (byte)spot.X;
+            area.Y1 = area.Y2 = (byte)spot.Y;
             map.MonsterSpawns.Add(area);
         }
 
         var before = SpotSpacingUpdatePlugIn.Moves.Select(m => Count(m.Map, m.OldX, m.OldY)).ToList();
+        Assert.That(SpotSpacingUpdatePlugIn.Removals.Select(r => Count(r.Map, r.X, r.Y)), Has.All.GreaterThan(0));
 
         await new SpotSpacingUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
@@ -56,5 +59,6 @@ public class SpotSpacingTest
         TestContext.Out.WriteLine($"before {string.Join(",", before)} after {string.Join(",", after)}");
         Assert.That(before, Has.All.GreaterThan(0));
         Assert.That(after, Is.EqualTo(before));
+        Assert.That(SpotSpacingUpdatePlugIn.Removals.Select(r => Count(r.Map, r.X, r.Y)), Has.All.EqualTo(0));
     }
 }
