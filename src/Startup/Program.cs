@@ -1157,6 +1157,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Item options now go up to +28, and the Jewel of Soul succeeds with 65 %.");
         }
 
+        if (await SpotSpacingInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Moved the monster spots which were too close together.");
+        }
+
         if (await InfernoHealthAndSeaWormInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Raised the monster health of server 1 and strengthened the Sea Worm.");

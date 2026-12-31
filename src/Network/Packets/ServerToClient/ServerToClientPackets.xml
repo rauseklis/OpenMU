@@ -12028,6 +12028,55 @@
       </Structures>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F5</Code>
+      <SubCode>02</SubCode>
+      <Name>EventListEntry</Name>
+      <Length>48</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>When the player enters the world and then periodically, so the client's event window stays up to date. One message is sent for each event which has start times.</SentWhen>
+      <CausedReaction>The client adds the event to its event window, showing the time until its next start and whether it's active now.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Index</Name>
+          <Description>The index of this event within the list, starting at 0.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>Count</Name>
+          <Description>The total number of events, so the client knows when it received all of them.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Boolean</Type>
+          <Name>IsActive</Name>
+          <Description>A value indicating whether the event runs right now.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>SecondsToNextStart</Name>
+          <Description>The number of seconds until the next start; 0 when the event is active now.</Description>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>String</Type>
+          <Name>Name</Name>
+          <Length>32</Length>
+          <Description>The display name of the event.</Description>
+        </Field>
+        <Field>
+          <Index>44</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ServerSecondsOfDay</Name>
+          <Description>The time of day on the server, in seconds, so the client can show the server clock.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
       <HeaderType>C1Header</HeaderType>
       <Code>94</Code>
       <Name>EventChipRegistrationResult</Name>

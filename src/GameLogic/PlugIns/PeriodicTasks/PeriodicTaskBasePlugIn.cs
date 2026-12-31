@@ -14,7 +14,7 @@ using MUnique.OpenMU.PlugIns;
 /// </summary>
 /// <typeparam name="TConfiguration">Configuration type.</typeparam>
 /// <typeparam name="TState">State type.</typeparam>
-public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodicTaskPlugIn, ISupportCustomConfiguration<TConfiguration>
+public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodicTaskPlugIn, ITimedEventPlugIn, ISupportCustomConfiguration<TConfiguration>
     where TConfiguration : PeriodicTaskConfiguration
     where TState : PeriodicTaskGameServerState
 {
@@ -162,6 +162,10 @@ public abstract class PeriodicTaskBasePlugIn<TConfiguration, TState> : IPeriodic
 
         return configuration?.Timetable ?? [];
     }
+
+    /// <inheritdoc />
+    public bool IsActive(IGameContext gameContext)
+        => this.GetStateByGameContext(gameContext).State == PeriodicTaskState.Started;
 
     /// <summary>
     /// Gets a value indicating whether if it's the right time to start the task.
