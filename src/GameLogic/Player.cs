@@ -2191,7 +2191,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
     }
 
-    private async ValueTask DecreaseDefenseItemDurabilityAsync(Item targetItem, HitInfo hitInfo)
+    internal async ValueTask DecreaseDefenseItemDurabilityAsync(Item targetItem, HitInfo hitInfo)
     {
         if (this.Attributes is { } attributes && Premium.PremiumBuffCatalog.ProtectsMount(targetItem, attributes))
         {
@@ -2201,6 +2201,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         if (PetDurabilityPolicy.IsPet(targetItem))
         {
             await PetDurabilityPolicy.ApplyLossAsync(this, targetItem, PetDurabilityPolicy.DamageLoss(targetItem, hitInfo.HealthDamage, protection)).ConfigureAwait(false);
+            return;
+        }
+
+        // A bought ring lasts for the bought time, like a rented pet; it can't be repaired, so it must not wear out.
+        if (targetItem.RentalExpiresAt.HasValue && ShopRings.IsShopRing(targetItem))
+        {
             return;
         }
 
@@ -2215,6 +2221,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         if (targetItem.DecreaseDurability(decrement))
         {
             await this.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(targetItem, false)).ConfigureAwait(false);
+        }
+
+        // A worn-out shop ring loses its bonus right away, so that the other ring can take over.
+        if (targetItem.Durability <= 0 && ShopRings.IsShopRing(targetItem) && this.Inventory is InventoryStorage inventory)
+        {
+            await inventory.RefreshWornItemAsync(targetItem).ConfigureAwait(false);
         }
     }
 

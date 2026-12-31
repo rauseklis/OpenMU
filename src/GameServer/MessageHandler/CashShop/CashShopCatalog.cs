@@ -163,10 +163,11 @@ internal sealed class CashShopCatalog
         }
 
         var isPet = package.Group == 13 && package.Number is 0 or 1 or 2 or 3 or 4 or 5 or 37 or 64 or 65 or 67 or 80 or 106 or 123;
+        var isRing = package.Group == 13 && package.Number is 20 or 76 or 122;
         var isTimedBuff = PremiumBuffCatalog.Find(package.Group, (short)package.Number) is not null;
-        if ((isPet || isTimedBuff) && option.DurationSeconds is not > 0)
+        if ((isPet || isRing || isTimedBuff) && option.DurationSeconds is not > 0)
         {
-            return false; // Never charge for a new pet rental or a seal/scroll with an unknown duration.
+            return false; // Never charge for a new pet or ring rental or a seal/scroll with an unknown duration.
         }
 
         offer = new CashShopOffer(
@@ -179,7 +180,7 @@ internal sealed class CashShopCatalog
             package.Number,
             package.Level,
             option.Quantity,
-            isPet || isTimedBuff ? option.DurationSeconds : null);
+            isPet || isRing || isTimedBuff ? option.DurationSeconds : null);
         return true;
     }
 

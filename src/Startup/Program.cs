@@ -1182,6 +1182,12 @@ internal sealed class Program : IDisposable
             this._logger.Information("Installed the pet, mount and seal balance update.");
         }
 
+        // Must stay after the pet balance, which sets the older Pet Skeleton values.
+        if (await XShopBalanceInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Installed the X shop balance update.");
+        }
+
         if (await EventGoblinPointsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Set the Goblin Points of the event monsters.");

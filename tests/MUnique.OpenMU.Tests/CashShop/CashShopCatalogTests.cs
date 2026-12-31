@@ -61,6 +61,25 @@ public class CashShopCatalogTests
         Assert.That(catalog.TryResolve(122, 22, 999999, out _), Is.False, "unknown price option");
     }
 
+    /// <summary>A bought ring lasts as long as the shop says.</summary>
+    [Test]
+    public void RingsCarryTheBoughtDuration()
+    {
+        var rings = 0;
+        foreach (var line in ReadResource("IBSPackage.txt").Split('\n', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var f = line.TrimEnd('\r').Split('@');
+            Assert.That(CashShopCatalog.Default.TryResolve(int.Parse(f[2]), int.Parse(f[0]), 0, out var offer), Is.True);
+            if (offer.ItemGroup == 13 && offer.ItemNumber is 20 or 76 or 122)
+            {
+                rings++;
+                Assert.That(offer.RentalDurationSeconds, Is.AnyOf(86400, 604800), f[3]);
+            }
+        }
+
+        Assert.That(rings, Is.EqualTo(6));
+    }
+
     /// <summary>A bought seal or scroll carries the duration of the chosen price option (1, 3, 7, 30 days), not the item's default.</summary>
     [Test]
     public void SealsAndScrollsCarryTheBoughtDuration()

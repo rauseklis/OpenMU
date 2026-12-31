@@ -22,12 +22,12 @@ public sealed class HealthLossPerHit(IContext context, GameConfiguration configu
 {
     /// <summary>
     /// The items (item group, item number, health lost per hit).
-    /// Capes and the wings of the 4th class and the premium wings are not part of it.
+    /// A cape takes as much as the wings of the same level. The wings of the 4th class and the premium wings are not part of it.
     /// </summary>
     public static readonly IReadOnlyList<(byte Group, short Number, float Health)> Items =
     [
-        (13, 1, 3f), // Imp (Satan)
-        (13, 64, 4f), // Demon
+        (13, 1, 2f), // Imp (Satan)
+        (13, 64, 3f), // Demon
 
         (12, 0, 1f), // Wings of Elf
         (12, 1, 1f), // Wings of Heaven
@@ -39,12 +39,16 @@ public sealed class HealthLossPerHit(IContext context, GameConfiguration configu
         (12, 5, 3f), // Wings of Dragon
         (12, 6, 3f), // Wings of Darkness
         (12, 42, 3f), // Wings of Despair
+        (13, 30, 3f), // Cape of Lord
+        (12, 49, 3f), // Cape of Fighter
 
         (12, 36, 5f), // Wing of Storm
         (12, 37, 5f), // Wing of Eternal
         (12, 38, 5f), // Wing of Illusion
         (12, 39, 5f), // Wing of Ruin
         (12, 43, 5f), // Wing of Dimension
+        (12, 40, 5f), // Cape of Emperor
+        (12, 50, 5f), // Cape of Overrule
     ];
 
     /// <inheritdoc />
