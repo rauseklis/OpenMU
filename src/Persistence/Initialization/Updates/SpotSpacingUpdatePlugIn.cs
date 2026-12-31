@@ -27,7 +27,6 @@ public sealed class SpotSpacingUpdatePlugIn : UpdatePlugInBase
     [
         (7, 27, 44, 108, 22), // Bahamut (7)
         (4, 30, 17, 23, 10), // Death Knight (7)
-        (6, 66, 74, 67, 74), // Sphinx Wizzard (7)
         (10, 42, 175, 48, 202), // Great Drakan (7)
         (81, 139, 141, 65, 87), // Orcus (7)
     ];
@@ -39,6 +38,7 @@ public sealed class SpotSpacingUpdatePlugIn : UpdatePlugInBase
     [
         (4, 14, 57), // Death Gorgon (7)
         (7, 50, 54), // Vepar (3)
+        (6, 66, 74), // Sphinx Wizzard (7)
     ];
 
     /// <inheritdoc />
