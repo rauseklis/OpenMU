@@ -12,6 +12,7 @@ public static class PremiumBuffService
     private const long SecondsPerDay = 86400;
     private const byte ScrollSubType = 241;
     private const byte HealingScrollSubType = 247;
+    private const byte SealSubType = 240;
 
     public static async ValueTask<bool> ActivateAsync(Player player, MagicEffectDefinition definition, TimeSpan duration)
     {
@@ -50,6 +51,13 @@ public static class PremiumBuffService
             SetExpiry(player, entry.Effect, expires);
             await AddEffectAsync(player, definition, duration, powers).ConfigureAwait(false);
             return true;
+        }
+
+        // Using the running seal again adds its time to the time that is left. Another seal still replaces it.
+        if (entry.SubType == SealSubType && ReadExpiry(player, entry.Effect) is { } sealExpiry && sealExpiry > DateTimeOffset.UtcNow)
+        {
+            duration += sealExpiry - DateTimeOffset.UtcNow;
+            expires = DateTimeOffset.UtcNow.Add(duration);
         }
 
         foreach (var other in PremiumBuffCatalog.Items.Where(item => item.SubType == entry.SubType))

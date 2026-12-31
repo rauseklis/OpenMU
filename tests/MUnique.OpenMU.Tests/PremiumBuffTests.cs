@@ -200,6 +200,18 @@ public class PremiumBuffTests
     }
 
     [Test]
+    public async Task SameSealAgainAddsItsTimeAsync()
+    {
+        var player = await CreatePlayerAsync().ConfigureAwait(false);
+        await PremiumBuffService.ActivateAsync(player, Definition(player, 40), TimeSpan.FromDays(7)).ConfigureAwait(false);
+        await PremiumBuffService.ActivateAsync(player, Definition(player, 40), TimeSpan.FromDays(1)).ConfigureAwait(false);
+        var left = PremiumBuffService.ReadExpiry(player, 40)!.Value - DateTimeOffset.UtcNow;
+        Assert.That(left, Is.InRange(TimeSpan.FromDays(8) - TimeSpan.FromMinutes(1), TimeSpan.FromDays(8)));
+        Assert.That(player.Attributes![Stats.ExperienceRate], Is.EqualTo(1.5f));
+        await PremiumBuffService.CancelAsync(player, 40).ConfigureAwait(false);
+    }
+
+    [Test]
     public async Task SustenanceBlocksBothKindsOfExperienceAsync()
     {
         var player = await CreatePlayerAsync().ConfigureAwait(false);
@@ -244,7 +256,7 @@ public class PremiumBuffTests
         var older = new Item { Definition = definition, Durability = 1 };
         Assert.That(await handler.ConsumeItemAsync(player, older, null, default).ConfigureAwait(false), Is.True);
         remaining = PremiumBuffService.ReadExpiry(player, 40)!.Value - DateTimeOffset.UtcNow;
-        Assert.That(remaining, Is.InRange(TimeSpan.FromMinutes(29), TimeSpan.FromMinutes(30)), "an item without a bought duration keeps the default");
+        Assert.That(remaining, Is.InRange(TimeSpan.FromDays(7) + TimeSpan.FromMinutes(29), TimeSpan.FromDays(7) + TimeSpan.FromMinutes(30)), "an item without a bought duration adds the default to the time which is left");
         await PremiumBuffService.CancelAsync(player, 40).ConfigureAwait(false);
     }
 

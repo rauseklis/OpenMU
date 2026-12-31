@@ -27,9 +27,9 @@ internal class HealthLossPerHitTest
     {
         var table = HealthLossPerHit.Items.ToDictionary(i => (i.Group, i.Number), i => i.Health);
 
-        Assert.That(table, Has.Count.EqualTo(16));
-        Assert.That(table[(13, 1)], Is.EqualTo(3f), "Imp (Satan)");
-        Assert.That(table[(13, 64)], Is.EqualTo(4f), "Demon");
+        Assert.That(table, Has.Count.EqualTo(20));
+        Assert.That(table[(13, 1)], Is.EqualTo(2f), "Imp (Satan)");
+        Assert.That(table[(13, 64)], Is.EqualTo(3f), "Demon");
         foreach (var number in new short[] { 0, 1, 2, 41 })
         {
             Assert.That(table[(12, number)], Is.EqualTo(1f), $"1st class wing {number}");
@@ -44,6 +44,11 @@ internal class HealthLossPerHitTest
         {
             Assert.That(table[(12, number)], Is.EqualTo(5f), $"3rd class wing {number}");
         }
+
+        Assert.That(table[(13, 30)], Is.EqualTo(3f), "Cape of Lord");
+        Assert.That(table[(12, 49)], Is.EqualTo(3f), "Cape of Fighter");
+        Assert.That(table[(12, 40)], Is.EqualTo(5f), "Cape of Emperor");
+        Assert.That(table[(12, 50)], Is.EqualTo(5f), "Cape of Overrule");
     }
 
     /// <summary>

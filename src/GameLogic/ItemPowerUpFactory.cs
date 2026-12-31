@@ -83,10 +83,33 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
             yield return powerUp;
         }
 
+        foreach (var powerUp in GetSkeletonRingPetBonus(item, attributeHolder))
+        {
+            yield return powerUp;
+        }
+
         if (this.GetPetLevel(item, attributeHolder) is { } petLevel)
         {
             yield return petLevel;
         }
+    }
+
+    // The experience bonus with a Pet Skeleton belongs to every Skeleton transformation ring. It is configured as a random
+    // item option, which rings from the shop never get.
+    private static IEnumerable<PowerUpWrapper> GetSkeletonRingPetBonus(Item item, AttributeSystem attributeHolder)
+    {
+        if (!ShopRings.IsSkeletonRing(item)
+            || item.ItemOptions.Any(link => link.ItemOption?.PowerUpDefinition?.TargetAttribute == Stats.BonusExperienceRate))
+        {
+            return [];
+        }
+
+        return item.Definition!.PossibleItemOptions
+            .SelectMany(definition => definition.PossibleOptions)
+            .Select(option => option.PowerUpDefinition)
+            .Where(powerUp => powerUp?.TargetAttribute == Stats.BonusExperienceRate)
+            .Take(1)
+            .SelectMany(powerUp => PowerUpWrapper.CreateByPowerUpDefinition(powerUp!, attributeHolder));
     }
 
     /// <inheritdoc/>

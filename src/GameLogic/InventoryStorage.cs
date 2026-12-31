@@ -141,6 +141,8 @@ public class InventoryStorage : Storage, IInventoryStorage
 
     internal ValueTask RefreshPetAsync(Item item) => this.UpdateItemsOnChangeAsync(item, true);
 
+    internal ValueTask RefreshWornItemAsync(Item item) => this.UpdateItemsOnChangeAsync(item, true);
+
     private bool IsWearingSlot(int slot)
     {
         return slot >= FirstEquippableItemSlotIndex && slot <= LastEquippableItemSlotIndex;
@@ -168,12 +170,12 @@ public class InventoryStorage : Storage, IInventoryStorage
         }
 
         this.UpdateSetPowerUps();
+        this.RefreshSecondRing(item);
 
         var itemAdded = this.EquippedItems.Contains(item);
         if (itemAdded)
         {
-            var factory = this._gameContext.ItemPowerUpFactory;
-            this._player.Attributes.ItemPowerUps.Add(item, factory.GetPowerUps(item, this._player.Attributes).ToList());
+            this.AddItemPowerUps(item);
 
             // reset player equipped ammunition amount
             if (this.EquippedAmmunitionItem is { } ammoItem)
@@ -181,6 +183,37 @@ public class InventoryStorage : Storage, IInventoryStorage
                 this._player.Attributes[Stats.AmmunitionAmount] = (float)ammoItem.Durability;
             }
         }
+    }
+
+    private void AddItemPowerUps(Item item)
+    {
+        var attributes = this._player.Attributes!;
+        List<PowerUpWrapper> powerUps = ShopRings.IsIdle(item, this.EquippedItems)
+            ? []
+            : this._gameContext.ItemPowerUpFactory.GetPowerUps(item, attributes).ToList();
+        attributes.ItemPowerUps.Add(item, powerUps);
+    }
+
+    // Whether the ring in the second ring slot gives its bonus depends on the ring in the first one.
+    private void RefreshSecondRing(Item changedItem)
+    {
+        if (!ShopRings.IsShopRing(changedItem)
+            || this.EquippedItems.FirstOrDefault(i => i.ItemSlot == InventoryConstants.Ring2Slot) is not { } second
+            || second == changedItem
+            || !ShopRings.IsShopRing(second))
+        {
+            return;
+        }
+
+        if (this._player.Attributes!.ItemPowerUps.Remove(second, out var powerUps))
+        {
+            foreach (var powerUp in powerUps)
+            {
+                powerUp.Dispose();
+            }
+        }
+
+        this.AddItemPowerUps(second);
     }
 
     private void InitializePowerUps()
@@ -200,7 +233,7 @@ public class InventoryStorage : Storage, IInventoryStorage
         {
             foreach (var item in this.EquippedItems)
             {
-                this._player.Attributes.ItemPowerUps.Add(item, factory.GetPowerUps(item, this._player.Attributes).ToList());
+                this.AddItemPowerUps(item);
             }
 
             this.UpdateSetPowerUps();

@@ -1177,4 +1177,9 @@ public enum UpdateVersion
     /// The version of the <see cref="SpotSpacingUpdatePlugIn"/>.
     /// </summary>
     SpotSpacing = 247,
+
+    /// <summary>
+    /// The version of the <see cref="XShopBalanceUpdatePlugIn"/>.
+    /// </summary>
+    XShopBalance = 248,
 }
