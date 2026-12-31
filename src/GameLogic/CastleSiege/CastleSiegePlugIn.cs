@@ -10,6 +10,7 @@ using System.Threading;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.CastleSiege.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -18,7 +19,7 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.CastleSiegePlugIn_Name), Description = nameof(PlugInResources.CastleSiegePlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("B7F62FA9-59E6-49E9-B499-0358A14957CF")]
-public class CastleSiegePlugIn : IPeriodicTaskPlugIn, IObjectAddedToMapPlugIn, IObjectRemovedFromMapPlugIn, IPlayerStateChangedPlugIn
+public class CastleSiegePlugIn : IPeriodicTaskPlugIn, IScheduledEventPlugIn, IObjectAddedToMapPlugIn, IObjectRemovedFromMapPlugIn, IPlayerStateChangedPlugIn
 {
     private static readonly TimeSpan EconomySaveInterval = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan NpcSaveInterval = TimeSpan.FromMinutes(2);
@@ -52,6 +53,17 @@ public class CastleSiegePlugIn : IPeriodicTaskPlugIn, IObjectAddedToMapPlugIn, I
 
     /// <inheritdoc />
     public void ForceStart() => this.ForceState(CastleSiegeState.Start);
+
+    /// <inheritdoc />
+    public TimeSpan? GetTimeUntilStart(IGameContext gameContext)
+    {
+        // There's no context when Castle Siege is disabled.
+        var utcNow = this._timeProvider.GetUtcNow().UtcDateTime;
+        return this.GetContext(gameContext)?.Schedule.GetNextStart(CastleSiegeState.Start, utcNow) - utcNow;
+    }
+
+    /// <inheritdoc />
+    public bool IsActive(IGameContext gameContext) => this.GetContext(gameContext)?.IsEventRunning == true;
 
     /// <inheritdoc />
     public async ValueTask ObjectAddedToMapAsync(GameMap map, ILocateable addedObject)

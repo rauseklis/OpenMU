@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using MUnique.OpenMU.GameLogic.CastleSiege;
+using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
 /// <summary>
@@ -51,7 +53,8 @@ public class TimedEventListTest
     public void AllEventNamesFitIntoTheMessage()
     {
         var names = typeof(TimedEventList).Assembly.GetTypes()
-            .Where(type => !type.IsAbstract && typeof(ITimedEventPlugIn).IsAssignableFrom(type))
+            .Where(type => !type.IsAbstract
+                           && (typeof(ITimedEventPlugIn).IsAssignableFrom(type) || typeof(IScheduledEventPlugIn).IsAssignableFrom(type)))
             .Select(TimedEventList.GetDisplayName)
             .OrderBy(name => name)
             .ToList();
@@ -59,6 +62,30 @@ public class TimedEventListTest
 
         Assert.That(names, Is.Not.Empty);
         Assert.That(names.Where(name => System.Text.Encoding.UTF8.GetByteCount(name) > 31), Is.Empty);
+    }
+
+    /// <summary>
+    /// The weekly events have their usual names in the window.
+    /// </summary>
+    [Test]
+    public void WeeklyEventsHaveTheirNames()
+    {
+        Assert.That(TimedEventList.GetDisplayName(typeof(CrywolfPlugIn)), Is.EqualTo("Crywolf Event"));
+        Assert.That(TimedEventList.GetDisplayName(typeof(CastleSiegePlugIn)), Is.EqualTo("Castle Siege"));
+    }
+
+    /// <summary>
+    /// The wait for Crywolf counts the days until its weekly start.
+    /// </summary>
+    [Test]
+    public void CrywolfWaitsForItsStartDay()
+    {
+        var definition = new CrywolfEventDefinition();
+        var thursday = new DateTime(2026, 12, 31, 11, 0, 0);
+        var saturdayAfterStart = new DateTime(2027, 1, 2, 21, 0, 0);
+
+        Assert.That(definition.GetTimeUntilStart(thursday), Is.EqualTo(new TimeSpan(2, 9, 30, 0)));
+        Assert.That(definition.GetTimeUntilStart(saturdayAfterStart), Is.EqualTo(new TimeSpan(6, 23, 30, 0)));
     }
 
     private sealed class BloodCastleStartPlugIn
