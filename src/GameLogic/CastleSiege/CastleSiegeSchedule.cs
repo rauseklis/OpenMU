@@ -137,6 +137,19 @@ internal sealed class CastleSiegeSchedule
     }
 
     /// <summary>
+    /// Gets the next start of a state after <paramref name="utcNow"/>.
+    /// </summary>
+    /// <param name="state">The state.</param>
+    /// <param name="utcNow">The current UTC time.</param>
+    /// <returns>The next start, or <c>null</c> if the state isn't scheduled.</returns>
+    public DateTime? GetNextStart(CastleSiegeState state, DateTime utcNow)
+    {
+        return this.ContainsState(state)
+            ? this.GetPreviousOrCurrentStateStart(state, utcNow) + WeekDuration
+            : null;
+    }
+
+    /// <summary>
     /// Gets the state after <paramref name="state"/>.
     /// </summary>
     /// <param name="state">The current state.</param>

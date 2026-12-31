@@ -30,11 +30,19 @@ public static class TimedEventList
     public static IReadOnlyList<TimedEventInfo> Collect(IGameContext gameContext)
     {
         var now = TimeOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, gameContext.ServerTimeZone));
-        return gameContext.PlugInManager.GetActivePlugInsOf<IPeriodicTaskPlugIn>()
+        var plugIns = gameContext.PlugInManager.GetActivePlugInsOf<IPeriodicTaskPlugIn>().ToList();
+        var scheduled = plugIns
+            .OfType<IScheduledEventPlugIn>()
+            .Select(e => (Wait: e.GetTimeUntilStart(gameContext), Active: e.IsActive(gameContext), Name: GetDisplayName(e.GetType())))
+            .Where(e => e.Active || e.Wait is not null)
+            .Select(e => new TimedEventInfo(e.Name, e.Active ? TimeSpan.Zero : e.Wait!.Value, e.Active));
+
+        return plugIns
             .OfType<ITimedEventPlugIn>()
             .Select(e => (Times: e.GetStartTimes(gameContext), Active: e.IsActive(gameContext), Name: GetDisplayName(e.GetType())))
             .Where(e => e.Times.Count > 0)
             .Select(e => new TimedEventInfo(e.Name, e.Active ? TimeSpan.Zero : GetWait(e.Times, now), e.Active))
+            .Concat(scheduled)
             .OrderByDescending(e => e.IsActive)
             .ThenBy(e => e.Wait)
             .ToList();

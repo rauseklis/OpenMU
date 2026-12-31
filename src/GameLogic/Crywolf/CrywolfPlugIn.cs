@@ -14,6 +14,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Pathfinding;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -32,7 +33,7 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.CrywolfPlugIn_Name), Description = nameof(PlugInResources.CrywolfPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("3E8B5C27-9D41-4A6F-B2C8-7F1D6E0A9B34")]
-public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISupportCustomConfiguration<CrywolfEventDefinition>, ISupportDefaultCustomConfiguration,
+public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IScheduledEventPlugIn, ISupportCustomConfiguration<CrywolfEventDefinition>, ISupportDefaultCustomConfiguration,
     IObjectAddedToMapPlugIn, IObjectRemovedFromMapPlugIn, IMonsterItemDropPlugIn, IExperienceCalculationPlugIn, IDisabledByDefault, IDisposable
 {
     private readonly ConcurrentDictionary<IGameContext, CrywolfContext> _contexts = new();
@@ -94,6 +95,16 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
     {
         return this._contexts.TryGetValue(gameContext, out var context) ? context : null;
     }
+
+    /// <inheritdoc />
+    public TimeSpan? GetTimeUntilStart(IGameContext gameContext)
+    {
+        var localTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, gameContext.ServerTimeZone);
+        return (this.Configuration ?? new CrywolfEventDefinition()).GetTimeUntilStart(localTime);
+    }
+
+    /// <inheritdoc />
+    public bool IsActive(IGameContext gameContext) => this.GetOwnContext(gameContext) is { State: not CrywolfState.None };
 
     /// <inheritdoc />
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)

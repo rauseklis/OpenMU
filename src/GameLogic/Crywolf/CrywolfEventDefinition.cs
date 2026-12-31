@@ -411,6 +411,24 @@ public class CrywolfEventDefinition
     }
 
     /// <summary>
+    /// Gets the time until the next start after the specified local time of the server.
+    /// </summary>
+    /// <param name="localTime">The local time of the server.</param>
+    /// <returns>The time to wait, or <c>null</c> if no start is configured.</returns>
+    public TimeSpan? GetTimeUntilStart(DateTime localTime)
+    {
+        // Today and the seven days after it cover every weekly start.
+        var waits = from days in Enumerable.Range(0, 8)
+            let date = localTime.Date.AddDays(days)
+            where this.StartDays.Contains(date.DayOfWeek)
+            from startTime in this.StartTimes
+            let start = date + startTime.ToTimeSpan()
+            where start >= localTime
+            select (TimeSpan?)(start - localTime);
+        return waits.Min();
+    }
+
+    /// <summary>
     /// Gets the duration of the specified state.
     /// </summary>
     /// <param name="state">The state.</param>
