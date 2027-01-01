@@ -116,6 +116,37 @@ public class StoryChainUpdatePlugIn : UpdatePlugInBase
         }
     }
 
+    /// <summary>
+    /// Sets the kill counts of the installed chain quests, from the given position on, to the ones of the data file.
+    /// </summary>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    /// <param name="firstPosition">The first position of the chain to change.</param>
+    internal static void UpdateKillCounts(GameConfiguration gameConfiguration, int firstPosition)
+    {
+        var roland = gameConfiguration.Monsters.FirstOrDefault(m => m.Number == RolandNumber);
+        if (roland is null)
+        {
+            return;
+        }
+
+        var quests = roland.Quests.Where(q => q.Group == StoryChainGroup).ToDictionary(q => q.Number);
+        foreach (var data in LoadResource<List<QuestData>>("chain.json").Where(d => d.Group == StoryChainGroup && d.Position >= firstPosition))
+        {
+            if (!quests.TryGetValue((short)((3 * data.Position) - 2), out var quest))
+            {
+                continue;
+            }
+
+            foreach (var kill in data.Kills)
+            {
+                if (quest.RequiredMonsterKills.FirstOrDefault(r => r.Monster?.Number == kill.Monster) is { } requirement)
+                {
+                    requirement.MinimumNumber = kill.Count;
+                }
+            }
+        }
+    }
+
     /// <inheritdoc />
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {

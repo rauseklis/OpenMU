@@ -1182,4 +1182,9 @@ public enum UpdateVersion
     /// The version of the <see cref="XShopBalanceUpdatePlugIn"/>.
     /// </summary>
     XShopBalance = 248,
+
+    /// <summary>
+    /// The version of the <see cref="StoryRepeatHuntsUpdatePlugIn"/>.
+    /// </summary>
+    StoryRepeatHunts = 249,
 }

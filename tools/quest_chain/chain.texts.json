@@ -1005,7 +1005,7 @@
     "Number": 301,
     "Title": "Mutant",
     "Offer": "A hunter is needed in Tarkan. The;Mutant grow bold.",
-    "Task": "Defeat 345 Mutant in Tarkan.",
+    "Task": "Defeat 200 Mutant in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mutant."
   },
@@ -1015,7 +1015,7 @@
     "Number": 304,
     "Title": "Mutant II",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Mutant again.",
-    "Task": "Defeat 350 Mutant in Tarkan.",
+    "Task": "Defeat 300 Mutant in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mutant."
   },
@@ -1025,7 +1025,7 @@
     "Number": 307,
     "Title": "Mutant III",
     "Offer": "The roads of Tarkan are not safe;while the Mutant roam. Thin them;out.",
-    "Task": "Defeat 350 Mutant in Tarkan.",
+    "Task": "Defeat 400 Mutant in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mutant."
   },
@@ -1035,7 +1035,7 @@
     "Number": 310,
     "Title": "Mutant IV",
     "Offer": "Travellers from Tarkan speak of;nothing but the Mutant. Deal with;them.",
-    "Task": "Defeat 355 Mutant in Tarkan.",
+    "Task": "Defeat 500 Mutant in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mutant."
   },
@@ -1045,7 +1045,7 @@
     "Number": 313,
     "Title": "Bloody Wolf",
     "Offer": "A hunter is needed in Tarkan. The;Bloody Wolf grow bold.",
-    "Task": "Defeat 355 Bloody Wolf in Tarkan.",
+    "Task": "Defeat 200 Bloody Wolf in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Bloody Wolf."
   },
@@ -1065,7 +1065,7 @@
     "Number": 319,
     "Title": "Bloody Wolf II",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Bloody Wolf;again.",
-    "Task": "Defeat 365 Bloody Wolf in Tarkan.",
+    "Task": "Defeat 350 Bloody Wolf in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Bloody Wolf."
   },
@@ -1075,7 +1075,7 @@
     "Number": 322,
     "Title": "Bloody Wolf III",
     "Offer": "The roads of Tarkan are not safe;while the Bloody Wolf roam. Thin;them out.",
-    "Task": "Defeat 365 Bloody Wolf in Tarkan.",
+    "Task": "Defeat 500 Bloody Wolf in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Bloody Wolf."
   },
@@ -1085,7 +1085,7 @@
     "Number": 325,
     "Title": "Iron Wheel",
     "Offer": "Travellers from Tarkan speak of;nothing but the Iron Wheel. Deal;with them.",
-    "Task": "Defeat 370 Iron Wheel in Tarkan.",
+    "Task": "Defeat 200 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1105,7 +1105,7 @@
     "Number": 331,
     "Title": "Iron Wheel II",
     "Offer": "A hunter is needed in Tarkan. The;Iron Wheel grow bold.",
-    "Task": "Defeat 375 Iron Wheel in Tarkan.",
+    "Task": "Defeat 300 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1125,7 +1125,7 @@
     "Number": 337,
     "Title": "Iron Wheel III",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Iron Wheel;again.",
-    "Task": "Defeat 380 Iron Wheel in Tarkan.",
+    "Task": "Defeat 450 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1135,7 +1135,7 @@
     "Number": 340,
     "Title": "Iron Wheel IV",
     "Offer": "The roads of Tarkan are not safe;while the Iron Wheel roam. Thin;them out.",
-    "Task": "Defeat 385 Iron Wheel in Tarkan.",
+    "Task": "Defeat 550 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1145,7 +1145,7 @@
     "Number": 343,
     "Title": "Tantalos",
     "Offer": "Travellers from Tarkan speak of;nothing but the Tantalos. Deal;with them.",
-    "Task": "Defeat 385 Tantalos in Tarkan.",
+    "Task": "Defeat 250 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1165,7 +1165,7 @@
     "Number": 349,
     "Title": "Tantalos II",
     "Offer": "A hunter is needed in Tarkan. The;Tantalos grow bold.",
-    "Task": "Defeat 395 Tantalos in Tarkan.",
+    "Task": "Defeat 400 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1175,7 +1175,7 @@
     "Number": 352,
     "Title": "Tantalos III",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Tantalos again.",
-    "Task": "Defeat 395 Tantalos in Tarkan.",
+    "Task": "Defeat 550 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1185,7 +1185,7 @@
     "Number": 355,
     "Title": "Beam Knight",
     "Offer": "The roads of Tarkan are not safe;while the Beam Knight roam. Thin;them out.",
-    "Task": "Defeat 400 Beam Knight in Tarkan.",
+    "Task": "Defeat 200 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1205,7 +1205,7 @@
     "Number": 361,
     "Title": "Beam Knight II",
     "Offer": "Travellers from Tarkan speak of;nothing but the Beam Knight. Deal;with them.",
-    "Task": "Defeat 405 Beam Knight in Tarkan.",
+    "Task": "Defeat 350 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1225,7 +1225,7 @@
     "Number": 367,
     "Title": "Beam Knight III",
     "Offer": "A hunter is needed in Tarkan. The;Beam Knight grow bold.",
-    "Task": "Defeat 410 Beam Knight in Tarkan.",
+    "Task": "Defeat 450 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1235,7 +1235,7 @@
     "Number": 370,
     "Title": "Beam Knight IV",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Beam Knight;again.",
-    "Task": "Defeat 415 Beam Knight in Tarkan.",
+    "Task": "Defeat 600 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1255,7 +1255,7 @@
     "Number": 376,
     "Title": "Alquamos",
     "Offer": "The roads of Icarus are not safe;while the Alquamos roam. Thin them;out.",
-    "Task": "Defeat 420 Alquamos in Icarus.",
+    "Task": "Defeat 250 Alquamos in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alquamos."
   },
@@ -1265,7 +1265,7 @@
     "Number": 379,
     "Title": "Alquamos II",
     "Offer": "Travellers from Icarus speak of;nothing but the Alquamos. Deal;with them.",
-    "Task": "Defeat 420 Alquamos in Icarus.",
+    "Task": "Defeat 400 Alquamos in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alquamos."
   },
@@ -1275,7 +1275,7 @@
     "Number": 382,
     "Title": "Alquamos III",
     "Offer": "A hunter is needed in Icarus. The;Alquamos grow bold.",
-    "Task": "Defeat 425 Alquamos in Icarus.",
+    "Task": "Defeat 600 Alquamos in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alquamos."
   },
@@ -1285,7 +1285,7 @@
     "Number": 385,
     "Title": "Mega Crust",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Mega Crust;again.",
-    "Task": "Defeat 430 Mega Crust in Icarus.",
+    "Task": "Defeat 250 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1305,7 +1305,7 @@
     "Number": 391,
     "Title": "Mega Crust II",
     "Offer": "The roads of Icarus are not safe;while the Mega Crust roam. Thin;them out.",
-    "Task": "Defeat 435 Mega Crust in Icarus.",
+    "Task": "Defeat 350 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1325,7 +1325,7 @@
     "Number": 397,
     "Title": "Mega Crust III",
     "Offer": "Travellers from Icarus speak of;nothing but the Mega Crust. Deal;with them.",
-    "Task": "Defeat 440 Mega Crust in Icarus.",
+    "Task": "Defeat 500 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1335,7 +1335,7 @@
     "Number": 400,
     "Title": "Mega Crust IV",
     "Offer": "A hunter is needed in Icarus. The;Mega Crust grow bold.",
-    "Task": "Defeat 445 Mega Crust in Icarus.",
+    "Task": "Defeat 650 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1345,7 +1345,7 @@
     "Number": 403,
     "Title": "Aegis",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Aegis again.",
-    "Task": "Defeat 445 Aegis in Kalima.",
+    "Task": "Defeat 250 Aegis in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Aegis."
   },
@@ -1375,7 +1375,7 @@
     "Number": 412,
     "Title": "Aegis III",
     "Offer": "Travellers from Kalima speak of;nothing but the Aegis. Deal with;them.",
-    "Task": "Defeat 455 Aegis in Kalima.",
+    "Task": "Defeat 650 Aegis in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Aegis."
   },
@@ -1385,7 +1385,7 @@
     "Number": 415,
     "Title": "Rogue Centurion",
     "Offer": "A hunter is needed in Kalima. The;Rogue Centurion grow bold.",
-    "Task": "Defeat 460 Rogue Centurion in;Kalima.",
+    "Task": "Defeat 250 Rogue Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Rogue Centurion."
   },
@@ -1405,7 +1405,7 @@
     "Number": 421,
     "Title": "Rogue Centurion II",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Rogue Centurion;again.",
-    "Task": "Defeat 465 Rogue Centurion in;Kalima.",
+    "Task": "Defeat 400 Rogue Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Rogue Centurion."
   },
@@ -1425,7 +1425,7 @@
     "Number": 427,
     "Title": "Rogue Centurion III",
     "Offer": "The roads of Kalima are not safe;while the Rogue Centurion roam.;Thin them out.",
-    "Task": "Defeat 470 Rogue Centurion in;Kalima.",
+    "Task": "Defeat 550 Rogue Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Rogue Centurion."
   },
@@ -1435,7 +1435,7 @@
     "Number": 430,
     "Title": "Rogue Centurion IV",
     "Offer": "Travellers from Kalima speak of;nothing but the Rogue Centurion.;Deal with them.",
-    "Task": "Defeat 470 Rogue Centurion in;Kalima.",
+    "Task": "Defeat 700 Rogue Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Rogue Centurion."
   },
@@ -1465,7 +1465,7 @@
     "Number": 439,
     "Title": "Blood Soldier",
     "Offer": "A hunter is needed in Kalima. The;Blood Soldier grow bold.",
-    "Task": "Defeat 480 Blood Soldier in;Kalima.",
+    "Task": "Defeat 300 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1475,7 +1475,7 @@
     "Number": 442,
     "Title": "Blood Soldier II",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Blood Soldier;again.",
-    "Task": "Defeat 485 Blood Soldier in;Kalima.",
+    "Task": "Defeat 500 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1485,7 +1485,7 @@
     "Number": 445,
     "Title": "Blood Soldier III",
     "Offer": "The roads of Kalima are not safe;while the Blood Soldier roam. Thin;them out.",
-    "Task": "Defeat 485 Blood Soldier in;Kalima.",
+    "Task": "Defeat 700 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1505,7 +1505,7 @@
     "Number": 451,
     "Title": "Iron Wheel V",
     "Offer": "Travellers from Tarkan speak of;nothing but the Iron Wheel. Deal;with them.",
-    "Task": "Defeat 495 Iron Wheel in Tarkan.",
+    "Task": "Defeat 250 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1515,7 +1515,7 @@
     "Number": 454,
     "Title": "Iron Wheel VI",
     "Offer": "A hunter is needed in Tarkan. The;Iron Wheel grow bold.",
-    "Task": "Defeat 495 Iron Wheel in Tarkan.",
+    "Task": "Defeat 400 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1525,7 +1525,7 @@
     "Number": 457,
     "Title": "Iron Wheel VII",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Iron Wheel;again.",
-    "Task": "Defeat 500 Iron Wheel in Tarkan.",
+    "Task": "Defeat 550 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1535,7 +1535,7 @@
     "Number": 460,
     "Title": "Iron Wheel VIII",
     "Offer": "The roads of Tarkan are not safe;while the Iron Wheel roam. Thin;them out.",
-    "Task": "Defeat 500 Iron Wheel in Tarkan.",
+    "Task": "Defeat 700 Iron Wheel in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
@@ -1545,7 +1545,7 @@
     "Number": 463,
     "Title": "Tantalos IV",
     "Offer": "Travellers from Tarkan speak of;nothing but the Tantalos. Deal;with them.",
-    "Task": "Defeat 505 Tantalos in Tarkan.",
+    "Task": "Defeat 300 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1565,7 +1565,7 @@
     "Number": 469,
     "Title": "Tantalos V",
     "Offer": "A hunter is needed in Tarkan. The;Tantalos grow bold.",
-    "Task": "Defeat 510 Tantalos in Tarkan.",
+    "Task": "Defeat 500 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1575,7 +1575,7 @@
     "Number": 472,
     "Title": "Tantalos VI",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Tantalos again.",
-    "Task": "Defeat 515 Tantalos in Tarkan.",
+    "Task": "Defeat 700 Tantalos in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Tantalos."
   },
@@ -1585,7 +1585,7 @@
     "Number": 475,
     "Title": "Beam Knight V",
     "Offer": "The roads of Tarkan are not safe;while the Beam Knight roam. Thin;them out.",
-    "Task": "Defeat 515 Beam Knight in Tarkan.",
+    "Task": "Defeat 300 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1605,7 +1605,7 @@
     "Number": 481,
     "Title": "Beam Knight VI",
     "Offer": "Travellers from Tarkan speak of;nothing but the Beam Knight. Deal;with them.",
-    "Task": "Defeat 520 Beam Knight in Tarkan.",
+    "Task": "Defeat 450 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1625,7 +1625,7 @@
     "Number": 487,
     "Title": "Beam Knight VII",
     "Offer": "A hunter is needed in Tarkan. The;Beam Knight grow bold.",
-    "Task": "Defeat 530 Beam Knight in Tarkan.",
+    "Task": "Defeat 600 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1635,7 +1635,7 @@
     "Number": 490,
     "Title": "Beam Knight VIII",
     "Offer": "I can not sleep for the noise from;Tarkan. It is the Beam Knight;again.",
-    "Task": "Defeat 530 Beam Knight in Tarkan.",
+    "Task": "Defeat 750 Beam Knight in Tarkan.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
@@ -1645,7 +1645,7 @@
     "Number": 493,
     "Title": "Mega Crust V",
     "Offer": "The roads of Icarus are not safe;while the Mega Crust roam. Thin;them out.",
-    "Task": "Defeat 535 Mega Crust in Icarus.",
+    "Task": "Defeat 300 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1665,7 +1665,7 @@
     "Number": 499,
     "Title": "Mega Crust VI",
     "Offer": "Travellers from Icarus speak of;nothing but the Mega Crust. Deal;with them.",
-    "Task": "Defeat 540 Mega Crust in Icarus.",
+    "Task": "Defeat 550 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1675,7 +1675,7 @@
     "Number": 502,
     "Title": "Mega Crust VII",
     "Offer": "A hunter is needed in Icarus. The;Mega Crust grow bold.",
-    "Task": "Defeat 545 Mega Crust in Icarus.",
+    "Task": "Defeat 750 Mega Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Mega Crust."
   },
@@ -1685,7 +1685,7 @@
     "Number": 505,
     "Title": "Queen Rainier",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Queen Rainier;again.",
-    "Task": "Defeat 545 Queen Rainier in;Icarus.",
+    "Task": "Defeat 300 Queen Rainier in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Queen Rainier."
   },
@@ -1705,7 +1705,7 @@
     "Number": 511,
     "Title": "Queen Rainier II",
     "Offer": "The roads of Icarus are not safe;while the Queen Rainier roam. Thin;them out.",
-    "Task": "Defeat 550 Queen Rainier in;Icarus.",
+    "Task": "Defeat 450 Queen Rainier in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Queen Rainier."
   },
@@ -1725,7 +1725,7 @@
     "Number": 517,
     "Title": "Queen Rainier III",
     "Offer": "Travellers from Icarus speak of;nothing but the Queen Rainier.;Deal with them.",
-    "Task": "Defeat 560 Queen Rainier in;Icarus.",
+    "Task": "Defeat 650 Queen Rainier in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Queen Rainier."
   },
@@ -1735,7 +1735,7 @@
     "Number": 520,
     "Title": "Queen Rainier IV",
     "Offer": "A hunter is needed in Icarus. The;Queen Rainier grow bold.",
-    "Task": "Defeat 560 Queen Rainier in;Icarus.",
+    "Task": "Defeat 800 Queen Rainier in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Queen Rainier."
   },
@@ -1755,7 +1755,7 @@
     "Number": 526,
     "Title": "Drakan",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Drakan again.",
-    "Task": "Defeat 565 Drakan in Icarus.",
+    "Task": "Defeat 350 Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Drakan."
   },
@@ -1765,7 +1765,7 @@
     "Number": 529,
     "Title": "Drakan II",
     "Offer": "The roads of Icarus are not safe;while the Drakan roam. Thin them;out.",
-    "Task": "Defeat 570 Drakan in Icarus.",
+    "Task": "Defeat 550 Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Drakan."
   },
@@ -1775,7 +1775,7 @@
     "Number": 532,
     "Title": "Drakan III",
     "Offer": "Travellers from Icarus speak of;nothing but the Drakan. Deal with;them.",
-    "Task": "Defeat 575 Drakan in Icarus.",
+    "Task": "Defeat 800 Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Drakan."
   },
@@ -1785,7 +1785,7 @@
     "Number": 535,
     "Title": "Blood Soldier IV",
     "Offer": "A hunter is needed in Kalima. The;Blood Soldier grow bold.",
-    "Task": "Defeat 575 Blood Soldier in;Kalima.",
+    "Task": "Defeat 300 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1805,7 +1805,7 @@
     "Number": 541,
     "Title": "Blood Soldier V",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Blood Soldier;again.",
-    "Task": "Defeat 580 Blood Soldier in;Kalima.",
+    "Task": "Defeat 500 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1825,7 +1825,7 @@
     "Number": 547,
     "Title": "Blood Soldier VI",
     "Offer": "The roads of Kalima are not safe;while the Blood Soldier roam. Thin;them out.",
-    "Task": "Defeat 585 Blood Soldier in;Kalima.",
+    "Task": "Defeat 650 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1835,7 +1835,7 @@
     "Number": 550,
     "Title": "Blood Soldier VII",
     "Offer": "Travellers from Kalima speak of;nothing but the Blood Soldier.;Deal with them.",
-    "Task": "Defeat 590 Blood Soldier in;Kalima.",
+    "Task": "Defeat 850 Blood Soldier in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Blood Soldier."
   },
@@ -1845,7 +1845,7 @@
     "Number": 553,
     "Title": "Death Angel",
     "Offer": "A hunter is needed in Kalima. The;Death Angel grow bold.",
-    "Task": "Defeat 595 Death Angel in Kalima.",
+    "Task": "Defeat 350 Death Angel in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Angel."
   },
@@ -1875,7 +1875,7 @@
     "Number": 562,
     "Title": "Death Angel III",
     "Offer": "The roads of Kalima are not safe;while the Death Angel roam. Thin;them out.",
-    "Task": "Defeat 600 Death Angel in Kalima.",
+    "Task": "Defeat 850 Death Angel in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Angel."
   },
@@ -1885,7 +1885,7 @@
     "Number": 565,
     "Title": "Necron",
     "Offer": "Travellers from Kalima speak of;nothing but the Necron. Deal with;them.",
-    "Task": "Defeat 605 Necron in Kalima.",
+    "Task": "Defeat 350 Necron in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Necron."
   },
@@ -1905,7 +1905,7 @@
     "Number": 571,
     "Title": "Necron II",
     "Offer": "A hunter is needed in Kalima. The;Necron grow bold.",
-    "Task": "Defeat 610 Necron in Kalima.",
+    "Task": "Defeat 500 Necron in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Necron."
   },
@@ -1925,7 +1925,7 @@
     "Number": 577,
     "Title": "Necron III",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Necron again.",
-    "Task": "Defeat 615 Necron in Kalima.",
+    "Task": "Defeat 700 Necron in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Necron."
   },
@@ -1935,7 +1935,7 @@
     "Number": 580,
     "Title": "Necron IV",
     "Offer": "The roads of Kalima are not safe;while the Necron roam. Thin them;out.",
-    "Task": "Defeat 620 Necron in Kalima.",
+    "Task": "Defeat 900 Necron in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Necron."
   },
@@ -1965,7 +1965,7 @@
     "Number": 589,
     "Title": "Alpha Crust",
     "Offer": "Travellers from Icarus speak of;nothing but the Alpha Crust. Deal;with them.",
-    "Task": "Defeat 630 Alpha Crust in Icarus.",
+    "Task": "Defeat 400 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -1975,7 +1975,7 @@
     "Number": 592,
     "Title": "Alpha Crust II",
     "Offer": "A hunter is needed in Icarus. The;Alpha Crust grow bold.",
-    "Task": "Defeat 630 Alpha Crust in Icarus.",
+    "Task": "Defeat 650 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -1985,7 +1985,7 @@
     "Number": 595,
     "Title": "Alpha Crust III",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Alpha Crust;again.",
-    "Task": "Defeat 635 Alpha Crust in Icarus.",
+    "Task": "Defeat 900 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2005,7 +2005,7 @@
     "Number": 601,
     "Title": "Alpha Crust IV",
     "Offer": "The roads of Icarus are not safe;while the Alpha Crust roam. Thin;them out.",
-    "Task": "Defeat 640 Alpha Crust in Icarus.",
+    "Task": "Defeat 300 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2015,7 +2015,7 @@
     "Number": 604,
     "Title": "Alpha Crust V",
     "Offer": "Travellers from Icarus speak of;nothing but the Alpha Crust. Deal;with them.",
-    "Task": "Defeat 645 Alpha Crust in Icarus.",
+    "Task": "Defeat 500 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2025,7 +2025,7 @@
     "Number": 607,
     "Title": "Alpha Crust VI",
     "Offer": "A hunter is needed in Icarus. The;Alpha Crust grow bold.",
-    "Task": "Defeat 645 Alpha Crust in Icarus.",
+    "Task": "Defeat 650 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2035,7 +2035,7 @@
     "Number": 610,
     "Title": "Alpha Crust VII",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Alpha Crust;again.",
-    "Task": "Defeat 650 Alpha Crust in Icarus.",
+    "Task": "Defeat 800 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2045,7 +2045,7 @@
     "Number": 613,
     "Title": "Alpha Crust VIII",
     "Offer": "The roads of Icarus are not safe;while the Alpha Crust roam. Thin;them out.",
-    "Task": "Defeat 650 Alpha Crust in Icarus.",
+    "Task": "Defeat 950 Alpha Crust in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
@@ -2065,7 +2065,7 @@
     "Number": 619,
     "Title": "Phantom Knight",
     "Offer": "Travellers from Icarus speak of;nothing but the Phantom Knight.;Deal with them.",
-    "Task": "Defeat 660 Phantom Knight in;Icarus.",
+    "Task": "Defeat 350 Phantom Knight in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Phantom Knight."
   },
@@ -2075,7 +2075,7 @@
     "Number": 622,
     "Title": "Phantom Knight II",
     "Offer": "A hunter is needed in Icarus. The;Phantom Knight grow bold.",
-    "Task": "Defeat 660 Phantom Knight in;Icarus.",
+    "Task": "Defeat 550 Phantom Knight in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Phantom Knight."
   },
@@ -2085,7 +2085,7 @@
     "Number": 625,
     "Title": "Phantom Knight III",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Phantom Knight;again.",
-    "Task": "Defeat 665 Phantom Knight in;Icarus.",
+    "Task": "Defeat 750 Phantom Knight in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Phantom Knight."
   },
@@ -2105,7 +2105,7 @@
     "Number": 631,
     "Title": "Phantom Knight IV",
     "Offer": "The roads of Icarus are not safe;while the Phantom Knight roam.;Thin them out.",
-    "Task": "Defeat 670 Phantom Knight in;Icarus.",
+    "Task": "Defeat 950 Phantom Knight in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Phantom Knight."
   },
@@ -2125,7 +2125,7 @@
     "Number": 637,
     "Title": "Great Drakan",
     "Offer": "Travellers from Icarus speak of;nothing but the Great Drakan. Deal;with them.",
-    "Task": "Defeat 675 Great Drakan in Icarus.",
+    "Task": "Defeat 350 Great Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
@@ -2135,7 +2135,7 @@
     "Number": 640,
     "Title": "Great Drakan II",
     "Offer": "A hunter is needed in Icarus. The;Great Drakan grow bold.",
-    "Task": "Defeat 680 Great Drakan in Icarus.",
+    "Task": "Defeat 500 Great Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
@@ -2145,7 +2145,7 @@
     "Number": 643,
     "Title": "Great Drakan III",
     "Offer": "I can not sleep for the noise from;Icarus. It is the Great Drakan;again.",
-    "Task": "Defeat 680 Great Drakan in Icarus.",
+    "Task": "Defeat 700 Great Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
@@ -2165,7 +2165,7 @@
     "Number": 649,
     "Title": "Great Drakan IV",
     "Offer": "The roads of Icarus are not safe;while the Great Drakan roam. Thin;them out.",
-    "Task": "Defeat 690 Great Drakan in Icarus.",
+    "Task": "Defeat 850 Great Drakan in Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
@@ -2175,7 +2175,7 @@
     "Number": 652,
     "Title": "Great Drakan V",
     "Offer": "Travellers from Icarus speak of;nothing but the Great Drakan. Deal;with them.",
-    "Task": "Defeat 690 Great Drakan in Icarus.",
+    "Task": "Defeat 1000 Great Drakan in;Icarus.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
@@ -2185,7 +2185,7 @@
     "Number": 655,
     "Title": "Death Centurion",
     "Offer": "A hunter is needed in Kalima. The;Death Centurion grow bold.",
-    "Task": "Defeat 695 Death Centurion in;Kalima.",
+    "Task": "Defeat 400 Death Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Centurion."
   },
@@ -2205,7 +2205,7 @@
     "Number": 661,
     "Title": "Death Centurion II",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Death Centurion;again.",
-    "Task": "Defeat 700 Death Centurion in;Kalima.",
+    "Task": "Defeat 600 Death Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Centurion."
   },
@@ -2225,7 +2225,7 @@
     "Number": 667,
     "Title": "Death Centurion III",
     "Offer": "The roads of Kalima are not safe;while the Death Centurion roam.;Thin them out.",
-    "Task": "Defeat 705 Death Centurion in;Kalima.",
+    "Task": "Defeat 800 Death Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Centurion."
   },
@@ -2235,7 +2235,7 @@
     "Number": 670,
     "Title": "Death Centurion IV",
     "Offer": "Travellers from Kalima speak of;nothing but the Death Centurion.;Deal with them.",
-    "Task": "Defeat 710 Death Centurion in;Kalima.",
+    "Task": "Defeat 1000 Death Centurion in;Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Centurion."
   },
@@ -2255,7 +2255,7 @@
     "Number": 676,
     "Title": "Schriker",
     "Offer": "A hunter is needed in Kalima. The;Schriker grow bold.",
-    "Task": "Defeat 715 Schriker in Kalima.",
+    "Task": "Defeat 400 Schriker in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Schriker."
   },
@@ -2265,7 +2265,7 @@
     "Number": 679,
     "Title": "Schriker II",
     "Offer": "I can not sleep for the noise from;Kalima. It is the Schriker again.",
-    "Task": "Defeat 715 Schriker in Kalima.",
+    "Task": "Defeat 600 Schriker in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Schriker."
   },
@@ -2275,7 +2275,7 @@
     "Number": 682,
     "Title": "Schriker III",
     "Offer": "The roads of Kalima are not safe;while the Schriker roam. Thin them;out.",
-    "Task": "Defeat 720 Schriker in Kalima.",
+    "Task": "Defeat 850 Schriker in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Schriker."
   },
@@ -2285,7 +2285,7 @@
     "Number": 685,
     "Title": "Schriker IV",
     "Offer": "Travellers from Kalima speak of;nothing but the Schriker. Deal;with them.",
-    "Task": "Defeat 725 Schriker in Kalima.",
+    "Task": "Defeat 1050 Schriker in Kalima.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Schriker."
   },
@@ -2305,7 +2305,7 @@
     "Number": 691,
     "Title": "Death Tree",
     "Offer": "A hunter is needed in Aida. The;Death Tree grow bold.",
-    "Task": "Defeat 730 Death Tree in Aida.",
+    "Task": "Defeat 350 Death Tree in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Tree."
   },
@@ -2325,7 +2325,7 @@
     "Number": 697,
     "Title": "Death Tree II",
     "Offer": "I can not sleep for the noise from;Aida. It is the Death Tree again.",
-    "Task": "Defeat 735 Death Tree in Aida.",
+    "Task": "Defeat 550 Death Tree in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Tree."
   },
@@ -2335,7 +2335,7 @@
     "Number": 700,
     "Title": "Death Tree III",
     "Offer": "The roads of Aida are not safe;while the Death Tree roam. Thin;them out.",
-    "Task": "Defeat 740 Death Tree in Aida.",
+    "Task": "Defeat 750 Death Tree in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Tree."
   },
@@ -2345,7 +2345,7 @@
     "Number": 703,
     "Title": "Death Tree IV",
     "Offer": "Travellers from Aida speak of;nothing but the Death Tree. Deal;with them.",
-    "Task": "Defeat 740 Death Tree in Aida.",
+    "Task": "Defeat 900 Death Tree in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Tree."
   },
@@ -2365,7 +2365,7 @@
     "Number": 709,
     "Title": "Death Tree V",
     "Offer": "A hunter is needed in Aida. The;Death Tree grow bold.",
-    "Task": "Defeat 745 Death Tree in Aida.",
+    "Task": "Defeat 1100 Death Tree in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Tree."
   },
@@ -2375,7 +2375,7 @@
     "Number": 712,
     "Title": "Forest Orc",
     "Offer": "I can not sleep for the noise from;Aida. It is the Forest Orc again.",
-    "Task": "Defeat 750 Forest Orc in Aida.",
+    "Task": "Defeat 400 Forest Orc in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Forest Orc."
   },
@@ -2385,7 +2385,7 @@
     "Number": 715,
     "Title": "Forest Orc II",
     "Offer": "The roads of Aida are not safe;while the Forest Orc roam. Thin;them out.",
-    "Task": "Defeat 755 Forest Orc in Aida.",
+    "Task": "Defeat 650 Forest Orc in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Forest Orc."
   },
@@ -2405,7 +2405,7 @@
     "Number": 721,
     "Title": "Forest Orc III",
     "Offer": "Travellers from Aida speak of;nothing but the Forest Orc. Deal;with them.",
-    "Task": "Defeat 760 Forest Orc in Aida.",
+    "Task": "Defeat 850 Forest Orc in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Forest Orc."
   },
@@ -2425,7 +2425,7 @@
     "Number": 727,
     "Title": "Forest Orc IV",
     "Offer": "A hunter is needed in Aida. The;Forest Orc grow bold.",
-    "Task": "Defeat 765 Forest Orc in Aida.",
+    "Task": "Defeat 1100 Forest Orc in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Forest Orc."
   },
@@ -2435,7 +2435,7 @@
     "Number": 730,
     "Title": "Death Rider",
     "Offer": "I can not sleep for the noise from;Aida. It is the Death Rider again.",
-    "Task": "Defeat 770 Death Rider in Aida.",
+    "Task": "Defeat 450 Death Rider in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Rider."
   },
@@ -2465,7 +2465,7 @@
     "Number": 739,
     "Title": "Death Rider II",
     "Offer": "The roads of Aida are not safe;while the Death Rider roam. Thin;them out.",
-    "Task": "Defeat 775 Death Rider in Aida.",
+    "Task": "Defeat 650 Death Rider in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Rider."
   },
@@ -2475,7 +2475,7 @@
     "Number": 742,
     "Title": "Death Rider III",
     "Offer": "Travellers from Aida speak of;nothing but the Death Rider. Deal;with them.",
-    "Task": "Defeat 780 Death Rider in Aida.",
+    "Task": "Defeat 900 Death Rider in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Rider."
   },
@@ -2485,7 +2485,7 @@
     "Number": 745,
     "Title": "Death Rider IV",
     "Offer": "A hunter is needed in Aida. The;Death Rider grow bold.",
-    "Task": "Defeat 780 Death Rider in Aida.",
+    "Task": "Defeat 1150 Death Rider in Aida.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Rider."
   },
