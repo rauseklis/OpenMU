@@ -1152,6 +1152,11 @@ internal sealed class Program : IDisposable
             this._logger.Information("Added chapters 3 to 5 of the story quest chain.");
         }
 
+        if (await StoryRepeatHuntsInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
+        {
+            this._logger.Information("Stepped up the repeated hunts of the story quest chain.");
+        }
+
         if (await LifeOptionAndSoulRateInstaller.ApplyIfNeededAsync(contextProvider).ConfigureAwait(false))
         {
             this._logger.Information("Item options now go up to +28, and the Jewel of Soul succeeds with 65 %.");

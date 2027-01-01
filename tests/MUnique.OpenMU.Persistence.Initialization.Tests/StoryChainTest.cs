@@ -311,6 +311,57 @@ internal class StoryChainTest
         Assert.That(items[62].DropItemGroup!.Chance, Is.EqualTo(0.05));
     }
 
+    /// <summary>
+    /// From chapter 3 on, a monster which is hunted again asks for clearly more kills.
+    /// </summary>
+    [Test]
+    public void RepeatedHuntsStepUp()
+    {
+        foreach (var chapter in this.Quests.Chunk(50).Skip(2))
+        {
+            var hunts = chapter.Where(q => q.Rewards.Any(r => r.RewardType == QuestRewardType.ExperienceShare) && q.RequiredMonsterKills.Any())
+                .Select(q => q.RequiredMonsterKills.Single()).ToList();
+            foreach (var (previous, next) in hunts.Zip(hunts.Skip(1)).Where(p => p.First.Monster == p.Second.Monster))
+            {
+                Assert.That(next.MinimumNumber - previous.MinimumNumber, Is.GreaterThanOrEqualTo(100), next.Monster!.Designation.ToString());
+            }
+        }
+    }
+
+    /// <summary>
+    /// A database which has the old kill counts gets the new ones at the start of the server, once; chapters 1 and 2 stay as they are.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TheServerStartStepsUpInstalledHuntsOnceAsync()
+    {
+        var provider = new InMemoryPersistenceContextProvider();
+        await new VersionSeasonSix.DataInitialization(provider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        var expected = this.Quests[100].RequiredMonsterKills.Single().MinimumNumber;
+        using (var context = provider.CreateNewContext())
+        {
+            var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+            var quests = configuration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group == StoryChainGroup).OrderBy(q => q.Number).ToList();
+            quests[0].RequiredMonsterKills.Single().MinimumNumber = 7;
+            quests[100].RequiredMonsterKills.Single().MinimumNumber = 7;
+            foreach (var update in (await context.GetAsync<ConfigurationUpdate>().ConfigureAwait(false)).Where(u => u.Version == (int)UpdateVersion.StoryRepeatHunts).ToList())
+            {
+                await context.DeleteAsync(update).ConfigureAwait(false);
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        Assert.That(await StoryRepeatHuntsInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.True, "first start");
+        Assert.That(await StoryRepeatHuntsInstaller.ApplyIfNeededAsync(provider).ConfigureAwait(false), Is.False, "second start");
+
+        using var reloaded = provider.CreateNewContext();
+        var reloadedConfiguration = (await reloaded.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        var chain = reloadedConfiguration.Monsters.Single(m => m.Number == RolandNumber).Quests.Where(q => q.Group == StoryChainGroup).OrderBy(q => q.Number).ToList();
+        Assert.That(chain[100].RequiredMonsterKills.Single().MinimumNumber, Is.EqualTo(expected));
+        Assert.That(chain[0].RequiredMonsterKills.Single().MinimumNumber, Is.EqualTo(7), "chapter 1 is left alone");
+    }
+
     private static int Points(QuestDefinition quest)
         => quest.Rewards.Where(r => r.RewardType == QuestRewardType.LevelUpPoints).Sum(r => r.Value);
 }

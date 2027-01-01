@@ -3,6 +3,7 @@
 Tune the numbers here and run "python tools/quest_chain/generate.py" from the repository root. The server installs
 the file with StoryChainUpdatePlugIn; a change after the install needs its own update.
 """
+import itertools
 import json
 import textwrap
 from pathlib import Path
@@ -207,6 +208,28 @@ def gather_count(index):
     return int(LOWEST_GATHER + rise + 0.5)
 
 
+# From this chapter on (counted from 0), the hunts of one monster step up: owner, play-test of chapter 2.
+FIRST_STEPPED_CHAPTER = 2
+# How far the first and the last hunt of one monster lie below and above their average, by the number of hunts.
+STEP_SPREAD = {2: 0.3, 3: 0.4, 4: 0.45}
+WIDEST_SPREAD = 0.5
+
+
+def step_up_repeats(quests):
+    """Makes the hunts of the same monster clearly different, and keeps about the same kills in all."""
+    hunts = [q for q in quests if q["Kills"] and q["ExperienceShare"] == HUNT_SHARE]
+    for _, group in itertools.groupby(hunts, key=lambda q: q["Kills"][0]["Monster"]):
+        run = list(group)
+        if len(run) == 1:
+            continue
+
+        average = sum(q["Kills"][0]["Count"] for q in run) / len(run)
+        spread = STEP_SPREAD.get(len(run), WIDEST_SPREAD)
+        for index, quest in enumerate(run):
+            factor = 1 + spread * (2 * index / (len(run) - 1) - 1)
+            quest["Kills"][0]["Count"] = int(average * factor / 50 + 0.5) * 50
+
+
 def map_of(monster):
     return next(name for name, monsters in MAPS.items() if monster in monsters)
 
@@ -320,6 +343,9 @@ def build():
             quest["Pet"] = chapter["pets"].get(place)
 
             chapter_quests.append(quest)
+
+        if chapter_index >= FIRST_STEPPED_CHAPTER:
+            step_up_repeats(chapter_quests)
 
         # The event quests are in a line of their own, so that they never block the chain.
         blood_castles = 0
