@@ -1187,4 +1187,9 @@ public enum UpdateVersion
     /// The version of the <see cref="StoryRepeatHuntsUpdatePlugIn"/>.
     /// </summary>
     StoryRepeatHunts = 249,
+
+    /// <summary>
+    /// The version of the <see cref="SellFruitsUpdatePlugIn"/>.
+    /// </summary>
+    SellFruits = 250,
 }
